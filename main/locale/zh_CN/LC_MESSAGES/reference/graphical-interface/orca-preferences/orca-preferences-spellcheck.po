@@ -1,0 +1,82 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:0
+msgid ""
+"Configure how Orca presents spell checker information, such as spelling "
+"misspelled words and suggestions and speaking error context."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:7
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:13
+msgid "Spellcheck preferences"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:15
+msgid ""
+"Orca tries to provide a consistent user experience when interacting with "
+"application spell checkers. For applications where this enhanced support has "
+"been provided, you will find several options which you can adjust to get the "
+"verbosity level that works best for you. You can have both brief and verbose "
+"spell check information"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:18
+msgid ""
+"If you normally want very little verbosity when using a spell checker, but "
+"occasionally need detailed information about a given error, you can disable "
+"these options. When you need additional details, just use Orca's detailed "
+"Where Am I command to have Orca present the current error as if all of these "
+"options were enabled."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:20
+msgid "Spell error"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:22
+msgid "If checked, Orca spells out the misspelled word after speaking it."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:24
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:30
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:36
+msgid "**Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:26
+msgid "Spell suggestion"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:28
+msgid "If checked, Orca spells out the suggested correction after speaking it."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:32
+msgid "Present context of error"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck.md:34
+msgid ""
+"If checked, Orca speaks the sentence or line from the document in which the "
+"error is found."
+msgstr ""

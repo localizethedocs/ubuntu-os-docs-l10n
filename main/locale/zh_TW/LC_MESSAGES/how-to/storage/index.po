@@ -1,0 +1,59 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/storage/index.md:1
+msgid "Topics: Index Storage"
+msgstr ""
+
+#: ../../../how-to/storage/index.md:7
+msgid "Storage on Ubuntu"
+msgstr ""
+
+#: ../../../how-to/storage/index.md:9
+msgid ""
+"Ubuntu has various options for managing data and storage; from logical "
+"volume management (LVM) to networked storage with iSCSI."
+msgstr ""
+
+#: ../../../how-to/storage/index.md:18
+msgid "Backups"
+msgstr ""
+
+#: ../../../how-to/storage/index.md:20
+msgid "Protect your data by using backups and version control."
+msgstr ""
+
+#: ../../../how-to/storage/index.md:28
+msgid "Databases"
+msgstr ""
+
+#: ../../../how-to/storage/index.md:30
+msgid "Install and configure database servers such as MySQL and PostgreSQL."
+msgstr ""
+
+#: ../../../how-to/storage/index.md:38
+msgid "Device mapper multipathing"
+msgstr ""
+
+#: ../../../how-to/storage/index.md:40
+msgid ""
+"DM Multipath aggregates I/O paths between servers and storage arrays into a "
+"single virtual device for redundancy and performance. Refer to {ref}"
+"`explanation-multipath`."
+msgstr ""

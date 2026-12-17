@@ -1,0 +1,645 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:0
+msgid ""
+"Configure primary and secondary Kerberos servers using OpenLDAP backend for "
+"integrated principal storage and management."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:7
+msgid "Topics: How-to Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:13
+msgid "How to set up Kerberos with OpenLDAP backend"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:15
+msgid ""
+"Kerberos supports a few different database backends. The default one (which "
+"we have used in our other Kerberos guides so far) is called `db2`. The [DB "
+"types documentation](https://web.mit.edu/kerberos/krb5-latest/doc/admin/"
+"dbtypes.html) shows all the options, one of which is LDAP."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:17
+msgid "Why use LDAP?"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:19
+msgid ""
+"There are several reasons why one would want to have the Kerberos principals "
+"stored in LDAP as opposed to a local on-disk database. There are also cases "
+"when it is not a good idea. Each site has to evaluate the pros and cons. "
+"Here are a few:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:21
+msgid "Pros:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:22
+msgid ""
+"If you already have OpenLDAP set up for other things, such as storing users "
+"and groups, adding the Kerberos attributes can be beneficial, providing an "
+"integrated story"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:23
+msgid "Cons:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:24
+msgid ""
+"Setting up the LDAP backend isn't a trivial task and shouldn't be attempted "
+"by administrators without prior knowledge of OpenLDAP"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:25
+msgid ""
+"As highlighted in the [LDAP section of DB types](https://web.mit.edu/"
+"kerberos/krb5-latest/doc/admin/dbtypes.html#ldap-module-kldap), since "
+"`krb5kdc` is single-threaded there may be higher latency in servicing "
+"requests when using the OpenLDAP backend"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:27
+msgid "In this guide"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:29
+msgid ""
+"In this section we'll configure a primary and secondary Kerberos server to "
+"use OpenLDAP for the principal database. Note that as of version 1.18, the "
+"Key Distribution Center (KDC) from MIT Kerberos [does not support](https://"
+"krbdev.mit.edu/rt/Ticket/Display.html?id=7754#) a primary KDC using a read-"
+"only consumer (secondary) LDAP server. What we have to consider here is that "
+"a primary KDC is read-write, and it needs a read-write backend. The "
+"secondary KDCs can use both a read-write and read-only backend, because they "
+"are expected to be read-only. Therefore there are only some possible layouts "
+"we can use:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:31
+msgid "**Simple case**:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:32
+msgid "Primary KDC connected to primary OpenLDAP"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:33
+msgid "Secondary KDC connected to both primary and secondary OpenLDAP"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:34
+msgid "**Extended simple case**:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:35
+msgid "Multiple primary KDCs connected to one primary OpenLDAP"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:36
+msgid "Multiple secondary KDCs connected to primary and secondary OpenLDAP"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:37
+msgid "**OpenLDAP with {spellexception}`multi-master` replication**:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:7
+msgid "<spellexception>multi-master</spellexception>"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:38
+msgid "Multiple primary KDCs connected to all primary OpenLDAP servers"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:40
+msgid ""
+"We haven't covered OpenLDAP {spellexception}`multi-master` replication in "
+"this guide, so we will show the **simple case** only. The second scenario is "
+"an extension: just add another primary KDC to the mix, talking to the same "
+"primary OpenLDAP server."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:42
+msgid "Configure OpenLDAP"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:44
+msgid ""
+"We are going to install the OpenLDAP server on the same host as the KDC, to "
+"simplify the communication between them. In such a setup, we can use the "
+"`ldapi:///` transport, which is via a UNIX socket, and we don't need to set "
+"up SSL certificates to secure the communication between the Kerberos "
+"services and OpenLDAP. Note, however, that SSL is still needed for the "
+"OpenLDAP replication. See {ref}`LDAP with TLS <ldap-and-tls>` for details."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:46
+msgid ""
+"If you want to use an existing OpenLDAP server, that's also possible, but "
+"keep in mind that you should then use SSL for the communication between the "
+"KDC and this OpenLDAP server."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:48
+msgid ""
+"First, the necessary **schema** needs to be loaded on an OpenLDAP server "
+"that has network connectivity to both the **primary** and **secondary** "
+"KDCs. The rest of this section assumes that you also have LDAP replication "
+"configured between at least two servers. For information on setting up "
+"OpenLDAP see {ref}`OpenLDAP Server <install-openldap>`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:51
+msgid ""
+"`cn=admin,dc=example,dc=com` is a default admin user that is created during "
+"the installation of the `slapd` package (the OpenLDAP server). The domain "
+"component will change for your server, so adjust accordingly."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:54
+msgid ""
+"Install the necessary packages (it's assumed that OpenLDAP is already "
+"installed):"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:64
+msgid "Next, extract the `kerberos.schema.gz` file:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:75
+msgid ""
+"The **Kerberos schema** needs to be added to the `cn=config` tree. This "
+"schema file needs to be converted to LDIF format before it can be added. For "
+"that we will use a helper tool, called `schema2ldif`, provided by the "
+"package of the same name which is available in the Universe archive:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:85
+msgid "To import the Kerberos schema, run:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:-1
+msgid ""
+"SASL/EXTERNAL authentication started\n"
+"SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth\n"
+"SASL SSF: 0\n"
+"executing 'ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/ldap/schema/"
+"kerberos.ldif'\n"
+"SASL/EXTERNAL authentication started\n"
+"SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth\n"
+"SASL SSF: 0\n"
+"adding new entry \"cn=kerberos,cn=schema,cn=config\""
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:104
+msgid ""
+"With the new schema loaded, let's index an attribute often used in searches:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:-1
+msgid ""
+"dn: olcDatabase={1}mdb,cn=config\n"
+"add: olcDbIndex\n"
+"olcDbIndex: krbPrincipalName eq,pres,sub\n"
+"EOF\n"
+"\n"
+"modifying entry \"olcDatabase={1}mdb,cn=config\""
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:121
+msgid ""
+"Let's create LDAP entries for the Kerberos administrative entities that will "
+"contact the OpenLDAP server to perform operations. There are two:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:122
+msgid ""
+"**`ldap_kdc_dn`**: needs to have read rights on the realm container, "
+"principal container and realm sub-trees. If **`disable_last_success`** and "
+"**`disable_lockout`** are not set, however, then **`ldap_kdc_dn`** needs "
+"write access to the Kerberos container just like the admin {term}`DN` below."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:123
+msgid ""
+"**`ldap_kadmind_dn`**: needs to have read and write rights on the realm "
+"container, principal container and realm sub-trees"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:125
+msgid "Here is the command to create these entities:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:-1
+msgid ""
+"dn: uid=kdc-service,dc=example,dc=com\n"
+"uid: kdc-service\n"
+"objectClass: account\n"
+"objectClass: simpleSecurityObject\n"
+"userPassword: {CRYPT}x\n"
+"description: Account used for the Kerberos KDC\n"
+"\n"
+"dn: uid=kadmin-service,dc=example,dc=com\n"
+"uid: kadmin-service\n"
+"objectClass: account\n"
+"objectClass: simpleSecurityObject\n"
+"userPassword: {CRYPT}x\n"
+"description: Account used for the Kerberos Admin server\n"
+"EOF\n"
+"Enter LDAP Password: \n"
+"adding new entry \"uid=kdc-service,dc=example,dc=com\"\n"
+"\n"
+"adding new entry \"uid=kadmin-service,dc=example,dc=com\""
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:154
+msgid ""
+"Now let's set a password for them. Note that first the tool asks for the "
+"password you want for the specified user DN, and then for the password of "
+"the **`cn=admin`** DN:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:-1
+msgid ""
+"New password:   <-- password you want for uid-kdc-service \n"
+"Re-enter new password: \n"
+"Enter LDAP Password:  <-- password for the DN specified with the -D option"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:168
+msgid ""
+"Repeat for the `uid=kadmin-service` DN. These passwords will be needed later."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:170
+msgid "You can test these with `ldapwhoami`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:-1
+msgid ""
+"Enter LDAP Password: \n"
+"dn:uid=kdc-service,dc=example,dc=com"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:183
+msgid ""
+"Finally, update the Access Control Lists ({term}`ACL`). These can be tricky, "
+"as it highly depends on what you have defined already. By default, the "
+"`slapd` package configures your database with the following ACLs:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:185
+msgid ""
+"olcAccess: {0}to attrs=userPassword by self write by anonymous auth by * "
+"none\n"
+"olcAccess: {1}to attrs=shadowLastChange by self write by * read\n"
+"olcAccess: {2}to * by * read\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:191
+msgid ""
+"We need to insert new rules before the final `to * by * read` one, to "
+"control access to the Kerberos related entries and attributes:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:-1
+msgid ""
+"dn: olcDatabase={1}mdb,cn=config\n"
+"add: olcAccess\n"
+"olcAccess: {2}to attrs=krbPrincipalKey\n"
+"  by anonymous auth\n"
+"  by dn.exact=\"uid=kdc-service,dc=example,dc=com\" read\n"
+"  by dn.exact=\"uid=kadmin-service,dc=example,dc=com\" write\n"
+"  by self write\n"
+"  by * none\n"
+"-\n"
+"add: olcAccess\n"
+"olcAccess: {3}to dn.subtree=\"cn=krbContainer,dc=example,dc=com\"\n"
+"  by dn.exact=\"uid=kdc-service,dc=example,dc=com\" read\n"
+"  by dn.exact=\"uid=kadmin-service,dc=example,dc=com\" write\n"
+"  by * none\n"
+"EOF\n"
+"\n"
+"modifying entry \"olcDatabase={1}mdb,cn=config\""
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:219
+msgid ""
+"This will make the existing `{2}` rule become `{4}`. Check with `sudo "
+"slapcat -b cn=config` (the output below was reformatted a bit for clarity):"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:221
+msgid ""
+"olcAccess: {0}to attrs=userPassword\n"
+"    by self write\n"
+"    by anonymous auth\n"
+"    by * none\n"
+"olcAccess: {1}to attrs=shadowLastChange\n"
+"    by self write\n"
+"    by * read\n"
+"olcAccess: {2}to attrs=krbPrincipalKey by anonymous auth\n"
+"\tby dn.exact=\"uid=kdc-service,dc=example,dc=com\" read\n"
+"\tby dn.exact=\"uid=kadmin-service,dc=example,dc=com\" write\n"
+"\tby self write\n"
+"\tby * none\n"
+"olcAccess: {3}to dn.subtree=\"cn=krbContainer,dc=example,dc=com\"\n"
+"\tby dn.exact=\"uid=kdc-service,dc=example,dc=com\" read\n"
+"\tby dn.exact=\"uid=kadmin-service,dc=example,dc=com\" write\n"
+"\tby * none\n"
+"olcAccess: {4}to * by * read\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:241
+msgid ""
+"Your LDAP directory is now ready to serve as a Kerberos principal database."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:243
+msgid "Primary KDC configuration (LDAP)"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:245
+msgid ""
+"With OpenLDAP configured it is time to configure the KDC. In this example we "
+"are doing it in the same OpenLDAP server to take advantage of local UNIX "
+"socket communication."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:247
+msgid ""
+"Reconfigure the `krb5-config` package if needed to get a good starting point "
+"with `/etc/krb5.conf`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:257
+msgid ""
+"Now edit `/etc/krb5.conf` adding the `database_module` option to the "
+"`EXAMPLE.COM` realm section:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:259
+msgid ""
+"[realms]\n"
+"  EXAMPLE.COM = {\n"
+"    kdc = kdc01.example.com\n"
+"    kdc = kdc02.example.com\n"
+"    admin_server = kdc01.example.com\n"
+"    default_domain = example.com\n"
+"    database_module = openldap_ldapconf\n"
+"  }\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:270
+msgid "Then also add these new sections:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:272
+msgid ""
+"[dbdefaults]\n"
+"  ldap_kerberos_container_dn = cn=krbContainer,dc=example,dc=com\n"
+"\n"
+"[dbmodules]\n"
+"  openldap_ldapconf = {\n"
+"    db_library = kldap\n"
+"\n"
+"    # if either of these is false, then the ldap_kdc_dn needs to\n"
+"    # have write access\n"
+"    disable_last_success = true\n"
+"    disable_lockout  = true\n"
+"\n"
+"    # this object needs to have read rights on\n"
+"    # the realm container, principal container and realm sub-trees\n"
+"    ldap_kdc_dn = \"uid=kdc-service,dc=example,dc=com\"\n"
+"\n"
+"    # this object needs to have read and write rights on\n"
+"    # the realm container, principal container and realm sub-trees\n"
+"    ldap_kadmind_dn = \"uid=kadmin-service,dc=example,dc=com\"\n"
+"\n"
+"    ldap_service_password_file = /etc/krb5kdc/service.keyfile\n"
+"    ldap_servers = ldapi:///\n"
+"    ldap_conns_per_server = 5\n"
+"  }\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:299
+msgid "Next, use the `kdb5_ldap_util` utility to create the realm:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:-1
+msgid ""
+"Password for \"cn=admin,dc=example,dc=com\": \n"
+"Initializing database for realm 'EXAMPLE.COM'\n"
+"You will be prompted for the database Master Password.\n"
+"It is important that you NOT FORGET this password.\n"
+"Enter KDC database master key: \n"
+"Re-enter KDC database master key to verify: "
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:316
+msgid ""
+"Create a stash of the password used to bind to the LDAP server. Run it once "
+"for each `ldap_kdc_dn` and `ldap_kadmin_dn`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:328
+msgid ""
+"The `/etc/krb5kdc/service.keyfile` file now contains clear text versions of "
+"the passwords used by the KDC to contact the LDAP server!"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:331
+msgid ""
+"Create a `/etc/krb5kdc/kadm5.acl` file for the admin server, if you haven't "
+"already:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:333
+msgid "*/admin@EXAMPLE.COM        *\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:337
+msgid "Start the Kerberos KDC and admin server:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:347
+msgid ""
+"You can now add Kerberos principals to the LDAP database, and they will be "
+"copied to any other LDAP servers configured for replication. To add a "
+"principal using the `kadmin.local` utility enter:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:-1
+msgid ""
+"Authenticating as principal root/admin@EXAMPLE.COM with password.\n"
+"kadmin.local:  addprinc ubuntu\n"
+"WARNING: no policy specified for ubuntu@EXAMPLE.COM; defaulting to no "
+"policy\n"
+"Enter password for principal \"ubuntu@EXAMPLE.COM\": \n"
+"Re-enter password for principal \"ubuntu@EXAMPLE.COM\": \n"
+"Principal \"ubuntu@EXAMPLE.COM\" created.\n"
+"kadmin.local:  "
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:365
+msgid ""
+"The above will create an `ubuntu` principal with a DN of "
+"`krbPrincipalName=ubuntu@EXAMPLE.COM,cn=EXAMPLE.COM,cn=krbContainer,dc=example,dc=com`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:367
+msgid ""
+"Let's say, however, that you already have a user in your directory, and it's "
+"in `uid=testuser1,ou=People,dc=example,dc=com`. How can you add the Kerberos "
+"attributes to it? You use the `-x` parameter to specify the location. For "
+"the `ldap_kadmin_dn` to be able to write to it, we first need to update the "
+"ACLs:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:-1
+msgid ""
+"dn: olcDatabase={1}mdb,cn=config\n"
+"add: olcAccess\n"
+"olcAccess: {4}to dn.subtree=\"ou=People,dc=example,dc=com\"\n"
+"    by dn.exact=\"uid=kdc-service,dc=example,dc=com\" read\n"
+"    by dn.exact=\"uid=kadmin-service,dc=example,dc=com\" write\n"
+"    by * break\n"
+"EOF"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:385
+msgid "And now we can specify the new location:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:-1
+msgid ""
+"Authenticating as principal root/admin@EXAMPLE.COM with password.\n"
+"kadmin.local:  addprinc -x dn=uid=testuser1,ou=People,dc=example,dc=com "
+"testuser1\n"
+"WARNING: no policy specified for testuser1@EXAMPLE.COM; defaulting to no "
+"policy\n"
+"Enter password for principal \"testuser1@EXAMPLE.COM\": \n"
+"Re-enter password for principal \"testuser1@EXAMPLE.COM\": \n"
+"Principal \"testuser1@EXAMPLE.COM\" created."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:402
+msgid ""
+"Since the specified DN already exists, `kadmin.local` will just add the "
+"required Kerberos attributes to this existing entry. If it didn't exist, it "
+"would be created from scratch, with only the Kerberos attributes, just like "
+"what happened with the `ubuntu` example above, but in the specified location."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:405
+msgid ""
+"If the `ldap_kadmin_dn` DN (`uid=kadmin-service` in our example) does not "
+"have write access to the location specified by the `-x` parameter, you will "
+"get an `Insufficient access` error."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:408
+msgid ""
+"Both places are visible for `kinit`, since, when the realm was created with "
+"`kdb5_ldap_util`, the default value for the search scope and base were "
+"taken: `subtree`, and `dc=example,dc=com`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:410
+msgid "Secondary KDC configuration (LDAP)"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:412
+msgid ""
+"The setup of the secondary KDC (and its OpenLDAP replica) is very similar. "
+"Once you have the OpenLDAP replication setup, repeat these steps on the "
+"secondary:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:414
+msgid ""
+"Install `krb5-kdc-ldap`, `ldap-utils`. Do **not** install `krb5-admin-"
+"server`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:415
+msgid "Load the Kerberos schema using `schema2ldif`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:416
+msgid "Add the index for `krbPrincipalName`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:417
+msgid "Add the ACLs."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:418
+msgid ""
+"Configure `krb5.conf` in the same way, initially. If you want to, and if you "
+"configured SSL properly, you can add `ldaps://kdc01.example.com` to the "
+"`ldap_servers` list after `ldapi:///`, so that the secondary KDC can have "
+"two LDAP backends at its disposal."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:419
+msgid ""
+"**DO NOT** run `kdb5_ldap_util`. There is no need to create the database "
+"since it's being replicated from the primary."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:420
+msgid ""
+"Copy over the following files from the primary KDC and place them in the "
+"same location on the secondary:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:421
+msgid "`/etc/krb5kdc/stash`"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:422
+msgid "`/etc/krb5kdc/service.keyfile`"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:423
+msgid "Start the KDC: `sudo systemctl start krb5-kdc.service`"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:425
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:427
+msgid ""
+"[Configuring Kerberos with OpenLDAP back-end](https://web.mit.edu/kerberos/"
+"krb5-latest/doc/admin/conf_ldap.html#conf-ldap)"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:429
+msgid ""
+"[MIT Kerberos backend types](https://web.mit.edu/kerberos/krb5-latest/doc/"
+"admin/dbtypes.html)"
+msgstr ""

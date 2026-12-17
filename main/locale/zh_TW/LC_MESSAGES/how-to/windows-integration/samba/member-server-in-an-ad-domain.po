@@ -1,0 +1,441 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:0
+msgid ""
+"Join Samba server to Active Directory domain using realmd to serve files and "
+"printers with SMB authentication for AD users."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:7
+msgid "Topics: How-to Windows"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:13
+msgid "Member server in an Active Directory domain"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:15
+msgid ""
+"A Samba server needs to join the Active Directory (AD) domain before it can "
+"serve files and printers to Active Directory users. This is different from "
+"{ref}`Network User Authentication with SSSD <introduction-to-network-user-"
+"authentication-with-sssd>`, where we integrate the AD users and groups into "
+"the local Ubuntu system as if they were local."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:17
+msgid ""
+"For Samba to authenticate these users via Server Message Block (SMB) "
+"authentication protocols, we need both for the remote users to be \"seen\", "
+"and for Samba itself to be aware of the domain. In this scenario, Samba is "
+"called a Member Server or Domain Member."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:20
+msgid ""
+"Samba itself has the necessary tooling to join an Active Directory domain. "
+"It requires a sequence of manual steps and configuration file editing, which "
+"is [thoroughly documented on the Samba wiki](https://wiki.samba.org/"
+"index.php/Setting_up_Samba_as_a_Domain_Member). It's useful to read that "
+"documentation to get an idea of the steps necessary, and the decisions you "
+"will need to make."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:23
+msgid "Use `realmd` to join the Active Directory domain"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:25
+msgid ""
+"For this guide, though, we are going to use the `realmd` package and "
+"instruct it to use the Samba tooling for joining the AD domain. This package "
+"will make certain decisions for us which will work for most cases, but more "
+"complex setups involving multiple or very large domains might require "
+"additional tweaking."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:27
+msgid "Install `realmd`"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:29
+msgid "First, let's install the necessary packages:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:39
+msgid ""
+"In order to have the joined machine registered in the AD {term}`DNS`, it "
+"needs to have an {term}`FQDN` set. You might have that already, if running "
+"the `hostname -f` command returns a full {term}`hostname` with domain. If it "
+"doesn't, then set the hostname as follows:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:49
+msgid ""
+"For this guide, we will be using `j1.internal.example.fake`, and the AD "
+"domain will be `internal.example.fake`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:51
+msgid "Verify the AD server"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:53
+msgid ""
+"Next, we need to verify that the AD server is both reachable and known by "
+"running the following command:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:-1
+msgid ""
+"internal.example.fake\n"
+"  type: kerberos\n"
+"  realm-name: INTERNAL.EXAMPLE.FAKE\n"
+"  domain-name: internal.example.fake\n"
+"  configured: no\n"
+"  server-software: active-directory\n"
+"  client-software: sssd\n"
+"  required-package: sssd-tools\n"
+"  required-package: sssd\n"
+"  required-package: libnss-sss\n"
+"  required-package: libpam-sss\n"
+"  required-package: adcli\n"
+"  required-package: samba-common-bin"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:77
+msgid ""
+"`realm` is suggesting a set of packages for the discovered domain, but we "
+"will override that and select the Samba tooling for this join, because we "
+"want Samba to become a Member Server."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:79
+msgid "Join the AD domain"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:81
+msgid "Let's join the domain in verbose mode so we can see all the steps:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:-1
+msgid ""
+" * Resolving: _ldap._tcp.internal.example.fake\n"
+" * Performing LDAP DSE lookup on: 10.0.16.5\n"
+" * Successfully discovered: internal.example.fake\n"
+"Password for Administrator:\n"
+" * Unconditionally checking packages\n"
+" * Resolving required packages\n"
+" * Installing necessary packages: libnss-winbind samba-common-bin libpam-"
+"winbind winbind\n"
+" * LANG=C LOGNAME=root /usr/bin/net --configfile /var/cache/realmd/realmd-"
+"smb-conf.A53NO1 -U Administrator --use-kerberos=required ads join "
+"internal.example.fake\n"
+"Password for [INTEXAMPLE\\Administrator]:\n"
+"Using short domain name -- INTEXAMPLE\n"
+"Joined 'J1' to dns domain 'internal.example.fake'\n"
+" * LANG=C LOGNAME=root /usr/bin/net --configfile /var/cache/realmd/realmd-"
+"smb-conf.A53NO1 -U Administrator ads keytab create\n"
+"Password for [INTEXAMPLE\\Administrator]:\n"
+" * /usr/sbin/update-rc.d winbind enable\n"
+" * /usr/sbin/service winbind restart\n"
+" * Successfully enrolled machine in realm"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:109
+msgid ""
+"This command also installed the `libpam-winbind` package, **which allows AD "
+"users to authenticate to other services on this system via PAM, like SSH or "
+"console logins**. For example, if your SSH server allows password "
+"authentication (`PasswordAuthentication yes` in `/etc/ssh/sshd_config`), "
+"then the domain users will be allowed to login remotely on this system via "
+"SSH. If you don't expect or need AD users to log into this system (unless "
+"it's via Samba or Windows), then it's safe and probably best to remove the "
+"`libpam-winbind` package."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:113
+msgid ""
+"Now you will be able to query users from the AD domain. Winbind adds the "
+"short domain name as a prefix to domain users and groups:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:-1
+msgid ""
+"INTEXAMPLE\\administrator:*:2000500:2000513::/home/administrator@INTEXAMPLE:/"
+"bin/bash"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:125
+msgid ""
+"You can find out the short domain name in the `realm` output shown earlier, "
+"or inspect the `workgroup` parameter of `/etc/samba/smb.conf`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:127
+msgid "Common installation options"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:129
+msgid ""
+"When domain users and groups are brought to the Linux world, a bit of "
+"translation needs to happen, and sometimes new values need to be created. "
+"For example, there is no concept of a \"login shell\" for AD users, but it "
+"exists in Linux."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:131
+msgid ""
+"The following are some common `/etc/samba/smb.conf` options you are likely "
+"to want to tweak in your installation. The {manpage}`smb.conf(5)` manual "
+"page explains the `%` variable substitutions and other details:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:133
+msgid ""
+"**home directory**  `template homedir = /home/%U@%D` (Another popular choice "
+"is `/home/%D/%U`)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:137
+msgid "**login shell**  `template shell = /bin/bash`"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:140
+msgid ""
+"`winbind separator = \\` This is the `\\` character between the short domain "
+"name and the user or group name that we saw in the `getent passwd` output "
+"above."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:143
+msgid ""
+"`winbind use default domain` If this is set to `yes`, then the domain name "
+"will not be part of the users and groups. Setting this to `yes` makes the "
+"system more friendly towards Linux users, as they won't have to remember to "
+"include the domain name every time a user or group is referenced. However, "
+"if multiple domains are involved, such as in an AD forest or other form of "
+"domain trust relationship, then leave this setting at `no` (default)."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:146
+msgid ""
+"To have the home directory created automatically the first time a user logs "
+"in to the system, and if you haven't removed `libpam-winbind`, then enable "
+"the `pam_mkhomedir` module via this command:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:156
+msgid ""
+"Note that this won't apply to logins via Samba: this only creates the home "
+"directory for system logins like those via `ssh` or the console."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:158
+msgid "Export shares"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:160
+msgid ""
+"Shares can be exported as usual. Since this is now a Member Server, there is "
+"no need to deal with user and group management. All of this is integrated "
+"with the Active Directory server we joined."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:162
+msgid ""
+"For example, let's create a simple `[storage]` share. Add this to the `/etc/"
+"samba/smb.conf` file:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:164
+msgid ""
+"[storage]\n"
+"    path = /storage\n"
+"    comment = Storage share\n"
+"    writable = yes\n"
+"    guest ok = no\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:172
+msgid ""
+"Then create the `/storage` directory. Let's also make it `1777` so all users "
+"can use it, and then ask samba to reload its configuration:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:189
+msgid ""
+"With this, users from the AD domain will be able to access this share. For "
+"example, if there is a user `ubuntu` the following command would access the "
+"share from another system, using the domain credentials:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:-1
+msgid ""
+"Enter INTEXAMPLE\\ubuntu's password:\n"
+"Try \"help\" to get a list of possible commands.\n"
+"smb: \\>"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:203
+msgid "And `smbstatus` on the member server will show the connected user:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:-1
+msgid ""
+"Samba version 4.15.5-Ubuntu\n"
+"PID     Username     Group        Machine                                   "
+"Protocol Version  Encryption           Signing\n"
+"----------------------------------------------------------------------------------------------------------------------------------------\n"
+"3631    INTEXAMPLE\\ubuntu INTEXAMPLE\\domain users 10.0.16.1 "
+"(ipv4:10.0.16.1:39534)          SMB3_11           -                    "
+"partial(AES-128-CMAC)\n"
+"\n"
+"Service      pid     Machine       Connected at                     "
+"Encryption   Signing\n"
+"---------------------------------------------------------------------------------------------\n"
+"storage      3631    10.0.16.1     Wed Jun 29 17:42:54 2022 UTC     "
+"-            -\n"
+"\n"
+"No locked files"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:224
+msgid ""
+"You can also restrict access to the share as usual. Just keep in mind the "
+"syntax for the domain users. For example, to restrict access to the "
+"`[storage]` share we just created to *only* members of the `LTS Releases` "
+"domain group, add the `valid users` parameter like below:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:226
+msgid ""
+"[storage]\n"
+"    path = /storage\n"
+"    comment = Storage share\n"
+"    writable = yes\n"
+"    guest ok = no\n"
+"    valid users = \"@INTEXAMPLE\\LTS Releases\"\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:235
+msgid "Choose an `idmap` backend"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:237
+msgid ""
+"`realm` made some choices for us when we joined the domain. A very important "
+"one is the `idmap` backend, and it might need changing for more complex "
+"setups."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:239
+msgid ""
+"User and group identifiers on the AD side are not directly usable as "
+"identifiers on the Linux site. A *mapping* needs to be performed."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:241
+msgid ""
+"Winbind supports several `idmap` backends, and each one has its own manual "
+"page. The three main ones are:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:243
+msgid "{manpage}`idmap_ad(8)`"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:244
+msgid "{manpage}`idmap_autorid(8)`"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:245
+msgid "{manpage}`idmap_rid(8)`"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:247
+msgid ""
+"Choosing the correct backend for each deployment type needs careful planing. "
+"Upstream has some guidelines at [Choosing an `idmap` backend](https://"
+"wiki.samba.org/index.php/"
+"Setting_up_Samba_as_a_Domain_Member#Choosing_an_idmap_backend), and each man "
+"page has more details and recommendations."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:249
+msgid ""
+"The `realm` tool selects (by default) the `rid` backend. This backend uses "
+"an algorithm to calculate the Unix user and group IDs from the respective "
+"RID value on the AD side. You might need to review the `idmap config` "
+"settings in `/etc/samba/smb.conf` and make sure they can accommodate the "
+"number of users and groups that exist in the domain, and that the range does "
+"not overlap with users from other sources."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:251
+msgid "For example, these settings:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:253
+msgid ""
+"idmap config * : range = 10000-999999\n"
+"idmap config intexample : backend = rid\n"
+"idmap config intexample : range = 2000000-2999999\n"
+"idmap config * : backend = tdb\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:260
+msgid ""
+"Will reserve the `2,000,000` through `2,999,999` range for user and group ID "
+"allocations on the Linux side for the `intexample` domain. The default "
+"backend (`*`), which acts as a \"globbing\" catch-all rule, is used for the "
+"`BUILTIN` user and groups, and other domains (if they exist). It's important "
+"that these ranges do not overlap."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:262
+msgid ""
+"The `Administrator` user we inspected before with `getent passwd` can give "
+"us a glimpse of how these ranges are used (output format changed for "
+"clarity):"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:-1
+msgid ""
+"uid=2000500(INTEXAMPLE\\administrator)\n"
+"gid=2000513(INTEXAMPLE\\domain users)\n"
+"groups=2000513(INTEXAMPLE\\domain users),\n"
+"       2000500(INTEXAMPLE\\administrator),\n"
+"       2000572(INTEXAMPLE\\denied rodc password replication group),\n"
+"       2000519(INTEXAMPLE\\enterprise admins),\n"
+"       2000518(INTEXAMPLE\\schema admins),\n"
+"       2000520(INTEXAMPLE\\group policy creator owners),\n"
+"       2000512(INTEXAMPLE\\domain admins),\n"
+"       10001(BUILTIN\\users),\n"
+"       10000(BUILTIN\\administrators)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:284
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:286
+msgid "[The Samba Wiki](https://wiki.samba.org)"
+msgstr ""

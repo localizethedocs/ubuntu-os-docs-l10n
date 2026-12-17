@@ -1,0 +1,265 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:0
+msgid "Install NVIDIA's DOCA-OFED on Ubuntu 26.04 LTS and later releases."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:7
+msgid "Topics: How-to Networking Performance"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:14
+msgid "Install and maintain DOCA-OFED"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:16
+msgid ""
+"This guide explains how to install and maintain DOCA-OFED on Ubuntu Server."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:19
+msgid ""
+"[DOCA-OFED](https://developer.nvidia.com/networking/doca) is NVIDIA's "
+"distribution of OpenFabrics Enterprise Distribution (OFED) drivers and "
+"userspace libraries for high-performance networking."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:21
+msgid "DOCA-OFED is available for Ubuntu 26.04 LTS (Resolute Raccoon)."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:24
+msgid "Available metapackages"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:26
+msgid "The following DOCA-OFED metapackages are provided:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "Metapackage"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "Kernel flavor"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-aws`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`aws`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-aws-64k`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`aws-64k`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-azure`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`azure`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-azure-fde`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`azure-fde`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-gcp`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`gcp`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-gcp-64k`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`gcp-64k`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-generic`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`generic`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-generic-64k`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`generic-64k`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-generic-64k-hwe-26.04`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`generic-64k-hwe-26.04`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-generic-64k-hwe-26.04-edge`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`generic-64k-hwe-26.04-edge`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-generic-hwe-26.04`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`generic-hwe-26.04`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-generic-hwe-26.04-edge`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`generic-hwe-26.04-edge`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-oracle`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`oracle`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`doca-ofed-oracle-64k`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:18
+msgid "`oracle-64k`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:45
+msgid "Install DOCA-OFED"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:48
+msgid ""
+"To avoid possible conflicts, if you've already installed DOCA-OFED from "
+"NVIDIA's repository, please uninstall that version before proceeding. See "
+"the [\"Uninstalling Software from Host\" section](https://networking-"
+"docs.nvidia.com/doca/archive/3-5-0/doca-host-installation-and-"
+"upgrade#Uninstalling-Software-from-Host) of the NVIDIA documentation. "
+"Conversely, if you attempt to install the NVIDIA DOCA-OFED packages and "
+"sources in the future, ensure that the packages described in this doc are "
+"uninstalled first."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:52
+msgid ""
+"To install the latest available DOCA-OFED version for your kernel flavor, "
+"use {manpage}`uname(1)` to identify your running kernel variant:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:62
+msgid "Add the stable DOCA PPA using {manpage}`add-apt-repository(1)`:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:72
+msgid "Update your `apt` sources:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:82
+msgid ""
+"Install the DOCA-OFED metapackage that matches your kernel flavor with "
+"{manpage}`apt(8)`:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:92
+msgid ""
+"For example, if `uname -r` returns `6.17.0-20-generic`, you should install:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:102
+msgid "Finally, reboot the machine."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:104
+msgid "Maintain and upgrade DOCA-OFED"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:106
+msgid ""
+"When a newer DOCA-OFED package for your platform is published, it appears in:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:116
+msgid "For regular system updates, run:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:126
+msgid "Then reboot the machine."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:129
+msgid ""
+"Use `sudo apt full-upgrade` for DOCA-OFED updates. Do not use only `sudo apt "
+"upgrade` for this workflow. (DOCA-OFED updates from our PPA require "
+"uninstalling the old version's package names and installing the new "
+"version's package names (ex: `doca-ofed-userspace-3.3` is uninstalled, and "
+"`doca-ofed-userspace-3.4` is installed on update). `sudo apt upgrade` will "
+"hold such updates back.)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:132
+msgid "Collect a sosreport for support"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:134
+msgid ""
+"If you need to collect a sosreport as part of a support request to NVIDIA, "
+"first find the installed `doca-ofed-userspace` package and note the "
+"`doca_version` suffix:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:144
+msgid "Next, install the matching sosreport package:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-doca-ofed.md:154
+msgid "Then, follow NVIDIA's sosreport instructions."
+msgstr ""

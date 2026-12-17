@@ -1,0 +1,427 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:0
+msgid ""
+"Reference guide for migrating Pacemaker cluster management from crmsh to pcs "
+"on Ubuntu Server."
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Topics: Reference Server High Availability"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:14
+msgid "Migration from crmsh to pcs"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:16
+msgid ""
+"From Ubuntu 23.04 Lunar Lobster onward, `pcs` is the recommended and "
+"supported tool for setting up and managing Corosync/Pacemaker clusters in "
+"Ubuntu. This is the final Ubuntu release where `crmsh` will be supported "
+"(but not recommended) so users will have time to migrate away from `crmsh`."
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:18
+msgid ""
+"The migration from `crmsh` to `pcs` is not very complex since both have a "
+"similar command-line interface (CLI). Here is a direct mapping of some "
+"useful commands from `crmsh` to `pcs`."
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "**Action**"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "**`crmsh`**"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "**`pcs`**"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Show configuration (raw XML)"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure show xml`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs cluster cib`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Show configuration (human-friendly)"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure show`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs config`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Show cluster status"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm status`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs status`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Put a node in standby mode"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm node standby NODE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs node standby NODE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Remove a node from standby mode"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm node online NODE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs node unstandby NODE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Set cluster property"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure property PROPERTY=VALUE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs property set PROPERTY=VALUE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "List resource agent classes"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm ra classes`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource standards`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "List available resource agents by standard"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm ra list ocf`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource agents ocf`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "List available resource agents by OCF provider"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm ra list ocf pacemaker`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource agents ocf:pacemaker`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "List available resource agent parameters"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm ra info AGENT`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource describe AGENT`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Show available fence agent parameters"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm ra info stonith:AGENT`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs stonith describe AGENT`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Create a resource"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure primitive NAME AGENT params PARAMETERS`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource create NAME AGENT PARAMETERS`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Show configuration of all resources"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource config`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Show configuration of one resource"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure show RESOURCE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource config RESOURCE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Show configuration of fencing resources"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm resource status`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs stonith config`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Start a resource"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm resource start  RESOURCE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource enable RESOURCE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Stop a resource"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm resource stop RESOURCE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource disable RESOURCE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Remove a resource"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure delete RESOURCE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource delete RESOURCE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Modify a resource’s instance parameters"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm resource param RESOURCE set PARAMETER=VALUE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource update RESOURCE PARAMETER=VALUE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Delete a resource’s instance parameters"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm resource param RESOURCE delete PARAMETER`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource update RESOURCE PARAMETER=`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "List current resource defaults"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure show type:rsc_defaults`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource defaults`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Set resource defaults"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure rsc_defaults OPTION=VALUE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource defaults OPTION=VALUE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "List current operation defaults"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure show type:op_defaults`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource op defaults`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Set operation defaults"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure op_defaults OPTION=VALUE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource op defaults OPTION=VALUE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Clear fail counts for a resource"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm resource cleanup RESOURCE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource cleanup`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Create a colocation constraint"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure colocation NAME INFINITY: RESOURCE_1 RESOURCE_2`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs constraint colocation add RESOURCE_1 with RESOURCE_2 INFINITY`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Create an ordering constraint"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure order NAME mandatory: RESOURCE_1 RESOURCE_2`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs constraint order RESOURCE_1 then RESOURCE_2`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Create a location constraint"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm configure location NAME RESOURCE 50: NODE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs constraint location RESOURCE prefers NODE=50`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Move a resource to a specific node"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm resource move RESOURCE NODE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource move  RESOURCE NODE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Move a resource away from its current node"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm resource ban RESOURCE NODE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource ban RESOURCE NODE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "Remove any constraints created by moving a resource"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`crm resource unmove RESOURCE`"
+msgstr ""
+
+#: ../../../reference/high-availability/migration-from-crmsh-to-pcs.md:7
+msgid "`pcs resource clear RESOURCE`"
+msgstr ""

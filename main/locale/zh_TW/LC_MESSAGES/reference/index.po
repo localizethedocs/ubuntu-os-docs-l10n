@@ -1,0 +1,168 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/index.md:6
+msgid "Security architecture"
+msgstr ""
+
+#: ../../../reference/index.md:6 ../../../reference/index.md:56
+msgid "Graphical interface"
+msgstr ""
+
+#: ../../../reference/index.md:6 ../../../reference/index.md:65
+msgid "High Availability"
+msgstr ""
+
+#: ../../../reference/index.md:2
+msgid "Reference"
+msgstr ""
+
+#: ../../../reference/index.md:4
+msgid ""
+"These documents provide technical information such as cheat sheets, "
+"specifications, APIs and architecture overviews."
+msgstr ""
+
+#: ../../../reference/index.md:19
+msgid "Hardware"
+msgstr ""
+
+#: ../../../reference/index.md:21
+msgid ""
+"Ubuntu manages your hardware and comes with certain hardware requirements."
+msgstr ""
+
+#: ../../../reference/index.md:23
+msgid "{ref}`system-requirements`"
+msgstr ""
+
+#: ../../../reference/index.md:25
+msgid "Storage"
+msgstr ""
+
+#: ../../../reference/index.md:27
+msgid "Different storage management layers can be stacked on a disk."
+msgstr ""
+
+#: ../../../reference/index.md:29
+msgid "{ref}`advanced-disk-setup-features`"
+msgstr ""
+
+#: ../../../reference/index.md:30
+msgid "{ref}`hardware-backed-disk-encryption-requirements`"
+msgstr ""
+
+#: ../../../reference/index.md:31
+msgid "{ref}`bitlocker-during-ubuntu-installation`"
+msgstr ""
+
+#: ../../../reference/index.md:32
+msgid "{ref}`intel-rst-during-ubuntu-installation`"
+msgstr ""
+
+#: ../../../reference/index.md:34
+msgid "Command line"
+msgstr ""
+
+#: ../../../reference/index.md:36
+msgid ""
+"The terminal and the command line that runs inside it are the primary "
+"interfaces to manage Ubuntu Server."
+msgstr ""
+
+#: ../../../reference/index.md:38
+msgid "{ref}`cli-cheatsheet`"
+msgstr ""
+
+#: ../../../reference/index.md:39
+msgid "{ref}`terminal-multiplexers`"
+msgstr ""
+
+#: ../../../reference/index.md:41
+msgid "System utilities"
+msgstr ""
+
+#: ../../../reference/index.md:43
+msgid ""
+"Text-based utilities that run on the command line provide various "
+"functionality to users and system administrators."
+msgstr ""
+
+#: ../../../reference/index.md:45
+msgid "{ref}`sudo-rs`"
+msgstr ""
+
+#: ../../../reference/index.md:46
+msgid "{ref}`pam-motd`"
+msgstr ""
+
+#: ../../../reference/index.md:48
+msgid "Security"
+msgstr ""
+
+#: ../../../reference/index.md:50
+msgid ""
+"This section describes the security architecture of Ubuntu: its trust "
+"boundaries, the mechanisms that protect them, and which of those mechanisms "
+"are enabled by default."
+msgstr ""
+
+#: ../../../reference/index.md:54
+msgid "{ref}`security-architecture`"
+msgstr ""
+
+#: ../../../reference/index.md:58
+msgid ""
+"The GNOME desktop environment is the standard graphical interface on Ubuntu "
+"Desktop."
+msgstr ""
+
+#: ../../../reference/index.md:60
+msgid "{ref}`keyboard-navigation-shortcuts`"
+msgstr ""
+
+#: ../../../reference/index.md:61
+msgid "{ref}`orca-structural-navigation-commands`"
+msgstr ""
+
+#: ../../../reference/index.md:62
+msgid "{ref}`orca-preferences`"
+msgstr ""
+
+#: ../../../reference/index.md:63
+msgid "{ref}`at-spi-dbus-xml-interfaces`"
+msgstr ""
+
+#: ../../../reference/index.md:67
+msgid ""
+"The Ubuntu High Availability stack is based on Corosync and Pacemaker, with "
+"fence agents for node isolation and OCF resource agents for service control."
+msgstr ""
+
+#: ../../../reference/index.md:69
+msgid "{ref}`pacemaker-resource-agents`"
+msgstr ""
+
+#: ../../../reference/index.md:70
+msgid "{ref}`pacemaker-fence-agents`"
+msgstr ""
+
+#: ../../../reference/index.md:71
+msgid "{ref}`migration-from-crmsh-to-pcs`"
+msgstr ""

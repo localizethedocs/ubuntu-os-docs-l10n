@@ -1,0 +1,239 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:0
+msgid ""
+"Learn how to integrate Clevis with Dracut for automated TPM-backed LUKS "
+"decryption on Ubuntu Server."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:7
+msgid "Topics: How-to Server Security Installation"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:15
+msgid "TPM-based LUKS decryption with Clevis"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:17
+msgid ""
+"[Clevis](https://github.com/latchset/clevis) is a pluggable framework for "
+"automated decryption. When combined with Trusted Platform Module ({term}"
+"`TPM`) and Full Disk Encryption ({term}`FDE`) via Linux Unified Key Setup "
+"({term}`LUKS`), Clevis can automatically unlock encrypted drives during boot "
+"without user intervention. The Clevis tooling is currently provided via the "
+"`universe` archive. While functional, it serves as a community-supported "
+"fallback for TPM-bound encryption until a fully integrated server FDE "
+"solution lands in a future LTS release."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:26
+msgid ""
+"This guide targets systems that use {manpage}`dracut(8)` as the initramfs "
+"generator."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:30
+msgid ""
+"Keep at least one well-known LUKS passphrase for recovery. TPM measurements "
+"can change after firmware updates, Secure Boot state changes, or some {term}"
+"`bootloader` changes, which can prevent automatic unlock until you rebind "
+"Clevis."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:35
+msgid "Prerequisites"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:37
+msgid ""
+"An Ubuntu Server installation with LVM over LUKS, with Dracut as the "
+"initramfs generator"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:39
+msgid "A system with a TPM 2.0 module"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:40
+msgid "Root or `sudo` privileges"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:42
+msgid "Install Clevis and Dracut integration"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:44
+msgid "Install the necessary packages:"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:54
+msgid "Binding a LUKS volume"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:56
+msgid ""
+"Before Dracut can auto-unlock a drive, the drive must be bound to the TPM. "
+"You can use Clevis to add a new key to the LUKS header, sealed against the "
+"TPM."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:59
+msgid "First, identify the encrypted partition before binding:"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:69
+msgid ""
+"Look for the partition with `FSTYPE` set to `crypto_LUKS`, then use that "
+"path in the following command as `<encrypted_partition>`."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:72
+msgid ""
+"Bind against Platform Configuration Register (PCR) 7, which tracks secure "
+"boot state. If your environment requires different trust guarantees, choose "
+"PCR values that match your threat model."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:84
+msgid ""
+"You will be prompted to enter the LUKS passphrase you created during "
+"installation. Clevis will generate a new cryptographic secret and store it "
+"in a new keyslot. It will also create a corresponding token linked to this "
+"new keyslot."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:89
+msgid "Updating the initial ramdisk"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:91
+msgid ""
+"The `clevis-dracut` package provides the necessary Dracut modules to include "
+"Clevis decryption hooks in the early boot environment. After binding your "
+"root disk, you must regenerate the initial ramdisk."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:95
+msgid "To force a rebuild of the initial ramdisk for the current kernel, use:"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:105
+msgid ""
+"You can verify that the Clevis modules were successfully included with "
+"{manpage}`lsinitrd(1)` by inspecting the generated image:"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:-1
+msgid ""
+"clevis\n"
+"clevis-pin-null\n"
+"clevis-pin-sss\n"
+"clevis-pin-tang\n"
+"clevis-pin-tpm2"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:122
+msgid ""
+"You can also verify that a Clevis token exists in the LUKS metadata -- it "
+"should show a TPM pin bound to the device:"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:-1
+msgid "2: tpm2 '{\"hash\":\"sha256\",\"key\":\"ecc\"}'"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:134
+msgid ""
+"For a lower-level check, inspect LUKS token metadata with {manpage}"
+"`cryptsetup(8)`, which should show the Clevis token and the keyslot it is "
+"bound to:"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:-1
+msgid ""
+"Tokens:\n"
+"  0: clevis\n"
+"        Keyslot:    2"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:149
+msgid ""
+"After rebooting, confirm the root volume unlocks automatically and the "
+"system reaches the login prompt without asking for the LUKS passphrase."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:152
+msgid "Unlocking secondary disks"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:154
+msgid ""
+"If your server has secondary encrypted data disks, you do not need to use "
+"`dracut` to unlock them, as they are unlocked later in the boot process by "
+"{manpage}`systemd(1)`."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:158
+msgid ""
+"To setup automatic unlocking, you must first bind the secondary disk to the "
+"TPM. Replace `<secondary_encrypted_partition>` with your secondary encrypted "
+"partition."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:170
+msgid "Then, get the UUID of the locked LUKS partition:"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:180
+msgid ""
+"Add the disk to {manpage}`crypttab(5)`, using `none` for the password file "
+"so {manpage}`systemd(1)` automatically intercepts the prompt and recognizes "
+"the Clevis binding."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:184
+msgid "data_vol UUID=<UUID> none luks\n"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:188
+msgid ""
+"The first field in the `/etc/crypttab` entry is the name used for the mapped "
+"device. In the example above the name is `data_vol`, so when the LUKS volume "
+"is unlocked the decrypted mapper device is exposed at `/dev/mapper/"
+"data_vol`. Add that device (`/dev/mapper/data_vol`) to {manpage}`fstab(5)` "
+"as usual."
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:193
+msgid "Removing a TPM binding"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:195
+msgid ""
+"If you need to remove a Clevis binding (for example, if you are "
+"decommissioning a server or moving the drive), you can unbind it. First, "
+"list the active Clevis tokens to find the correct LUKS slot:"
+msgstr ""
+
+#: ../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis.md:207
+msgid ""
+"Then, unbind the specific slot (replacing `1` with the slot number "
+"identified above)."
+msgstr ""

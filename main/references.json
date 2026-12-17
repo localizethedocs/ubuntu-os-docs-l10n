@@ -13,22 +13,22 @@
     },
     "zh_CN" : 
     {
-      "branch" : "",
+      "branch" : "main",
       "commit" : 
       {
-        "date" : "",
-        "hash" : "",
-        "title" : ""
+        "date" : "2026-12-11 16:13:24 +0000",
+        "hash" : "6306f658ad65cb7df98c1b7ef0648cada005448b",
+        "title" : "Merge pull request #90 from canonical/s-makin-patch-1"
       }
     },
     "zh_TW" : 
     {
-      "branch" : "",
+      "branch" : "main",
       "commit" : 
       {
-        "date" : "",
-        "hash" : "",
-        "title" : ""
+        "date" : "2026-12-11 16:13:24 +0000",
+        "hash" : "6306f658ad65cb7df98c1b7ef0648cada005448b",
+        "title" : "Merge pull request #90 from canonical/s-makin-patch-1"
       }
     }
   },

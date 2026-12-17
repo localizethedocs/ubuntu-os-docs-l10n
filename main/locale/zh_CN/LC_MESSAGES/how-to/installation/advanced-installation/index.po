@@ -1,0 +1,149 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/installation/advanced-installation/index.md:50
+msgid "amd64 netboot install"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:50
+msgid "arm64 netboot install"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:50
+msgid "Choose between the arm64 and arm64+largemem installer options"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:50
+msgid "ppc64el netboot install"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:50
+msgid "Virtual CD-ROM and Petitboot install on ppc64el"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:50
+msgid "s390x install via z/VM"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:50
+msgid "Non-interactive IBM z/VM autoinstall (s390x)"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:50
+msgid "s390x install via LPAR"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:50
+msgid "Non-interactive IBM Z LPAR autoinstall (s390x)"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:0
+msgid ""
+"Ubuntu Server installation guides for automatic installs, netboot, and "
+"architecture-specific setups including amd64, arm64, ppc64el, and s390x."
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:7
+msgid "Topics: Index Installation"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:13
+msgid "Advanced installation"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:15
+msgid ""
+"If you are new to Ubuntu, we recommend our {ref}`basic installation <basic-"
+"installation>` tutorial to get you started."
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:17
+msgid ""
+"This list of guides contains installation instructions for architecture-"
+"specific and more advanced setups. Select your preferred architecture to see "
+"which guides are available."
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:0
+msgid "**amd64**"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:24
+msgid "{ref}`Netboot install <how-to-netboot-the-server-installer-on-amd64>`"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:0
+msgid "**arm64**"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:30
+msgid ""
+"{ref}`Netboot install <netboot-the-server-installer-via-uefi-pxe-on-arm-"
+"aarch64-arm64-and-x86-64-amd64>`"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:31
+msgid ""
+"{ref}`Choose between the arm64 and arm64+largemem installer options "
+"<choosing-between-the-arm64-and-arm64-largemem-installer-options>`"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:0
+msgid "**ppc64el**"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:36
+msgid ""
+"{ref}`Netboot install <netboot-the-live-server-installer-on-ibm-power-"
+"ppc64el-with-petitboot>`"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:37
+msgid ""
+"{ref}`Virtual CD-ROM and Petitboot install <how-to-start-a-live-server-"
+"installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot>`"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:0
+msgid "**s390x**"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:42
+msgid ""
+"{ref}`Install via z/VM <interactive-live-server-installation-on-ibm-z-vm-"
+"s390x>`"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:43
+msgid ""
+"{ref}`Non-interactive IBM z/VM autoinstall <non-interactive-ibm-z-vm-"
+"autoinstall-s390x>`"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:44
+msgid ""
+"{ref}`Install via LPAR <interactive-live-server-installation-on-ibm-z-lpar-"
+"s390x>`"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/index.md:45
+msgid ""
+"{ref}`Non-interactive IBM Z LPAR autoinstall <non-interactive-ibm-z-lpar-"
+"autoinstall-s390x>`"
+msgstr ""

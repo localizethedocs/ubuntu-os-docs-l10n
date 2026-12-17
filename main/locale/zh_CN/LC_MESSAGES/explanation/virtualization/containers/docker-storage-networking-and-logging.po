@@ -1,0 +1,644 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:0
+msgid ""
+"Understand Docker storage drivers, networking modes, and logging "
+"configuration options on Ubuntu Server."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:7
+msgid "Topics: Explanation Virtualization"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:13
+msgid "Docker storage, networking, and logging"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:15
+msgid ""
+"Containers are widely used across multiple server workloads (databases and "
+"web servers, for instance), and understanding how to properly set up your "
+"server to run them is becoming more important for systems administrators. In "
+"this explanatory page, we are going to discuss some of the most important "
+"factors a system administrator needs to consider when setting up the "
+"environment to run Docker containers."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:17
+msgid ""
+"Understanding the options available to run Docker containers is key to "
+"optimising the use of computational resources in a given scenario/workload, "
+"which might have specific requirements. Some aspects that are important for "
+"system administrators are: **storage**, **networking** and **logging**."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:19
+msgid "Storage"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:21
+msgid ""
+"The first thing we need to keep in mind is that containers are ephemeral, "
+"and unless configured otherwise, so are their data. Docker images are "
+"composed of one or more layers which are read-only, and once you run a "
+"container based on an image a new writable layer is created on top of the "
+"topmost image layer; the container can manage any type of data there. The "
+"content changes in the writable container layer are not persisted anywhere, "
+"and once the container is gone all the changes disappear. This behavior "
+"presents some challenges to us: How can the data be persisted? How can it be "
+"shared among containers? How can it be shared between the host and the "
+"containers?"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:25
+msgid ""
+"There are some important concepts in the Docker world that are the answer "
+"for some of those problems: they are **volumes**, **bind mounts** and "
+"**tmpfs**. Another question is how all those layers that form Docker images "
+"and containers will be stored, and for that we are going to talk about "
+"**storage drivers** (more on that later)."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:27
+msgid "When we want to persist data we have two options:"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:29
+msgid ""
+"Volumes are the preferred way to persist data generated and used by Docker "
+"containers if your workload will generate a high volume of data, such as a "
+"database."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:30
+msgid ""
+"Bind mounts are another option if you need to access files from the host, "
+"for example system files."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:32
+msgid ""
+"If what you want is to store some sensitive data in memory, like "
+"credentials, and do not want to persist it in either the host or the "
+"container layer, we can use tmpfs mounts."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:34
+msgid "Volumes"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:36
+msgid ""
+"The recommended way to persist data to and from Docker containers is by "
+"using volumes. Docker itself manages them, they are not OS-dependent and "
+"they can provide some interesting features for system administrators:"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:38
+msgid "Easier to back up and migrate when compared to bind mounts;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:39
+msgid "Managed by the Docker CLI or API;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:40
+msgid "Safely shared among containers;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:41
+msgid ""
+"Volume drivers allow one to store data in remote hosts or in public cloud "
+"providers (also encrypting the data)."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:43
+msgid ""
+"Moreover, volumes are a better choice than persisting data in the container "
+"layer, because volumes do not increase the size of the container, which can "
+"affect the life-cycle management performance."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:45
+msgid ""
+"Volumes can be created before or at the container creation time. There are "
+"two CLI options you can use to mount a volume in the container during its "
+"creation (`docker run` or `docker create`):"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:47
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:66
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:86
+msgid ""
+"`--mount`: it accepts multiple key-value pairs (`<key>=<value>`). This is "
+"the preferred option to use."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:48
+msgid "`type`: for volumes it will always be `volume`;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:49
+msgid ""
+"`source` or `src`: the name of the volume, if the volume is anonymous (no "
+"name) this can be omitted;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:50
+msgid ""
+"`destination`, `dst` or `target`: the path inside the container where the "
+"volume will be mounted;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:51
+msgid ""
+"`readonly` or `ro` (optional): whether the volume should be mounted as read-"
+"only inside the container;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:52
+msgid ""
+"`volume-opt` (optional): a comma separated list of options in the format you "
+"would pass to the `mount` command."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:53
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:73
+msgid "`-v` or `--volume`: it accepts 3 parameters separated by colon (`:`):"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:54
+msgid ""
+"First, the name of the volume. For the default `local` driver, the name "
+"should use only: letters in upper and lower case, numbers, `.`, `_` and `-`;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:55
+msgid "Second, the path inside the container where the volume will be mounted;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:56
+msgid ""
+"Third (optional), a comma-separated list of options in the format you would "
+"pass to the `mount` command, such as `rw`."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:58
+msgid "Bind mounts"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:60
+msgid ""
+"Bind mounts are another option for persisting data, however, they have some "
+"limitations compared to volumes. Bind mounts are tightly associated with the "
+"directory structure and with the OS, but performance-wise they are similar "
+"to volumes in Linux systems."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:62
+msgid ""
+"In a scenario where a container needs to have access to any host system’s "
+"file or directory, bind mounts are probably the best solution. Some "
+"monitoring tools make use of bind mounts when executed as Docker containers."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:64
+msgid ""
+"Bind mounts can be managed via the Docker CLI, and as with volumes there are "
+"two options you can use:"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:67
+msgid "`type`: for bind mounts it will always be `bind`;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:68
+msgid "`source` or `src`: path of the file or directory on the host;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:69
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:88
+msgid "`destination`, `dst` or `target`: container’s directory to be mounted;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:70
+msgid ""
+"`readonly` or `ro` (optional): the bind mount is mounted in the container as "
+"read-only;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:71
+msgid "`volume-opt` (optional): it accepts any `mount` command option;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:72
+msgid ""
+"`bind-propagation` (optional): it changes the bind propagation. It can be "
+"`rprivate`, `private`, `rshared`, `shared`, `rslave`, `slave`."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:74
+msgid "First, path of the file or directory on the host;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:75
+msgid "Second, path of the container where the volume will be mounted;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:76
+msgid ""
+"Third (optional), a comma separated of option in the format you would pass "
+"to `mount` command, such as `rw`."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:78
+msgid "Tmpfs"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:80
+msgid ""
+"Tmpfs mounts allow users to store data temporarily in RAM memory, not in the "
+"host’s storage (via bind mount or volume) or in the container’s writable "
+"layer (with the help of storage drivers). When the container stops, the "
+"tmpfs mount will be removed and the data will not be persisted in any "
+"storage."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:82
+msgid ""
+"This is ideal for accessing credentials or security-sensitive information. "
+"The downside is that a tmpfs mount cannot be shared with multiple containers."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:84
+msgid ""
+"Tmpfs mounts can be managed via the Docker CLI with the following two "
+"options:"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:87
+msgid "`type`: for volumes it will always be `tmpfs`;"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:89
+msgid ""
+"`tmpfs-size` and `tmpfs-mode` options (optional). For a full list see the "
+"[Docker documentation](https://docs.docker.com/engine/storage/tmpfs/#options-"
+"for---tmpfs)."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:90
+msgid ""
+"`--tmpfs`: it accepts no configurable options, just mount the tmpfs for a "
+"standalone container."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:92
+msgid "The `containerd` image store"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:94
+msgid ""
+"Docker uses `containerd` to manage its images. `containerd` works via the "
+"use of snapshotters to store image or container data. Using it has enabled "
+"various features previously impossible:"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:96
+msgid "Local building and storing of multiplatform images"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:97
+msgid "Using images with attestations"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:98
+msgid "WebAssembly containers"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:99
+msgid "Use of advanced snapshotters to enable further feature sets:"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:100
+msgid ""
+"Lazy pulling of images (through [`stargz`](https://github.com/containerd/"
+"stargz-snapshotter))"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:101
+msgid ""
+"Peer-to-peer image distribution (through [`nydus`](https://github.com/"
+"containerd/nydus-snapshotter) and [`dragonfly`](https://github.com/"
+"dragonflyoss/dragonfly))."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:103
+msgid ""
+"The `containerd` image store was elevated to the default storage backend in "
+"Docker version 29.0 and is automatically used on fresh installs. If you are "
+"using a legacy version, or have not yet migrated, consult the upstream "
+"Docker documentation on [storage drivers](https://docs.docker.com/engine/"
+"storage/drivers/), as that is how legacy systems store their images."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:107
+msgid "To migrate from legacy storage drivers to `containerd`, add"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:108
+msgid ""
+"{\n"
+"  \"features\": {\n"
+"    \"containerd-snapshotter\": true\n"
+"  }\n"
+"}\n"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:116
+msgid ""
+"to your `/etc/docker/daemon.json` file. Note that this will **hide, but not "
+"remove**, images using the legacy storage drivers. To access them, switch "
+"back to the legacy configuration."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:118
+msgid ""
+"This migration is completely transparent to most users. Only the underlying "
+"backend has changed, not any user-facing workflows."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:120
+msgid "Choosing a snapshotter"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:122
+msgid ""
+"`containerd` uses snapshotters to unpack layers of container images. You can "
+"see the available snapshotters on your system with"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:132
+msgid ""
+"For example, you would see the following line: showing that `overlayfs` is "
+"available on your system, and loaded successfully. If the last entry shows "
+"`skip`, your system has this particular snapshotter, but you will need to do "
+"additional configuration to enable it (such as mounting a filesystem). See "
+"{ref}`Docker for System Administrators <docker-for-system-admins>` for an "
+"example of doing this for `zfs`."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:136
+msgid ""
+"A snapshotter can then be selected in the same manner as legacy storage "
+"drivers: by editing `/etc/docker/daemon.json` and adding the following:"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:138
+msgid ""
+"{\n"
+"    \"storage-driver\": \"your-chosen-snapshotter\"\n"
+"}\n"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:144
+msgid ""
+"The following snapshotters are available by default on Ubuntu 26.04 LTS and "
+"onward (from the output of `ctr plugins ls | grep snapshot` on a fresh "
+"install):"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:146
+msgid ""
+"`overlayfs` **(default)**: A modern union filesystem. This is the "
+"recommended snapshotter."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:147
+msgid ""
+"`blockfile`: A snapshotter designed for block-level storage as opposed to "
+"file-level storage. Generally useful in specialized architectures."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:148
+msgid ""
+"`btrfs`: A copy-on-write filesystem included in the Linux kernel mainline."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:149
+msgid ""
+"`devmapper`: A kernel-based framework that underpins many advanced volume "
+"management technologies on Linux."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:150
+msgid ""
+"`erofs`: Enhanced Read-Only File System, a modern read-only filesystem "
+"optimized for space efficiency and performance."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:151
+msgid ""
+"`native`: The universal fallback driver. By virtue of just doing standard "
+"full-directory copies for each layer, this will work absolutely anywhere but "
+"consumes large amounts of disk space and is 2-10 times slower than the "
+"default `overlayfs` (especially on write-heavy workloads)."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:152
+msgid ""
+"`zfs`: A next-generation filesystem that supports many advanced storage "
+"technologies such as volume management, snapshots, checksumming, compression "
+"and {term}`deduplication`, replication and more."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:154
+msgid "Managing disk space"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:156
+msgid ""
+"`containerd` uses more disk space than the legacy storage drivers. This is "
+"because images are stored both compressed and uncompressed (as opposed to "
+"just compressed). This buys you faster pulls and pushes at the cost of this "
+"disk capacity. You can routinely run `docker image prune` to save disk space "
+"by removing unused images, or if you want to change the storage directory, "
+"you can do so by editing `/etc/containerd/config.toml`:"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:159
+msgid ""
+"version = 2\n"
+"root = \"/mnt/my-extremely-large-drive\"\n"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:164
+msgid ""
+"This is now the only way to change the storage directory for Docker images. "
+"If you are migrating from legacy storage drivers, you will still need to "
+"update your `/etc/containerd/config.toml`'s `root` to reflect your previous "
+"`data-root`)."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:166
+msgid "Networking"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:168
+msgid ""
+"Networking in the context of containers refers to the ability of containers "
+"to communicate with each other and with non-Docker workloads. The Docker "
+"networking subsystem was implemented in a pluggable way, and we have "
+"different network drivers available to be used in different scenarios:"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:170
+msgid ""
+"**Bridge**: This is the default network driver. This is widely used when "
+"containers need to communicate among themselves in the same host."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:171
+msgid ""
+"**Overlay**: It is used to make containers managed by different docker "
+"daemons (different hosts) communicate among themselves."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:172
+msgid ""
+"**Host**: It is used when the networking isolation between the container and "
+"the host is not desired, the container will use the host’s networking "
+"capabilities directly."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:173
+msgid ""
+"**IPvlan**: It is used to provide full control over the both IPv4 and IPv6 "
+"addressing."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:174
+msgid ""
+"**Macvlan**: It is used to allow the assignment of Mac addresses to "
+"containers, making them appear as a physical device in the network."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:175
+msgid ""
+"**None**: It is used to make the container completely isolated from the host."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:177
+msgid "Logging"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:179
+msgid ""
+"Monitoring what is happening in the system is a crucial part of systems "
+"administration, and with Docker containers it is no different. Docker "
+"provides the logging subsystem (which is pluggable) and there are many "
+"drivers that can forward container logs to a file, an external host, a "
+"database, or another logging back-end. The logs are basically everything "
+"written to `STDOUT` and `STDERR`. When building a Docker image, the relevant "
+"data should be forwarded to those I/O stream devices."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:181
+msgid "The following logging drivers are available (at the time of writing):"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:183
+msgid ""
+"**`json-file`**: it is the default logging driver. It writes logs in a file "
+"in JSON format."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:184
+msgid ""
+"**`local`**: write logs to an internal storage that is optimized for "
+"performance and disk use."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:185
+msgid "**{term}`journald`**: send logs to systemd journal."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:186
+msgid "**`syslog`**: send logs to a syslog server."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:187
+msgid ""
+"**`logentries`**: send container logs to the [Logentries](https://"
+"www.rapid7.com/products/siem/) server."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:188
+msgid ""
+"**{term}`gelf`**: write logs in a {term}`Graylog` Extended Format which is "
+"understood by many tools, such as [Graylog](https://graylog.org/), [Logstash]"
+"(https://www.elastic.co/logstash), and [Fluentd](https://www.fluentd.org)."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:189
+msgid ""
+"**`awslogs`**: send container logs to [Amazon CloudWatch Logs](https://"
+"aws.amazon.com/cloudwatch/features/)."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:190
+msgid ""
+"**`etwlogs`**: forward container logs as ETW events. ETW stands for Event "
+"Tracing in Windows, and is the common framework for tracing applications in "
+"Windows. Not supported in Ubuntu systems."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:191
+msgid ""
+"**{term}`fluentd`**: send container logs to the [Fluentd](https://"
+"www.fluentd.org) collector as structured log data."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:192
+msgid ""
+"**{term}`gcplogs`**: send container logs to [Google Cloud Logging](https://"
+"docs.cloud.google.com/logging/docs) Logging."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:193
+msgid ""
+"**`splunk`**: sends container logs to [HTTP Event Collector](https://"
+"dev.splunk.com/enterprise/docs/devtools/httpeventcollector/) in Splunk "
+"Enterprise and Splunk Cloud."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:195
+msgid "Resources"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:197
+msgid ""
+"To get a hands-on tutorial on using Docker for storage, networking, and "
+"logging, see:"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/docker-storage-networking-and-logging.md:199
+msgid "{ref}`Docker for system admins <docker-for-system-admins>`"
+msgstr ""

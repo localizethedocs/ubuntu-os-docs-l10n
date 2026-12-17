@@ -1,0 +1,94 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/kerberos/index.md:29
+msgid "Install a Kerberos server"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:29
+msgid "Configure service principals"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:29
+msgid "Kerberos encryption types"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:29
+msgid "Set up secondary KDC"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:29
+msgid "Basic workstation authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:29
+msgid "Kerberos with OpenLDAP backend"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:0
+msgid ""
+"Install and configure Kerberos authentication on Ubuntu Server including KDC "
+"setup, service principals, and OpenLDAP backend integration."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:7
+msgid "Topics: Index Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:13
+msgid "Kerberos"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:15
+msgid ""
+"Kerberos is a network authentication protocol that can be used to "
+"authenticate users and services."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:17
+msgid "Introduction"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:19
+msgid ""
+"If you are new to Kerberos, start with our overview of how it works and the "
+"terms you'll encounter."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:21
+msgid "Set up Kerberos"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:23
+msgid ""
+"This section assumes you have some familiarity with the terms and concepts "
+"used in Kerberos."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:25
+msgid ""
+"You will need a properly configured DNS server set up before you begin. See "
+"the {ref}`install-dns` page for instructions on how to set this up."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/index.md:27
+msgid ""
+"We recommend following this set of how-to guides in the order presented for "
+"best results."
+msgstr ""

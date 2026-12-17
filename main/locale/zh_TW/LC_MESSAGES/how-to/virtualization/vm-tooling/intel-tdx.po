@@ -1,0 +1,548 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:0
+msgid ""
+"Enable Intel TDX confidential computing on Ubuntu to run encrypted Trust "
+"Domain VMs with memory and CPU state protection from the host."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "Topics: How-to Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:13
+msgid "Confidential Computing with Intel Trust Domain Extensions (TDX)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:15
+msgid ""
+"[Intel TDX](https://www.intel.com/content/www/us/en/developer/tools/trust-"
+"domain-extensions/overview.html) is a Confidential Computing technology. It "
+"deploys hardware-isolated Virtual Machines (VMs) called Trust Domains (TDs), "
+"and protects them from a broad range of software attacks by isolating them "
+"from the Virtual Machine Manager (VMM), hypervisor, and other non-TD "
+"software on the host platform. This enhances a platform user's control of "
+"data security and IP protection. It also enhances a Cloud Service Providers' "
+"(CSP) ability to provide managed cloud services without exposing tenant data "
+"to adversaries."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:17
+msgid ""
+"Ubuntu supports Intel TDX for both host and guest operating systems. Guest "
+"support is available from Ubuntu 24.04 LTS onwards, while host support "
+"begins with Ubuntu 25.10."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:20
+msgid "Supported hardware"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:22
+msgid "This table lists Intel Xeon processors that support Intel TDX:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "Processor"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "Code Name"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "TDX Module Version"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "4th Gen Intel Xeon Scalable Processors (select SKUs with Intel TDX)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "Sapphire Rapids"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "1.5.x"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "5th Gen Intel Xeon Scalable Processors"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "Emerald Rapids"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "Intel Xeon 6 Processors with E-Cores"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "Sierra Forest"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "Intel Xeon 6 Processors with P-Cores"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "Granite Rapids"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:7
+msgid "2.0.x"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:31
+msgid "Configure host"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:33
+msgid ""
+"To enable Intel TDX on the host, {term}`BIOS` and host OS configurations are "
+"required. First, enable Intel TDX settings in the BIOS."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:37
+msgid ""
+"The following is a sample BIOS configuration. The necessary BIOS settings or "
+"menus may differ based on the platform used. Reach out to your OEM/ODM or "
+"independent BIOS vendor for platform-specific instructions."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:40
+msgid ""
+"Navigate to {menuselection}`Socket Configuration --> Processor Configuration "
+"--> TME, TME-MT, TDX` and configure:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:42
+msgid "Set `Memory Encryption (TME)` to `Enable`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:43
+msgid ""
+"Set `Total Memory Encryption Bypass` to `Enable` (optional setting for best "
+"host OS and regular VM performance)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:44
+msgid "Set `Total Memory Encryption Multi-Tenant (TME-MT)` to `Enable`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:45
+msgid "Set `TME-MT memory integrity` to `Disable`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:46
+msgid "Set `Trust Domain Extension (TDX)` to `Enable`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:47
+msgid ""
+"Set `TDX Secure Arbitration Mode Loader (SEAM Loader)` to `Enable` (allows "
+"loading Intel TDX Loader and Intel TDX Module from the ESP or BIOS)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:48
+msgid "Set `TME-MT/TDX key split` to a non-zero value"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:50
+msgid ""
+"Navigate to {menuselection}`Socket Configuration --> Processor Configuration "
+"--> Software Guard Extension (SGX)` and configure:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:52
+msgid "Set `SW Guard Extensions (SGX)` to `Enable`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:54
+msgid "Save the BIOS settings and reboot."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:56
+msgid ""
+"Now, add the `nohibernate kvm_intel.tdx=1` kernel parameters to "
+"`GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub`, run `sudo update-grub`, "
+"and then reboot again. After rebooting, verify that the parameters have been "
+"applied:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:-1
+msgid ""
+"BOOT_IMAGE=/boot/vmlinuz-6.19.0-3-generic root=UUID=f6ce4201-d6d1-4505-"
+"bdf5-019ee4fe842e ro nohibernate kvm_intel.tdx=1"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:69
+msgid "Next, confirm that Intel TDX has been successfully enabled:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:-1
+msgid ""
+"[    1.824045] virt/tdx: BIOS enabled: private KeyID range [32, 64)\n"
+"[    1.824049] virt/tdx: Disable ACPI S3. Turn off Intel TDX in the BIOS to "
+"use ACPI S3.\n"
+"[   24.195089] virt/tdx: 1050644 KB allocated for PAMT\n"
+"[   24.195098] virt/tdx: module initialized"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:84
+msgid ""
+"The message `virt/tdx: module initialized` tells us that TDX has indeed been "
+"enabled."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:86
+msgid "Install virtualization stack"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:88
+msgid ""
+"The next step is to install the virtualization components required to run "
+"TDs."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:109
+msgid "This installs:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:111
+msgid "`qemu-system-x86` - QEMU emulator for x86_64 with Intel TDX support"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:112
+msgid ""
+"`ovmf-inteltdx` - EDK II UEFI firmware with Intel TDX-capable OVMF builds"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:113
+msgid "`libvirt-daemon-system` - Libvirt daemon for managing VMs"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:114
+msgid "`libvirt-clients` - Command-line tools for libvirt (virsh, etc.)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:116
+msgid ""
+"After installation, verify the Intel TDX-capable OVMF firmware is available:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:-1
+msgid ""
+"-rw-r--r-- 1 root root 4194304 Jan 15 12:00 /usr/share/ovmf/"
+"OVMF.inteltdx.ms.fd"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:128
+msgid "Create a guest image"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:130
+msgid "Download a cloud image (Ubuntu 26.04 LTS in this example):"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:140
+msgid "Next, install the required tool:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:150
+msgid "Create a cloud-init configuration file:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:168
+msgid "From that, create a cloud-init ISO:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:178
+msgid ""
+"The `user-data.img` will be attached to the VM to apply the configuration."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:181
+msgid ""
+"For production use, set a strong password and configure SSH key-based "
+"authentication instead of password authentication."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:184
+msgid "Launch a TD guest using QEMU"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:186
+msgid "Using QEMU, we can now launch a TD with the prepared image:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:212
+msgid "Key Intel TDX-specific parameters:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:214
+msgid ""
+"`-object '{\"qom-type\":\"tdx-guest\",\"id\":\"tdx\",...}'`: Creates the TDX "
+"guest object that enables confidential computing capabilities. The `quote-"
+"generation-socket` configures the vsock channel (CID 2, port 4050) for "
+"remote attestation quote generation."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:215
+msgid ""
+"`-machine q35,kernel_irqchip=split,confidential-guest-support=tdx,memory-"
+"backend=mem0`:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:216
+msgid ""
+"`kernel_irqchip=split`: Required for Intel TDX to properly isolate interrupt "
+"handling between host and guest"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:217
+msgid ""
+"`confidential-guest-support=tdx`: Links the machine to the Intel TDX guest "
+"object"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:218
+msgid ""
+"`memory-backend=mem0`: Associates the machine with the Intel TDX-protected "
+"memory backend"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:219
+msgid ""
+"`-object memory-backend-ram,id=mem0,size=16G`: Defines the memory backend "
+"that will be encrypted by Intel TDX"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:220
+msgid ""
+"`-bios /usr/share/ovmf/OVMF.inteltdx.ms.fd`: Specifies the Intel TDX-capable "
+"UEFI firmware with Microsoft Secure Boot keys"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:221
+msgid ""
+"`-cpu host`: Uses the host CPU model to expose Intel TDX capabilities to the "
+"guest"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:223
+msgid ""
+"For more details about these parameters, refer to the [QEMU documentation]"
+"(https://www.qemu.org/docs/master/system/i386/tdx.html)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:225
+msgid "Verify Intel TDX enablement in the guest"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:227
+msgid ""
+"Once the TD is launched, verify that Intel TDX is enabled by checking the "
+"kernel logs:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:-1
+msgid ""
+"[    0.000000] tdx: Guest detected\n"
+"[   11.162378] systemd[1]: Detected confidential virtualization tdx."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:240
+msgid "You can also check the Intel TDX guest device:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:-1
+msgid "crw------- 1 root root 10, 125 Jan  1 00:00 /dev/tdx_guest"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:252
+msgid "Launch a TDX VM with libvirt"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:254
+msgid ""
+"Intel TDX VM can be managed by libvirt. For this, the domain definition must "
+"be modified to contain certain necessary information about the confidential "
+"VM. Here is a domain definition sample for Intel TDX VM:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:308
+msgid "Next, define the VM:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:318
+msgid "Start the VM:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:328
+msgid "Connect to the console:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:338
+msgid "Key libvirt configuration elements for TDX:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:340
+msgid ""
+"`<launchSecurity type='tdx'>`: Enables TDX confidential computing for the VM"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:341
+msgid ""
+"`<policy>0x10000001</policy>`: TDX policy controlling debug and other TD "
+"features"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:342
+msgid ""
+"`<quote-generation-service>`: Configures the vsock channel for remote "
+"attestation"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:343
+msgid ""
+"`<memoryBacking>`: Uses shared memory with `memfd` backend required for TDX"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:344
+msgid "`<loader>`: Specifies the TDX-capable OVMF firmware"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:346
+msgid "Manage the VM"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:348
+msgid "List all VMs:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:358
+msgid "Stop the VM:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:368
+msgid "Force stop the VM:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:378
+msgid "Remove the VM definition:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:388
+msgid "Troubleshooting Intel TDX"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:390
+msgid "**Intel TDX is not enabled on the host**"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:392
+msgid ""
+"Ensure BIOS settings are correct and kernel parameters are enabled.  Confirm "
+"the following MSR checks."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:395
+msgid "Install the MSR tools package:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:405
+msgid ""
+"Verify that Multi-Key Total Memory Encryption (MK-TME) is enabled by "
+"checking bit 1 of MSR `0x982`:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:415
+msgid "Expected value of `1` indicates MK-TME is enabled in BIOS."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:417
+msgid ""
+"Verify Intel TDX support by checking bit 11 of MSR `0x1401` (enable bit for "
+"`SEAMRR`--`SEAM` Range Registers):"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:427
+msgid "Expected value of `1` indicates SEAMRR is enabled."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:429
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:441
+msgid ""
+"Verify the number of private keys allocated to TDs by checking bits `63:32` "
+"of `IA32_TME_CAPABILITY` MSR:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:439
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:451
+msgid ""
+"This shows the number of private keys available for Trust Domains "
+"(`NUM_TDX_PRIV_KEYS`) in decimal format. A non-zero value indicates keys are "
+"allocated for Intel TDX."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:453
+msgid "Verify the Intel SGX and MCHECK status:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:463
+msgid ""
+"Expected value of `1` indicates it is enabled. A value of `1861` indicates "
+"SGX registration UEFI variables maybe corrupt. Boot into the BIOS and set "
+"`SGX Factory Reset` to `Enable`. This will result in two new keys."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:466
+msgid ""
+"**`sudo dmesg | grep -i tdx` shows `virt/tdx: module initialization failed "
+"(-5)`**"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:468
+msgid ""
+"You may have an old and unsupported Intel TDX Module. Try [updating to the "
+"latest Intel TDX Module](https://cc-enabling.trustedservices.intel.com/intel-"
+"tdx-enabling-guide/04/hardware_setup/#deploy-specific-intel-tdx-module-"
+"version)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:471
+msgid ""
+"If you chose to \"Update Intel TDX Module via Binary Deployment\", make sure "
+"you're using the correct Intel TDX Module version for your hardware. See the "
+"{ref}`Supported hardware <tdx-supported-hardware>` table."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:474
+msgid "**I rebooted my TD, but it shuts down instead**"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/intel-tdx.md:476
+msgid ""
+"Legacy (non-TDX) guests support reboot by resetting vCPU context. However, "
+"TD guests do not allow it for security reasons. You must power it down and "
+"boot it up again."
+msgstr ""

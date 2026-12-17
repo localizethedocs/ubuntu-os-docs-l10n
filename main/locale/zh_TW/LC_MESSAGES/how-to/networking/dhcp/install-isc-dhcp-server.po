@@ -1,0 +1,138 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:0
+msgid ""
+"Install and configure the legacy isc-dhcp-server DHCP daemon on Ubuntu. Note "
+"- This software is no longer vendor-supported; use Kea instead."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:7
+msgid "Topics: How-to Networking"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:13
+msgid "How to install and configure isc-dhcp-server"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:16
+msgid ""
+"The `isc-dhcp-server` package is deprecated and unsupported since Ubuntu "
+"24.04 LTS. It is no longer supported by its vendor. Please use [Kea](https://"
+"www.isc.org/kea/) or [dnsmasq](https://thekelleys.org.uk/dnsmasq/doc.html) "
+"instead."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:19
+msgid ""
+"In this guide we show how to install and configure `isc-dhcp-server`, which "
+"installs the dynamic host configuration protocol daemon, {term}`DHCPD`. For "
+"`isc-kea` instructions, {ref}`refer to this guide instead <install-isc-kea>`."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:21
+msgid "Install isc-dhcp-server"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:23
+msgid ""
+"At a terminal prompt, enter the following command to install `isc-dhcp-"
+"server`:"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:34
+msgid "You can find diagnostic messages from `dhcpd` in `syslog`."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:37
+msgid "Configure isc-dhcp-server"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:39
+msgid ""
+"You will probably need to change the default configuration by editing `/etc/"
+"dhcp/dhcpd.conf` to suit your needs and particular configuration."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:41
+msgid ""
+"Most commonly, what you want to do is assign an IP address randomly. This "
+"can be done with `/etc/dhcp/dhcpd.conf` settings as follows:"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:43
+msgid ""
+"# minimal sample /etc/dhcp/dhcpd.conf\n"
+"default-lease-time 600;\n"
+"max-lease-time 7200;\n"
+"    \n"
+"subnet 192.168.1.0 netmask 255.255.255.0 {\n"
+" range 192.168.1.150 192.168.1.200;\n"
+" option routers 192.168.1.254;\n"
+" option domain-name-servers 192.168.1.1, 192.168.1.2;\n"
+" option domain-name \"mydomain.example\";\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:56
+msgid ""
+"This will result in the DHCP server giving clients an IP address from the "
+"range `192.168.1.150 - 192.168.1.200`. It will lease an IP address for 600 "
+"seconds if the client doesn't ask for a specific time frame. Otherwise the "
+"maximum (allowed) lease will be 7200 seconds. The server will also "
+"\"advise\" the client to use `192.168.1.254` as the default-gateway and "
+"`192.168.1.1` and `192.168.1.2` as its {term}`DNS` servers."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:58
+msgid ""
+"You also may need to edit `/etc/default/isc-dhcp-server` to specify the "
+"interfaces `dhcpd` should listen to."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:60
+msgid ""
+"In the example below, `eth4` is used, but you should replace this with the "
+"appropriate interface for your system. The name of the network interface can "
+"vary depending on your setup. For instance, it could be `eth0`, `ens33`, or "
+"any other name depending on the device you're using."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:62
+msgid "INTERFACESv4=\"eth4\"\n"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:66
+msgid ""
+"After changing the config files you need to restart the `dhcpd` service:"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:76
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:78
+msgid ""
+"For more `/etc/dhcp/dhcpd.conf` options see the {manpage}`dhcpd.conf(5)` "
+"manual page"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:80
+msgid "[ISC dhcp-server](https://www.isc.org/dhcp/)"
+msgstr ""

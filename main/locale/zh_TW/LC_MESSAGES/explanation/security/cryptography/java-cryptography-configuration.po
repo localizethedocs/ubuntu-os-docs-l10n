@@ -1,0 +1,445 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:0
+msgid ""
+"Understand Java cryptography configuration on Ubuntu Server, including "
+"security policies and algorithm selection."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:7
+msgid "Topics: Explanation Security Cryptography"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:14
+msgid "Java cryptography configuration"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:16
+msgid ""
+"The Java cryptographic settings are large and complex, with many layers and "
+"policies. Here we will focus on one aspect of it, which is how to apply some "
+"basic filters to the set of cryptographic algorithms available to "
+"applications. The references section at the end contains links to more "
+"information."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:18
+msgid ""
+"There are many versions of Java available in Ubuntu. It's best to install "
+"the \"default\" one, which is represented by the `default-jre` (for the "
+"Runtime Environment) or `default-jdk` (for the Development Kit). And their "
+"non-{term}`GUI` counterparts `default-jre-headless` and `default-jdk-"
+"headless`, respectively."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:20
+msgid ""
+"To install the default Java Runtime on Ubuntu Server, run the following "
+"command:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:30
+msgid "Config file"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:32
+msgid ""
+"The Java installation in Ubuntu ships a system-wide configuration tree under "
+"`/etc/java-<VERSION>-openjdk`. To determine the exact path on your system, "
+"you can check which version is currently set as the default:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:44
+msgid ""
+"If your output shows version `21`, for example, your configuration directory "
+"will be `/etc/java-21-openjdk/`. In that directory, the file that defines "
+"Java security settings, including cryptographic algorithms restrictions, is "
+"located at `/etc/java-<VERSION>-openjdk/security/java.security`."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:49
+msgid ""
+"This is a very large file, with many options and comments. Its structure is "
+"simple, with configuration keys and their values. For crypto algorithms, we "
+"will be looking into the following settings:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:51
+msgid ""
+"`jdk.certpath.disabledAlgorithms`: Restrictions on algorithms and key "
+"lengths used in certificate path processing."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:52
+msgid ""
+"`jdk.tls.disabledAlgorithms`: Restrictions on algorithms and key lengths "
+"used in SSL/TLS connections."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:54
+msgid ""
+"The list of restrictions has its own format which allows for constructs that "
+"disable whole families of algorithms, key sizes, usage, and more. The "
+"[`java.security` configuration file](https://git.launchpad.net/ubuntu/"
+"+source/openjdk-lts/tree/src/java.base/share/conf/security/java.security/"
+"#n520) has comments explaining this syntax with some examples."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:56
+msgid ""
+"Changes to these security settings can be made directly in the `/etc/java-"
+"<VERSION>-openjdk/security/java.security` file, or in an alternate file that "
+"can be specified to a Java application by setting the "
+"`java.security.properties` value. For example, if your Java application is "
+"called `myapp.java`, you can invoke it as shown below to specify an "
+"additional security properties file:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:66
+msgid ""
+"When using just one equals sign (\"`=`\") as above, the settings from the "
+"specified file are appended to the existing ones. If, however, we use two "
+"equals signs:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:76
+msgid ""
+"Then the settings from `$HOME/java.security` completely override the ones "
+"from the main file at `/etc/java-<VERSION>-openjdk/security/java.security`."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:78
+msgid ""
+"To disable the ability to specify an additional properties file in the "
+"command line, set the key `security.overridePropertiesFile` to `false` in `/"
+"etc/java-<VERSION>-openjdk/security/java.security`."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:80
+msgid "Practical examples"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:82
+msgid ""
+"Let’s see some practical examples of how we can use the configuration file "
+"to tweak the default cryptographic settings of a Java application."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:84
+msgid ""
+"The examples will use the Java `keytool` utility for the client part, and a "
+"simple OpenSSL test server on localhost for the server part. Since OpenSSL "
+"has its own separate configuration, it won't be affected by the changes we "
+"make to the Java security settings."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:86
+msgid "Test setup"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:88
+msgid ""
+"To use the test OpenSSL server, we will have to generate a certificate and "
+"key for it to use, and then import that into the Java Certificate Authority "
+"(CA) database so it can be trusted."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:90
+msgid "First, generate a keypair for OpenSSL:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:100
+msgid ""
+"Now let's import this new certificate into the system-wide CA database. "
+"Execute the following commands:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:117
+msgid ""
+"For our testing purposes, this is how we will launch our OpenSSL test server:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:127
+msgid ""
+"This will show the cipher that was selected for each connection, as it "
+"occurs."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:129
+msgid ""
+"The client part of our setup will be using the `keytool` utility that comes "
+"with Java, but any Java application that is capable of using SSL/TLS should "
+"suffice. We will be running the client as below:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:139
+msgid "These are the parameters:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:141
+msgid ""
+"`-J-Djava.security.properties=...`  This is used to point at the "
+"configuration file snippet that has our changes. It is NOT NEEDED if you are "
+"modifying `/etc/java-<VERSION>-openjdk/security/java.security` instead."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:144
+msgid ""
+"`-printcert -sslserver localhost:4443`  Connect to a server on localhost (`-"
+"sslserver` is a parameter to `-printcert`, so we need the latter even though "
+"we are not interested in the certificate)."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:147
+msgid ""
+"The rest is just to ignore all non-error output, and show us the exit status "
+"(`0` for success, anything else for an error)."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:150
+msgid ""
+"`keytool` is not really intended as a tool to test SSL/TLS connections, but "
+"being part of the Java packaging makes it convenient and it's enough for our "
+"purposes."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:153
+msgid "Let's see some examples now."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:155
+msgid "Only use TLSv1.3"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:157
+msgid "Create `$HOME/java.security` with the following content:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:159
+msgid "jdk.tls.disabledAlgorithms=TLSv1, TLSv1.1, TLSv1.2, SSLv3, SSLv2\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:163
+msgid "Notice that TLSv1.3 is absent."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:165
+msgid "When you then run the `keytool` utility:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:-1
+msgid "0"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:177
+msgid "The server should log:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:-1
+msgid "CIPHER is TLS_AES_256_GCM_SHA384"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:189
+msgid ""
+"That is a TLSv1.3 cipher. To really test that TLSv1.3 is the only protocol "
+"available, we can force some failures:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:191
+msgid "Force the client to try to use TLSv1.2:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:-1
+msgid "keytool error: java.lang.Exception: No certificate from the SSL server"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:206
+msgid ""
+"Restart the server with the `no_tls1_3` option, disabling TLSv1.3, and run "
+"the client again as originally (without the extra TLSv1.2 option we added "
+"above):"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:208
+msgid "**Server**:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:-1
+msgid ""
+"Using default temp DH parameters\n"
+"ACCEPT\n"
+"ERROR\n"
+"40676E75B37F0000:error:0A000102:SSL "
+"routines:tls_early_post_process_client_hello:unsupported protocol:../ssl/"
+"statem/statem_srvr.c:1657:\n"
+"shutting down SSL\n"
+"CONNECTION CLOSED"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:225
+msgid "**Client**:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:237
+msgid ""
+"To get a little bit more verbosity in the `keytool` output, you can add the "
+"`-v` option. Then, inside the traceback that we get back, we can see an "
+"error message about an SSL protocol version:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:-1
+msgid ""
+"keytool error: java.lang.Exception: No certificate from the SSL server\n"
+"java.lang.Exception: No certificate from the SSL server\n"
+"        at java.base/"
+"sun.security.tools.keytool.Main.doPrintCert(Main.java:2981)\n"
+"        at java.base/"
+"sun.security.tools.keytool.Main.doCommands(Main.java:1292)\n"
+"        at java.base/sun.security.tools.keytool.Main.run(Main.java:421)\n"
+"        at java.base/sun.security.tools.keytool.Main.main(Main.java:414)\n"
+"Caused by: javax.net.ssl.SSLHandshakeException: Received fatal alert: "
+"protocol_version\n"
+"..."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:256
+msgid "Prevent a specific cipher"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:258
+msgid ""
+"The [Java Security Standard Algorithm Names](https://docs.oracle.com/en/java/"
+"javase/11/docs/specs/security/standard-names.html) page lists the names of "
+"all the cryptographic algorithms recognized by Java. If you want to prevent "
+"a specific algorithm from being used, you can list it in the `java.security` "
+"file."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:260
+msgid ""
+"In the previous example where we allowed only TLSv1.3 we saw that the "
+"negotiated algorithm was `TLS_AES_256_GCM_SHA384`. But what happens if we "
+"block it?"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:262
+msgid ""
+"Add `TLS_AES_256_GCM_SHA384` to `jdk.tls.disabledAlgorithms` in `$HOME/"
+"java.security` like this:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:264
+msgid ""
+"jdk.tls.disabledAlgorithms=TLSv1, TLSv1.1, TLSv1.2, SSLv3, SSLv2, "
+"TLS_AES_256_GCM_SHA384\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:268
+msgid "If we run our client now:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:280
+msgid "The server will show the new selected cipher:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:-1
+msgid "CIPHER is TLS_AES_128_GCM_SHA256"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:292
+msgid "Blocking cipher \"elements\""
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:294
+msgid ""
+"With TLSv1.3 ciphers, we must list the exact cipher name. With TLSv1.2 "
+"ciphers, however, there is a bit more flexibility and we can list just an "
+"\"element\"."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:296
+msgid ""
+"For example, let's check out a case where we only allow TLSv1.2 for "
+"simplicity by once again modifying `$HOME/java.security`:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:298
+msgid "jdk.tls.disabledAlgorithms=TLSv1, TLSv1.1, TLSv1.3, SSLv2, SSLv3\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:302
+msgid "When we run the client:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:314
+msgid "The server reports:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:-1
+msgid "CIPHER is ECDHE-RSA-AES256-GCM-SHA384"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:326
+msgid "We can block just the AES256 component by using:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:328
+msgid ""
+"jdk.tls.disabledAlgorithms=TLSv1, TLSv1.1, TLSv1.3, SSLv2, SSLv3, "
+"AES_256_GCM\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:332
+msgid "And now the server reports:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:-1
+msgid "CIPHER is ECDHE-RSA-CHACHA20-POLY1305"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:344
+msgid "Further reading"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:346
+msgid ""
+"Additional information on [Java's Cryptographic Algorithms settings](https://"
+"www.java.com/en/configure_crypto.html)"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:347
+msgid ""
+"Java Security [Standard Algorithm Names](https://docs.oracle.com/en/java/"
+"javase/12/docs/specs/security/standard-names.html)"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:348
+msgid ""
+"[`keytool` upstream documentation](https://docs.oracle.com/en/java/javase/11/"
+"tools/keytool.html)"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/java-cryptography-configuration.md:349
+msgid ""
+"[`java.security` file with comments](https://git.launchpad.net/ubuntu/"
+"+source/openjdk-lts/tree/src/java.base/share/conf/security/java.security?"
+"h=applied/ubuntu/jammy-devel#n520) -- links to the section which explains "
+"the crypto algorithm restrictions"
+msgstr ""

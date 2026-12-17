@@ -1,0 +1,234 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:0
+msgid ""
+"Set up Ruby on Rails web framework on Ubuntu with Apache2 and MySQL for "
+"database-backed application development."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:7
+msgid "Topics: How-to Server"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:13
+msgid "How to install and configure Ruby on Rails"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:15
+msgid ""
+"[Ruby on Rails](https://rubyonrails.org/) is an open source web framework "
+"for developing database-backed web applications. It is optimized for "
+"sustainable productivity of the programmer since it lets the programmer to "
+"write code by favoring convention over configuration. This guide explains "
+"how to install and configure Ruby on Rails for an Ubuntu system with Apache2 "
+"and MySQL."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:17
+msgid "Prerequisites"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:19
+msgid ""
+"Before installing Rails you should install Apache (or a preferred web "
+"server) and a database service such as MySQL."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:21
+msgid ""
+"To install the Apache package, please refer to {ref}`our Apache guide "
+"<install-apache2>`."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:22
+msgid ""
+"To install and configure a MySQL database service, refer to {ref}`our MySQL "
+"guide <install-mysql>`."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:24
+msgid "Install `rails`"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:26
+msgid ""
+"Once you have a web server and a database service installed and configured, "
+"you are ready to install the Ruby on Rails package, `rails`, by entering the "
+"following in the terminal prompt."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:36
+msgid ""
+"This will install both the Ruby base packages, and Ruby on Rails. `ruby-dev` "
+"and `build-essential` are required because a Rails application resolves its "
+"own dependencies with {manpage}`bundler(1)`, and several of those gems build "
+"C extensions during installation. Without the compiler and the Ruby "
+"development headers, `bundle install` can't handle those extensions."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:38
+msgid ""
+"Alternatively, you may want to install it with the `--no-install-recommends` "
+"flag to skip pulling in browser related dependencies, which may require "
+"additional steps in certain containerized environments."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:48
+msgid ""
+"If your application uses MySQL, install the client development headers as "
+"well, so that Bundler can build the `mysql2` gem:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:58
+msgid "Create a new application (optional)"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:60
+msgid ""
+"If you don't have an application yet, generate one to follow the rest of "
+"this guide. Run the generator as a regular user (not `root`) from the "
+"directory where you want the application to live:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:70
+msgid ""
+"Then install the application dependencies. A per-application gem path keeps "
+"the gems inside the project directory, so `bundle install` does not need "
+"write access to the system gem directory, and you do not need to run it with "
+"`sudo`:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:82
+msgid ""
+"The application is now in the `blog` directory. Use its absolute path "
+"wherever the sections below refer to `/path/to/rails/application`."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:84
+msgid "Configure the web server"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:86
+msgid ""
+"You will need to modify the `/etc/apache2/sites-available/000-default.conf` "
+"configuration file to set up your domains."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:88
+msgid "The first thing to change is the {term}`DocumentRoot` directive:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:90
+msgid "DocumentRoot /path/to/rails/application/public\n"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:94
+msgid ""
+"Next, change the `<Directory \"/path/to/rails/application/public\">` "
+"directive:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:96
+msgid ""
+"<Directory \"/path/to/rails/application/public\">\n"
+"        Options Indexes FollowSymLinks MultiViews ExecCGI\n"
+"        AllowOverride All\n"
+"        Order allow,deny\n"
+"        allow from all\n"
+"        AddHandler cgi-script .cgi\n"
+"</Directory>\n"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:106
+msgid ""
+"You should also enable the `mod_rewrite` module for Apache. To enable the "
+"`mod_rewrite` module, enter the following command into a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:116
+msgid ""
+"Finally, you will need to change the ownership of the `/path/to/rails/"
+"application/public` and `/path/to/rails/application/tmp` directories to the "
+"user that will be used to run the Apache process:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:133
+msgid ""
+"If you need to compile your application assets run the following command in "
+"your application directory:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:144
+msgid "Configure the database"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:146
+msgid ""
+"With your database service in place, you need to make sure your app database "
+"configuration is also correct. For example, if you are using MySQL, replace "
+"the `production` block of your `config/database.yml` so that it looks like "
+"this:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:148
+msgid ""
+"# Mysql\n"
+"production:\n"
+"  adapter: mysql2\n"
+"  username: user\n"
+"  password: password\n"
+"  host: 127.0.0.1\n"
+"  database: app\n"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:158
+msgid ""
+"The database user (`user` in this example) must already exist in MySQL and "
+"have permission to create the database. Refer to {ref}`our MySQL guide "
+"<install-mysql>` to create one."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:160
+msgid ""
+"To finally create your application database and apply its migrations you can "
+"run the following commands from your app directory:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:171
+msgid ""
+"That's it! Now your Server is ready for your Ruby on Rails application. You "
+"can {term}`daemonize` your application as you want."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:173
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:175
+msgid ""
+"See the [Ruby on Rails](https://rubyonrails.org/) website for more "
+"information."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-ruby-on-rails.md:177
+msgid ""
+"[Agile Development with Rails](https://pragprog.com/titles/rails7/agile-web-"
+"development-with-rails-7/) is also a great resource."
+msgstr ""

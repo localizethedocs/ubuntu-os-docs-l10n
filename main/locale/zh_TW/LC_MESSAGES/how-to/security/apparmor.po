@@ -1,0 +1,621 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/security/apparmor.md:0
+msgid ""
+"Learn how to install and configure AppArmor profiles to restrict application "
+"capabilities using mandatory access control on Ubuntu Server."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:7
+msgid "Topics: How-to Security"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:13
+msgid "AppArmor"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:15
+msgid ""
+"[AppArmor](https://apparmor.net/) is an easy-to-use Linux Security Module "
+"implementation that restricts applications' capabilities and permissions "
+"with **profiles** that are set per-program. It provides mandatory access "
+"control (MAC) to supplement the more traditional UNIX model of discretionary "
+"access control ({term}`DAC`)."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:17
+msgid ""
+"In Ubuntu, AppArmor is installed and loaded by default -- you can check this "
+"by running `aa-status`."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:19
+msgid ""
+"It uses **profiles** of an application to determine what files and "
+"permissions the application requires. Some packages will install their own "
+"profiles, and additional profiles can be found in the `apparmor-profiles` "
+"package."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:21
+msgid "Install AppArmor Profiles"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:23
+msgid "To install the `apparmor-profiles` package from a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:33
+msgid "AppArmor profiles have two modes of operation:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:35
+msgid ""
+"**Complaining/Learning**: profile violations are permitted and logged. This "
+"is useful for testing and developing new profiles."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:37
+msgid ""
+"**Enforced/Confined**: enforces profile policy in addition to logging the "
+"violation."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:39
+msgid "Using AppArmor"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:41
+msgid ""
+"The optional `apparmor-utils` package contains command-line utilities you "
+"can use to change the AppArmor operation mode, find the status of a profile, "
+"create new profiles, etc."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:43
+msgid ""
+"AppArmor profiles are located in the `/etc/apparmor.d` directory. It also "
+"stores **abstractions** that can simplify profile authoring, such as "
+"`abstractions/base` that allows many shared libraries, writing logs to the "
+"journal, many pseudo-devices, receiving signals from unconfined processes, "
+"and many more things."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:45
+msgid "Common commands"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:47
+msgid ""
+"**`apparmor_status`** is used to view the current status of AppArmor "
+"profiles:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:57
+msgid "**`aa-complain`** places a profile into `complain` mode:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:67
+msgid "**`aa-enforce`** places a profile into `enforce` mode:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:77
+msgid ""
+"**`apparmor_parser`** is used to load a profile into the kernel. It can also "
+"be used to reload a currently-loaded profile using the `-r` option after "
+"modifying it to have the changes take effect.  To reload a profile:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:88
+msgid "**`systemctl`** can be used to reload all profiles:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:98
+msgid "Disabling or re-enabling a profile"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:100
+msgid ""
+"The `/etc/apparmor.d/disable` directory can be used along with the "
+"`apparmor_parser -R` option to disable a profile:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:117
+msgid ""
+"To re-enable a disabled profile, remove the symbolic link to the profile in "
+"`/etc/apparmor.d/disable/`, then load the profile using the `-a` option:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:135
+msgid ""
+"Replace `profile.name` with the name of the profile you want to manipulate. "
+"Also, replace `/path/to/bin/` with the actual executable file path. For "
+"example, for the `ping` command use `/bin/ping`."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:138
+msgid "Profiles"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:140
+msgid ""
+"AppArmor profiles are simple text files located in `/etc/apparmor.d/`. The "
+"files are named after the full path to the executable they profile, "
+"replacing the \"`/`\" with \"`.`\"."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:142
+msgid ""
+"For example `/etc/apparmor.d/bin.ping` is the AppArmor profile for the `/bin/"
+"ping` command."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:144
+msgid "There are two main type of rules used in profiles:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:146
+msgid ""
+"**Path entries**, detailing which files an application can access in the "
+"file system."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:148
+msgid ""
+"**Capability entries**, which determine what privileges a confined process "
+"is allowed to use."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:150
+msgid "As an example, take a look at `/etc/apparmor.d/bin.ping`:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:152
+msgid ""
+"#include <tunables/global>\n"
+"/bin/ping flags=(complain) {\n"
+"  #include <abstractions/base>\n"
+"  #include <abstractions/consoles>\n"
+"  #include <abstractions/nameservice>\n"
+"    \n"
+"  capability net_raw,\n"
+"  capability setuid,\n"
+"  network inet raw,\n"
+"      \n"
+"  /bin/ping mixr,\n"
+"  /etc/modules.conf r,\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:168
+msgid "Which can be broken down as follows:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:170
+msgid ""
+"`#include <tunables/global>`: include statements from other files. This "
+"allows statements pertaining to multiple applications to be placed in a "
+"common file."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:172
+msgid ""
+"`/bin/ping flags=(complain)`: path to the profiled program, also setting the "
+"mode to `complain`."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:174
+msgid ""
+"`capability net_raw,`: allows the application access to the `CAP_NET_RAW "
+"Posix.1e` capability."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:176
+msgid ""
+"`/bin/ping mixr,`: allows the application read and execute access to the "
+"file."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:179
+msgid "After editing a profile file the profile must be reloaded."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:182
+msgid "Create a Profile"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:184
+msgid ""
+"**Design a test plan**: Try to think about how the application should be "
+"exercised. The test plan should be divided into small test cases. Each test "
+"case should have a small description and list the steps to follow."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:187
+msgid "Some standard test cases are:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:188
+msgid "Starting the program"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:189
+msgid "Stopping the program"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:190
+msgid "Reloading the program"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:191
+msgid "Testing all the commands supported by the init script"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:193
+msgid ""
+"**Generate the new profile**: Use `aa-genprof` to generate a new profile. "
+"From a terminal:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:204
+msgid "For example:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:214
+msgid ""
+"To get your new profile included in the `apparmor-profiles` package, [file a "
+"bug in Launchpad against the AppArmor package](https://bugs.launchpad.net/"
+"ubuntu/+source/apparmor/+filebug):"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:216
+msgid "Include your test plan and test cases"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:217
+msgid "Attach your new profile to the bug"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:219
+msgid "Updating profiles"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:221
+msgid ""
+"When the program is misbehaving, audit messages are sent to the log files. "
+"The program `aa-logprof` can be used to scan log files for AppArmor audit "
+"messages, review them and update the profiles. From a terminal:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:231
+msgid "Further pre-existing profiles"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:233
+msgid ""
+"The packages `apport-profiles` and `apparmor-profiles-extra` ship some "
+"experimental profiles for AppArmor security policies. Do not expect these "
+"profiles to work out-of-the-box, but they can give you a head start when "
+"trying to create a new profile by starting off with a base that already "
+"exists."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:235
+msgid ""
+"These profiles are not considered mature enough to be shipped in `enforce` "
+"mode by default. Therefore, they are shipped in `complain` mode so that "
+"users can test them, choose which are desired, and help improve them "
+"upstream if needed."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:237
+msgid ""
+"Some even more experimental profiles carried by the package are placed in` /"
+"usr/share/doc/apparmor-profiles/extras/`"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:239
+msgid "Checking and debugging denies"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:241
+msgid ""
+"You will see in {term}`dmesg` (and any log that collects kernel messages) if "
+"you have hit a **deny**. It is worth knowing that this will cover any access "
+"that was denied `because it was not allowed`, but `explicit denies` will put "
+"no message in your logs at all."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:244
+msgid "Examples might look like:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:246
+msgid ""
+"[1521056.552037] audit: type=1400 audit(1571868402.378:24425): "
+"apparmor=\"DENIED\" operation=\"open\" profile=\"/usr/sbin/cups-browsed\" "
+"name=\"/var/lib/libvirt/dnsmasq/\" pid=1128 comm=\"cups-browsed\" "
+"requested_mask=\"r\" denied_mask=\"r\" fsuid=0 ouid=0\n"
+"[1482106.651527] audit: type=1400 audit(1571829452.330:24323): "
+"apparmor=\"DENIED\" operation=\"sendmsg\" profile=\"snap.lxd.lxc\" pid=24115 "
+"comm=\"lxc\" laddr=10.7.0.69 lport=48796 faddr=10.7.0.231 fport=445 "
+"family=\"inet\" sock_type=\"stream\" protocol=6 requested_mask=\"send\" "
+"denied_mask=\"send\"\n"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:251
+msgid ""
+"That follows a generic structure starting with a timestamp, an audit tag and "
+"the category `apparmor=\"DENIED\"`. From the following fields you can derive "
+"what was going on and why it was failing."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:253
+msgid "In the examples above that would be:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:255
+msgid "First example:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:256
+msgid "`operation`: `open` (program tried to open a file)"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:257
+msgid ""
+"`profile`: `/usr/sbin/cups-browsed` (you'll find `/etc/apparmor.d/"
+"usr.bin.cups-browsed`)"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:258
+msgid "`name`: `/var/lib/libvirt/dnsmasq` (what it wanted to access)"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:259
+#: ../../../how-to/security/apparmor.md:265
+msgid "`pid/comm`: the program that triggered the access"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:260
+msgid "`requested_mask/denied_mask/fsuid/ouid`: parameters of that open call"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:262
+msgid "Second example:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:263
+msgid "`operation`: `sendmsg` (program tried send via network)"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:264
+msgid ""
+"`profile`: `snap.lxd.lxc` (snaps are special, you'll find `/var/lib/snapd/"
+"apparmor/profiles/snap.lxd.lxc`)"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:266
+msgid ""
+"`laddr/lport/faddr/fport/family/sock_type/protocol`: parameters of the "
+"`sendmsg` call"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:268
+msgid ""
+"That way you know in which profile and at what action you have to start if "
+"you consider either debugging or adapting the profiles."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:270
+msgid "Profile customization"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:272
+msgid ""
+"Profiles are meant to provide security and so can't be too permissive. But "
+"often, a very special setup would work with a profile if it wold *just allow "
+"this one extra access*. To handle that situation, there are three options:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:274
+msgid "Modify the profile itself:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:275
+msgid ""
+"Always works, but has the drawback that profiles are in `/etc` and "
+"considered `conffiles`. So after modification on a related package update "
+"you might get a `conffile` prompt. Worst case; depending on configuration, "
+"automatic updates might even override it and your custom rule is gone."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:276
+msgid "Use tunables:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:277
+msgid ""
+"These provide variables that can be used in templates, for example if you "
+"want a custom `dir` considered as it would be a home directory. You could "
+"modify `/etc/apparmor.d/tunables/home`, which defines the base path rules "
+"used for home directories."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:278
+msgid "By design, these variables will only influence profiles that use them."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:279
+msgid "Modify a local override:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:280
+msgid ""
+"To mitigate the drawbacks of above approaches, **local includes** were "
+"introduced, adding the ability to write arbitrary rules that not run into "
+"issues during upgrades that modify the packaged rule."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:281
+msgid ""
+"The files can be found in `/etc/apparmor.d/local/` and exist for the "
+"packages that are known to sometimes need slight tweaks for special setups."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:284
+msgid "Disabling or re-enabling AppArmor"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:286
+msgid ""
+"Starting with Ubuntu 24.04 LTS and later, the AppArmor services are baked "
+"into the Ubuntu Kernel. In earlier versions of Ubuntu, you could disable "
+"AppArmor by not loading the service. However, it now requires setting a "
+"module parameter on the kernel command line to fully disable or re-enable "
+"AppArmor."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:288
+msgid "Disable AppArmor"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:291
+msgid ""
+"Disabling AppArmor reduces the security of your system! You should only "
+"disable AppArmor if you understand the security implications of disabling "
+"the service!"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:294
+msgid "To disable AppArmor, you must do the following:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:296
+msgid ""
+"Edit `/etc/default/grub` and add `apparmor=0` to `GRUB_CMDLINE_LINUX` in `/"
+"etc/default/grub`"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:297
+msgid "Run `sudo update-grub` to refresh the boot configuration"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:298
+msgid "Reboot the system."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:300
+msgid ""
+"Once rebooted, you can check the status of AppArmor with the following "
+"commands, and should see similar output to this:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:-1
+msgid ""
+"apparmor module is loaded.\n"
+"apparmor filesystem is not mounted."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:-1
+msgid ""
+"○ apparmor.service - Load AppArmor profiles\n"
+"     Loaded: loaded (/usr/lib/systemd/system/apparmor.service; enabled; "
+"preset: enabled)\n"
+"     Active: inactive (dead)\n"
+"  Condition: start condition unmet at Tue 2025-01-14 08:45:04 UTC; 1min 20s "
+"ago\n"
+"             └─ ConditionSecurity=apparmor was not met\n"
+"       Docs: man:apparmor(7)\n"
+"             https://gitlab.com/apparmor/apparmor/wikis/home/\n"
+"\n"
+"Jan 14 08:45:04 n systemd[1]: apparmor.service - Load AppArmor profiles was "
+"skipped because of an unmet condition check (ConditionSecurity=apparmor)."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:331
+msgid "Re-enable AppArmor"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:333
+msgid ""
+"Remove the `apparmor=0` item from `GRUB_CMDLINE_LINUX` in `/etc/default/"
+"grub`."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:334
+msgid "Run `sudo update-grub` to update your system boot configuration."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:335
+msgid "Reboot your system."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:337
+msgid ""
+"You can check if AppArmor is then re-enabled with the following command, and "
+"you should see output similar to this:"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:-1
+msgid ""
+"apparmor module is loaded.\n"
+"119 profiles are loaded.\n"
+"24 profiles are in enforce mode.\n"
+"   /usr/bin/man\n"
+"..."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:353
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:355
+msgid ""
+"See the [AppArmor Administration Guide](http://www.novell.com/documentation/"
+"apparmor/apparmor201_sp10_admin/?page=/documentation/apparmor/"
+"apparmor201_sp10_admin/data/book_apparmor_admin.html) for advanced "
+"configuration options."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:356
+msgid ""
+"For details using AppArmor with other Ubuntu releases see the [AppArmor "
+"Community Wiki](https://help.ubuntu.com/community/AppArmor) page."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:357
+msgid ""
+"The [OpenSUSE AppArmor](https://en.opensuse.org/SDB:AppArmor_geeks) page is "
+"another introduction to AppArmor."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:358
+msgid ""
+"(https://wiki.debian.org/AppArmor) is another introduction and basic how-to "
+"for AppArmor."
+msgstr ""
+
+#: ../../../how-to/security/apparmor.md:359
+msgid ""
+"A great place to get involved with the Ubuntu Server community and to ask "
+"for AppArmor assistance is the {matrix}`#server channel on Matrix <server>`. "
+"The {matrix}`#security channel <security>` may also be of use."
+msgstr ""

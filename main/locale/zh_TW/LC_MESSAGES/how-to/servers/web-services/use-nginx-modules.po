@@ -1,0 +1,186 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:0
+msgid ""
+"Manage nginx dynamically loaded modules for programming languages, security, "
+"and extended web server functionality on Ubuntu."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:7
+msgid "Topics: How-to Server"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:13
+msgid "How to use nginx modules"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:15
+msgid ""
+"Like other web servers, nginx supports dynamically loaded modules to provide "
+"in-server support for programming languages, security mechanisms, and so on. "
+"Ubuntu provides a number of these modules as separate packages that are "
+"either installed simultaneously with nginx, or can be installed separately."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:17
+msgid "Available modules"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:19
+msgid ""
+"nginx will report the modules it has been built with via its `-V` option.  A "
+"quick and dirty way to list the available modules is thus:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:-1
+msgid ""
+"http_ssl_module                                                                                                  \n"
+"http_stub_status_module                                                                                          \n"
+"http_realip_module                                                                                               \n"
+"...                                                                                                              \n"
+"http_image_filter_module=dynamic                                                                                 \n"
+"http_perl_module=dynamic                                                                                         \n"
+"http_xslt_module=dynamic                                                                                         \n"
+"stream_geoip_module=dynamic"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:38
+msgid ""
+"Many of these modules are built-in and thus are always available with nginx, "
+"but some exist as separate packages whose installation status can be checked "
+"via `apt`. For example:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:-1
+msgid ""
+"libnginx-mod-http-image-"
+"filter:                                                                                  \n"
+"  Installed: "
+"(none)                                                                                              \n"
+"  Candidate: "
+"1.24.0-1ubuntu1                                                                                     \n"
+"  Version "
+"table:                                                                                                 \n"
+"     1.24.0-1ubuntu1 "
+"500                                                                                         \n"
+"        500 http://archive.ubuntu.com/ubuntu mantic/main amd64 Packages"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:55
+msgid "`apt` can also be used to install the desired dynamic module:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:-1
+msgid ""
+"...                                                                                                              \n"
+"The following NEW packages will be "
+"installed:                                                                    \n"
+"  libnginx-mod-http-image-"
+"filter                                                                                 \n"
+"0 upgraded, 1 newly installed, 0 to remove and 34 not "
+"upgraded.                                                  \n"
+"...                                                                                                              \n"
+"Triggering nginx "
+"reload                                                                                          \n"
+"..."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:73
+msgid "Enabling and disabling dynamic modules"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:75
+msgid ""
+"Dynamic modules are automatically enabled and get reloaded by nginx on "
+"installation. If you need to manually disable an installed module, remove "
+"its file from the `/etc/nginx/modules-enabled` directory, for example:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:-1
+msgid ""
+"/etc/nginx/modules-"
+"available:                                                                                    \n"
+"                                                                                                                     \n"
+"/etc/nginx/modules-"
+"enabled:                                                                                      \n"
+"50-mod-http-image-filter.conf"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:104
+msgid "Note that built-in modules cannot be disabled/enabled."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:106
+msgid "Configuring modules"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:108
+msgid ""
+"The installed configuration file for an nginx module mainly consists of the "
+"dynamically-loaded binary library:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:110
+msgid ""
+"## /etc/nginx/modules-enabled/50-mod-http-image-filter.conf\n"
+"load_module modules/ngx_http_image_filter_module.so;\n"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:115
+msgid ""
+"Note that you can also use the `load_module` parameter in your `/etc/nginx/"
+"nginx.conf` at the top level, if preferred for some reason."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:117
+msgid ""
+"To use a module for your website, its settings are specified in your server "
+"block. For example:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:119
+msgid ""
+"location /img/ {\n"
+"    image_filter resize 240 360;\n"
+"    image_filter rotate 180;\n"
+"    image_filter_buffer 16M;\n"
+"    error_page   415 = /415.html;\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:128
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:130
+msgid ""
+"You've completed the nginx guide! See the following resources for more in-"
+"depth information on further extending nginx's capabilities:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:132
+msgid ""
+"The [nginx documentation](https://nginx.org/en/docs/) provides detailed "
+"explanations of configuration directives."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/use-nginx-modules.md:134
+msgid "O'Reilly's nginx cookbook provides guidance on solving specific needs."
+msgstr ""

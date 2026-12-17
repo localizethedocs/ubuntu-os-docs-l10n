@@ -1,0 +1,526 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:0
+msgid ""
+"Introduction to WireGuard VPN including concepts, architecture, peer-to-"
+"site, site-to-site configurations, and security features."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:7
+msgid "Topics: Explanation Security"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:13
+msgid "Introduction to WireGuard VPN"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:15
+msgid ""
+"WireGuard is a simple, fast and modern VPN implementation. It is widely "
+"deployed and can be used cross-platform."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:17
+msgid ""
+"VPNs have traditionally been hard to understand, configure and deploy. "
+"WireGuard removed most of that complexity by focusing on its single task, "
+"and leaving out things like key distribution and pushed configurations. You "
+"get a network interface which encrypts and verifies the traffic, and the "
+"remaining tasks like setting up addresses, routing, etc, are left to the "
+"usual system tools like {manpage}`ip-route(8)` and {manpage}`ip-address(8)`."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:19
+msgid ""
+"Setting up the cryptographic keys is very much similar to configuring SSH "
+"for key based authentication: each side of the connection has its own "
+"private and public key, and the peers' public key, and this is enough to "
+"start encrypting and verifying the exchanged traffic."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:21
+msgid ""
+"For more details on how WireGuard works, and information on its availability "
+"on other platforms, please see the references section."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:23
+msgid "WireGuard concepts"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:25
+msgid ""
+"It helps to think of WireGuard primarily as a network interface, like any "
+"other. It will have the usual attributes, like IP address, CIDR, and there "
+"will be some routing associated with it. But it also has WireGuard-specific "
+"attributes, which handle the VPN part of things."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:27
+msgid ""
+"All of this can be configured via different tools. WireGuard itself ships "
+"its own tools in the user-space package `wireguard-tools`: {manpage}`wg(8)` "
+"and {manpage}`wg-quick(8)`. But these are not strictly needed: any user "
+"space with the right privileges and kernel calls can configure a WireGuard "
+"interface. For example, `systemd-networkd` and `network-manager` can do it "
+"on their own, without the WireGuard user-space utilities."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:29
+msgid "Important attributes of a WireGuard interface are:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:31
+msgid ""
+"**Private key**: together with the corresponding public key, they are used "
+"to authenticate and encrypt data. This is generated with the `wg genkey` "
+"command."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:32
+msgid ""
+"**Listen port**: the UDP port that WireGuard will be listening to for "
+"incoming traffic."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:33
+msgid "List of **peers**, each one with:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:34
+msgid ""
+"**Public key**: the public counterpart of the private key. Generated from "
+"the private key of that peer, using the `wg pubkey` command."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:35
+msgid ""
+"**Endpoint**: where to send the encrypted traffic to. This is optional, but "
+"at least one of the corresponding peers must have it to bootstrap the "
+"connection."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:36
+msgid ""
+"**Allowed IPs**: list of inner tunnel destination networks or addresses for "
+"this peer when sending traffic, or, when receiving traffic, which source "
+"networks or addresses are allowed to send traffic to us."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:39
+msgid ""
+"Cryptography is not simple. When we say that, for example, a private key is "
+"used to decrypt or sign traffic, and a public key is used to encrypt or "
+"verify the authenticity of traffic, this is a simplification and is hiding a "
+"lot of important details. WireGuard has a detailed explanation of its "
+"protocols and cryptography handling [on its website](https://"
+"www.wireguard.com/protocol/)."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:42
+msgid ""
+"These parameters can be set with the low-level {manpage}`wg(8)` tool, "
+"directly via the command line or with a configuration file. This tool, "
+"however, doesn't handle the non-WireGuard settings of the interface. It "
+"won't assign an IP address to it, for example, nor set up routing. For this "
+"reason, it's more common to use {manpage}`wg-quick(8)`."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:44
+msgid ""
+"`wg-quick` will handle the lifecycle of the WireGuard interface. It can "
+"bring it up or down, set up routing, execute arbitrary commands before or "
+"after the interface is up, and more. It augments the configuration file that "
+"`wg` can use, with its own extra settings, which is important to keep in "
+"mind when feeding that file to `wg`, as it will contain settings `wg` knows "
+"nothing about."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:46
+msgid ""
+"The `wg-quick` configuration file can have an arbitrary name, and can even "
+"be placed anywhere on the system, but the best practice is to:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:48
+msgid "Place the file in `/etc/wireguard`."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:49
+msgid "Name it after the interface it controls."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:51
+msgid ""
+"For example, a file called `/etc/wireguard/wg0.conf` will have the needed "
+"configuration settings for a WireGuard network interface called `wg0`. By "
+"following this practice, you get the benefit of being able to call `wg-"
+"quick` with just the interface name:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:61
+msgid ""
+"That will bring the `wg0` interface up, give it an IP address, set up "
+"routing, and configure the WireGuard-specific parameters for it to work. "
+"This interface is usually called `wg0`, but can have any valid network "
+"interface name, like `office` (it doesn't need an index number after the "
+"name), `home1`, etc. It can help to give it a meaningful name if you plan to "
+"connect to multiple peers."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:63
+msgid "Let's go over an example of such a configuration file:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:65
+msgid ""
+"[Interface]\n"
+"PrivateKey = eJdSgoS7BZ/uWkuSREN+vhCJPPr3M3UlB3v1Su/amWk=\n"
+"ListenPort = 51000\n"
+"Address = 10.10.11.10/24\n"
+"\n"
+"[Peer]\n"
+"# office\n"
+"PublicKey = xeWmdxiLjgebpcItF1ouRo0ntrgFekquRJZQO+vsQVs=\n"
+"Endpoint = wg.example.com:51000 # fake endpoint, just an example\n"
+"AllowedIPs = 10.10.11.0/24, 10.10.10.0/24\n"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:78
+msgid "In the `[Interface]` section:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:80
+msgid ""
+"**`Address`**: this is the IP address, and CIDR, that the WireGuard "
+"interface will be set up with."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:81
+msgid ""
+"**`ListenPort`**: the UDP port WireGuard will use for traffic (listening and "
+"sending)."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:82
+msgid ""
+"**`PrivateKey`**: the secret key used to decrypt traffic destined for this "
+"interface."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:84
+msgid ""
+"The **peers** list, each one in its own `[Peer]` section (example above has "
+"just one), comes next:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:86
+msgid ""
+"**`PublicKey`**: the key that will be used to encrypt traffic to this peer."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:87
+msgid "**`Endpoint`**: where to send encrypted traffic to."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:88
+msgid ""
+"**`AllowedIPs`**: when sending traffic, this is the list of target addresses "
+"that identify this peer. When receiving traffic, it's the list of addresses "
+"that are allowed to be the source of the traffic."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:90
+msgid "To generate the keypairs for each peer, the `wg` command is used:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:114
+msgid ""
+"And then the contents of `wg0.key` and `wg0.pub` can be used in the "
+"configuration file."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:116
+msgid ""
+"This is what it looks like when this interface is brought up by `wg-quick`:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:-1
+msgid ""
+"[#] ip link add wg0 type wireguard\n"
+"[#] wg setconf wg0 /dev/fd/63\n"
+"[#] ip -4 address add 10.10.11.10/24 dev wg0\n"
+"[#] ip link set mtu 1420 up dev wg0\n"
+"[#] ip -4 route add 10.10.10.0/24 dev wg0"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:132
+msgid "This is what `wg-quick` did:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:134
+msgid "Created the WireGuard `wg0` interface."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:135
+msgid "Configured it with the data from the configuration file."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:136
+msgid "Added the IP/CIDR from the `Address` field to the `wg0` interface."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:137
+msgid ""
+"Calculated a proper MTU (which can be overridden in the config if needed)."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:138
+msgid "Added a route for `AllowedIPs`."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:140
+msgid ""
+"Note that in this example `AllowedIPs` is a list of two CIDR network blocks, "
+"but `wg-quick` only added a route for `10.10.10.0/24` and skipped "
+"`10.10.11.0/24`. That's because the `Address` was already specified as a `/"
+"24` one. Had we specified the address as `10.10.11.10/32` instead, then `wg-"
+"quick` would have added a route for `10.10.11.0/24` explicitly."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:142
+msgid ""
+"To better understand how `AllowedIPs` work, let's go through a quick example."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:144
+msgid ""
+"Let's say this system wants to send traffic to `10.10.10.201/24`. There is a "
+"route for it which says to use the `wg0` interface for that:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:-1
+msgid ""
+"10.10.10.201 dev wg0 src 10.10.11.10 uid 1000\n"
+"    cache"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:157
+msgid ""
+"Since `wg0` is a WireGuard interface, it will consult its configuration to "
+"see if any peer has that target address in the `AllowedIPs` list. Turns out "
+"one peer has it, in which case the traffic will:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:159
+msgid ""
+"a) Be authenticated as us, and encrypted for that peer.   b) Be sent away "
+"via the configured `Endpoint`."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:162
+msgid ""
+"Now let's picture the reverse. This system received traffic on the "
+"`ListenPort` UDP port. If it can be decrypted, and verified as having come "
+"from one of the listed peers using its respective public key, and if the "
+"source IP matches the corresponding `AllowedIPs` list, then the traffic is "
+"accepted."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:164
+msgid ""
+"What if there is no `Endpoint`? Well, to bootstrap the VPN, at least one of "
+"the peers must have an `Endpoint`, or else it won't know where to send the "
+"traffic to, and you will get an error saying \"Destination address "
+"required\" (see the {ref}`troubleshooting section <troubleshooting-wireguard-"
+"vpn>` for details)."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:166
+msgid ""
+"But once the peers know each other, the one that didn't have an `Endpoint` "
+"setting in the interface will remember where the traffic came from, and use "
+"that address as the current endpoint. This has a very nice side effect of "
+"automatically tracking the so called \"road warrior\" peer, which keeps "
+"changing its IP. This is very common with laptops that keep being suspended "
+"and awakened in a new network, and then try to establish the VPN again from "
+"that new address."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:168
+msgid "Peers"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:170
+msgid ""
+"You will notice that the term \"peers\" is used preferably to \"server\" or "
+"\"client\". Other terms used in some VPN documentation are \"left\" and "
+"\"right\", which is already starting to convey that the difference between a "
+"\"server\" and a \"client\" is a bit blurry. It only matters, if at all, at "
+"the start of the traffic exchange: who sends the first packet of data?"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:172
+msgid ""
+"In that sense, \"servers\" expect to sit idle and wait for connections to be "
+"initiated to them, and \"clients\" are the initiators. For example, a laptop "
+"in a public cafe initiating a connection to the company VPN peer. The laptop "
+"needs to know the address of that peer, because it's initiating the "
+"exchange. But the \"server\" doesn't need to know the IP of the laptop "
+"beforehand."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:174
+msgid ""
+"On a site-to-site VPN, however, when two separate networks are connected "
+"through the tunnel, who is the server and who is the client? Both! So it's "
+"best to call them \"peers\" instead."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:176
+msgid "Putting it all together"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:178
+msgid "Key takeaways from this introduction:"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:180
+msgid ""
+"Each peer participating in the WireGuard VPN has a private key and a public "
+"key."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:181
+msgid ""
+"`AllowedIPs` is used as a routing key when sending traffic, and as an {term}"
+"`ACL` when receiving traffic."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:182
+msgid ""
+"To establish a VPN with a remote peer, you need its public key. Likewise, "
+"the remote peer will need your public key."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:183
+msgid ""
+"At least one of the peers needs an `Endpoint` configured in order to be able "
+"to initiate the VPN."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:185
+msgid ""
+"To help better understand these (and other) concepts, we will create some "
+"WireGuard VPNs in the next sections, illustrating some common setups."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:187
+msgid "Peer-to-site"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:189
+msgid "{ref}`About peer-to-site <wireguard-vpn-peer-to-site>`"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:190
+msgid ""
+"{ref}`Set up peer-to-site \"on router\" <wireguard-vpn-peer-to-site-on-"
+"router>`"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:191
+msgid ""
+"{ref}`Set up peer-to-site on an internal device <wireguard-on-an-internal-"
+"system>`"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:193
+msgid "Site-to-site"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:195
+msgid "{ref}`Set up site-to-site <wireguard-vpn-site-to-site>`"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:197
+msgid "Default gateway"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:199
+msgid ""
+"{ref}`Using the VPN as the default gateway <using-the-vpn-as-the-default-"
+"gateway>`"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:201
+msgid "Other common tasks, hints and tips"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:203
+msgid "{ref}`Common tasks <common-tasks-in-wireguard-vpn>`"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:204
+msgid "{ref}`Security tips <security-tips-for-wireguard-vpn>`"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:205
+msgid "{ref}`Troubleshooting <troubleshooting-wireguard-vpn>`"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:208
+msgid ""
+"Throughout this guide, we will sometimes mention a VPN \"connection\". This "
+"is technically false, as WireGuard uses UDP and there is no persistent "
+"connection. The term is used just to facilitate understanding, and means "
+"that the peers in the examples know each other and have completed a "
+"handshake already."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:211
+msgid "Further reading"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:213
+msgid ""
+"See the [WireGuard website](https://www.wireguard.com) for more detailed "
+"information."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:214
+msgid ""
+"The [WireGuard Quickstart](https://www.wireguard.com/quickstart/) has a good "
+"introduction and demo."
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:215
+msgid "{manpage}`wg(8)` manual page"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:216
+msgid "{manpage}`wg-quick(8)` manual page"
+msgstr ""
+
+#: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:217
+msgid ""
+"[Detailed explanation](https://www.wireguard.com/protocol/) of the "
+"algorithms used by WireGuard."
+msgstr ""

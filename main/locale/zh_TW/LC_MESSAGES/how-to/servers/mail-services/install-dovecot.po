@@ -1,0 +1,201 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:0
+msgid ""
+"Install and configure Dovecot IMAP and POP3 server with basic SSL "
+"configuration."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:7
+msgid "Topics: How-to Server"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:13
+msgid "Install and configure Dovecot"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:15
+msgid "Install Dovecot"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:17
+msgid ""
+"To install a basic Dovecot server with common POP3 and IMAP functions, run "
+"the following command:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:27
+msgid ""
+"There are various other Dovecot modules including `dovecot-sieve` (mail "
+"filtering), `dovecot-solr` (full text search), `dovecot-antispam` (spam "
+"filter training), `dovecot-ldap` (user directory)."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:29
+msgid "Configure Dovecot"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:31
+msgid ""
+"To configure Dovecot, edit the file `/etc/dovecot/dovecot.conf` and its "
+"included config files in `/etc/dovecot/conf.d/`. By default, all installed "
+"protocols will be enabled via an *include* directive in `/etc/dovecot/"
+"dovecot.conf`."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:33
+msgid "!include_try /usr/share/dovecot/protocols.d/*.protocol\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:37
+msgid ""
+"IMAPS and POP3S are more secure because they use SSL encryption to connect. "
+"A basic self-signed SSL certificate is automatically set up by package `ssl-"
+"cert` and used by Dovecot in `/etc/dovecot/conf.d/10-ssl.conf`."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:39
+msgid ""
+"`Mbox` format is configured by default, but you can also use `Maildir` if "
+"required. More details can be found in the comments in `/etc/dovecot/conf.d/"
+"10-mail.conf`. Also see [the Dovecot web site](https://doc.dovecot.org/"
+"main/) to learn about further benefits and details."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:41
+msgid ""
+"Make sure to also configure your chosen Mail Transport Agent (MTA) to "
+"transfer the incoming mail to the selected type of mailbox."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:43
+msgid "Restart the Dovecot daemon"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:45
+msgid ""
+"Once you have configured Dovecot, restart its daemon in order to test your "
+"setup using the following command:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:55
+msgid ""
+"Try to log in with the commands `telnet localhost pop3` (for POP3) or "
+"`telnet localhost imap2` (for IMAP).  You should see something like the "
+"following:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:-1
+msgid ""
+"Trying 127.0.0.1...\n"
+"Connected to localhost.localdomain.\n"
+"Escape character is '^]'.\n"
+"+OK Dovecot ready."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:70
+msgid "Dovecot SSL configuration"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:72
+msgid ""
+"By default, Dovecot is configured to use SSL automatically using the package "
+"`ssl-cert` which provides a self signed certificate."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:74
+msgid ""
+"You can instead generate your own custom certificate for Dovecot using "
+"`openssh`, for example:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:85
+msgid ""
+"Next, edit `/etc/dovecot/conf.d/10-ssl.conf` and amend following lines to "
+"specify that Dovecot should use these custom certificates :"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:87
+msgid ""
+"ssl_cert = </etc/dovecot/private/dovecot.pem\n"
+"ssl_key = </etc/dovecot/private/dovecot.key\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:92
+msgid ""
+"You can obtain an SSL certificate from Let's Encrypt, from a commercial "
+"Certificate Authority (CA), or create a self-signed one. Once you have the "
+"certificate, you will have a key file and a certificate file to reference in "
+"the configuration above."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:95
+msgid ""
+"See {ref}`obtain-tls-certificates` for how to get a trusted certificate or "
+"set up your own CA."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:98
+msgid "Configure a firewall for an email server"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:100
+msgid ""
+"To access your mail server from another computer, you must configure your "
+"firewall to allow connections to the server on the necessary ports."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:102
+msgid "IMAP - 143"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:104
+msgid "IMAPS - 993"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:106
+msgid "POP3 - 110"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:108
+msgid "POP3S - 995"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:110
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:112
+msgid ""
+"The [Dovecot website](https://dovecot.org/) has more general information "
+"about Dovecot."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:113
+msgid ""
+"The [Dovecot manual](https://doc.dovecot.org/latest/) provides full "
+"documentation for Dovecot use."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-dovecot.md:114
+msgid ""
+"The [Dovecot Ubuntu Wiki](https://help.ubuntu.com/community/Dovecot) page "
+"has more details on configuration."
+msgstr ""
