@@ -1,0 +1,1463 @@
+<!doctype html>
+<html class="no-js" lang="zh-TW" data-content_root="../../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Learn about DNS Security Extensions (DNSSEC) for securing DNS queries and protecting against DNS spoofing on Ubuntu Server." name="description" />
+<meta property="og:title" content="DNS Security Extensions (DNSSEC)" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ubuntu.com/os/docs/local/explanation/security/dnssec/about-dnssec/" />
+<meta property="og:site_name" content="Ubuntu OS" />
+<meta property="og:description" content="Topics: Explanation Security Networking DNSSEC is a security extension for the Domain Name System (DNS). DNS is a mapping between names and Internet Protocol (IP) addresses, allowing the use of fri..." />
+<meta property="og:image" content="https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg" />
+<meta property="og:image:alt" content="Ubuntu OS" />
+
+    <meta property="article:modified_time" content="2026-12-09T18:00:35+00:00" /><link rel="index" title="索引" href="../../../../genindex/"><link rel="search" title="搜尋" href="../../../../search/"><link rel="next" title="BIND 9 DNSSEC cryptography selection" href="../bind-9-dnssec-cryptography-selection/"><link rel="prev" title="DNSSEC" href="../">
+        <link rel="canonical" href="https://projects.localizethedocs.org/ubuntu-os-docs-l10nexplanation/security/dnssec/about-dnssec/">
+
+    <link rel="shortcut icon" href="../../../../_static/favicon.png"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+   
+        <title>DNS Security Extensions (DNSSEC) - Ubuntu OS documentation</title>
+      
+   
+   
+   <meta name="github-url" content="https://github.com/canonical/ubuntu-os-documentation">
+   
+<link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/config-options.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/contributors.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/related-links.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/terminal.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster.custom.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster.bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-shadow.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-punk.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-noir.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-light.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-borderless.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/micromodal.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/domain-list.css?v=2424a58a" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/cookie-banner.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/github_issue_links.css?v=af88fb93" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/header.css?v=84f70f09" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=912f9c79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/footer.css?v=bd05fc90" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/furo_colors.css?v=b6ad0433" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=022106c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/header.css?v=a8078839" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/github_issue_links.css?v=3d761185" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/furo_colors.css?v=4cd1adcf" />
+    
+
+
+<script type="text/javascript" src="../../../../ltd-provenance.js"></script>
+<script type="text/javascript" src="../../../../ltd-current.js"></script>
+<script type="text/javascript" src="../../../../../../ltd-config.js"></script>
+<script type="text/javascript" src="../../../../../../ltd-flyout.js"></script>
+</head>
+  <body>
+    <header id="header" class="p-navigation">
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+      });
+      var f = d.getElementsByTagName(s)[0];
+      var j = d.createElement(s);
+      var dl = '';
+      if (l != 'dataLayer') {
+          dl = '&l=' + l;
+      }
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KNX3CJC');
+  </script>
+
+  <div class="p-navigation__nav" role="menubar">
+
+    <ul class="p-navigation__links" role="menu">
+
+      <li>
+        
+        <a class="p-logo" href="https://ubuntu.com" aria-current="page">
+          <img src="../../../../_static/tag.png" alt="Logo" class="p-logo-image">
+          <div class="p-logo-text p-heading--4">Ubuntu OS
+          </div>
+        </a>
+        
+      </li>
+
+      <li class="nav-ubuntu-com">
+        
+        <a href="https://ubuntu.com" class="p-navigation__link">ubuntu.com</a>
+        
+      </li>
+
+      <li class="nav-dropdown">
+        <a href="#" class="p-navigation__link nav-more-links"
+           id="more-resources-toggle"
+           aria-haspopup="true"
+           aria-expanded="false">
+          Ubuntu documentation
+        </a>
+        <ul class="more-links-dropdown" aria-labelledby="more-resources-toggle">
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/release-notes/" class="p-navigation__sub-link p-dropdown__link">Ubuntu release notes</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/security/" class="p-navigation__sub-link p-dropdown__link">Ubuntu security</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/wsl/latest/" class="p-navigation__sub-link p-dropdown__link">Ubuntu on WSL</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/ubuntu-for-developers/" class="p-navigation__sub-link p-dropdown__link">Ubuntu for developers</a>
+          </li>
+          
+          <li>
+            <a href="https://ubuntu.com/project/docs" class="p-navigation__sub-link p-dropdown__link">Ubuntu project</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/pro/" class="p-navigation__sub-link p-dropdown__link">Ubuntu Pro</a>
+          </li>
+          
+        </ul>
+      </li>
+
+    </ul>
+  </div>
+</header>
+   
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../../"><div class="brand">Ubuntu OS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../">
+  
+  <span class="sidebar-brand-text">Ubuntu OS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../../search/" role="search">
+    <input class="sidebar-search" placeholder="搜尋" name="q" aria-label="搜尋">
+    <input type="submit" value="Go">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+  <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/try-ubuntu-desktop/">Try Ubuntu</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../tutorial/install-ubuntu/">Install Ubuntu</a><input aria-label="Toggle navigation of Install Ubuntu" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/install-ubuntu-desktop/">Install Ubuntu Desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/install-ubuntu-server/">Install Ubuntu Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription/">Attach your Ubuntu Pro subscription</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/">Learn the command line</a><input aria-label="Toggle navigation of Learn the command line" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/the-linux-command-line-for-beginners/">The Linux command line for beginners</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/welcome-to-the-terminal/">Welcome to the terminal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/cli-in-depth/">The command line in depth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/managing-software/">Managing your software</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/get-started-with-the-screen-reader/">Get started with the screen reader</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../how-to/">How-to</a><input aria-label="Toggle navigation of How-to" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/installation/">Installation</a><input aria-label="Toggle navigation of Installation" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/installation/create-a-bootable-usb-stick/">Create a bootable USB stick</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/installation/disk-encryption/">Disk encryption</a><input aria-label="Toggle navigation of Disk encryption" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/disk-encryption/encrypt-your-disk-with-tpm/">Encrypt your disk with TPM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/disk-encryption/configure-hardware-backed-disk-encryption/">Configure hardware-backed disk encryption</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/disk-encryption/recover-data-from-hardware-backed-disk-encryption/">Recover data from hardware-backed disk encryption</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/disk-encryption/tpm-backed-luks-decryption-with-clevis/">TPM-based LUKS decryption with Clevis</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/installation/dual-boot/">Install Ubuntu in a dual-boot setup</a><input aria-label="Toggle navigation of Install Ubuntu in a dual-boot setup" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/dual-boot/turn-off-bitlocker-in-windows/">Turn off BitLocker in Windows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci/">Reconfigure Windows to use AHCI</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/installation/autoinstallation/">Automatic Ubuntu installation</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/installation/advanced-installation/">Advanced installation</a><input aria-label="Toggle navigation of Advanced installation" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/advanced-installation/how-to-netboot-the-server-installer-on-amd64/">amd64 netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/advanced-installation/netboot-the-server-installer-via-uefi-pxe-on-arm-aarch64-arm64-and-x86-64-amd64/">arm64 netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/advanced-installation/choosing-between-the-arm64-and-arm64-largemem-installer-options/">Choose between the arm64 and arm64+largemem installer options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/advanced-installation/netboot-the-live-server-installer-on-ibm-power-ppc64el-with-petitboot/">ppc64el netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot/">Virtual CD-ROM and Petitboot install on ppc64el</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/advanced-installation/interactive-live-server-installation-on-ibm-z-vm-s390x/">s390x install via z/VM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/advanced-installation/non-interactive-ibm-z-vm-autoinstall-s390x/">Non-interactive IBM z/VM autoinstall (s390x)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/advanced-installation/interactive-live-server-installation-on-ibm-z-lpar-s390x/">s390x install via LPAR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/installation/advanced-installation/non-interactive-ibm-z-lpar-autoinstall-s390x/">Non-interactive IBM Z LPAR autoinstall (s390x)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/graphical-interface/record-the-screen/">Record the screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/graphical-interface/share-your-desktop-remotely/">Share your desktop remotely</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/graphical-interface/access-a-remote-desktop/">Access a remote desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/graphical-interface/start-an-application-at-login/">Start an application at login</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/graphical-interface/change-the-default-terminal/">Change the default terminal</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/graphical-interface/gpu-drivers/">GPU drivers</a><input aria-label="Toggle navigation of GPU drivers" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/graphical-interface/gpu-drivers/install-nvidia-drivers/">Install NVIDIA drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/graphical-interface/gpu-drivers/build-your-own-nvidia-modules-using-the-dkms-package/">Build your own NVIDIA modules using the DKMS package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/graphical-interface/gpu-drivers/troubleshoot-nvidia/">Troubleshoot your NVIDIA GPU and drivers</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/graphical-interface/troubleshoot/">Common problems</a><input aria-label="Toggle navigation of Common problems" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/graphical-interface/troubleshoot/bluetooth/">Troubleshoot Bluetooth</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/accessibility/">Accessibility</a><input aria-label="Toggle navigation of Accessibility" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/accessibility/visual-impairments/">Visual impairments</a><input aria-label="Toggle navigation of Visual impairments" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/visual-impairments/read-screen-aloud/">Read the screen aloud</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/visual-impairments/read-screen-in-braille/">Read the screen in Braille</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/visual-impairments/navigate-the-screen-using-the-screen-reader/">Navigate the screen using the screen reader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader/">Read documents and web pages using the screen reader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/visual-impairments/add-dictionary-entries/">Add, edit, or remove dictionary entries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/visual-impairments/improve-screen-reader-usability/">Improve screen reader usability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/visual-impairments/adjust-the-contrast/">Adjust the contrast</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/visual-impairments/change-text-size-on-the-screen/">Change text size on the screen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/visual-impairments/magnify-a-screen-area/">Magnify a screen area</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/visual-impairments/make-the-keyboard-cursor-blink/">Make the keyboard cursor blink</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/accessibility/hearing-impairments/">Hearing impairments</a><input aria-label="Toggle navigation of Hearing impairments" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/hearing-impairments/flash-the-screen-for-alert-sounds/">Flash the screen for alert sounds</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/">Mobility impairments</a><input aria-label="Toggle navigation of Mobility impairments" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/adjust-the-speed-of-the-mouse-and-touchpad/">Adjust the speed of the mouse and touchpad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/click-and-move-the-mouse-pointer-using-the-keypad/">Click and move the mouse pointer using the keypad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/adjust-the-double-click-speed/">Adjust the double-click speed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/simulate-a-right-mouse-click/">Simulate a right mouse click</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/simulate-clicking-by-hovering/">Simulate clicking by hovering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/navigate-the-interface-using-the-keyboard/">Navigate the interface using the keyboard</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/manage-repeated-key-presses/">Manage repeated key presses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/turn-on-bounce-keys/">Turn on bounce keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/turn-on-slow-keys/">Turn on slow keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/turn-on-sticky-keys/">Turn on sticky keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/accessibility/mobility-impairments/use-an-on-screen-keyboard/">Use an on-screen keyboard</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/authentication/">Authentication</a><input aria-label="Toggle navigation of Authentication" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/authentication/smart-card-authentication/">Smart card authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/authentication/smart-card-authentication-with-ssh/">Smart card authentication with SSH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/authentication/log-in-using-a-smart-card/">Log in using a smart card</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/authentication/enable-smart-cards-in-snapped-browsers/">Enable smart cards in snapped browsers</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/software/">Software</a><input aria-label="Toggle navigation of Software" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/software/packages/">Software packages</a><input aria-label="Toggle navigation of Software packages" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/software/packages/package-management/">Install and manage packages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/software/packages/install-an-application/">Install an application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/software/packages/remove-an-application/">Remove an application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/software/packages/report-a-bug/">How to report a bug in Ubuntu Server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/software/configuration-and-sources/">Configuring your software</a><input aria-label="Toggle navigation of Configuring your software" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/software/configuration-and-sources/add-a-software-repository/">Add a software repository</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/software/updates/">Software updates</a><input aria-label="Toggle navigation of Software updates" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/software/updates/automatic-updates/">Automatic updates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/software/updates/snapshot-service/">How to use the Ubuntu snapshot service</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/system-management/">System management</a><input aria-label="Toggle navigation of System management" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/system-management/boot-process/">The boot process</a><input aria-label="Toggle navigation of The boot process" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/system-management/boot-process/grub-configuration/">GRUB2 configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/system-management/process-management/">Process management</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/system-management/system-services/">System services</a><input aria-label="Toggle navigation of System services" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/system-management/system-services/manage-units-with-systemctl/">Manage systemd units with systemctl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/system-management/system-services/system-logging/">System logging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/system-management/system-services/auditd/">Audit system events with auditd</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/system-management/releases-and-support/">Ubuntu releases and support</a><input aria-label="Toggle navigation of Ubuntu releases and support" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/system-management/releases-and-support/upgrade-ubuntu-desktop/">Upgrade Ubuntu Desktop</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server/">How to upgrade your Ubuntu Server release</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/system-management/releases-and-support/switch-between-an-lts-and-interim-release/">Switch between an LTS and interim release</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/system-management/system-utilities/">System utilities</a><input aria-label="Toggle navigation of System utilities" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/system-management/system-utilities/install-languages/">Install languages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/storage/manage-logical-volumes/">How to manage logical volumes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/storage/iscsi-initiator-or-client/">iSCSI initiator (or client)</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/storage/backups/">Backups and version control</a><input aria-label="Toggle navigation of Backups and version control" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/storage/backups/install-bacula/">Install Bacula</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/storage/backups/install-rsnapshot/">Install rsnapshot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/storage/backups/back-up-using-shell-scripts/">Backup with shell scripts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/storage/backups/install-etckeeper/">etckeeper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/storage/backups/install-gitolite/">Install gitolite</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/storage/databases/">Databases</a><input aria-label="Toggle navigation of Databases" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/storage/databases/install-mysql/">Install and configure a MySQL server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/storage/databases/install-postgresql/">Install and configure PostgreSQL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/networking/">Networking</a><input aria-label="Toggle navigation of Networking" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/networking/sharing/">Network sharing</a><input aria-label="Toggle navigation of Network sharing" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/sharing/install-nfs/">Network File System (NFS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/sharing/ftp/">Host files with an FTP server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/sharing/cups-print-server/">Install and configure a CUPS print server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/networking/time/">Time</a><input aria-label="Toggle navigation of Time" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/time/chrony-client/">Time sync with chrony</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/time/timedatectl-and-timesyncd/">Time sync with timedatectl and timesyncd</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/time/serve-ntp-with-chrony/">Serving time with chrony</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/networking/dhcp/">DHCP</a><input aria-label="Toggle navigation of DHCP" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/dhcp/install-isc-kea/">Install DHCP isc-kea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/dhcp/install-isc-dhcp-server/">Install DHCP isc-dhcp-server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/networking/network-tools/">Network tools</a><input aria-label="Toggle navigation of Network tools" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/network-tools/install-dns/">Set up a name server (DNS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/network-tools/dpdk-with-open-vswitch/">Use Open vSwitch with DPDK</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/network-tools/install-doca-ofed/">Install DOCA-OFED</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/networking/network-tools/traffic-shaping-tc-cake/">Traffic shaping with tc and CAKE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/servers/">Servers</a><input aria-label="Toggle navigation of Servers" class="toctree-checkbox" id="toctree-checkbox-34" name="toctree-checkbox-34" role="switch" type="checkbox"/><label for="toctree-checkbox-34"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/servers/mail-services/">Mail services</a><input aria-label="Toggle navigation of Mail services" class="toctree-checkbox" id="toctree-checkbox-35" name="toctree-checkbox-35" role="switch" type="checkbox"/><label for="toctree-checkbox-35"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/mail-services/install-postfix/">Install Postfix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/mail-services/install-exim4/">Install Exim4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/mail-services/install-dovecot/">Install Dovecot</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/servers/web-services/">Web services</a><input aria-label="Toggle navigation of Web services" class="toctree-checkbox" id="toctree-checkbox-36" name="toctree-checkbox-36" role="switch" type="checkbox"/><label for="toctree-checkbox-36"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/web-services/install-a-squid-server/">Install a Squid server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/web-services/install-apache2/">Install Apache2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/web-services/configure-apache2-settings/">Apache2 settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/web-services/use-apache2-modules/">Apache2 modules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/web-services/install-nginx/">Install nginx</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/web-services/configure-nginx/">nginx settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/web-services/use-nginx-modules/">nginx modules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/web-services/install-php/">Install PHP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/servers/web-services/install-ruby-on-rails/">Install Ruby on Rails</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/virtualization/">Virtualization</a><input aria-label="Toggle navigation of Virtualization" class="toctree-checkbox" id="toctree-checkbox-37" name="toctree-checkbox-37" role="switch" type="checkbox"/><label for="toctree-checkbox-37"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/virtualization/virtual-machines/">Virtual machines</a><input aria-label="Toggle navigation of Virtual machines" class="toctree-checkbox" id="toctree-checkbox-38" name="toctree-checkbox-38" role="switch" type="checkbox"/><label for="toctree-checkbox-38"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/virtual-machines/multipass/">How to create a VM with Multipass</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/virtual-machines/cloud-image-vms-with-uvtool/">Create cloud image VMs with UVtool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/virtual-machines/lxd/">LXD containers and virtual machines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/virtual-machines/qemu/">QEMU</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/virtual-machines/enable-nested-virtualization/">How to enable nested virtualization</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/virtualization/containers/">Containers</a><input aria-label="Toggle navigation of Containers" class="toctree-checkbox" id="toctree-checkbox-39" name="toctree-checkbox-39" role="switch" type="checkbox"/><label for="toctree-checkbox-39"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/virtual-machines/lxd/">LXD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/containers/docker-for-system-admins/">Docker for system admins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/containers/skopeo/">Skopeo for sysadmins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/containers/run-rocks-on-your-server/">How to run rocks on your server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/virtualization/vm-tooling/">Virtual machine tooling</a><input aria-label="Toggle navigation of Virtual machine tooling" class="toctree-checkbox" id="toctree-checkbox-40" name="toctree-checkbox-40" role="switch" type="checkbox"/><label for="toctree-checkbox-40"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/vm-tooling/sev-snp/">AMD SEV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/vm-tooling/intel-tdx/">Intel TDX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/vm-tooling/virt-hwe/">Hardware enablement virtualization stack</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/vm-tooling/libvirt/">Libvirt and virsh</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/virtualization/vm-tooling/virtual-machine-manager/">virt-manager</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/virtualization/gpu-virtualization-with-qemu-kvm/">vGPU with QEMU/KVM</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/security/">Security</a><input aria-label="Toggle navigation of Security" class="toctree-checkbox" id="toctree-checkbox-41" name="toctree-checkbox-41" role="switch" type="checkbox"/><label for="toctree-checkbox-41"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/security/user-management/">User management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/security/firewalls/">Firewall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/security/apparmor/">AppArmor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/security/console-security/">Console security</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/security/certificates/">Certificates</a><input aria-label="Toggle navigation of Certificates" class="toctree-checkbox" id="toctree-checkbox-42" name="toctree-checkbox-42" role="switch" type="checkbox"/><label for="toctree-checkbox-42"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store/">Install a root CA certificate in the trust store</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/security/certificates/obtain-tls-certificates/">Obtain TLS certificates</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/security/ssh/">OpenSSH</a><input aria-label="Toggle navigation of OpenSSH" class="toctree-checkbox" id="toctree-checkbox-43" name="toctree-checkbox-43" role="switch" type="checkbox"/><label for="toctree-checkbox-43"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/security/ssh/openssh-server/">OpenSSH server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/security/ssh/openssh-gssapi/">OpenSSH with GSSAPI/Kerberos authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/security/ssh/two-factor-authentication-with-totp-or-hotp/">Two factor authentication with TOTP/HOTP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/security/ssh/two-factor-authentication-with-u2f-or-fido/">Two factor authentication with U2F/FIDO</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/security/dnssec/">DNSSEC</a><input aria-label="Toggle navigation of DNSSEC" class="toctree-checkbox" id="toctree-checkbox-44" name="toctree-checkbox-44" role="switch" type="checkbox"/><label for="toctree-checkbox-44"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/security/dnssec/install-dnssec/">Installing DNS Security Extensions (DNSSEC)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/security/dnssec/dnssec-troubleshooting/">Basic DNSSEC troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/security/vpns/">VPNs</a><input aria-label="Toggle navigation of VPNs" class="toctree-checkbox" id="toctree-checkbox-45" name="toctree-checkbox-45" role="switch" type="checkbox"/><label for="toctree-checkbox-45"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/security/vpns/install-openvpn/">How to install and use OpenVPN</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../../how-to/security/vpns/wireguard-vpn/">WireGuard VPN</a><input aria-label="Toggle navigation of WireGuard VPN" class="toctree-checkbox" id="toctree-checkbox-46" name="toctree-checkbox-46" role="switch" type="checkbox"/><label for="toctree-checkbox-46"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../../../../how-to/security/vpns/wireguard-vpn/peer-to-site/">WireGuard VPN peer-to-site</a><input aria-label="Toggle navigation of WireGuard VPN peer-to-site" class="toctree-checkbox" id="toctree-checkbox-47" name="toctree-checkbox-47" role="switch" type="checkbox"/><label for="toctree-checkbox-47"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router/">Peer-to-site (on router)</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system/">Peer-to-site (inside device)</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../how-to/security/vpns/wireguard-vpn/site-to-site/">WireGuard VPN site-to-site</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway/">Using the VPN as the default gateway</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../how-to/security/vpns/wireguard-vpn/common-tasks/">Common tasks in WireGuard VPN</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../how-to/security/vpns/wireguard-vpn/security-tips/">Security tips for WireGuard VPN</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../how-to/security/vpns/wireguard-vpn/troubleshooting/">Troubleshooting WireGuard VPN</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/performance/">Performance</a><input aria-label="Toggle navigation of Performance" class="toctree-checkbox" id="toctree-checkbox-48" name="toctree-checkbox-48" role="switch" type="checkbox"/><label for="toctree-checkbox-48"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/performance/observability/">Observability</a><input aria-label="Toggle navigation of Observability" class="toctree-checkbox" id="toctree-checkbox-49" name="toctree-checkbox-49" role="switch" type="checkbox"/><label for="toctree-checkbox-49"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/performance/observability/set-up-your-lma-stack/">Set up your LMA stack</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/performance/observability/install-logwatch/">Install Logwatch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/performance/observability/install-munin/">Install Munin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/performance/observability/install-nagios/">Install Nagios Core 3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/performance/observability/use-nagios-with-munin/">Use Nagios with Munin</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/performance/debugging/">Debugging</a><input aria-label="Toggle navigation of Debugging" class="toctree-checkbox" id="toctree-checkbox-50" name="toctree-checkbox-50" role="switch" type="checkbox"/><label for="toctree-checkbox-50"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/performance/debugging/about-debuginfod/">About debuginfod</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/performance/debugging/debug-symbol-packages/">Debug symbol packages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/performance/debugging/kernel-crash-dump/">Kernel crash dump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/performance/debugging/ebpf/">Introduction to eBPF</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/windows-integration/">Windows integration</a><input aria-label="Toggle navigation of Windows integration" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/windows-integration/ubuntu-on-hyper-v/">How to set up Ubuntu on Hyper-V</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/windows-integration/active-directory/">Active Directory integration</a><input aria-label="Toggle navigation of Active Directory integration" class="toctree-checkbox" id="toctree-checkbox-52" name="toctree-checkbox-52" role="switch" type="checkbox"/><label for="toctree-checkbox-52"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation/">Prepare to join a domain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/active-directory/join-a-simple-domain-with-the-rid-backend/">Join a simple domain with the rid backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend/">Join a forest with the rid backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend/">Join a forest with the autorid backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/windows-integration/samba/">Samba</a><input aria-label="Toggle navigation of Samba" class="toctree-checkbox" id="toctree-checkbox-53" name="toctree-checkbox-53" role="switch" type="checkbox"/><label for="toctree-checkbox-53"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/samba/provision-samba-ad-controller/">Set up a Samba AD Domain Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/samba/member-server-in-an-ad-domain/">Join an Active Directory domain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/samba/file-server/">Set up a file server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/samba/print-server/">Set up a print server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/samba/share-access-controls/">Share access controls</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/samba/apparmor-profile/">Create AppArmor profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/samba/mount-cifs-shares-permanently/">Mount CIFS shares permanently</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/samba/nt4-domain-controller-legacy/">NT4 domain controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/windows-integration/samba/openldap-backend-legacy/">OpenLDAP backend</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/identity-management/">Identity management</a><input aria-label="Toggle navigation of Identity management" class="toctree-checkbox" id="toctree-checkbox-54" name="toctree-checkbox-54" role="switch" type="checkbox"/><label for="toctree-checkbox-54"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/identity-management/openldap/">OpenLDAP</a><input aria-label="Toggle navigation of OpenLDAP" class="toctree-checkbox" id="toctree-checkbox-55" name="toctree-checkbox-55" role="switch" type="checkbox"/><label for="toctree-checkbox-55"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/openldap/install-openldap/">Install and configure LDAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/openldap/access-control/">Set up access control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/openldap/replication/">OpenLDAP with replication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/openldap/users-and-groups/">User and group management</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/openldap/ldap-and-tls/">OpenLDAP and TLS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/openldap/backup-and-restore/">Backup and restore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro/">Introduction to passthrough authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/openldap/ldap-saslauthd-kerberos/">Passthrough authentication with Kerberos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/openldap/ldap-client/">Set up an LDAP client</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/identity-management/kerberos/">Kerberos</a><input aria-label="Toggle navigation of Kerberos" class="toctree-checkbox" id="toctree-checkbox-56" name="toctree-checkbox-56" role="switch" type="checkbox"/><label for="toctree-checkbox-56"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/kerberos/install-a-kerberos-server/">Install a Kerberos server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/kerberos/configure-service-principals/">Configure service principals</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/kerberos/kerberos-encryption-types/">Kerberos encryption types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/kerberos/set-up-secondary-kdc/">Set up secondary KDC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/kerberos/basic-workstation-authentication/">Basic workstation authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend/">Kerberos with OpenLDAP backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../how-to/identity-management/sssd/">Network user authentication with SSSD</a><input aria-label="Toggle navigation of Network user authentication with SSSD" class="toctree-checkbox" id="toctree-checkbox-57" name="toctree-checkbox-57" role="switch" type="checkbox"/><label for="toctree-checkbox-57"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/sssd/with-active-directory/">SSSD with Active Directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/sssd/with-ldap/">SSSD with LDAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/sssd/with-ldap-and-kerberos/">SSSD with LDAP and Kerberos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../how-to/identity-management/sssd/troubleshooting/">Troubleshooting SSSD</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../how-to/high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-58" name="toctree-checkbox-58" role="switch" type="checkbox"/><label for="toctree-checkbox-58"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../how-to/high-availability/install-drbd/">Install a Distributed Replicated Block Device (DRBD)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../reference/">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-59" name="toctree-checkbox-59" role="switch" type="checkbox"/><label for="toctree-checkbox-59"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/hardware/">Hardware</a><input aria-label="Toggle navigation of Hardware" class="toctree-checkbox" id="toctree-checkbox-60" name="toctree-checkbox-60" role="switch" type="checkbox"/><label for="toctree-checkbox-60"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/hardware/system-requirements/">System requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-61" name="toctree-checkbox-61" role="switch" type="checkbox"/><label for="toctree-checkbox-61"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/advanced-disk-setup-features/">Advanced disk setup features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/hardware-backed-disk-encryption-requirements/">Hardware-backed disk encryption requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/bitlocker-during-ubuntu-installation/">BitLocker during Ubuntu installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/intel-rst-during-ubuntu-installation/">Intel RST during Ubuntu installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/command-line/">Command line</a><input aria-label="Toggle navigation of Command line" class="toctree-checkbox" id="toctree-checkbox-62" name="toctree-checkbox-62" role="switch" type="checkbox"/><label for="toctree-checkbox-62"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/command-line/cli-cheatsheet/">Command-line cheat sheet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/command-line/terminal-multiplexers/">Terminal multiplexers</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/system-utilities/">System utilities</a><input aria-label="Toggle navigation of System utilities" class="toctree-checkbox" id="toctree-checkbox-63" name="toctree-checkbox-63" role="switch" type="checkbox"/><label for="toctree-checkbox-63"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/system-utilities/pam-motd/">pam_motd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/system-utilities/sudo-rs/">System utility replacements</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/security-architecture/">Security architecture</a><input aria-label="Toggle navigation of Security architecture" class="toctree-checkbox" id="toctree-checkbox-64" name="toctree-checkbox-64" role="switch" type="checkbox"/><label for="toctree-checkbox-64"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/system-context/">System context and external trust boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/defense-in-depth-layers/">Layered defense-in-depth architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/network-userspace-kernel-boundaries/">Network, userspace, and kernel boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/kernel-hardware-boundary/">Kernel, hardware, boot, and storage boundary</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-65" name="toctree-checkbox-65" role="switch" type="checkbox"/><label for="toctree-checkbox-65"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/graphical-interface/keyboard-navigation-shortcuts/">Keyboard navigation shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/graphical-interface/orca-structural-navigation-commands/">Orca Structural Navigation commands</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/">Screen reader preferences</a><input aria-label="Toggle navigation of Screen reader preferences" class="toctree-checkbox" id="toctree-checkbox-66" name="toctree-checkbox-66" role="switch" type="checkbox"/><label for="toctree-checkbox-66"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-general/">General preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-profile/">Profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-key-binding/">Key bindings preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-voice/">Voice preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-speech/">Speech preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo/">Key echo preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-braille/">Braille preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes/">Text attributes preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation/">Table navigation preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck/">Spellcheck preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-chat/">Chat preferences</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/">AT-SPI DBus XML interfaces</a><input aria-label="Toggle navigation of AT-SPI DBus XML interfaces" class="toctree-checkbox" id="toctree-checkbox-67" name="toctree-checkbox-67" role="switch" type="checkbox"/><label for="toctree-checkbox-67"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Accessible/">org.a11y.atspi.Accessible</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Action/">org.a11y.atspi.Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application/">org.a11y.atspi.Application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Cache/">org.a11y.atspi.Cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection/">org.a11y.atspi.Collection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component/">org.a11y.atspi.Component</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventController/">org.a11y.atspi.DeviceEventController</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener/">org.a11y.atspi.DeviceEventListener</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Document/">org.a11y.atspi.Document</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.EditableText/">org.a11y.atspi.EditableText</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Document/">org.a11y.atspi.Event.Document</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Focus/">org.a11y.atspi.Event.Focus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Keyboard/">org.a11y.atspi.Event.Keyboard</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Mouse/">org.a11y.atspi.Event.Mouse</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Object/">org.a11y.atspi.Event.Object</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Terminal/">org.a11y.atspi.Event.Terminal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window/">org.a11y.atspi.Event.Window</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Hyperlink/">org.a11y.atspi.Hyperlink</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Hypertext/">org.a11y.atspi.Hypertext</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Image/">org.a11y.atspi.Image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Registry/">org.a11y.atspi.Registry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Selection/">org.a11y.atspi.Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Socket/">org.a11y.atspi.Socket</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table/">org.a11y.atspi.Table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.TableCell/">org.a11y.atspi.TableCell</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text/">org.a11y.atspi.Text</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Value/">org.a11y.atspi.Value</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-68" name="toctree-checkbox-68" role="switch" type="checkbox"/><label for="toctree-checkbox-68"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/pacemaker-resource-agents/">Pacemaker resource agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/pacemaker-fence-agents/">Pacemaker fence agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/migration-from-crmsh-to-pcs/">Migration from crmsh to pcs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../../">Explanation</a><input aria-label="Toggle navigation of Explanation" checked="" class="toctree-checkbox" id="toctree-checkbox-69" name="toctree-checkbox-69" role="switch" type="checkbox"/><label for="toctree-checkbox-69"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../about-ubuntu/">About Ubuntu</a><input aria-label="Toggle navigation of About Ubuntu" class="toctree-checkbox" id="toctree-checkbox-70" name="toctree-checkbox-70" role="switch" type="checkbox"/><label for="toctree-checkbox-70"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../about-ubuntu/about-ubuntu-desktop/">About Ubuntu Desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../about-ubuntu/why-we-use-the-terminal-on-linux/">Why we use the terminal on Linux</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-71" name="toctree-checkbox-71" role="switch" type="checkbox"/><label for="toctree-checkbox-71"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/what-is-the-menu-key/">What is the Menu key?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/accessibility-stack/">Accessibility stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../software/">Software</a><input aria-label="Toggle navigation of Software" class="toctree-checkbox" id="toctree-checkbox-72" name="toctree-checkbox-72" role="switch" type="checkbox"/><label for="toctree-checkbox-72"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/packages/">Software packages</a><input aria-label="Toggle navigation of Software packages" class="toctree-checkbox" id="toctree-checkbox-73" name="toctree-checkbox-73" role="switch" type="checkbox"/><label for="toctree-checkbox-73"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/snap-and-deb-packages/">Snap and deb packages</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/configuration-and-sources/">Configuring your software</a><input aria-label="Toggle navigation of Configuring your software" class="toctree-checkbox" id="toctree-checkbox-74" name="toctree-checkbox-74" role="switch" type="checkbox"/><label for="toctree-checkbox-74"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/configuration-and-sources/config-managers/">Configuration managers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/configuration-and-sources/changing-package-files/">Changing package files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/configuration-and-sources/third-party-repository-usage/">Third party repository usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/updates/">Software updates</a><input aria-label="Toggle navigation of Software updates" class="toctree-checkbox" id="toctree-checkbox-75" name="toctree-checkbox-75" role="switch" type="checkbox"/><label for="toctree-checkbox-75"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/updates/about-apt-upgrade-and-phased-updates/">About apt upgrade and phased updates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/updates/advance-testing-of-updates-in-best-practice-server-deployments/">Advance testing of updates in best-practice server deployments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../system-management/">System management</a><input aria-label="Toggle navigation of System management" class="toctree-checkbox" id="toctree-checkbox-76" name="toctree-checkbox-76" role="switch" type="checkbox"/><label for="toctree-checkbox-76"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/boot-process/">The boot process</a><input aria-label="Toggle navigation of The boot process" class="toctree-checkbox" id="toctree-checkbox-77" name="toctree-checkbox-77" role="switch" type="checkbox"/><label for="toctree-checkbox-77"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/boot-process/boot-process-overview/">Boot process overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/boot-process/about-grub2/">About GRUB2</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/system-services/">System services</a><input aria-label="Toggle navigation of System services" class="toctree-checkbox" id="toctree-checkbox-78" name="toctree-checkbox-78" role="switch" type="checkbox"/><label for="toctree-checkbox-78"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-services/systemd-overview/">Systemd overview</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../system-management/what-is-the-linux-kernel/">What is the Linux kernel?</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/hardware/">Hardware</a><input aria-label="Toggle navigation of Hardware" class="toctree-checkbox" id="toctree-checkbox-79" name="toctree-checkbox-79" role="switch" type="checkbox"/><label for="toctree-checkbox-79"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/hardware/hardware-stack/">Ubuntu Desktop hardware stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-80" name="toctree-checkbox-80" role="switch" type="checkbox"/><label for="toctree-checkbox-80"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../storage/about-lvm/">About Logical Volume Management (LVM)</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../storage/multipath/">Multipath</a><input aria-label="Toggle navigation of Multipath" class="toctree-checkbox" id="toctree-checkbox-81" name="toctree-checkbox-81" role="switch" type="checkbox"/><label for="toctree-checkbox-81"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/multipath/intro-to-multipath/">Introduction to device mapper multipathing (「multipath」)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/multipath/configuring-multipath/">Multipath configuration options and overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/multipath/multipath-configuration-examples/">Multipath configuration examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/multipath/common-multipath-tasks-and-procedures/">Common tasks and procedures</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../networking/">Networking</a><input aria-label="Toggle navigation of Networking" class="toctree-checkbox" id="toctree-checkbox-82" name="toctree-checkbox-82" role="switch" type="checkbox"/><label for="toctree-checkbox-82"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../networking/intro-to-networking/">Introduction to networking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../networking/networking-key-concepts/">Networking key concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../networking/about-netplan/">About Netplan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../networking/configuring-networks/">Configuring networks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../networking/about-time-synchronization/">About time synchronization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../networking/about-dhcp/">About DHCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../networking/about-dpdk/">About DPDK</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../servers/">Servers</a><input aria-label="Toggle navigation of Servers" class="toctree-checkbox" id="toctree-checkbox-83" name="toctree-checkbox-83" role="switch" type="checkbox"/><label for="toctree-checkbox-83"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../servers/web-services/">Web services</a><input aria-label="Toggle navigation of Web services" class="toctree-checkbox" id="toctree-checkbox-84" name="toctree-checkbox-84" role="switch" type="checkbox"/><label for="toctree-checkbox-84"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/intro-to-web-services/">Introduction to web services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/about-web-servers/">About web servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/about-squid-proxy-servers/">About Squid proxy servers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../virtualization/">Virtualization and containers</a><input aria-label="Toggle navigation of Virtualization and containers" class="toctree-checkbox" id="toctree-checkbox-85" name="toctree-checkbox-85" role="switch" type="checkbox"/><label for="toctree-checkbox-85"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../virtualization/intro-to-virtualization/">Introduction to virtualization</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../virtualization/virtual-machines/">Virtual machines</a><input aria-label="Toggle navigation of Virtual machines" class="toctree-checkbox" id="toctree-checkbox-86" name="toctree-checkbox-86" role="switch" type="checkbox"/><label for="toctree-checkbox-86"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/vm-tools-in-the-ubuntu-space/">VM tools in the Ubuntu space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/qemu-microvm/">QEMU microvm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/qemu-machine-types/">QEMU Machine types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/live-migration/">Live migration with libvirt/QEMU</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../virtualization/containers/">Containers</a><input aria-label="Toggle navigation of Containers" class="toctree-checkbox" id="toctree-checkbox-87" name="toctree-checkbox-87" role="switch" type="checkbox"/><label for="toctree-checkbox-87"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/containers/container-tools-in-the-ubuntu-space/">Container tools in the Ubuntu space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/containers/docker-storage-networking-and-logging/">Docker storage, networking, and logging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/containers/about-rock-images/">About rock images</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../../">Security</a><input aria-label="Toggle navigation of Security" checked="" class="toctree-checkbox" id="toctree-checkbox-88" name="toctree-checkbox-88" role="switch" type="checkbox"/><label for="toctree-checkbox-88"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../intro-to-security/">Introduction to security</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../security-suggestions/">Security suggestions</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../cryptography/">Cryptography</a><input aria-label="Toggle navigation of Cryptography" class="toctree-checkbox" id="toctree-checkbox-89" name="toctree-checkbox-89" role="switch" type="checkbox"/><label for="toctree-checkbox-89"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../cryptography/intro-to-crypto-libraries/">Introduction to cryptographic libraries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cryptography/openssl/">OpenSSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cryptography/gnutls/">GnuTLS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cryptography/network-security-services-nss/">Network Security Services (NSS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cryptography/java-cryptography-configuration/">Java cryptography configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../cryptography/troubleshooting-tls-ssl/">Troubleshooting TLS/SSL</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../certificates/">Certificates</a><input aria-label="Toggle navigation of Certificates" class="toctree-checkbox" id="toctree-checkbox-90" name="toctree-checkbox-90" role="switch" type="checkbox"/><label for="toctree-checkbox-90"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../certificates/about-certificates/">About certificates</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../hardware-backed-disk-encryption/">Hardware-backed disk encryption</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../ssh/">OpenSSH</a><input aria-label="Toggle navigation of OpenSSH" class="toctree-checkbox" id="toctree-checkbox-91" name="toctree-checkbox-91" role="switch" type="checkbox"/><label for="toctree-checkbox-91"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../ssh/openssh-crypto-configuration/">OpenSSH crypto configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="../">DNSSEC</a><input aria-label="Toggle navigation of DNSSEC" checked="" class="toctree-checkbox" id="toctree-checkbox-92" name="toctree-checkbox-92" role="switch" type="checkbox"/><label for="toctree-checkbox-92"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">DNS Security Extensions (DNSSEC)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../bind-9-dnssec-cryptography-selection/">BIND 9 DNSSEC cryptography selection</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../vpns/">VPNs</a><input aria-label="Toggle navigation of VPNs" class="toctree-checkbox" id="toctree-checkbox-93" name="toctree-checkbox-93" role="switch" type="checkbox"/><label for="toctree-checkbox-93"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../vpns/openvpn-client-implementations/">OpenVPN client implementations</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../vpns/wireguard-vpn/">WireGuard VPN</a><input aria-label="Toggle navigation of WireGuard VPN" class="toctree-checkbox" id="toctree-checkbox-94" name="toctree-checkbox-94" role="switch" type="checkbox"/><label for="toctree-checkbox-94"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../vpns/wireguard-vpn/intro-to-wireguard-vpn/">Introduction to WireGuard VPN</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../performance/">Performance</a><input aria-label="Toggle navigation of Performance" class="toctree-checkbox" id="toctree-checkbox-95" name="toctree-checkbox-95" role="switch" type="checkbox"/><label for="toctree-checkbox-95"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../performance/optimization/">Optimization</a><input aria-label="Toggle navigation of Optimization" class="toctree-checkbox" id="toctree-checkbox-96" name="toctree-checkbox-96" role="switch" type="checkbox"/><label for="toctree-checkbox-96"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/optimization/profile-guided-optimization/">Profile-guided optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/optimization/hardware-locality-hwloc/">Hardware Locality (hwloc)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/optimization/cpu-power-states/">CPU Power states</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/optimization/the-cpupower-tool/">The cpupower tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/optimization/tuned-profiles/">TuneD profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/optimization/cpu-affinity-numa-placement/">CPU affinity, NUMA placement, and isolation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../windows-integration/">Ubuntu integration with Windows</a><input aria-label="Toggle navigation of Ubuntu integration with Windows" class="toctree-checkbox" id="toctree-checkbox-97" name="toctree-checkbox-97" role="switch" type="checkbox"/><label for="toctree-checkbox-97"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../windows-integration/active-directory/">Active Directory integration</a><input aria-label="Toggle navigation of Active Directory integration" class="toctree-checkbox" id="toctree-checkbox-98" name="toctree-checkbox-98" role="switch" type="checkbox"/><label for="toctree-checkbox-98"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/intro-to-ad-integration/">Introduction to Active Directory integration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/choosing-an-integration-method/">Choosing an integration method</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/security-identifiers-sids/">Security identifiers (SIDs)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/identity-mapping-idmap-backends/">Identity Mapping (idmap) backends</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/the-rid-idmap-backend/">The RID IDMap backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/the-autorid-idmap-backend/">The AutoRID IDMap backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../windows-integration/samba/">Samba</a><input aria-label="Toggle navigation of Samba" class="toctree-checkbox" id="toctree-checkbox-99" name="toctree-checkbox-99" role="switch" type="checkbox"/><label for="toctree-checkbox-99"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/intro-to-samba/">Introduction to Samba</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../identity-management/">Enterprise identity management</a><input aria-label="Toggle navigation of Enterprise identity management" class="toctree-checkbox" id="toctree-checkbox-100" name="toctree-checkbox-100" role="switch" type="checkbox"/><label for="toctree-checkbox-100"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../identity-management/intro-to-openldap/">Introduction to OpenLDAP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../identity-management/intro-to-kerberos/">Introduction to Kerberos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../identity-management/intro-to-sssd/">Introduction to network user authentication with SSSD</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-101" name="toctree-checkbox-101" role="switch" type="checkbox"/><label for="toctree-checkbox-101"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../high-availability/intro-to-high-availability/">Introduction to High Availability</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../clouds/">Cloud</a><input aria-label="Toggle navigation of Cloud" class="toctree-checkbox" id="toctree-checkbox-102" name="toctree-checkbox-102" role="switch" type="checkbox"/><label for="toctree-checkbox-102"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../clouds/cloud-init/">Introduction to cloud-init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../clouds/find-cloud-images/">Cloud images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../clouds/about-openstack/">About OpenStack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../glossary/">Glossary</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../contributing/">Contributing</a><input aria-label="Toggle navigation of Contributing" class="toctree-checkbox" id="toctree-checkbox-103" name="toctree-checkbox-103" role="switch" type="checkbox"/><label for="toctree-checkbox-103"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/">Contribute to this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/contrib-types/">Types of contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/local-development/">Local development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/writing-guidance/">Guidance for writing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/ai-tools-in-this-project/">AI tools in this project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/get-help/">Getting help</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/contributors/">Our contributors</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/edit/main/docs/explanation/security/dnssec/about-dnssec.md" title="Contribute to this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Contribute to this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <p class="tags"><span>Topics: </span><a class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary reference internal" href="../../../../_tags/explanation/"><span class="doc">Explanation</span></a><span> </span><a class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary reference internal" href="../../../../_tags/security/"><span class="doc">Security</span></a><span> </span><a class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary reference internal" href="../../../../_tags/networking/"><span class="doc">Networking</span></a></p>
+<section class="tex2jax_ignore mathjax_ignore" id="dns-security-extensions-dnssec">
+<span id="about-dnssec"></span><h1>DNS Security Extensions (DNSSEC)<a class="headerlink" href="#dns-security-extensions-dnssec" title="連結到這個標頭">¶</a></h1>
+<p>DNSSEC is a security extension for the Domain Name System (DNS). DNS is a mapping between names and Internet Protocol (IP) addresses, allowing the use of friendly names instead of sequences of numbers when reaching web sites. Additionally, it stores extra information about a given domain, such as:</p>
+<ul class="simple">
+<li><p>Who the point of contact is</p></li>
+<li><p>When it was last updated</p></li>
+<li><p>What are the authoritative name servers for the domain</p></li>
+<li><p>What are the mail exchangers for the domain (i.e., which systems are responsible for email for this domain)</p></li>
+<li><p>How host names are mapped to IP addresses, and vice-versa</p></li>
+<li><p>What information about other services, such as kerberos realms, LDAP servers, etc (usually on internal domains only) are there</p></li>
+</ul>
+<p>When DNS was first conceived, security wasn’t a top priority. At its origins, DNS is susceptible to multiple vulnerabilities, and has many weaknesses. Most of them are a consequence of spoofing: there is no guarantee that the reply you received to a DNS query was not tampered with or that it came from the true source.</p>
+<p>This is not news, and other mechanisms on top of DNS and around it are in place to counteract that weakness. For example, the famous <em>HTTPS</em> padlock that can be seen when accessing most websites nowadays, which uses the TLS protocol to both authenticate the website, and encrypt the connection. It doesn’t prevent DNS spoofing, and your web browser might still be tricked into attempting a connection with a fraudulent website, but the moment the TLS certificate is inspected, a warning will be issued to the user. Depending on local policies, the connection might be even immediately blocked. Still, DNS spoofing is a real problem, and TLS itself is subject to other types of attacks.</p>
+<section id="what-is-it">
+<h2>What is it?<a class="headerlink" href="#what-is-it" title="連結到這個標頭">¶</a></h2>
+<p>DNSSEC, which stands for Domain Name System Security Extensions, is an extension to DNS that introduces digital signatures. This allows each DNS response to be verified for:</p>
+<ul class="simple">
+<li><p><strong>Integrity</strong>: The answer was not tampered with and did not change during transit.</p></li>
+<li><p><strong>Authenticity</strong>: The data came from the true source, and not another entity impersonating the source.</p></li>
+</ul>
+<p>It’s important to note that DNSSEC, however, will NOT encrypt the data: it is still sent in the clear.</p>
+<p>DNSSEC is based on public key cryptography, meaning that every DNS zone has a public/private key pair. The private key is used to sign the zone’s DNS records, and the corresponding public key can be used to verify those signatures. This public key is also published in the zone. Anyone querying the zone can also fetch the public key to verify the signature of the data.</p>
+<p>A crucial question arises: How can we trust the authenticity of this public key? The answer lies in a hierarchical signing process. The key is signed by the parent zone’s key, which, in turn, is signed by its parent, and so on, forming the 「chain of trust」, ensuring the integrity and authenticity of DNS records. The <strong>root zone keys</strong> found at the root DNS zone are implicitly trusted, serving as the foundation of the trust chain.</p>
+<p>The public key cryptography underpinning SSL/TLS operates in a similar manner, but relies on Certificate Authority (CA) entities to issue and vouch for certificates. Web browsers and other SSL/TLS clients must maintain a list of trusted CAs, typically numbering in the dozens. In contrast, DNSSEC simplifies this process by requiring only a single trusted root zone key.</p>
+<p>For a more detailed explanation of how the DNSSEC validation is performed, please refer to the <a class="reference external" href="https://bind9.readthedocs.io/en/latest/dnssec-guide.html#the-12-step-dnssec-validation-process-simplified">Simplified 12-step DNSSEC validation process</a> guide from ISC.</p>
+</section>
+<section id="dns-daemons">
+<h2>DNS daemons<a class="headerlink" href="#dns-daemons" title="連結到這個標頭">¶</a></h2>
+<p>Ubuntu supports multiple DNS resolvers, covering a variety of use cases. Most of them support DNSSEC validation, but it might not be activated and set up with valid trust-anchors automatically.</p>
+<!-- Using non-breaking hyphen & non-breaking space for improved table spacing. -->
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Daemon</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>DNSSEC support</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>systemd‑resolved</p></td>
+<td><p>Stub Resolver (local)</p></td>
+<td><p>Yes. Disabled by default. Controlled via <code class="docutils literal notranslate"><span class="pre">DNSSEC=...</span></code> setting in <code class="docutils literal notranslate"><span class="pre">/etc/systemd/resolved.conf.d</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>dnsmasq</p></td>
+<td><p>Stub Resolver</p></td>
+<td><p>Yes. Disabled by default. Controlled via <code class="docutils literal notranslate"><span class="pre">dnssec</span></code> and <code class="docutils literal notranslate"><span class="pre">conf-file=../trust-anchors.conf</span></code> settings.</p></td>
+</tr>
+<tr class="row-even"><td><p>bind9</p></td>
+<td><p>Recursive Resolver</p></td>
+<td><p>Yes. Enabled by default via <code class="docutils literal notranslate"><span class="pre">dnssec-validation</span> <span class="pre">auto;</span></code> setting.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- TODO: What about "unbound"? -->
+<p>The <strong>systemd-resolved</strong> stub resolver is pre-installed in Ubuntu but ships with DNSSEC validation disabled by default. It supports two optional DNSSEC modes: fallback or strict validation. Either mode can be configured using the <code class="docutils literal notranslate"><span class="pre">DNSSEC=</span></code> setting, e.g. in a new <code class="docutils literal notranslate"><span class="pre">/etc/systemd/resolved.conf.d/10-dnssec.conf</span></code> drop-in configuration (see example below).</p>
+<ul class="simple">
+<li><p>You can enable the <strong>fallback mode</strong>, using the <code class="docutils literal notranslate"><span class="pre">DNSSEC=allow-downgrade</span></code> setting, which tries to validate the DNSSEC records whenever possible, but at the same time accepts unsigned responses for backwards compatibility with unsigned zones.</p></li>
+<li><p>Should authenticity of DNS records be a concern to you, it’s advised to opt-in to the <strong>strict mode</strong> by using the <code class="docutils literal notranslate"><span class="pre">DNSSEC=yes</span></code> setting and reloading the configuration.</p></li>
+</ul>
+<p>For example, here is how the strict mode can be enabled. To use the fallback mode instead, replace <code class="docutils literal notranslate"><span class="pre">DNSSEC=yes</span></code> with <code class="docutils literal notranslate"><span class="pre">DNSSEC=allow-downgrade</span></code>:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">mkdir</span> <span class="pre">-p</span> <span class="pre">/etc/systemd/resolved.conf.d</span></code></span></div>
+</div>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">tee</span> <span class="pre">/etc/systemd/resolved.conf.d/10-dnssec.conf</span> <span class="pre">&gt;/dev/null</span> <span class="pre">&lt;&lt;EOF</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>[Resolve]
+DNSSEC=yes
+EOF
+</pre></div>
+</div>
+</div>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">systemctl</span> <span class="pre">reload</span> <span class="pre">systemd-resolved.service</span></code></span></div>
+</div>
+<p>Once reloaded, the functionality of DNSSEC in <strong>systemd-resolved</strong> can be confirmed, using the <code class="docutils literal notranslate"><span class="pre">dig</span></code> command on the local stub resolver at <code class="docutils literal notranslate"><span class="pre">127.0.0.53</span></code>, by checking for the existence of the <strong>ad</strong> (Authenticated Data) flag:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">dig</span> <span class="pre">&#64;127.0.0.53</span> <span class="pre">isc.org</span> <span class="pre">+dnssec</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>[...]
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 5, AUTHORITY: 0, ADDITIONAL: 1
+</pre></div>
+</div>
+</div>
+<p>DNSSEC validation will reject DNS resource records, originating from a DNS resolver that indicates DNSSEC support through the <code class="docutils literal notranslate"><span class="pre">EDNS0</span></code> 「DNSSEC OK」 (<code class="docutils literal notranslate"><span class="pre">DO</span></code>) flag (c.f. <a class="reference external" href="https://datatracker.ietf.org/doc/html/rfc3225">RFC 3225</a>), but at the same time does not properly respond to DNSSEC queries (e.g. the missing 「authenticated data」 = <code class="docutils literal notranslate"><span class="pre">AD</span></code> flag or missing <code class="docutils literal notranslate"><span class="pre">RRSIG</span></code> or <code class="docutils literal notranslate"><span class="pre">NSEC</span></code> records). In the past this has led to issues, especially in virtualization environments or when edge routers are involved, e.g. those provided by ISPs for home connectivity (<a class="extlink-lpbug reference external" href="https://bugs.launchpad.net/bugs/2119652">LP: #2119652</a>, <a class="reference external" href="https://lists.fedoraproject.org/archives/list/devel&#64;lists.fedoraproject.org/message/AFHNUEHKC5KJVGBGSJBH2BMESUAGDF4H/">ref2</a>, <a class="reference external" href="https://lists.fedoraproject.org/archives/list/devel&#64;lists.fedoraproject.org/message/P63RI3VBQ7NGL3AKMTR7PCVHVSCPYCLF/">ref3</a>, <a class="extlink-lpbug reference external" href="https://bugs.launchpad.net/bugs/2121483">LP: #2121483</a>). Therefore, DNSSEC should only be enabled in controlled environments, where the upstream DNS server is correctly configured to handle DNSSEC queries.</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>Be aware that enforcing DNSSEC in strict mode can lead to errors, especially for local, unsigned domains and you would only be able to reach such services by accessing them through their IP address directly. For example this could manifest itself by errors like <code class="docutils literal notranslate"><span class="pre">DNS_PROBE_FINISHED_NXDOMAIN</span></code> in your browser, when trying to access services in the local network.</p>
+<!-- TODO: What about DNS64? (https://blog.apnic.net/2016/06/09/lets-talk-ipv6-dns64-dnssec/) -->
+</div>
+<p>Once strict DNSSEC validation is enabled, you should also be able to confirm it through higher level checks in your browser, e.g. using those 3rd party services:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://internet.nl/test-connection/">https://internet.nl/test-connection/</a></p></li>
+<li><p><a class="reference external" href="https://wander.science/projects/dns/dnssec-resolver-test/">https://wander.science/projects/dns/dnssec-resolver-test/</a></p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>In case of issues with Domain Name resolution, make sure to remove relevant drop-in configs in <code class="docutils literal notranslate"><span class="pre">/etc/resolved.conf.d</span></code> and execute <code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">reload</span> <span class="pre">systemd-resolved.service</span></code>. This will reset any DNSSEC configuration to the default <code class="docutils literal notranslate"><span class="pre">DNSSEC=no</span></code> and can be confirmed by executing <code class="docutils literal notranslate"><span class="pre">resolvectl</span> <span class="pre">dnssec</span></code>.</p>
+</div>
+</section>
+<section id="new-resource-records-rrs">
+<h2>New Resource Records (RRs)<a class="headerlink" href="#new-resource-records-rrs" title="連結到這個標頭">¶</a></h2>
+<p>DNSSEC introduces a set of new Resource Records. Here are the most important ones:</p>
+<ul class="simple">
+<li><p>RRSIG: Resource Record Signature. Each RRSIG record matches a corresponding Resource Record, i.e., it’s the digital cryptographic signature of that Resource Record.</p></li>
+<li><p>DNSKEY: There are several types of keys used in DNSSEC, and this record is used to store the public key in each case.</p></li>
+<li><p>DS: Delegation Signer. This stores a secure delegation, and is used to build the authentication chain to child DNS zones. This makes it possible for a parent zone to 「vouch」 for its child zone.</p></li>
+<li><p>NSEC, NSEC3, NSEC3PARAM: Next Secure record. These records are used to prove that a DNS name does not exist.</p></li>
+</ul>
+<p>For instance, when a DNSSEC-aware client queries a Resource Record that is signed, the corresponding RRSIG record is also returned:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">dig</span> <span class="pre">&#64;1.1.1.1</span> <span class="pre">+dnssec</span> <span class="pre">-t</span> <span class="pre">MX</span> <span class="pre">isc.org</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>; &lt;&lt;&gt;&gt; DiG 9.18.28-0ubuntu0.24.04.1-Ubuntu &lt;&lt;&gt;&gt; @1.1.1.1 +dnssec -t MX isc.org
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 51256
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;isc.org.                       IN      MX
+
+;; ANSWER SECTION:
+isc.org.                300     IN      MX      5 mx.pao1.isc.org.
+isc.org.                300     IN      MX      10 mx.ams1.isc.org.
+isc.org.                300     IN      RRSIG   MX 13 2 300 20241029080338 20241015071431 27566 isc.org. LG/cvFmZ8jLz+CM14foaCtwsyCTwKXfVBZV2jcl2UV8zV79QRLs0YXJ3 sjag1vYCqc+Q5AwUi2DB8L/wZR6EJQ==
+
+;; Query time: 199 msec
+;; SERVER: 1.1.1.1#53(1.1.1.1) (UDP)
+;; WHEN: Tue Oct 22 16:44:33 UTC 2024
+;; MSG SIZE  rcvd: 187
+</pre></div>
+</div>
+</div>
+</section>
+<section id="other-uses">
+<h2>Other uses<a class="headerlink" href="#other-uses" title="連結到這個標頭">¶</a></h2>
+<p>DNSSEC makes it more attractive and secure to store other types of information in DNS zones. Although it has always been possible to store SRV, TXT and other generic records in DNS, now these can be signed, and can thus be relied upon to be true. A well known initiative that leverages DNSSEC for this purpose is DANE: DNS-based Authentication of Named Entities (RFC 6394, RFC 6698, RFC 7671, RFC 7672, RFC 7673).</p>
+<p>For example, consider a scenario where SSH host keys are stored and secured in DNS using DNSSEC. Rather than manually verifying a host key fingerprint, the verification process could be automated using DNSSEC and the SSHFP Resource Record published in the DNS zone for that host. OpenSSH already supports this feature through the <code class="docutils literal notranslate"><span class="pre">VerifyHostKeyDNS</span></code> configuration option.</p>
+</section>
+<section id="where-does-the-dnssec-validation-happen">
+<h2>Where does the DNSSEC validation happen?<a class="headerlink" href="#where-does-the-dnssec-validation-happen" title="連結到這個標頭">¶</a></h2>
+<p>DNSSEC validation involves fetching requested DNS data, retrieving their corresponding digital signatures, and cryptographically verifying them. Who is responsible for this process?</p>
+<p>It depends.</p>
+<p>Let’s analyze the simple scenario of a system on a local network performing a DNS query for a domain.</p>
+<p><img alt="Simple DNS" src="../../../../_images/ubuntu-local-recursive-dns.png" /></p>
+<p>Here we have:</p>
+<ul class="simple">
+<li><p>An Ubuntu system, like a desktop, configured to use a DNS server in the local network.</p></li>
+<li><p>A DNS server configured to perform recursive queries on behalf of the clients from the local network.</p></li>
+</ul>
+<p>Let’s zoom in a little bit on that Ubuntu system:</p>
+<p><img alt="Stub Resolver" src="../../../../_images/ubuntu-stub-resolver.png" /></p>
+<p>To translate a <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-hostname"><span class="xref std std-term">hostname</span></a> into an IP address, applications typically rely on standard <code class="docutils literal notranslate"><span class="pre">glibc</span></code> functions. This process involves a stub resolver, often referred to as a DNS client. A stub resolver is a simple client that doesn’t perform recursive queries itself; instead, it delegates the task to a recursive DNS server, which handles the complex query resolution.</p>
+<p>In Ubuntu, the default stub resolver is <code class="docutils literal notranslate"><span class="pre">systemd-resolved</span></code>. That’s a daemon, running locally, and listening on port 53/udp on IP 127.0.0.53. The system is configured to use that as its nameserver via <code class="docutils literal notranslate"><span class="pre">/etc/resolv.conf</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">nameserver</span> <span class="mf">127.0.0.53</span>
+<span class="n">options</span> <span class="n">edns0</span> <span class="n">trust</span><span class="o">-</span><span class="n">ad</span>
+</pre></div>
+</div>
+<p>This stub resolver has its own configuration for which recursive DNS servers to use. That can be seen with the command <code class="docutils literal notranslate"><span class="pre">resolvectl</span></code>. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Global</span>
+            <span class="n">Protocols</span><span class="p">:</span> <span class="o">-</span><span class="n">LLMNR</span> <span class="o">-</span><span class="n">mDNS</span> <span class="o">-</span><span class="n">DNSOverTLS</span> <span class="n">DNSSEC</span><span class="o">=</span><span class="n">no</span><span class="o">/</span><span class="n">unsupported</span>
+    <span class="n">resolv</span><span class="o">.</span><span class="n">conf</span> <span class="n">mode</span><span class="p">:</span> <span class="n">stub</span>
+
+<span class="n">Link</span> <span class="mi">12</span> <span class="p">(</span><span class="n">eth0</span><span class="p">)</span>
+    <span class="n">Current</span> <span class="n">Scopes</span><span class="p">:</span> <span class="n">DNS</span>
+            <span class="n">Protocols</span><span class="p">:</span> <span class="o">+</span><span class="n">DefaultRoute</span> <span class="o">-</span><span class="n">LLMNR</span> <span class="o">-</span><span class="n">mDNS</span> <span class="o">-</span><span class="n">DNSOverTLS</span> <span class="n">DNSSEC</span><span class="o">=</span><span class="n">no</span><span class="o">/</span><span class="n">unsupported</span>
+<span class="n">Current</span> <span class="n">DNS</span> <span class="n">Server</span><span class="p">:</span> <span class="mf">10.10.17.1</span>
+        <span class="n">DNS</span> <span class="n">Servers</span><span class="p">:</span> <span class="mf">10.10.17.1</span>
+        <span class="n">DNS</span> <span class="n">Domain</span><span class="p">:</span> <span class="n">lxd</span>
+</pre></div>
+</div>
+<p>This configuration is usually provided via <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-DHCP"><span class="xref std std-term">DHCP</span></a>, but could also be set via other means. In this particular example, the DNS server that the stub resolver (<code class="docutils literal notranslate"><span class="pre">systemd-resolved</span></code>) will use for all queries that go out on that network interface is 10.10.17.1. The output above also has <code class="docutils literal notranslate"><span class="pre">DNSSEC=no/unsupported</span></code>: we will get back to that in a moment, but it means that <code class="docutils literal notranslate"><span class="pre">systemd-resolved</span></code> is not performing the DNSSEC cryptographic validation.</p>
+<p>Given what we have:</p>
+<ul class="simple">
+<li><p>an application</p></li>
+<li><p>stub resolver (「DNS client」)</p></li>
+<li><p>recursive DNS server in the local network</p></li>
+<li><p>several other DNS servers in the internet that will be queried by our recursive DNS server</p></li>
+</ul>
+<p>Where does the DNSSEC validation happen? Who is responsible?</p>
+<p>Well, any DNS server can perform the validation. Let’s look at two scenarios, and what it means in each case.</p>
+<section id="validating-resolver">
+<h3>Validating Resolver<a class="headerlink" href="#validating-resolver" title="連結到這個標頭">¶</a></h3>
+<p>When a recursive DNS server is also performing DNSSEC validation, it’s called a <em>Validating Resolver</em>. That will typically be the DNS server on your local network, at your company, or in some cases at your ISP.</p>
+<p><img alt="Validating Resolver" src="../../../../_images/ubuntu-local-validating-resolver.png" /></p>
+<p>This is the case if you install the BIND9 DNS server: The default configuration is to act as a Validating Resolver, by having the <code class="docutils literal notranslate"><span class="pre">dnssec-validation</span> <span class="pre">auto</span></code> option implicitly enabled.</p>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>Up to Ubuntu 24.04 LTS (version <code class="docutils literal notranslate"><span class="pre">1:9.18.34-1</span></code>) the default was explicitly stated as <code class="docutils literal notranslate"><span class="pre">dnssec-validation</span> <span class="pre">auto;</span></code> in <code class="docutils literal notranslate"><span class="pre">/etc/bind/named.conf.options</span></code>.</p>
+</div>
+<p>A critical aspect of this deployment model is the trust in the network segment between the stub resolver and the Validating Resolver. If this network is compromised, the security benefits of DNSSEC can be undermined. While the Validating Resolver performs DNSSEC checks and returns only verified responses, the response could still be tampered with on the final (「last mile」) network segment.</p>
+<p>This is where the <code class="docutils literal notranslate"><span class="pre">trust-ad</span></code> setting from <code class="docutils literal notranslate"><span class="pre">/etc/resolv.conf</span></code> comes into play:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">nameserver</span> <span class="mf">127.0.0.53</span>
+<span class="n">options</span> <span class="n">edns0</span> <span class="n">trust</span><span class="o">-</span><span class="n">ad</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">trust-ad</span></code> setting is documented in the <em class="manpage"><a class="manpage reference external" href="https://manpages.ubuntu.com/manpages/resolute/man5/resolv.conf.5.html">resolv.conf(5)</a></em> manual page. It means that the local resolver will:</p>
+<ul class="simple">
+<li><p>Set the <code class="docutils literal notranslate"><span class="pre">ad</span></code> bit (Authenticated Data) in the outgoing queries.</p></li>
+<li><p>Trust the <code class="docutils literal notranslate"><span class="pre">ad</span></code> bit in the responses from the specified nameserver.</p></li>
+</ul>
+<p>When the <code class="docutils literal notranslate"><span class="pre">ad</span></code> bit is set in a DNS response, it means that DNSSEC validation was performed and successful. The data was authenticated.</p>
+<p>Specifying <code class="docutils literal notranslate"><span class="pre">trust-ad</span></code> in <code class="docutils literal notranslate"><span class="pre">/etc/resolv.conf</span></code> implies these assumptions:</p>
+<ul class="simple">
+<li><p>The 127.0.0.53 name server is trusted to set the <code class="docutils literal notranslate"><span class="pre">ad</span></code> flag correctly in its responses. If it performs DNSSEC validation, it is trusted to perform this validation correctly, and set the <code class="docutils literal notranslate"><span class="pre">ad</span></code> flag accordingly. If it does not perform DNSSEC validation, then the <code class="docutils literal notranslate"><span class="pre">ad</span></code> flag will always be unset in the responses.</p></li>
+<li><p>The network path between localhost and 127.0.0.53 is trusted.</p></li>
+</ul>
+<p>When using <code class="docutils literal notranslate"><span class="pre">systemd-resolved</span></code> as a stub resolver, as configured above, the network path to the local DNS resolver is inherently trusted, as it is a localhost interface. However, the actual nameserver used is not 127.0.0.53; it depends on <code class="docutils literal notranslate"><span class="pre">systemd-resolved</span></code>’s configuration. Unless local DNSSEC validation is enabled, <code class="docutils literal notranslate"><span class="pre">systemd-resolved</span></code> will strip the ad bit from queries sent to the Validating Resolver and from the received responses.</p>
+<p>This is the default case in Ubuntu systems.</p>
+<p>Another valid configuration is to not use <code class="docutils literal notranslate"><span class="pre">systemd-resolved</span></code>, but rather point at the Validating Resolver of the network directly, like in this example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">nameserver</span> <span class="mf">10.10.17.11</span>
+<span class="n">options</span> <span class="n">edns0</span> <span class="n">trust</span><span class="o">-</span><span class="n">ad</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">trust-ad</span></code> configuration functions similarly to the previous scenario. The <code class="docutils literal notranslate"><span class="pre">ad</span></code> bit is set in outgoing queries, and the resolver trusts the <code class="docutils literal notranslate"><span class="pre">ad</span></code> bit in incoming responses. However, in this case, the nameserver is located at a different IP address on the network. This configuration relies on the same assumptions as before:</p>
+<ul class="simple">
+<li><p>The 10.10.17.11 name server is trusted to perform DNSSEC validation and set the <code class="docutils literal notranslate"><span class="pre">ad</span></code> flag accordingly in its responses.</p></li>
+<li><p>The network path between localhost and 10.10.17.11 is trusted.</p></li>
+</ul>
+<p>As these assumptions have a higher chance of not being true, this is not the default configuration.</p>
+<p>In any case, having a Validating Resolver in the network is a valid and very useful scenario, and good enough for most cases. And it has the extra benefit that the DNSSEC validation is done only once, at the resolver, for all clients on the network.</p>
+</section>
+<section id="local-dnssec-validation">
+<h3>Local DNSSEC validation<a class="headerlink" href="#local-dnssec-validation" title="連結到這個標頭">¶</a></h3>
+<p>Some stub resolvers, such as systemd-resolved, can perform DNSSEC validation locally. This eliminates the risk of network attacks between the resolver and the client, as they reside on the same system. However, local DNSSEC validation introduces additional overhead in the form of multiple DNS queries. For each DNS query, the resolver must fetch the desired record, its digital signature, and the corresponding public key. This process can increase latency, and with multiple clients on the same network requesting the same records, that’s duplicated work.</p>
+<p>In general, local DNSSEC validation is still the more secure approach, validating and authenticating the DNS resource records end-to-end, without the need to trust any DNS server along the way. Besides this, <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-DoT"><span class="xref std std-term">DNS-over-TLS (DoT)</span></a> or <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-DoH"><span class="xref std std-term">DNS-over-HTTPS (DoH)</span></a> could be used to increase privacy, by encrypting the DNS connection between your local client and the remote Recursive Resolver.</p>
+<p>As an example, let’s perform the same query using <code class="docutils literal notranslate"><span class="pre">systemd-resolved</span></code> with and without local DNSSEC validation enabled.</p>
+<p>Without local DNSSEC validation. First, let’s show it’s disabled indeed:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">resolvectl</span> <span class="pre">dnssec</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>Global: no
+Link 44 (eth0): no
+</pre></div>
+</div>
+</div>
+<p>Now we perform the query:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">resolvectl</span> <span class="pre">query</span> <span class="pre">--type=MX</span> <span class="pre">isc.org</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>isc.org IN MX 10 mx.ams1.isc.org                            -- link: eth0
+isc.org IN MX 5 mx.pao1.isc.org                             -- link: eth0
+
+-- Information acquired via protocol DNS in 37.2ms.
+-- Data is authenticated: no; Data was acquired via local or encrypted transport: no
+-- Data from: network
+</pre></div>
+</div>
+</div>
+<p>Notice the <code class="docutils literal notranslate"><span class="pre">Data</span> <span class="pre">is</span> <span class="pre">authenticated:</span> <span class="pre">no</span></code> in the result.</p>
+<p>Now we enable local DNSSEC validation:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">resolvectl</span> <span class="pre">dnssec</span> <span class="pre">eth0</span> <span class="pre">true</span></code></span></div>
+</div>
+<p>And repeat the query:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">resolvectl</span> <span class="pre">query</span> <span class="pre">--type=MX</span> <span class="pre">isc.org</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>isc.org IN MX 5 mx.pao1.isc.org                             -- link: eth0
+isc.org IN MX 10 mx.ams1.isc.org                            -- link: eth0
+
+-- Information acquired via protocol DNS in 3.0ms.
+-- Data is authenticated: yes; Data was acquired via local or encrypted transport: no
+-- Data from: network
+</pre></div>
+</div>
+</div>
+<p>There is a tiny difference in the output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">--</span> <span class="n">Data</span> <span class="ow">is</span> <span class="n">authenticated</span><span class="p">:</span> <span class="n">yes</span>
+</pre></div>
+</div>
+<p>This shows that local DNSSEC validation was applied, and the result is authenticated.</p>
+</section>
+</section>
+<section id="what-happens-when-dnssec-validation-fails">
+<h2>What happens when DNSSEC validation fails<a class="headerlink" href="#what-happens-when-dnssec-validation-fails" title="連結到這個標頭">¶</a></h2>
+<p>When DNSSEC validation fails, how this error is presented to the user depends on multiple factors.</p>
+<p>For example, if the DNS client is not performing DNSSEC validation, and relying on a Validating Resolver for that, typically what the client will see is a generic failure. For example:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">resolvectl</span> <span class="pre">query</span> <span class="pre">www.dnssec-failed.org</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>www.dnssec-failed.org: resolve call failed: Could not resolve 'www.dnssec-failed.org', server or network returned error SERVFAIL
+</pre></div>
+</div>
+</div>
+<p>The Validating Resolver logs, however, will have more details about what happened:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Oct</span> <span class="mi">22</span> <span class="mi">17</span><span class="p">:</span><span class="mi">14</span><span class="p">:</span><span class="mi">50</span> <span class="n">n</span><span class="o">-</span><span class="n">dns</span> <span class="n">named</span><span class="p">[</span><span class="mi">285</span><span class="p">]:</span> <span class="n">validating</span> <span class="n">dnssec</span><span class="o">-</span><span class="n">failed</span><span class="o">.</span><span class="n">org</span><span class="o">/</span><span class="n">DNSKEY</span><span class="p">:</span> <span class="n">no</span> <span class="n">valid</span> <span class="n">signature</span> <span class="n">found</span> <span class="p">(</span><span class="n">DS</span><span class="p">)</span>
+<span class="n">Oct</span> <span class="mi">22</span> <span class="mi">17</span><span class="p">:</span><span class="mi">14</span><span class="p">:</span><span class="mi">50</span> <span class="n">n</span><span class="o">-</span><span class="n">dns</span> <span class="n">named</span><span class="p">[</span><span class="mi">285</span><span class="p">]:</span> <span class="n">no</span> <span class="n">valid</span> <span class="n">RRSIG</span> <span class="n">resolving</span> <span class="s1">'dnssec-failed.org/DNSKEY/IN'</span><span class="p">:</span> <span class="mf">68.87.68.244</span><span class="c1">#53</span>
+<span class="o">...</span>
+<span class="n">Oct</span> <span class="mi">22</span> <span class="mi">17</span><span class="p">:</span><span class="mi">14</span><span class="p">:</span><span class="mi">52</span> <span class="n">n</span><span class="o">-</span><span class="n">dns</span> <span class="n">named</span><span class="p">[</span><span class="mi">285</span><span class="p">]:</span> <span class="n">broken</span> <span class="n">trust</span> <span class="n">chain</span> <span class="n">resolving</span> <span class="s1">'www.dnssec-failed.org/AAAA/IN'</span><span class="p">:</span> <span class="mf">68.87.72.244</span><span class="c1">#53</span>
+</pre></div>
+</div>
+<p>In contrast, when DNSSEC validation is being performed locally, the error is more specific:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">resolvectl</span> <span class="pre">dnssec</span> <span class="pre">eth0</span> <span class="pre">true</span></code></span></div>
+</div>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">resolvectl</span> <span class="pre">query</span> <span class="pre">www.dnssec-failed.org</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>www.dnssec-failed.org: resolve call failed: DNSSEC validation failed: no-signature
+</pre></div>
+</div>
+</div>
+<p>But even when the validation is local, simpler clients might not get the full picture, and still just return a generic error:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">host</span> <span class="pre">www.dnssec-failed.org</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>Host www.dnssec-failed.org not found: 2(SERVFAIL)
+</pre></div>
+</div>
+</div>
+</section>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="連結到這個標頭">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en">DNSSEC - What Is It and Why Is It Important</a></p></li>
+<li><p><a class="reference external" href="https://dnsviz.net/">Tool to visualize the DNSSEC chain of trust of a domain</a></p></li>
+<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/DNS-based_Authentication_of_Named_Entities">DANE</a></p></li>
+<li><p><a class="reference external" href="https://datatracker.ietf.org/doc/html/rfc4255">RFC 4255</a> - Using DNS to Securely Publish Secure Shell (SSH) Key Fingerprints</p></li>
+<li><p><a class="reference internal" href="../../../../how-to/security/dnssec/dnssec-troubleshooting/#dnssec-troubleshooting"><span class="std std-ref">Basic DNSSEC troubleshooting</span></a></p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+   
+
+<div class="related-pages">
+  
+  
+      
+  
+  
+  
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div class="copyright">
+        Copyright &#169; 2026
+    </div>
+
+    <div class="last-updated">
+      Last updated on 2026 年 12 月 09 日</div>
+  </div>
+  <div>
+    
+  </div>
+  <div class="right-details">
+
+    
+
+    
+    <div class="ask-discourse">
+      <a class="muted-link" href="https://discourse.ubuntu.com">Ask a question on Discourse</a>
+    </div>
+    
+
+    
+    <div class="ask-matrix">
+      <a class="muted-link" href="https://matrix.to/#/#community:ubuntu.com">Ask a question on Matrix</a>
+    </div>
+    
+
+    
+
+    
+    <div class="issue-github">
+      <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/issues/new?template=feedback.yml">Open a GitHub issue for this page</a>
+    </div>
+    
+
+    <div class="edit-github">
+      <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/edit/main//docs/explanation/security/dnssec/about-dnssec.md">Edit this page on GitHub</a>
+    </div>
+    
+    <div class="view-page-source">
+      <a class="muted-link" href="../../../../_sources/explanation/security/dnssec/about-dnssec.md.txt" rel="nofollow">View page source</a>
+    </div>
+    
+
+
+    </div>
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+<div class="toc-sticky toc-scroll">
+   
+    <div class="toc-title-container">
+      <span class="toc-title">
+       內容
+      </span>
+    </div>
+    <div class="toc-tree-container">
+      <div class="toc-tree">
+        <ul>
+<li><a class="reference internal" href="#">DNS Security Extensions (DNSSEC)</a><ul>
+<li><a class="reference internal" href="#what-is-it">What is it?</a></li>
+<li><a class="reference internal" href="#dns-daemons">DNS daemons</a></li>
+<li><a class="reference internal" href="#new-resource-records-rrs">New Resource Records (RRs)</a></li>
+<li><a class="reference internal" href="#other-uses">Other uses</a></li>
+<li><a class="reference internal" href="#where-does-the-dnssec-validation-happen">Where does the DNSSEC validation happen?</a><ul>
+<li><a class="reference internal" href="#validating-resolver">Validating Resolver</a></li>
+<li><a class="reference internal" href="#local-dnssec-validation">Local DNSSEC validation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-happens-when-dnssec-validation-fails">What happens when DNSSEC validation fails</a></li>
+<li><a class="reference internal" href="#further-reading">Further reading</a></li>
+</ul>
+</li>
+</ul>
+
+      </div>
+    </div>
+   
+    
+  </div>
+
+    </aside>
+  </div>
+</div><script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../../_static/documentation_options.js?v=7b2a2764"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=c2bb150d"></script>
+    <script src="../../../../_static/config-options.js"></script>
+    <script src="../../../../_static/contributors.js"></script>
+    <script src="../../../../_static/js/hoverxref.js"></script>
+    <script src="../../../../_static/js/tooltipster.bundle.min.js"></script>
+    <script src="../../../../_static/js/micromodal.min.js"></script>
+    <script src="../../../../_static/translations.js?v=f1e884e3"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../../../_static/js/bundle.js?v=4baf66b4"></script>
+    <script src="../../../../_static/js/github_issue_links.js?v=3193f347"></script>
+    <script src="../../../../_static/js/overwrite_links.js?v=4c8a5801"></script>
+    <script src="../../../../_static/js/footer.js?v=5acea47a"></script>
+    <script src="../../../../_static/header-nav.js?v=e117ad08"></script>
+    
+<script>
+  const github_url = "https://github.com/canonical/ubuntu-os-documentation";
+  const feedback_link = "";
+</script>
+</body>
+</html>

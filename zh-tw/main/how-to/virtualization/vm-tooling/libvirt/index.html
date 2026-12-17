@@ -1,0 +1,1750 @@
+<!doctype html>
+<html class="no-js" lang="zh-TW" data-content_root="../../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Usage of libvirt to control Qemu/KVM guests; including more advanced tasks like migration, setting up huge pages and more." name="description" />
+<meta property="og:title" content="Libvirt" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ubuntu.com/os/docs/local/how-to/virtualization/vm-tooling/libvirt/" />
+<meta property="og:site_name" content="Ubuntu OS" />
+<meta property="og:description" content="Topics: How-to Virtualization The libvirt library interfaces with many different virtualisation technologies. Before getting started with libvirt, verify that your hardware supports the necessary v..." />
+<meta property="og:image" content="https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg" />
+<meta property="og:image:alt" content="Ubuntu OS" />
+
+    <meta property="article:modified_time" content="2026-12-11T12:01:04+00:00" /><link rel="index" title="索引" href="../../../../genindex/"><link rel="search" title="搜尋" href="../../../../search/"><link rel="next" title="Virtual Machine Manager" href="../virtual-machine-manager/"><link rel="prev" title="Virtualization Hardware Enablement Stack" href="../virt-hwe/">
+        <link rel="canonical" href="https://projects.localizethedocs.org/ubuntu-os-docs-l10nhow-to/virtualization/vm-tooling/libvirt/">
+
+    <link rel="shortcut icon" href="../../../../_static/favicon.png"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+   
+        <title>Libvirt - Ubuntu OS documentation</title>
+      
+   
+   
+   <meta name="github-url" content="https://github.com/canonical/ubuntu-os-documentation">
+   
+<link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/config-options.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/contributors.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/related-links.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/terminal.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster.custom.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster.bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-shadow.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-punk.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-noir.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-light.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-borderless.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/micromodal.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/domain-list.css?v=2424a58a" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/cookie-banner.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/github_issue_links.css?v=af88fb93" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/header.css?v=84f70f09" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=912f9c79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/footer.css?v=bd05fc90" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/furo_colors.css?v=b6ad0433" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=022106c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/header.css?v=a8078839" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/github_issue_links.css?v=3d761185" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/furo_colors.css?v=4cd1adcf" />
+    
+
+
+<script type="text/javascript" src="../../../../ltd-provenance.js"></script>
+<script type="text/javascript" src="../../../../ltd-current.js"></script>
+<script type="text/javascript" src="../../../../../../ltd-config.js"></script>
+<script type="text/javascript" src="../../../../../../ltd-flyout.js"></script>
+</head>
+  <body>
+    <header id="header" class="p-navigation">
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+      });
+      var f = d.getElementsByTagName(s)[0];
+      var j = d.createElement(s);
+      var dl = '';
+      if (l != 'dataLayer') {
+          dl = '&l=' + l;
+      }
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KNX3CJC');
+  </script>
+
+  <div class="p-navigation__nav" role="menubar">
+
+    <ul class="p-navigation__links" role="menu">
+
+      <li>
+        
+        <a class="p-logo" href="https://ubuntu.com" aria-current="page">
+          <img src="../../../../_static/tag.png" alt="Logo" class="p-logo-image">
+          <div class="p-logo-text p-heading--4">Ubuntu OS
+          </div>
+        </a>
+        
+      </li>
+
+      <li class="nav-ubuntu-com">
+        
+        <a href="https://ubuntu.com" class="p-navigation__link">ubuntu.com</a>
+        
+      </li>
+
+      <li class="nav-dropdown">
+        <a href="#" class="p-navigation__link nav-more-links"
+           id="more-resources-toggle"
+           aria-haspopup="true"
+           aria-expanded="false">
+          Ubuntu documentation
+        </a>
+        <ul class="more-links-dropdown" aria-labelledby="more-resources-toggle">
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/release-notes/" class="p-navigation__sub-link p-dropdown__link">Ubuntu release notes</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/security/" class="p-navigation__sub-link p-dropdown__link">Ubuntu security</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/wsl/latest/" class="p-navigation__sub-link p-dropdown__link">Ubuntu on WSL</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/ubuntu-for-developers/" class="p-navigation__sub-link p-dropdown__link">Ubuntu for developers</a>
+          </li>
+          
+          <li>
+            <a href="https://ubuntu.com/project/docs" class="p-navigation__sub-link p-dropdown__link">Ubuntu project</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/pro/" class="p-navigation__sub-link p-dropdown__link">Ubuntu Pro</a>
+          </li>
+          
+        </ul>
+      </li>
+
+    </ul>
+  </div>
+</header>
+   
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../../"><div class="brand">Ubuntu OS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../">
+  
+  <span class="sidebar-brand-text">Ubuntu OS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../../search/" role="search">
+    <input class="sidebar-search" placeholder="搜尋" name="q" aria-label="搜尋">
+    <input type="submit" value="Go">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+  <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/try-ubuntu-desktop/">Try Ubuntu</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../tutorial/install-ubuntu/">Install Ubuntu</a><input aria-label="Toggle navigation of Install Ubuntu" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/install-ubuntu-desktop/">Install Ubuntu Desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/install-ubuntu-server/">Install Ubuntu Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription/">Attach your Ubuntu Pro subscription</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/">Learn the command line</a><input aria-label="Toggle navigation of Learn the command line" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/the-linux-command-line-for-beginners/">The Linux command line for beginners</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/welcome-to-the-terminal/">Welcome to the terminal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/cli-in-depth/">The command line in depth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/managing-software/">Managing your software</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/get-started-with-the-screen-reader/">Get started with the screen reader</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../../">How-to</a><input aria-label="Toggle navigation of How-to" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../installation/">Installation</a><input aria-label="Toggle navigation of Installation" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation/create-a-bootable-usb-stick/">Create a bootable USB stick</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../installation/disk-encryption/">Disk encryption</a><input aria-label="Toggle navigation of Disk encryption" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/encrypt-your-disk-with-tpm/">Encrypt your disk with TPM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/configure-hardware-backed-disk-encryption/">Configure hardware-backed disk encryption</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/recover-data-from-hardware-backed-disk-encryption/">Recover data from hardware-backed disk encryption</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/tpm-backed-luks-decryption-with-clevis/">TPM-based LUKS decryption with Clevis</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../installation/dual-boot/">Install Ubuntu in a dual-boot setup</a><input aria-label="Toggle navigation of Install Ubuntu in a dual-boot setup" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/dual-boot/turn-off-bitlocker-in-windows/">Turn off BitLocker in Windows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/dual-boot/reconfigure-windows-to-use-ahci/">Reconfigure Windows to use AHCI</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation/autoinstallation/">Automatic Ubuntu installation</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../installation/advanced-installation/">Advanced installation</a><input aria-label="Toggle navigation of Advanced installation" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/how-to-netboot-the-server-installer-on-amd64/">amd64 netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/netboot-the-server-installer-via-uefi-pxe-on-arm-aarch64-arm64-and-x86-64-amd64/">arm64 netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/choosing-between-the-arm64-and-arm64-largemem-installer-options/">Choose between the arm64 and arm64+largemem installer options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/netboot-the-live-server-installer-on-ibm-power-ppc64el-with-petitboot/">ppc64el netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot/">Virtual CD-ROM and Petitboot install on ppc64el</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/interactive-live-server-installation-on-ibm-z-vm-s390x/">s390x install via z/VM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/non-interactive-ibm-z-vm-autoinstall-s390x/">Non-interactive IBM z/VM autoinstall (s390x)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/interactive-live-server-installation-on-ibm-z-lpar-s390x/">s390x install via LPAR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/non-interactive-ibm-z-lpar-autoinstall-s390x/">Non-interactive IBM Z LPAR autoinstall (s390x)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/record-the-screen/">Record the screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/share-your-desktop-remotely/">Share your desktop remotely</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/access-a-remote-desktop/">Access a remote desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/start-an-application-at-login/">Start an application at login</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/change-the-default-terminal/">Change the default terminal</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/">GPU drivers</a><input aria-label="Toggle navigation of GPU drivers" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/install-nvidia-drivers/">Install NVIDIA drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/build-your-own-nvidia-modules-using-the-dkms-package/">Build your own NVIDIA modules using the DKMS package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/troubleshoot-nvidia/">Troubleshoot your NVIDIA GPU and drivers</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../graphical-interface/troubleshoot/">Common problems</a><input aria-label="Toggle navigation of Common problems" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/troubleshoot/bluetooth/">Troubleshoot Bluetooth</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../accessibility/">Accessibility</a><input aria-label="Toggle navigation of Accessibility" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../accessibility/visual-impairments/">Visual impairments</a><input aria-label="Toggle navigation of Visual impairments" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/read-screen-aloud/">Read the screen aloud</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/read-screen-in-braille/">Read the screen in Braille</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/navigate-the-screen-using-the-screen-reader/">Navigate the screen using the screen reader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader/">Read documents and web pages using the screen reader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/add-dictionary-entries/">Add, edit, or remove dictionary entries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/improve-screen-reader-usability/">Improve screen reader usability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/adjust-the-contrast/">Adjust the contrast</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/change-text-size-on-the-screen/">Change text size on the screen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/magnify-a-screen-area/">Magnify a screen area</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/make-the-keyboard-cursor-blink/">Make the keyboard cursor blink</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../accessibility/hearing-impairments/">Hearing impairments</a><input aria-label="Toggle navigation of Hearing impairments" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/hearing-impairments/flash-the-screen-for-alert-sounds/">Flash the screen for alert sounds</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../accessibility/mobility-impairments/">Mobility impairments</a><input aria-label="Toggle navigation of Mobility impairments" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/adjust-the-speed-of-the-mouse-and-touchpad/">Adjust the speed of the mouse and touchpad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/click-and-move-the-mouse-pointer-using-the-keypad/">Click and move the mouse pointer using the keypad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/adjust-the-double-click-speed/">Adjust the double-click speed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/simulate-a-right-mouse-click/">Simulate a right mouse click</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/simulate-clicking-by-hovering/">Simulate clicking by hovering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/navigate-the-interface-using-the-keyboard/">Navigate the interface using the keyboard</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/manage-repeated-key-presses/">Manage repeated key presses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/turn-on-bounce-keys/">Turn on bounce keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/turn-on-slow-keys/">Turn on slow keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/turn-on-sticky-keys/">Turn on sticky keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/use-an-on-screen-keyboard/">Use an on-screen keyboard</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../authentication/">Authentication</a><input aria-label="Toggle navigation of Authentication" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/smart-card-authentication/">Smart card authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/smart-card-authentication-with-ssh/">Smart card authentication with SSH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/log-in-using-a-smart-card/">Log in using a smart card</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/enable-smart-cards-in-snapped-browsers/">Enable smart cards in snapped browsers</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../software/">Software</a><input aria-label="Toggle navigation of Software" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/packages/">Software packages</a><input aria-label="Toggle navigation of Software packages" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/package-management/">Install and manage packages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/install-an-application/">Install an application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/remove-an-application/">Remove an application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/report-a-bug/">How to report a bug in Ubuntu Server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/configuration-and-sources/">Configuring your software</a><input aria-label="Toggle navigation of Configuring your software" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/configuration-and-sources/add-a-software-repository/">Add a software repository</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/updates/">Software updates</a><input aria-label="Toggle navigation of Software updates" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/updates/automatic-updates/">Automatic updates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/updates/snapshot-service/">How to use the Ubuntu snapshot service</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../system-management/">System management</a><input aria-label="Toggle navigation of System management" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/boot-process/">The boot process</a><input aria-label="Toggle navigation of The boot process" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/boot-process/grub-configuration/">GRUB2 configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../system-management/process-management/">Process management</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/system-services/">System services</a><input aria-label="Toggle navigation of System services" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-services/manage-units-with-systemctl/">Manage systemd units with systemctl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-services/system-logging/">System logging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-services/auditd/">Audit system events with auditd</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/releases-and-support/">Ubuntu releases and support</a><input aria-label="Toggle navigation of Ubuntu releases and support" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/releases-and-support/upgrade-ubuntu-desktop/">Upgrade Ubuntu Desktop</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/releases-and-support/upgrade-ubuntu-server/">How to upgrade your Ubuntu Server release</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/releases-and-support/switch-between-an-lts-and-interim-release/">Switch between an LTS and interim release</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/system-utilities/">System utilities</a><input aria-label="Toggle navigation of System utilities" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-utilities/install-languages/">Install languages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../storage/manage-logical-volumes/">How to manage logical volumes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../storage/iscsi-initiator-or-client/">iSCSI initiator (or client)</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../storage/backups/">Backups and version control</a><input aria-label="Toggle navigation of Backups and version control" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-bacula/">Install Bacula</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-rsnapshot/">Install rsnapshot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/back-up-using-shell-scripts/">Backup with shell scripts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-etckeeper/">etckeeper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-gitolite/">Install gitolite</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../storage/databases/">Databases</a><input aria-label="Toggle navigation of Databases" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/databases/install-mysql/">Install and configure a MySQL server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/databases/install-postgresql/">Install and configure PostgreSQL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../networking/">Networking</a><input aria-label="Toggle navigation of Networking" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/sharing/">Network sharing</a><input aria-label="Toggle navigation of Network sharing" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/sharing/install-nfs/">Network File System (NFS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/sharing/ftp/">Host files with an FTP server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/sharing/cups-print-server/">Install and configure a CUPS print server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/time/">Time</a><input aria-label="Toggle navigation of Time" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/time/chrony-client/">Time sync with chrony</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/time/timedatectl-and-timesyncd/">Time sync with timedatectl and timesyncd</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/time/serve-ntp-with-chrony/">Serving time with chrony</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/dhcp/">DHCP</a><input aria-label="Toggle navigation of DHCP" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/dhcp/install-isc-kea/">Install DHCP isc-kea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/dhcp/install-isc-dhcp-server/">Install DHCP isc-dhcp-server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/network-tools/">Network tools</a><input aria-label="Toggle navigation of Network tools" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/install-dns/">Set up a name server (DNS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/dpdk-with-open-vswitch/">Use Open vSwitch with DPDK</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/install-doca-ofed/">Install DOCA-OFED</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/traffic-shaping-tc-cake/">Traffic shaping with tc and CAKE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../servers/">Servers</a><input aria-label="Toggle navigation of Servers" class="toctree-checkbox" id="toctree-checkbox-34" name="toctree-checkbox-34" role="switch" type="checkbox"/><label for="toctree-checkbox-34"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../servers/mail-services/">Mail services</a><input aria-label="Toggle navigation of Mail services" class="toctree-checkbox" id="toctree-checkbox-35" name="toctree-checkbox-35" role="switch" type="checkbox"/><label for="toctree-checkbox-35"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/mail-services/install-postfix/">Install Postfix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/mail-services/install-exim4/">Install Exim4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/mail-services/install-dovecot/">Install Dovecot</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../servers/web-services/">Web services</a><input aria-label="Toggle navigation of Web services" class="toctree-checkbox" id="toctree-checkbox-36" name="toctree-checkbox-36" role="switch" type="checkbox"/><label for="toctree-checkbox-36"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-a-squid-server/">Install a Squid server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-apache2/">Install Apache2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/configure-apache2-settings/">Apache2 settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/use-apache2-modules/">Apache2 modules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-nginx/">Install nginx</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/configure-nginx/">nginx settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/use-nginx-modules/">nginx modules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-php/">Install PHP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-ruby-on-rails/">Install Ruby on Rails</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../../">Virtualization</a><input aria-label="Toggle navigation of Virtualization" checked="" class="toctree-checkbox" id="toctree-checkbox-37" name="toctree-checkbox-37" role="switch" type="checkbox"/><label for="toctree-checkbox-37"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../virtual-machines/">Virtual machines</a><input aria-label="Toggle navigation of Virtual machines" class="toctree-checkbox" id="toctree-checkbox-38" name="toctree-checkbox-38" role="switch" type="checkbox"/><label for="toctree-checkbox-38"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../virtual-machines/multipass/">How to create a VM with Multipass</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../virtual-machines/cloud-image-vms-with-uvtool/">Create cloud image VMs with UVtool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../virtual-machines/lxd/">LXD containers and virtual machines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../virtual-machines/qemu/">QEMU</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../virtual-machines/enable-nested-virtualization/">How to enable nested virtualization</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../containers/">Containers</a><input aria-label="Toggle navigation of Containers" class="toctree-checkbox" id="toctree-checkbox-39" name="toctree-checkbox-39" role="switch" type="checkbox"/><label for="toctree-checkbox-39"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../virtual-machines/lxd/">LXD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../containers/docker-for-system-admins/">Docker for system admins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../containers/skopeo/">Skopeo for sysadmins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../containers/run-rocks-on-your-server/">How to run rocks on your server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="../">Virtual machine tooling</a><input aria-label="Toggle navigation of Virtual machine tooling" checked="" class="toctree-checkbox" id="toctree-checkbox-40" name="toctree-checkbox-40" role="switch" type="checkbox"/><label for="toctree-checkbox-40"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../sev-snp/">AMD SEV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../intel-tdx/">Intel TDX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../virt-hwe/">Hardware enablement virtualization stack</a></li>
+<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">Libvirt and virsh</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../virtual-machine-manager/">virt-manager</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../gpu-virtualization-with-qemu-kvm/">vGPU with QEMU/KVM</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../security/">Security</a><input aria-label="Toggle navigation of Security" class="toctree-checkbox" id="toctree-checkbox-41" name="toctree-checkbox-41" role="switch" type="checkbox"/><label for="toctree-checkbox-41"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/user-management/">User management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/firewalls/">Firewall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/apparmor/">AppArmor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/console-security/">Console security</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/certificates/">Certificates</a><input aria-label="Toggle navigation of Certificates" class="toctree-checkbox" id="toctree-checkbox-42" name="toctree-checkbox-42" role="switch" type="checkbox"/><label for="toctree-checkbox-42"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/certificates/install-a-root-ca-certificate-in-the-trust-store/">Install a root CA certificate in the trust store</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/certificates/obtain-tls-certificates/">Obtain TLS certificates</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/ssh/">OpenSSH</a><input aria-label="Toggle navigation of OpenSSH" class="toctree-checkbox" id="toctree-checkbox-43" name="toctree-checkbox-43" role="switch" type="checkbox"/><label for="toctree-checkbox-43"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/openssh-server/">OpenSSH server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/openssh-gssapi/">OpenSSH with GSSAPI/Kerberos authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/two-factor-authentication-with-totp-or-hotp/">Two factor authentication with TOTP/HOTP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/two-factor-authentication-with-u2f-or-fido/">Two factor authentication with U2F/FIDO</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/dnssec/">DNSSEC</a><input aria-label="Toggle navigation of DNSSEC" class="toctree-checkbox" id="toctree-checkbox-44" name="toctree-checkbox-44" role="switch" type="checkbox"/><label for="toctree-checkbox-44"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/dnssec/install-dnssec/">Installing DNS Security Extensions (DNSSEC)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/dnssec/dnssec-troubleshooting/">Basic DNSSEC troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/vpns/">VPNs</a><input aria-label="Toggle navigation of VPNs" class="toctree-checkbox" id="toctree-checkbox-45" name="toctree-checkbox-45" role="switch" type="checkbox"/><label for="toctree-checkbox-45"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/vpns/install-openvpn/">How to install and use OpenVPN</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/">WireGuard VPN</a><input aria-label="Toggle navigation of WireGuard VPN" class="toctree-checkbox" id="toctree-checkbox-46" name="toctree-checkbox-46" role="switch" type="checkbox"/><label for="toctree-checkbox-46"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/peer-to-site/">WireGuard VPN peer-to-site</a><input aria-label="Toggle navigation of WireGuard VPN peer-to-site" class="toctree-checkbox" id="toctree-checkbox-47" name="toctree-checkbox-47" role="switch" type="checkbox"/><label for="toctree-checkbox-47"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/peer-to-site-on-router/">Peer-to-site (on router)</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/on-an-internal-system/">Peer-to-site (inside device)</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/site-to-site/">WireGuard VPN site-to-site</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/vpn-as-the-default-gateway/">Using the VPN as the default gateway</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/common-tasks/">Common tasks in WireGuard VPN</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/security-tips/">Security tips for WireGuard VPN</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/troubleshooting/">Troubleshooting WireGuard VPN</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../performance/">Performance</a><input aria-label="Toggle navigation of Performance" class="toctree-checkbox" id="toctree-checkbox-48" name="toctree-checkbox-48" role="switch" type="checkbox"/><label for="toctree-checkbox-48"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../performance/observability/">Observability</a><input aria-label="Toggle navigation of Observability" class="toctree-checkbox" id="toctree-checkbox-49" name="toctree-checkbox-49" role="switch" type="checkbox"/><label for="toctree-checkbox-49"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/observability/set-up-your-lma-stack/">Set up your LMA stack</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/observability/install-logwatch/">Install Logwatch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/observability/install-munin/">Install Munin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/observability/install-nagios/">Install Nagios Core 3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/observability/use-nagios-with-munin/">Use Nagios with Munin</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../performance/debugging/">Debugging</a><input aria-label="Toggle navigation of Debugging" class="toctree-checkbox" id="toctree-checkbox-50" name="toctree-checkbox-50" role="switch" type="checkbox"/><label for="toctree-checkbox-50"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/debugging/about-debuginfod/">About debuginfod</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/debugging/debug-symbol-packages/">Debug symbol packages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/debugging/kernel-crash-dump/">Kernel crash dump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/debugging/ebpf/">Introduction to eBPF</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../windows-integration/">Windows integration</a><input aria-label="Toggle navigation of Windows integration" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../windows-integration/ubuntu-on-hyper-v/">How to set up Ubuntu on Hyper-V</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../windows-integration/active-directory/">Active Directory integration</a><input aria-label="Toggle navigation of Active Directory integration" class="toctree-checkbox" id="toctree-checkbox-52" name="toctree-checkbox-52" role="switch" type="checkbox"/><label for="toctree-checkbox-52"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-domain-with-winbind-preparation/">Prepare to join a domain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-simple-domain-with-the-rid-backend/">Join a simple domain with the rid backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-forest-with-the-rid-backend/">Join a forest with the rid backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-forest-with-the-autorid-backend/">Join a forest with the autorid backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../windows-integration/samba/">Samba</a><input aria-label="Toggle navigation of Samba" class="toctree-checkbox" id="toctree-checkbox-53" name="toctree-checkbox-53" role="switch" type="checkbox"/><label for="toctree-checkbox-53"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/provision-samba-ad-controller/">Set up a Samba AD Domain Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/member-server-in-an-ad-domain/">Join an Active Directory domain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/file-server/">Set up a file server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/print-server/">Set up a print server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/share-access-controls/">Share access controls</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/apparmor-profile/">Create AppArmor profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/mount-cifs-shares-permanently/">Mount CIFS shares permanently</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/nt4-domain-controller-legacy/">NT4 domain controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/openldap-backend-legacy/">OpenLDAP backend</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../identity-management/">Identity management</a><input aria-label="Toggle navigation of Identity management" class="toctree-checkbox" id="toctree-checkbox-54" name="toctree-checkbox-54" role="switch" type="checkbox"/><label for="toctree-checkbox-54"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../identity-management/openldap/">OpenLDAP</a><input aria-label="Toggle navigation of OpenLDAP" class="toctree-checkbox" id="toctree-checkbox-55" name="toctree-checkbox-55" role="switch" type="checkbox"/><label for="toctree-checkbox-55"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/install-openldap/">Install and configure LDAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/access-control/">Set up access control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/replication/">OpenLDAP with replication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/users-and-groups/">User and group management</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/ldap-and-tls/">OpenLDAP and TLS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/backup-and-restore/">Backup and restore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/ldap-saslauthd-authentication-intro/">Introduction to passthrough authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/ldap-saslauthd-kerberos/">Passthrough authentication with Kerberos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/ldap-client/">Set up an LDAP client</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../identity-management/kerberos/">Kerberos</a><input aria-label="Toggle navigation of Kerberos" class="toctree-checkbox" id="toctree-checkbox-56" name="toctree-checkbox-56" role="switch" type="checkbox"/><label for="toctree-checkbox-56"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/install-a-kerberos-server/">Install a Kerberos server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/configure-service-principals/">Configure service principals</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/kerberos-encryption-types/">Kerberos encryption types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/set-up-secondary-kdc/">Set up secondary KDC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/basic-workstation-authentication/">Basic workstation authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/kerberos-with-openldap-backend/">Kerberos with OpenLDAP backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../identity-management/sssd/">Network user authentication with SSSD</a><input aria-label="Toggle navigation of Network user authentication with SSSD" class="toctree-checkbox" id="toctree-checkbox-57" name="toctree-checkbox-57" role="switch" type="checkbox"/><label for="toctree-checkbox-57"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/sssd/with-active-directory/">SSSD with Active Directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/sssd/with-ldap/">SSSD with LDAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/sssd/with-ldap-and-kerberos/">SSSD with LDAP and Kerberos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/sssd/troubleshooting/">Troubleshooting SSSD</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-58" name="toctree-checkbox-58" role="switch" type="checkbox"/><label for="toctree-checkbox-58"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../high-availability/install-drbd/">Install a Distributed Replicated Block Device (DRBD)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../reference/">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-59" name="toctree-checkbox-59" role="switch" type="checkbox"/><label for="toctree-checkbox-59"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/hardware/">Hardware</a><input aria-label="Toggle navigation of Hardware" class="toctree-checkbox" id="toctree-checkbox-60" name="toctree-checkbox-60" role="switch" type="checkbox"/><label for="toctree-checkbox-60"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/hardware/system-requirements/">System requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-61" name="toctree-checkbox-61" role="switch" type="checkbox"/><label for="toctree-checkbox-61"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/advanced-disk-setup-features/">Advanced disk setup features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/hardware-backed-disk-encryption-requirements/">Hardware-backed disk encryption requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/bitlocker-during-ubuntu-installation/">BitLocker during Ubuntu installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/intel-rst-during-ubuntu-installation/">Intel RST during Ubuntu installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/command-line/">Command line</a><input aria-label="Toggle navigation of Command line" class="toctree-checkbox" id="toctree-checkbox-62" name="toctree-checkbox-62" role="switch" type="checkbox"/><label for="toctree-checkbox-62"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/command-line/cli-cheatsheet/">Command-line cheat sheet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/command-line/terminal-multiplexers/">Terminal multiplexers</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/system-utilities/">System utilities</a><input aria-label="Toggle navigation of System utilities" class="toctree-checkbox" id="toctree-checkbox-63" name="toctree-checkbox-63" role="switch" type="checkbox"/><label for="toctree-checkbox-63"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/system-utilities/pam-motd/">pam_motd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/system-utilities/sudo-rs/">System utility replacements</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/security-architecture/">Security architecture</a><input aria-label="Toggle navigation of Security architecture" class="toctree-checkbox" id="toctree-checkbox-64" name="toctree-checkbox-64" role="switch" type="checkbox"/><label for="toctree-checkbox-64"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/system-context/">System context and external trust boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/defense-in-depth-layers/">Layered defense-in-depth architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/network-userspace-kernel-boundaries/">Network, userspace, and kernel boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/kernel-hardware-boundary/">Kernel, hardware, boot, and storage boundary</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-65" name="toctree-checkbox-65" role="switch" type="checkbox"/><label for="toctree-checkbox-65"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/graphical-interface/keyboard-navigation-shortcuts/">Keyboard navigation shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/graphical-interface/orca-structural-navigation-commands/">Orca Structural Navigation commands</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/">Screen reader preferences</a><input aria-label="Toggle navigation of Screen reader preferences" class="toctree-checkbox" id="toctree-checkbox-66" name="toctree-checkbox-66" role="switch" type="checkbox"/><label for="toctree-checkbox-66"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-general/">General preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-profile/">Profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-key-binding/">Key bindings preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-voice/">Voice preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-speech/">Speech preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo/">Key echo preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-braille/">Braille preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes/">Text attributes preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation/">Table navigation preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck/">Spellcheck preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-chat/">Chat preferences</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/">AT-SPI DBus XML interfaces</a><input aria-label="Toggle navigation of AT-SPI DBus XML interfaces" class="toctree-checkbox" id="toctree-checkbox-67" name="toctree-checkbox-67" role="switch" type="checkbox"/><label for="toctree-checkbox-67"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Accessible/">org.a11y.atspi.Accessible</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Action/">org.a11y.atspi.Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application/">org.a11y.atspi.Application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Cache/">org.a11y.atspi.Cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection/">org.a11y.atspi.Collection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component/">org.a11y.atspi.Component</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventController/">org.a11y.atspi.DeviceEventController</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener/">org.a11y.atspi.DeviceEventListener</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Document/">org.a11y.atspi.Document</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.EditableText/">org.a11y.atspi.EditableText</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Document/">org.a11y.atspi.Event.Document</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Focus/">org.a11y.atspi.Event.Focus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Keyboard/">org.a11y.atspi.Event.Keyboard</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Mouse/">org.a11y.atspi.Event.Mouse</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Object/">org.a11y.atspi.Event.Object</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Terminal/">org.a11y.atspi.Event.Terminal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window/">org.a11y.atspi.Event.Window</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Hyperlink/">org.a11y.atspi.Hyperlink</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Hypertext/">org.a11y.atspi.Hypertext</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Image/">org.a11y.atspi.Image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Registry/">org.a11y.atspi.Registry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Selection/">org.a11y.atspi.Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Socket/">org.a11y.atspi.Socket</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table/">org.a11y.atspi.Table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.TableCell/">org.a11y.atspi.TableCell</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text/">org.a11y.atspi.Text</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Value/">org.a11y.atspi.Value</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-68" name="toctree-checkbox-68" role="switch" type="checkbox"/><label for="toctree-checkbox-68"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/pacemaker-resource-agents/">Pacemaker resource agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/pacemaker-fence-agents/">Pacemaker fence agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/migration-from-crmsh-to-pcs/">Migration from crmsh to pcs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../explanation/">Explanation</a><input aria-label="Toggle navigation of Explanation" class="toctree-checkbox" id="toctree-checkbox-69" name="toctree-checkbox-69" role="switch" type="checkbox"/><label for="toctree-checkbox-69"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/about-ubuntu/">About Ubuntu</a><input aria-label="Toggle navigation of About Ubuntu" class="toctree-checkbox" id="toctree-checkbox-70" name="toctree-checkbox-70" role="switch" type="checkbox"/><label for="toctree-checkbox-70"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/about-ubuntu/about-ubuntu-desktop/">About Ubuntu Desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/about-ubuntu/why-we-use-the-terminal-on-linux/">Why we use the terminal on Linux</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-71" name="toctree-checkbox-71" role="switch" type="checkbox"/><label for="toctree-checkbox-71"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/graphical-interface/what-is-the-menu-key/">What is the Menu key?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/graphical-interface/accessibility-stack/">Accessibility stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/software/">Software</a><input aria-label="Toggle navigation of Software" class="toctree-checkbox" id="toctree-checkbox-72" name="toctree-checkbox-72" role="switch" type="checkbox"/><label for="toctree-checkbox-72"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/software/packages/">Software packages</a><input aria-label="Toggle navigation of Software packages" class="toctree-checkbox" id="toctree-checkbox-73" name="toctree-checkbox-73" role="switch" type="checkbox"/><label for="toctree-checkbox-73"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/packages/snap-and-deb-packages/">Snap and deb packages</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/">Configuring your software</a><input aria-label="Toggle navigation of Configuring your software" class="toctree-checkbox" id="toctree-checkbox-74" name="toctree-checkbox-74" role="switch" type="checkbox"/><label for="toctree-checkbox-74"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/config-managers/">Configuration managers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/changing-package-files/">Changing package files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/third-party-repository-usage/">Third party repository usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/software/updates/">Software updates</a><input aria-label="Toggle navigation of Software updates" class="toctree-checkbox" id="toctree-checkbox-75" name="toctree-checkbox-75" role="switch" type="checkbox"/><label for="toctree-checkbox-75"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/updates/about-apt-upgrade-and-phased-updates/">About apt upgrade and phased updates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/updates/advance-testing-of-updates-in-best-practice-server-deployments/">Advance testing of updates in best-practice server deployments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/system-management/">System management</a><input aria-label="Toggle navigation of System management" class="toctree-checkbox" id="toctree-checkbox-76" name="toctree-checkbox-76" role="switch" type="checkbox"/><label for="toctree-checkbox-76"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/system-management/boot-process/">The boot process</a><input aria-label="Toggle navigation of The boot process" class="toctree-checkbox" id="toctree-checkbox-77" name="toctree-checkbox-77" role="switch" type="checkbox"/><label for="toctree-checkbox-77"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/boot-process/boot-process-overview/">Boot process overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/boot-process/about-grub2/">About GRUB2</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/system-management/system-services/">System services</a><input aria-label="Toggle navigation of System services" class="toctree-checkbox" id="toctree-checkbox-78" name="toctree-checkbox-78" role="switch" type="checkbox"/><label for="toctree-checkbox-78"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/system-services/systemd-overview/">Systemd overview</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/system-management/what-is-the-linux-kernel/">What is the Linux kernel?</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/system-management/hardware/">Hardware</a><input aria-label="Toggle navigation of Hardware" class="toctree-checkbox" id="toctree-checkbox-79" name="toctree-checkbox-79" role="switch" type="checkbox"/><label for="toctree-checkbox-79"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/hardware/hardware-stack/">Ubuntu Desktop hardware stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-80" name="toctree-checkbox-80" role="switch" type="checkbox"/><label for="toctree-checkbox-80"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/storage/about-lvm/">About Logical Volume Management (LVM)</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/storage/multipath/">Multipath</a><input aria-label="Toggle navigation of Multipath" class="toctree-checkbox" id="toctree-checkbox-81" name="toctree-checkbox-81" role="switch" type="checkbox"/><label for="toctree-checkbox-81"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/intro-to-multipath/">Introduction to device mapper multipathing (「multipath」)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/configuring-multipath/">Multipath configuration options and overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/multipath-configuration-examples/">Multipath configuration examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/common-multipath-tasks-and-procedures/">Common tasks and procedures</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/networking/">Networking</a><input aria-label="Toggle navigation of Networking" class="toctree-checkbox" id="toctree-checkbox-82" name="toctree-checkbox-82" role="switch" type="checkbox"/><label for="toctree-checkbox-82"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/intro-to-networking/">Introduction to networking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/networking-key-concepts/">Networking key concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-netplan/">About Netplan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/configuring-networks/">Configuring networks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-time-synchronization/">About time synchronization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-dhcp/">About DHCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-dpdk/">About DPDK</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/servers/">Servers</a><input aria-label="Toggle navigation of Servers" class="toctree-checkbox" id="toctree-checkbox-83" name="toctree-checkbox-83" role="switch" type="checkbox"/><label for="toctree-checkbox-83"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/servers/web-services/">Web services</a><input aria-label="Toggle navigation of Web services" class="toctree-checkbox" id="toctree-checkbox-84" name="toctree-checkbox-84" role="switch" type="checkbox"/><label for="toctree-checkbox-84"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/servers/web-services/intro-to-web-services/">Introduction to web services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/servers/web-services/about-web-servers/">About web servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/servers/web-services/about-squid-proxy-servers/">About Squid proxy servers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/virtualization/">Virtualization and containers</a><input aria-label="Toggle navigation of Virtualization and containers" class="toctree-checkbox" id="toctree-checkbox-85" name="toctree-checkbox-85" role="switch" type="checkbox"/><label for="toctree-checkbox-85"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/virtualization/intro-to-virtualization/">Introduction to virtualization</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/">Virtual machines</a><input aria-label="Toggle navigation of Virtual machines" class="toctree-checkbox" id="toctree-checkbox-86" name="toctree-checkbox-86" role="switch" type="checkbox"/><label for="toctree-checkbox-86"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space/">VM tools in the Ubuntu space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/qemu-microvm/">QEMU microvm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/qemu-machine-types/">QEMU Machine types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/live-migration/">Live migration with libvirt/QEMU</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/virtualization/containers/">Containers</a><input aria-label="Toggle navigation of Containers" class="toctree-checkbox" id="toctree-checkbox-87" name="toctree-checkbox-87" role="switch" type="checkbox"/><label for="toctree-checkbox-87"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/containers/container-tools-in-the-ubuntu-space/">Container tools in the Ubuntu space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/containers/docker-storage-networking-and-logging/">Docker storage, networking, and logging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/containers/about-rock-images/">About rock images</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/security/">Security</a><input aria-label="Toggle navigation of Security" class="toctree-checkbox" id="toctree-checkbox-88" name="toctree-checkbox-88" role="switch" type="checkbox"/><label for="toctree-checkbox-88"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/security/intro-to-security/">Introduction to security</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/security/security-suggestions/">Security suggestions</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/cryptography/">Cryptography</a><input aria-label="Toggle navigation of Cryptography" class="toctree-checkbox" id="toctree-checkbox-89" name="toctree-checkbox-89" role="switch" type="checkbox"/><label for="toctree-checkbox-89"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/intro-to-crypto-libraries/">Introduction to cryptographic libraries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/openssl/">OpenSSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/gnutls/">GnuTLS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/network-security-services-nss/">Network Security Services (NSS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/java-cryptography-configuration/">Java cryptography configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/troubleshooting-tls-ssl/">Troubleshooting TLS/SSL</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/certificates/">Certificates</a><input aria-label="Toggle navigation of Certificates" class="toctree-checkbox" id="toctree-checkbox-90" name="toctree-checkbox-90" role="switch" type="checkbox"/><label for="toctree-checkbox-90"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/certificates/about-certificates/">About certificates</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/security/hardware-backed-disk-encryption/">Hardware-backed disk encryption</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/ssh/">OpenSSH</a><input aria-label="Toggle navigation of OpenSSH" class="toctree-checkbox" id="toctree-checkbox-91" name="toctree-checkbox-91" role="switch" type="checkbox"/><label for="toctree-checkbox-91"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/ssh/openssh-crypto-configuration/">OpenSSH crypto configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/dnssec/">DNSSEC</a><input aria-label="Toggle navigation of DNSSEC" class="toctree-checkbox" id="toctree-checkbox-92" name="toctree-checkbox-92" role="switch" type="checkbox"/><label for="toctree-checkbox-92"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/dnssec/about-dnssec/">DNS Security Extensions (DNSSEC)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/dnssec/bind-9-dnssec-cryptography-selection/">BIND 9 DNSSEC cryptography selection</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/vpns/">VPNs</a><input aria-label="Toggle navigation of VPNs" class="toctree-checkbox" id="toctree-checkbox-93" name="toctree-checkbox-93" role="switch" type="checkbox"/><label for="toctree-checkbox-93"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/vpns/openvpn-client-implementations/">OpenVPN client implementations</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../../explanation/security/vpns/wireguard-vpn/">WireGuard VPN</a><input aria-label="Toggle navigation of WireGuard VPN" class="toctree-checkbox" id="toctree-checkbox-94" name="toctree-checkbox-94" role="switch" type="checkbox"/><label for="toctree-checkbox-94"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn/">Introduction to WireGuard VPN</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/performance/">Performance</a><input aria-label="Toggle navigation of Performance" class="toctree-checkbox" id="toctree-checkbox-95" name="toctree-checkbox-95" role="switch" type="checkbox"/><label for="toctree-checkbox-95"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/performance/optimization/">Optimization</a><input aria-label="Toggle navigation of Optimization" class="toctree-checkbox" id="toctree-checkbox-96" name="toctree-checkbox-96" role="switch" type="checkbox"/><label for="toctree-checkbox-96"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/profile-guided-optimization/">Profile-guided optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/hardware-locality-hwloc/">Hardware Locality (hwloc)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/cpu-power-states/">CPU Power states</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/the-cpupower-tool/">The cpupower tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/tuned-profiles/">TuneD profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/cpu-affinity-numa-placement/">CPU affinity, NUMA placement, and isolation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/windows-integration/">Ubuntu integration with Windows</a><input aria-label="Toggle navigation of Ubuntu integration with Windows" class="toctree-checkbox" id="toctree-checkbox-97" name="toctree-checkbox-97" role="switch" type="checkbox"/><label for="toctree-checkbox-97"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/">Active Directory integration</a><input aria-label="Toggle navigation of Active Directory integration" class="toctree-checkbox" id="toctree-checkbox-98" name="toctree-checkbox-98" role="switch" type="checkbox"/><label for="toctree-checkbox-98"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/intro-to-ad-integration/">Introduction to Active Directory integration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/choosing-an-integration-method/">Choosing an integration method</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/security-identifiers-sids/">Security identifiers (SIDs)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/identity-mapping-idmap-backends/">Identity Mapping (idmap) backends</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/the-rid-idmap-backend/">The RID IDMap backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/the-autorid-idmap-backend/">The AutoRID IDMap backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/windows-integration/samba/">Samba</a><input aria-label="Toggle navigation of Samba" class="toctree-checkbox" id="toctree-checkbox-99" name="toctree-checkbox-99" role="switch" type="checkbox"/><label for="toctree-checkbox-99"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/samba/intro-to-samba/">Introduction to Samba</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/identity-management/">Enterprise identity management</a><input aria-label="Toggle navigation of Enterprise identity management" class="toctree-checkbox" id="toctree-checkbox-100" name="toctree-checkbox-100" role="switch" type="checkbox"/><label for="toctree-checkbox-100"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/identity-management/intro-to-openldap/">Introduction to OpenLDAP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/identity-management/intro-to-kerberos/">Introduction to Kerberos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/identity-management/intro-to-sssd/">Introduction to network user authentication with SSSD</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-101" name="toctree-checkbox-101" role="switch" type="checkbox"/><label for="toctree-checkbox-101"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/high-availability/intro-to-high-availability/">Introduction to High Availability</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/clouds/">Cloud</a><input aria-label="Toggle navigation of Cloud" class="toctree-checkbox" id="toctree-checkbox-102" name="toctree-checkbox-102" role="switch" type="checkbox"/><label for="toctree-checkbox-102"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/clouds/cloud-init/">Introduction to cloud-init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/clouds/find-cloud-images/">Cloud images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/clouds/about-openstack/">About OpenStack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../glossary/">Glossary</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../contributing/">Contributing</a><input aria-label="Toggle navigation of Contributing" class="toctree-checkbox" id="toctree-checkbox-103" name="toctree-checkbox-103" role="switch" type="checkbox"/><label for="toctree-checkbox-103"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/">Contribute to this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/contrib-types/">Types of contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/local-development/">Local development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/writing-guidance/">Guidance for writing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/ai-tools-in-this-project/">AI tools in this project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/get-help/">Getting help</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/contributors/">Our contributors</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/edit/main/docs/how-to/virtualization/vm-tooling/libvirt.md" title="Contribute to this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Contribute to this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <p class="tags"><span>Topics: </span><a class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary reference internal" href="../../../../_tags/how-to/"><span class="doc">How-to</span></a><span> </span><a class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary reference internal" href="../../../../_tags/virtualization/"><span class="doc">Virtualization</span></a></p>
+<section class="tex2jax_ignore mathjax_ignore" id="libvirt">
+<span id="id1"></span><h1>Libvirt<a class="headerlink" href="#libvirt" title="連結到這個標頭">¶</a></h1>
+<p>The <a class="reference external" href="https://libvirt.org/">libvirt library</a> interfaces with many different virtualisation technologies. Before getting started with libvirt, verify that your hardware supports the necessary virtualisation extensions for <a class="reference external" href="https://www.linux-kvm.org/page/Main_Page">Kernel-based Virtual Machine (KVM)</a>. To check this, enter the following from a terminal prompt:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">kvm-ok</span></code></span></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>This command is part of the package <code class="docutils literal notranslate"><span class="pre">cpu-checker</span></code>, you might need to install it because it is not installed by default.</p>
+</div>
+<p>This command prints a message informing you whether your CPU supports hardware virtualisation.</p>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>On many computers with processors supporting hardware-assisted virtualisation, you must activate an option in the <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-BIOS"><span class="xref std std-term">BIOS</span></a> to enable it.</p>
+</div>
+<section id="virtual-networking">
+<h2>Virtual networking<a class="headerlink" href="#virtual-networking" title="連結到這個標頭">¶</a></h2>
+<p>Virtual machines can access the external network in several ways. The default virtual network configuration includes <strong>bridging</strong> and <strong><code class="docutils literal notranslate"><span class="pre">iptables</span></code></strong> rules implementing <strong>usermode</strong> networking, which uses the <a class="reference external" href="https://en.wikipedia.org/wiki/Slirp">SLiRP</a> protocol. Traffic is Network Address Translation (NAT)-ed through the host interface to the outside network.</p>
+<p>To enable external hosts to directly access services on virtual machines, configure a different type of <em>bridge</em> than the default. This allows the virtual interfaces to connect to the outside network through the physical interface, making them appear as normal hosts to the rest of the network.</p>
+<p>There is a great example of <a class="reference external" href="https://netplan.readthedocs.io/en/latest/netplan-yaml/#properties-for-device-type-bridges">how to configure a bridge</a> and combine it with libvirt so that guests will use it at the <a class="reference external" href="https://netplan.readthedocs.io/en/latest/">netplan.io documentation</a>.</p>
+</section>
+<section id="install-libvirt">
+<h2>Install libvirt<a class="headerlink" href="#install-libvirt" title="連結到這個標頭">¶</a></h2>
+<p>To install the necessary packages, from a terminal prompt enter:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code></span></div>
+</div>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">qemu-kvm</span> <span class="pre">libvirt-daemon-system</span></code></span></div>
+</div>
+<p>After installing <code class="docutils literal notranslate"><span class="pre">libvirt-daemon-system</span></code>, add the user who will manage virtual machines to the <em>libvirt</em> group. Members of the <em>sudo</em> group are added automatically, but you must manually add other users who need access to system-wide libvirt resources. This grants the user access to advanced networking options.</p>
+<p>In a terminal enter:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">adduser</span> <span class="pre">$USER</span> <span class="pre">libvirt</span></code></span></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>If you add the current user, log out and back in for the new group membership to take effect.</p>
+</div>
+<p>You are now ready to install a <em>Guest</em> operating system. Installing a virtual machine follows the same process as installing the operating system directly on the hardware.</p>
+<p>Use <strong>one</strong> of the following:</p>
+<ul class="simple">
+<li><p>A way to automate the installation.</p></li>
+<li><p>A keyboard and monitor attached to the physical machine.</p></li>
+<li><p>To use cloud images which are meant to self-initialize (see <a class="reference external" href="https://ubuntu.com/server/docs/how-to/virtualisation/multipass/#create-vms-with-multipass" title="(於 Ubuntu Server)"><span class="xref std std-ref">Multipass</span></a> and <a class="reference internal" href="../../virtual-machines/cloud-image-vms-with-uvtool/#cloud-image-vms-with-uvtool"><span class="std std-ref">UVTool</span></a>).</p></li>
+</ul>
+<p>In the case of virtual machines, a <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-GUI"><span class="xref std std-term">Graphical User Interface (GUI)</span></a> is analogous to using a physical keyboard and mouse on a real computer. Instead of installing a GUI, use the <code class="docutils literal notranslate"><span class="pre">virt-viewer</span></code> or <code class="docutils literal notranslate"><span class="pre">virt-manager</span></code> application to connect to a virtual machine’s console using VNC. See <a class="reference internal" href="../virtual-machine-manager/#virtual-machine-manager"><span class="std std-ref">Virtual Machine Manager / Viewer</span></a> for more information.</p>
+</section>
+<section id="virtual-machine-management">
+<h2>Virtual machine management<a class="headerlink" href="#virtual-machine-management" title="連結到這個標頭">¶</a></h2>
+<p>The following section covers <code class="docutils literal notranslate"><span class="pre">virsh</span></code>, a virtual machine management tool that is a part of libvirt. But there are other tools available at different levels of complexities and feature-sets, like:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://ubuntu.com/server/docs/how-to/virtualisation/multipass/#create-vms-with-multipass" title="(於 Ubuntu Server)"><span class="xref std std-ref">Multipass</span></a></p></li>
+<li><p><a class="reference internal" href="../../virtual-machines/cloud-image-vms-with-uvtool/#cloud-image-vms-with-uvtool"><span class="std std-ref">UVTool</span></a></p></li>
+<li><p><a class="reference internal" href="../virtual-machine-manager/#virtual-machine-manager"><span class="std std-ref">virt-* tools</span></a></p></li>
+<li><p><a class="reference external" href="https://ubuntu.com/openstack">OpenStack</a></p></li>
+</ul>
+</section>
+<section id="manage-vms-with-virsh">
+<h2>Manage VMs with <code class="docutils literal notranslate"><span class="pre">virsh</span></code><a class="headerlink" href="#manage-vms-with-virsh" title="連結到這個標頭">¶</a></h2>
+<p>Several utilities are available to manage virtual machines and libvirt. <code class="docutils literal notranslate"><span class="pre">libvirt</span></code> comes with the command line utility <code class="docutils literal notranslate"><span class="pre">virsh</span></code>, which allows you to interact with the libvirt daemon to manage VMs. Some examples:</p>
+<ul>
+<li><p>To list running virtual machines:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">list</span></code></span></div>
+</div>
+</li>
+<li><p>To start a virtual machine:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">start</span> <span class="pre">&lt;guestname&gt;</span></code></span></div>
+</div>
+</li>
+<li><p>Similarly, to start a virtual machine at boot:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">autostart</span> <span class="pre">&lt;guestname&gt;</span></code></span></div>
+</div>
+</li>
+<li><p>Reboot a virtual machine with:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">reboot</span> <span class="pre">&lt;guestname&gt;</span></code></span></div>
+</div>
+</li>
+<li><p>Save the <strong>state</strong> of virtual machines to a file to restore later. The following command saves the virtual machine state into a file:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">save</span> <span class="pre">&lt;guestname&gt;</span> <span class="pre">save-my.state</span></code></span></div>
+</div>
+<p>Once saved, the virtual machine stops running.</p>
+</li>
+<li><p>Restore a saved virtual machine using:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">restore</span> <span class="pre">save-my.state</span></code></span></div>
+</div>
+</li>
+<li><p>To shut down a virtual machine you can do:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">shutdown</span> <span class="pre">&lt;guestname&gt;</span></code></span></div>
+</div>
+</li>
+<li><p>Mount a CD-ROM device in a virtual machine:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">attach-disk</span> <span class="pre">&lt;guestname&gt;</span> <span class="pre">/dev/cdrom</span> <span class="pre">/media/cdrom</span></code></span></div>
+</div>
+</li>
+<li><p>To change the definition of a guest, <code class="docutils literal notranslate"><span class="pre">virsh</span></code> exposes the domain via:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">edit</span> <span class="pre">&lt;guestname&gt;</span></code></span></div>
+</div>
+</li>
+</ul>
+<p>This allows you to edit the <a class="reference external" href="https://libvirt.org/formatdomain.html">XML representation that defines the guest</a>. When saving, the system applies format and integrity checks on these definitions.</p>
+<p>Editing the XML directly is the most powerful method, but also the most complex. Tools like <a class="reference internal" href="../virtual-machine-manager/#virtual-machine-manager"><span class="std std-ref">Virtual Machine Manager / Viewer</span></a> can help inexperienced users perform most common tasks.</p>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">virsh</span></code> (or other <code class="docutils literal notranslate"><span class="pre">vir*</span></code> tools) connects to something other than the default <code class="docutils literal notranslate"><span class="pre">qemu-kvm</span></code>/system hypervisor, you can find alternatives for the <code class="docutils literal notranslate"><span class="pre">--connect</span></code> option using <code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">virsh</span></code> or the <a class="reference external" href="https://libvirt.org/uri.html">libvirt docs</a>.</p>
+</div>
+<section id="system-and-session-scope">
+<h3><code class="docutils literal notranslate"><span class="pre">system</span></code> and <code class="docutils literal notranslate"><span class="pre">session</span></code> scope<a class="headerlink" href="#system-and-session-scope" title="連結到這個標頭">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">libvirt</span></code> has two execution contexts for VMs: system mode and session mode. For system mode, the <code class="docutils literal notranslate"><span class="pre">libvirtd</span></code> daemon runs as <code class="docutils literal notranslate"><span class="pre">root</span></code> and VMs run as <code class="docutils literal notranslate"><span class="pre">libvirt-qemu</span></code> user. For the session mode, both the <code class="docutils literal notranslate"><span class="pre">libvirtd</span></code> daemon and VM processes run as the session’s user.</p>
+<p>On Ubuntu, the system mode is used as the default execution context if no mode is explicitly requested. When working with virtualization clients (<code class="docutils literal notranslate"><span class="pre">virsh</span></code>), you can specify the mode by using the appropriate URI:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">--connect</span> <span class="pre">qemu:///session</span> <span class="pre">list</span></code></span></div>
+</div>
+<p>Or set it for the current shell with the <code class="docutils literal notranslate"><span class="pre">LIBVIRT_DEFAULT_URI</span></code> environment variable:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">LIBVIRT_DEFAULT_URI=qemu:///session</span></code></span></div>
+</div>
+<section id="how-each-mode-runs">
+<h4>How each mode runs<a class="headerlink" href="#how-each-mode-runs" title="連結到這個標頭">¶</a></h4>
+<p>In <strong>system mode</strong>, the root daemon sets up resources on the guest’s behalf — disk images, networking, and a dynamic AppArmor profile — so that a guest can reach the host devices it needs (disks and I/O devices) even though the QEMU process itself runs as the unprivileged <code class="docutils literal notranslate"><span class="pre">libvirt-qemu</span></code> user. System guests are shared across all users on the host and can auto-start at boot, independently of any login session.</p>
+<p>In <strong>session mode</strong>, both the daemon and the guests run as your unprivileged user, so a guest can only reach what your account can reach. By default, guest definitions and disk images use your XDG directories (<code class="docutils literal notranslate"><span class="pre">~/.config/libvirt/</span></code> and <code class="docutils literal notranslate"><span class="pre">~/.local/share/libvirt/images/</span></code>), but a guest can reference any path your account can access. Networking is restricted to user-mode (<a class="reference external" href="https://en.wikipedia.org/wiki/Slirp">SLiRP</a>): you cannot easily attach guests to host bridges or manipulate system network interfaces without a setuid helper such as <code class="docutils literal notranslate"><span class="pre">qemu-bridge-helper</span></code>.</p>
+<p>Because session mode is per user, libvirt runs a separate daemon for each user that connects:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>root       11351  0.0  4.3 752264 39292 ?        Ssl  15:15   0:00 /usr/sbin/libvirtd --timeout 120
+ubuntu     13104  0.0  4.3 748272 39360 ?        Sl   23:01   0:00 /usr/sbin/libvirtd --timeout=120
+debian     14364  2.4  4.1 747848 37660 ?        Sl   23:18   0:00 /usr/sbin/libvirtd --timeout=120
+</pre></div>
+</div>
+</div>
+<p>The session daemon is started on demand in one of two ways, and exits again after an idle period (the <code class="docutils literal notranslate"><span class="pre">--timeout</span></code> shown above):</p>
+<ul class="simple">
+<li><p><strong>systemd socket activation</strong> — if the user socket unit is enabled (<code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">--user</span> <span class="pre">enable</span> <span class="pre">--now</span> <span class="pre">virtqemud.socket</span></code>, or <code class="docutils literal notranslate"><span class="pre">libvirtd.socket</span></code> on the monolithic daemon), the per-user <code class="docutils literal notranslate"><span class="pre">systemd</span> <span class="pre">--user</span></code> instance listens on <code class="docutils literal notranslate"><span class="pre">$XDG_RUNTIME_DIR/libvirt/</span></code> and launches the daemon on the first connection.</p></li>
+<li><p><strong>Client auto-spawn</strong> — if no socket is set up, the libvirt client library inside <code class="docutils literal notranslate"><span class="pre">virsh</span></code> starts the daemon itself as a child of your login session. This is why a session daemon can appear even when <code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">--user</span> <span class="pre">list-sockets</span></code> shows no libvirt socket.</p></li>
+</ul>
+</section>
+<section id="apparmor-differences">
+<h4>AppArmor differences<a class="headerlink" href="#apparmor-differences" title="連結到這個標頭">¶</a></h4>
+<p>Unlike system guests, which have a dedicated and dynamically generated AppArmor profile to control system access, session guests have no AppArmor confinement.</p>
+<p>In system mode, the daemon runs as <code class="docutils literal notranslate"><span class="pre">root</span></code>. Before launching a guest, it dynamically creates, loads, and registers a specialized AppArmor profile under <code class="docutils literal notranslate"><span class="pre">/etc/apparmor.d/libvirt/</span></code>. Together with the static <code class="docutils literal notranslate"><span class="pre">libvirt-qemu</span></code> policy, the profile applies guest-specific rules to the resources declared in the guest’s XML.</p>
+<p>In session mode, the daemon runs as your unprivileged user. Loading or compiling AppArmor profiles requires <code class="docutils literal notranslate"><span class="pre">root</span></code> (write access to <code class="docutils literal notranslate"><span class="pre">/etc/apparmor.d/</span></code> and kernel security capabilities), so a session daemon cannot generate these per-guest profiles. Isolation then relies entirely on standard Linux file permissions: the QEMU process runs with your user’s privileges and can access any file your account owns. For example despite feeling safer by being 「only」 a normal user, an exploited guest could read your home directory.</p>
+<p>We can see the list of active AppArmor profiles for system guests using <code class="docutils literal notranslate"><span class="pre">aa-status</span></code>:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">aa-status</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>[...]
+7 processes are in enforce mode.
+  ...
+   /usr/bin/qemu-system-x86_64 (13660) libvirt-03cf1350-1de5-4400-96e3-16dce6a9a921
+   /usr/sbin/libvirtd (11351) libvirtd
+</pre></div>
+</div>
+</div>
+<p>The profile <code class="docutils literal notranslate"><span class="pre">libvirt-03cf1350-1de5-4400-96e3-16dce6a9a921</span></code> (<code class="docutils literal notranslate"><span class="pre">/etc/apparmor.d/libvirt/libvirt-03cf1350-1de5-4400-96e3-16dce6a9a921</span></code> on disk) corresponds to a system guest, whose UUID you can confirm with:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">user&#64;host:~$</span> </code></div>
+<span class="command"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">--connect</span> <span class="pre">qemu:///system</span> <span class="pre">domuuid</span> <span class="pre">tcg-minimal</span>
+<span class="pre">&gt;</span> <span class="pre">03cf1350-1de5-4400-96e3-16dce6a9a921</span></code></span></div>
+</div>
+<p>The same guest run in session mode has no AppArmor profile generated.</p>
+</section>
+<section id="when-to-use-session-mode">
+<h4>When to use session mode<a class="headerlink" href="#when-to-use-session-mode" title="連結到這個標頭">¶</a></h4>
+<p>Applications will usually decide on their primary use-case. Desktop-centric applications often choose <code class="docutils literal notranslate"><span class="pre">qemu:///session</span></code> while most solutions that involve an administrator anyway continue to default to <code class="docutils literal notranslate"><span class="pre">qemu:///system</span></code>.</p>
+<p>The two execution contexts differ in more than permissions. They use separate daemons, configuration directories, storage locations, and defaults, so a domain defined under one context is not visible under the other:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Aspect</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">qemu:///system</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">qemu:///session</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Runs as</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">root</span></code> (via a system-wide daemon)</p></td>
+<td><p>the invoking user</p></td>
+</tr>
+<tr class="row-odd"><td><p>Guest process owner</p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">libvirt-qemu</span></code> user by default</p></td>
+<td><p>the invoking user</p></td>
+</tr>
+<tr class="row-even"><td><p>Configuration directory</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/etc/libvirt/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">~/.config/libvirt/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Default storage pool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/var/lib/libvirt/images/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">~/.local/share/libvirt/images/</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Default networking</p></td>
+<td><p>NAT-ed <code class="docutils literal notranslate"><span class="pre">default</span></code> network (<code class="docutils literal notranslate"><span class="pre">virbr0</span></code>)</p></td>
+<td><p>user-mode (<a class="reference external" href="https://en.wikipedia.org/wiki/Slirp">SLiRP</a>) only</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bridged networking</p></td>
+<td><p>managed by libvirt</p></td>
+<td><p>requires the setuid <code class="docutils literal notranslate"><span class="pre">qemu-bridge-helper</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">qemu:///session</span></code> if:</p>
+<ul class="simple">
+<li><p>You are a desktop developer who wants to spin up test VMs without giving elevated/root permissions to libvirt.</p></li>
+<li><p>You want your VM disks and configurations completely confined to your user home directory.</p></li>
+<li><p>Basic outbound access over user-mode networking is enough and you do not need complex virtual networks.</p></li>
+<li><p>You do not need advanced I/O device capabilities such as device passthrough, VFIO or SR-IOV.</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">也參考</p>
+<p>There is more information about this topic in the <a class="reference external" href="https://wiki.libvirt.org/FAQ.html#what-is-the-difference-between-qemu-system-and-qemu-session-which-one-should-i-use">libvirt FAQ</a> and this <a class="reference external" href="https://blog.wikichoon.com/2016/01/qemusystem-vs-qemusession.html">blog post</a> about the topic.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="migration">
+<h2>Migration<a class="headerlink" href="#migration" title="連結到這個標頭">¶</a></h2>
+<p>Different types of migration are available depending on the versions of libvirt and the hypervisor being used. In general those types are:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://libvirt.org/migration.html#offline-migration">Offline migration</a></p></li>
+<li><p><a class="reference external" href="https://libvirt.org/migration.html">Live migration</a></p></li>
+<li><p><a class="reference external" href="https://wiki.qemu.org/Features/PostCopyLiveMigration">Postcopy migration</a></p></li>
+</ul>
+<p>Various options exist for these methods, but the entry point for all of them is <code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">migrate</span></code>. Read the integrated help for more detail.</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">migrate</span> <span class="pre">--help</span></code></span></div>
+</div>
+<p>For further details on live migration, see <a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/live-migration/#live-migration"><span class="std std-ref">Live migration with libvirt/QEMU</span></a>.</p>
+</section>
+<section id="cpu-model-and-topology">
+<h2>CPU model and topology<a class="headerlink" href="#cpu-model-and-topology" title="連結到這個標頭">¶</a></h2>
+<p>libvirt abstracts CPU configuration and provides several options to specify the VM CPU model in the domain definition:</p>
+<ul class="simple">
+<li><p>custom</p></li>
+<li><p>host-model</p></li>
+<li><p>host-passthrough</p></li>
+<li><p>maximum</p></li>
+</ul>
+<p>While most of these modes are straightforward, the behavior of <code class="docutils literal notranslate"><span class="pre">host-model</span></code> is more subtle and the source of many common misunderstandings. There is no direct
+translation of <code class="docutils literal notranslate"><span class="pre">host-model</span></code> into a single QEMU <code class="docutils literal notranslate"><span class="pre">-cpu</span></code> argument. Instead, libvirt selects a baseline CPU model and appends
+a list of features:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># example snippet from qemu command line generated by libvirt</span>
+<span class="o">...</span> <span class="o">-</span><span class="n">cpu</span> <span class="n">Haswell</span><span class="o">-</span><span class="n">noTSX</span><span class="o">-</span><span class="n">IBRS</span><span class="p">,</span><span class="n">vmx</span><span class="o">=</span><span class="n">on</span><span class="p">,</span><span class="n">pdcm</span><span class="o">=</span><span class="n">off</span><span class="p">,</span><span class="o">...</span><span class="p">,</span><span class="n">vmx</span><span class="o">-</span><span class="n">entry</span><span class="o">-</span><span class="n">load</span><span class="o">-</span><span class="n">efer</span><span class="o">=</span><span class="n">on</span><span class="p">,</span><span class="n">vmx</span><span class="o">-</span><span class="n">eptp</span><span class="o">-</span><span class="n">switching</span><span class="o">=</span><span class="n">on</span> <span class="o">...</span>
+</pre></div>
+</div>
+<p>Because libvirt cannot include every known CPU model and variant, it chooses the model that shares the largest set of features with
+the host’s physical CPU and then lists the remaining features explicitly. In many cases, libvirt therefore cannot detect the
+exact host CPU model. At first this may seem like a flaw, but in practice, knowing the exact model is not necessary.</p>
+<p>For example, running <code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">capabilities</span></code> on a host with an Intel <strong>Broadwell CPU</strong> may produce the following output,
+where libvirt uses <strong>Haswell-noTSX-IBRS</strong> as the baseline:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;capabilities&gt;</span>
+<span class="w">  </span><span class="nt">&lt;host&gt;</span>
+<span class="w">    </span><span class="nt">&lt;uuid&gt;</span>30303837-3831-584d-5135-323430354a38<span class="nt">&lt;/uuid&gt;</span>
+<span class="w">    </span><span class="nt">&lt;cpu&gt;</span>
+<span class="w">      </span><span class="nt">&lt;arch&gt;</span>x86_64<span class="nt">&lt;/arch&gt;</span>
+<span class="w">      </span><span class="nt">&lt;model&gt;</span>Haswell-noTSX-IBRS<span class="nt">&lt;/model&gt;</span>
+<span class="w">      </span><span class="nt">&lt;vendor&gt;</span>Intel<span class="nt">&lt;/vendor&gt;</span>
+<span class="w">      </span><span class="nt">&lt;microcode</span><span class="w"> </span><span class="na">version=</span><span class="s">'73'</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;signature</span><span class="w"> </span><span class="na">family=</span><span class="s">'6'</span><span class="w"> </span><span class="na">model=</span><span class="s">'63'</span><span class="w"> </span><span class="na">stepping=</span><span class="s">'2'</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;counter</span><span class="w"> </span><span class="na">name=</span><span class="s">'tsc'</span><span class="w"> </span><span class="na">frequency=</span><span class="s">'2397195000'</span><span class="w"> </span><span class="na">scaling=</span><span class="s">'no'</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;topology</span><span class="w"> </span><span class="na">sockets=</span><span class="s">'1'</span><span class="w"> </span><span class="na">dies=</span><span class="s">'1'</span><span class="w"> </span><span class="na">cores=</span><span class="s">'6'</span><span class="w"> </span><span class="na">threads=</span><span class="s">'2'</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;maxphysaddr</span><span class="w"> </span><span class="na">mode=</span><span class="s">'emulate'</span><span class="w"> </span><span class="na">bits=</span><span class="s">'46'</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;feature</span><span class="w"> </span><span class="na">name=</span><span class="s">'vme'</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;feature</span><span class="w"> </span><span class="na">name=</span><span class="s">'ds'</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;feature</span><span class="w"> </span><span class="na">name=</span><span class="s">'acpi'</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;feature</span><span class="w"> </span><span class="na">name=</span><span class="s">'ss'</span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>This mismatch between the baseline model reported by libvirt and the actual physical CPU model is not a bug and you can safely ignore it.</p>
+<p>For more details, refer to the <a class="reference external" href="https://libvirt.org/formatcaps.html#host-cpu-model-and-features">upstream CPU model and features documentation</a>.</p>
+<section id="host-cpu-capabilities">
+<h3>Host CPU capabilities<a class="headerlink" href="#host-cpu-capabilities" title="連結到這個標頭">¶</a></h3>
+</section>
+</section>
+<section id="device-passthrough-hotplug">
+<h2>Device passthrough/hotplug<a class="headerlink" href="#device-passthrough-hotplug" title="連結到這個標頭">¶</a></h2>
+<p>To pass through a device rather than using the hotplugging method described here, add the XML content of the device to your static guest XML representation via <code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">edit</span> <span class="pre">&lt;guestname&gt;</span></code>. In that case, you won’t need to use <em>attach/detach</em>. Different kinds of passthrough exist, and the types available to you depend on your hardware and software setup.</p>
+<ul class="simple">
+<li><p>USB <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-hotplug"><span class="xref std std-term">hotplug</span></a>/passthrough</p></li>
+<li><p>VF hotplug/Passthrough</p></li>
+</ul>
+<p>Handle both kinds in a similar way. While there are various ways to do it (e.g., also via QEMU monitor), using libvirt is recommended. This way, libvirt can manage all sorts of special cases for you and also masks version differences.</p>
+<p>In general, when driving hotplug via libvirt, you create an XML snippet that describes the device as you would in a static <a class="reference external" href="https://libvirt.org/formatdomain.html">guest description</a>. Identify a USB device by vendor/product ID:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;hostdev</span><span class="w"> </span><span class="na">mode=</span><span class="s">'subsystem'</span><span class="w"> </span><span class="na">type=</span><span class="s">'usb'</span><span class="w"> </span><span class="na">managed=</span><span class="s">'yes'</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;source&gt;</span>
+<span class="w">    </span><span class="nt">&lt;vendor</span><span class="w"> </span><span class="na">id=</span><span class="s">'0x0b6d'</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;product</span><span class="w"> </span><span class="na">id=</span><span class="s">'0x3880'</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/source&gt;</span>
+<span class="nt">&lt;/hostdev&gt;</span>
+</pre></div>
+</div>
+<p>Assign virtual functions via their PCI ID (domain, bus, slot, and function).</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;hostdev</span><span class="w"> </span><span class="na">mode=</span><span class="s">'subsystem'</span><span class="w"> </span><span class="na">type=</span><span class="s">'pci'</span><span class="w"> </span><span class="na">managed=</span><span class="s">'yes'</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;source&gt;</span>
+<span class="w">    </span><span class="nt">&lt;address</span><span class="w"> </span><span class="na">domain=</span><span class="s">'0x0000'</span><span class="w"> </span><span class="na">bus=</span><span class="s">'0x04'</span><span class="w"> </span><span class="na">slot=</span><span class="s">'0x10'</span><span class="w"> </span><span class="na">function=</span><span class="s">'0x0'</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/source&gt;</span>
+<span class="nt">&lt;/hostdev&gt;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>Getting the virtual function is device-dependent and cannot be fully covered here. In general, it involves setting up an <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-IOMMU"><span class="xref std std-term">IOMMU</span></a>, registering via <a class="reference external" href="https://www.kernel.org/doc/Documentation/vfio.txt">VFIO</a>, and sometimes requesting a number of VFs.</p>
+</div>
+<p>Here is an example of configuring a <a class="reference external" href="https://wiki.debian.org/ppc64el">ppc64el</a> system to create four VFs on a device:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>modprobe<span class="w"> </span>vfio-pci
+<span class="c1"># identify device</span>
+$<span class="w"> </span>lspci<span class="w"> </span>-n<span class="w"> </span>-s<span class="w"> </span><span class="m">0005</span>:01:01.3
+<span class="m">0005</span>:01:01.3<span class="w"> </span><span class="m">0200</span>:<span class="w"> </span>10df:e228<span class="w"> </span><span class="o">(</span>rev<span class="w"> </span><span class="m">10</span><span class="o">)</span>
+<span class="c1"># register and request VFs</span>
+$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>10df<span class="w"> </span>e228<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/sys/bus/pci/drivers/vfio-pci/new_id
+$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/sys/bus/pci/devices/0005<span class="se">\:</span><span class="m">01</span><span class="se">\:</span><span class="m">00</span>.0/sriov_numvfs
+</pre></div>
+</div>
+<p>You then attach or detach the device via libvirt by relating the guest with the XML snippet.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>virsh<span class="w"> </span>attach-device<span class="w"> </span>&lt;guestname&gt;<span class="w"> </span>&lt;device-xml&gt;
+<span class="c1"># Use the Device in the Guest</span>
+virsh<span class="w"> </span>detach-device<span class="w"> </span>&lt;guestname&gt;<span class="w"> </span>&lt;device-xml&gt;
+</pre></div>
+</div>
+</section>
+<section id="access-qemu-monitor-via-libvirt">
+<h2>Access QEMU Monitor via libvirt<a class="headerlink" href="#access-qemu-monitor-via-libvirt" title="連結到這個標頭">¶</a></h2>
+<p>The <a class="reference external" href="https://en.wikibooks.org/wiki/QEMU/Monitor">QEMU Monitor</a> is the way to interact with QEMU/KVM while a guest is running. This interface has many powerful features for experienced users. When running under libvirt, the monitor interface is bound by libvirt itself for management purposes, but you can still run QEMU monitor commands via libvirt. The general syntax is <code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">qemu-monitor-command</span> <span class="pre">[options]</span> <span class="pre">[guest]</span> <span class="pre">'command'</span></code>.</p>
+<p>Libvirt covers most needed use cases, but if you need to work around libvirt or tweak special options, you can, for example, add a device as follows:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">qemu-monitor-command</span> <span class="pre">--hmp</span> <span class="pre">focal-test-log</span> <span class="pre">'drive_add</span> <span class="pre">0</span> <span class="pre">if=none,file=/var/lib/libvirt/images/test.img,format=raw,id=disk1'</span></code></span></div>
+</div>
+<p>The monitor is a powerful tool, especially for debugging. For example, you can use the monitor to show the guest registers:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">qemu-monitor-command</span> <span class="pre">--hmp</span> <span class="pre">y-ipns</span> <span class="pre">'info</span> <span class="pre">registers'</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>RAX=00ffffc000000000 RBX=ffff8f0f5d5c7e48 RCX=0000000000000000 RDX=ffffea00007571c0
+RSI=0000000000000000 RDI=ffff8f0fdd5c7e48 RBP=ffff8f0f5d5c7e18 RSP=ffff8f0f5d5c7df8
+[...]
+</pre></div>
+</div>
+</div>
+</section>
+<section id="huge-pages">
+<h2>Huge pages<a class="headerlink" href="#huge-pages" title="連結到這個標頭">¶</a></h2>
+<p>Let’s start with a summary of the allocation and structuring of memory in an OS, and its relationship to transparent huge pages and <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-hugepage"><span class="xref std std-term">huge pages</span></a>.</p>
+<p>When you launch an application, the OS allocates virtual memory to it as a range of virtual addresses. The virtual memory is not <em>truly</em> allocated on the physical memory; it allows the application to appear to have more memory than what’s physically available.</p>
+<p>However, the CPU architecture will determine the amount of virtual memory allocated to the application; <a class="reference external" href="https://en.wikipedia.org/wiki/64-bit_computing">64-bit CPUs</a> support 16 EB, whereas <a class="reference external" href="https://en.wikipedia.org/wiki/32-bit_computing">32-bit CPUs</a> support 4 GB.
+<a class="reference external" href="https://en.wikipedia.org/wiki/X86-64">x86_64</a>, however, typically supports only 256 TB of virtual memory.</p>
+<p>The OS splits the virtual memory into pages (4 KB each). A page contains several virtual addresses (<a class="reference external" href="https://en.wikipedia.org/wiki/Memory_address">1 byte each</a>). These pages contain different parts of the application, like the code, data, stack, and heap. The OS maps these pages to real memory (RAM) because the virtual memory is not physical.</p>
+<p>Although the OS allocates the virtual memory, the CPU generates the range of virtual addresses whenever the application accesses memory (e.g., reading a variable, fetching an instruction, or writing data). The <a class="reference external" href="https://en.wikipedia.org/wiki/Memory_management_unit">Memory Management Unit (MMU)</a> receives these virtual addresses and uses the page table to convert them into physical addresses.</p>
+<p>With a 4 KB page size in the table, a large application (200 MB, for example) could have thousands of pages. Constantly looking up the page table in RAM would be slow. To address this, the CPU uses a <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-TLB"><span class="xref std std-term">Translation Lookaside Buffer (TLB)</span></a> to cache recent page table entries to speed up memory access. However, the TLB can hold a limited number of entries.</p>
+<p>To reduce this overhead, you can use huge pages, which increase the page size from 4 KB to larger sizes (e.g., 2 MB or 1 GB). This reduces the number of page table entries in the TLB, making lookups faster.</p>
+<p>Huge pages must typically be <a class="reference internal" href="#huge-page-allocation"><span class="std std-ref">pre-allocated</span></a> on the host for Libvirt to <a class="reference internal" href="#huge-page-usage-in-libvirt"><span class="std std-ref">map the VM’s memory to the host</span></a>. This is because VMs rely on two layers of address translation — one for the VM and one for the host — making memory lookups CPU-intensive.
+Since you can configure huge pages on Libvirt, the page table entries are reduced, speeding up memory access from the VM.</p>
+<p>It’s now clear how huge pages can lessen page table entries and TLB overhead.</p>
+<p>Huge pages can have some disadvantages too, as they frequently require manual setup. To address this, <a class="reference external" href="https://www.kernel.org/doc/html/next/admin-guide/mm/transhuge.html">transparent huge pages</a> are used to manage pages dynamically.</p>
+<p>Dynamic page resizing can be an issue when using libvirt since huge pages must be pre-allocated. If huge pages are preferred, making them explicit usually provides performance gains.</p>
+<p>Huge pages are harder to manage (especially later in the system’s lifetime if memory is fragmented), but they provide a useful boost, especially for large guests.</p>
+<div class="admonition tip">
+<p class="admonition-title">小訣竅</p>
+<p>When using device passthrough on very large guests, there is an extra benefit of using huge pages, as it is faster to do the initial memory clear on the VFIO <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-DMA"><span class="xref std std-term">DMA</span></a> pin.</p>
+</div>
+<section id="huge-page-allocation">
+<span id="id2"></span><h3>Huge page allocation<a class="headerlink" href="#huge-page-allocation" title="連結到這個標頭">¶</a></h3>
+<p>Huge pages come in different sizes. A <em>normal</em> page is usually 4k and huge pages are either 2M or 1G, but depending on the architecture, other options are possible.</p>
+<p>The simplest yet least reliable way to allocate some huge pages is to just echo a value to <code class="docutils literal notranslate"><span class="pre">sysfs</span></code>:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">256</span> <span class="pre">|</span> <span class="pre">sudo</span> <span class="pre">tee</span> <span class="pre">/sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages</span></code></span></div>
+</div>
+<p>Be sure to re-check if it worked:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>256
+</pre></div>
+</div>
+</div>
+<p>One of these sizes is the 「default huge page size」, which is used in the auto-mounted <code class="docutils literal notranslate"><span class="pre">/dev/hugepages</span></code>. Changing the default size requires a reboot and is set via <a class="reference external" href="https://www.kernel.org/doc/html/v5.4/admin-guide/kernel-parameters.html">default_hugepagesz</a>.</p>
+<p>You can check the current default size:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">Hugepagesize</span> <span class="pre">/proc/meminfo</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>Hugepagesize:       2048 kB
+</pre></div>
+</div>
+</div>
+<p>However, more than one size can exist at the same time, so it’s a good idea to check:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">/sys/kernel/mm/hugepages/hugepages-*/nr_hugepages`</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>==&gt; /sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages &lt;==
+0
+==&gt; /sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages &lt;==
+2
+</pre></div>
+</div>
+</div>
+<p>On larger systems, this can be further split per <a class="reference external" href="https://www.kernel.org/doc/html/v5.4/vm/numa.html">Numa node</a>.</p>
+<p>You can allocate huge pages at <a class="reference external" href="https://www.kernel.org/doc/Documentation/vm/hugetlbpage.txt">boot or runtime</a>, but due to fragmentation there is no guarantee that it works later. The <a class="reference external" href="https://www.kernel.org/doc/Documentation/vm/hugetlbpage.txt">kernel documentation</a> lists details on both ways.</p>
+<p>The kernel must allocate huge pages as mentioned above, but to be consumable, they must also be mounted. By default, <code class="docutils literal notranslate"><span class="pre">systemd</span></code> makes <code class="docutils literal notranslate"><span class="pre">/dev/hugepages</span></code> available for the default huge page size.</p>
+<p>Add more mount points if you need different sized ones. Query an overview with <a class="reference external" href="https://linux.die.net/man/8/hugeadm"><code class="docutils literal notranslate"><span class="pre">hugeadm</span></code></a>:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">install</span> <span class="pre">libhugetlbfs-bin</span></code></span></div>
+</div>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">hugeadm</span> <span class="pre">--list-all-mounts</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>Mount Point          Options
+/dev/hugepages       rw,relatime,pagesize=2M
+</pre></div>
+</div>
+</div>
+<p>A one-stop info for the overall huge page status of the system can be reported with:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">hugeadm</span> <span class="pre">--explain</span></code></span></div>
+</div>
+</section>
+<section id="huge-page-usage-in-libvirt">
+<span id="id3"></span><h3>Huge page usage in libvirt<a class="headerlink" href="#huge-page-usage-in-libvirt" title="連結到這個標頭">¶</a></h3>
+<p>With the above in place, libvirt can map guest memory to huge pages. In a guest definition add the most simple form of:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;memoryBacking&gt;</span>
+<span class="w">  </span><span class="nt">&lt;hugepages/&gt;</span>
+<span class="nt">&lt;/memoryBacking&gt;</span>
+</pre></div>
+</div>
+<p>This allocates the huge pages using the default huge page size from an auto-detected mount point.
+For more control, e.g., how memory is spread over <a class="reference external" href="https://www.kernel.org/doc/html/v5.4/vm/numa.html">Numa nodes</a> or which page size to use, see the <a class="reference external" href="https://libvirt.org/formatdomain.html#memory-backing">libvirt memory backing documentation</a>.</p>
+</section>
+</section>
+<section id="controlling-addressing-bits">
+<h2>Controlling addressing bits<a class="headerlink" href="#controlling-addressing-bits" title="連結到這個標頭">¶</a></h2>
+<p>This is a topic that rarely matters on a single computer with virtual machines for generic use; libvirt will automatically use the hypervisor default, which in the case of QEMU is 40 bits. This default aims for compatibility since it will be the same on all systems, which simplifies migration between them and usually is compatible even with older hardware.</p>
+<p>However, it can be very important when driving more advanced use cases. If you need larger guest sizes with more than a terabyte of memory, then controlling the addressing bits is crucial.</p>
+<section id="hpb-machine-types">
+<h3><code class="docutils literal notranslate"><span class="pre">-hpb</span></code> machine types<a class="headerlink" href="#hpb-machine-types" title="連結到這個標頭">¶</a></h3>
+<p>Since Ubuntu 18.04 LTS, the QEMU in Ubuntu has <a class="extlink-lpbug reference external" href="https://bugs.launchpad.net/bugs/1776189">provided special machine-types</a>. These include machine types like <code class="docutils literal notranslate"><span class="pre">pc-q35-jammy</span></code> or <code class="docutils literal notranslate"><span class="pre">pc-i440fx-jammy</span></code>, but with a <code class="docutils literal notranslate"><span class="pre">-hpb</span></code> suffix. The 「<a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-HPB"><span class="xref std std-term">HPB</span></a>」 abbreviation stands for 「host-physical-bits」, which is the QEMU option that this represents.</p>
+<p>For example, by using <code class="docutils literal notranslate"><span class="pre">pc-q35-jammy-hpb</span></code>, the guest would use the number of physical bits that the Host CPU has available.</p>
+<p>Providing the configuration that a guest should use more address bits as a machine type has the benefit that many higher-level management stacks (for example, OpenStack) can already control it through libvirt.</p>
+<p>You can check the bits available to a given CPU via the <code class="docutils literal notranslate"><span class="pre">procfs</span></code>:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/cpuinfo</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">'^address</span> <span class="pre">sizes'</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>...
+# an older server with a E5-2620
+address sizes   : 46 bits physical, 48 bits virtual
+# a laptop with an i7-8550U
+address sizes   : 39 bits physical, 48 bits virtual
+</pre></div>
+</div>
+</div>
+</section>
+<section id="maxphysaddr-guest-configuration">
+<h3>maxphysaddr guest configuration<a class="headerlink" href="#maxphysaddr-guest-configuration" title="連結到這個標頭">¶</a></h3>
+<p>Since libvirt version 8.7.0 (&gt;= Ubuntu 22.10 Lunar), you can control <code class="docutils literal notranslate"><span class="pre">maxphysaddr</span></code> via the <a class="reference external" href="https://libvirt.org/formatdomain.html#cpu-model-and-topology">CPU model and topology section</a> of the guest configuration.
+If you need a large guest (as with the <code class="docutils literal notranslate"><span class="pre">-hpb</span></code> types), use the following libvirt guest <code class="docutils literal notranslate"><span class="pre">xml</span></code> configuration:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="nt">&lt;maxphysaddr</span><span class="w"> </span><span class="na">mode=</span><span class="s">'passthrough'</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>Since libvirt 9.2.0 and 9.3.0 (&gt;= Ubuntu 23.10 Mantic), you can specify an explicit number of emulated bits or a limit to the passthrough. Combined, this pairing is useful for computing clusters where the CPUs have different hardware physical addressing
+bits. Without these features, guests could be large but potentially unable to migrate freely between all nodes since not all systems support the same number of addressing bits.</p>
+<p>You can either set a fixed value of addressing bits:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="nt">&lt;maxphysaddr</span><span class="w"> </span><span class="na">mode=</span><span class="s">'emulate'</span><span class="w"> </span><span class="na">bits=</span><span class="s">'42'</span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>Or, use the best available by a given hardware without exceeding a certain limit to retain some compute node compatibility.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="nt">&lt;maxphysaddr</span><span class="w"> </span><span class="na">mode=</span><span class="s">'passthrough'</span><span class="w"> </span><span class="na">limit=</span><span class="s">'41/</span><span class="nt">&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="apparmor-isolation">
+<h2>AppArmor isolation<a class="headerlink" href="#apparmor-isolation" title="連結到這個標頭">¶</a></h2>
+<p>By default, libvirt will spawn QEMU guests using AppArmor isolation for enhanced security. The <a class="reference external" href="https://gitlab.com/apparmor/apparmor/-/wikis/Libvirt#implementation-overview">AppArmor rules for a guest</a> will consist of multiple elements:</p>
+<ul class="simple">
+<li><p>A static part that all guests share =&gt; <code class="docutils literal notranslate"><span class="pre">/etc/apparmor.d/abstractions/libvirt-qemu</span></code></p></li>
+<li><p>A dynamic part created at guest start time and modified on hotplug/unplug =&gt; <code class="docutils literal notranslate"><span class="pre">/etc/apparmor.d/libvirt/libvirt-f9533e35-6b63-45f5-96be-7cccc9696d5e.files</span></code></p></li>
+</ul>
+<p>Of the above, the <code class="docutils literal notranslate"><span class="pre">libvirt-daemon</span></code> package provides and updates the former, and the system generates the latter on guest start. Do not manually edit either of these files. By default, they cover the vast majority of use cases and work fine. However, certain cases exist where users want to:</p>
+<ul class="simple">
+<li><p>Further lock down the guest, e.g. by explicitly denying access that usually would be allowed.</p></li>
+<li><p>Open up the guest isolation. Most of the time this is needed if the setup on the local machine does not follow the commonly used paths.</p></li>
+</ul>
+<p>Two files are available for this purpose. Both are local overrides which allow you to modify them without getting them clobbered or seeing file prompts on package upgrades.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/etc/apparmor.d/local/abstractions/libvirt-qemu</span></code>
+This will be applied to every guest. Therefore, it is a powerful (if rather blunt) tool and a useful place to add additional <a class="reference external" href="https://gitlab.com/apparmor/apparmor/-/wikis/FAQ#what-is-default-deny-allow-listing">deny rules</a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/etc/apparmor.d/local/usr.lib.libvirt.virt-aa-helper</span></code>
+The above-mentioned <em>dynamic part</em> that is individual per guest is generated by a tool called <code class="docutils literal notranslate"><span class="pre">libvirt.virt-aa-helper</span></code>. That is under AppArmor isolation as well. This is most commonly used if you want to use uncommon paths as it allows one to have those uncommon paths in the <a class="reference external" href="https://libvirt.org/formatdomain.html">guest XML</a> (see <code class="docutils literal notranslate"><span class="pre">virsh</span> <span class="pre">edit</span></code>) and have those paths rendered to the per-guest dynamic rules.</p></li>
+</ul>
+</section>
+<section id="sharing-files-between-host-guest">
+<h2>Sharing files between Host&lt;-&gt;Guest<a class="headerlink" href="#sharing-files-between-host-guest" title="連結到這個標頭">¶</a></h2>
+<p>To be able to exchange data, allocate the guest memory as 「shared」. To do so, add the following to the guest config:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;memoryBacking&gt;</span>
+<span class="w">  </span><span class="nt">&lt;access</span><span class="w"> </span><span class="na">mode=</span><span class="s">'shared'</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/memoryBacking&gt;</span>
+</pre></div>
+</div>
+<p>For performance reasons (it helps <code class="docutils literal notranslate"><span class="pre">virtiofs</span></code>, but is generally wise to consider), using huge pages is recommended, which would look like:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;memoryBacking&gt;</span>
+<span class="w">  </span><span class="nt">&lt;hugepages&gt;</span>
+<span class="w">    </span><span class="nt">&lt;page</span><span class="w"> </span><span class="na">size=</span><span class="s">'2048'</span><span class="w"> </span><span class="na">unit=</span><span class="s">'KiB'</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/hugepages&gt;</span>
+<span class="w">  </span><span class="nt">&lt;access</span><span class="w"> </span><span class="na">mode=</span><span class="s">'shared'</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/memoryBacking&gt;</span>
+</pre></div>
+</div>
+<p>In the guest definition, you can add <code class="docutils literal notranslate"><span class="pre">filesystem</span></code> sections to specify host paths to share with the guest. The <em>target dir</em> is special as it is not really a directory – instead, it is a <em>tag</em> that the guest can use to access this particular <code class="docutils literal notranslate"><span class="pre">virtiofs</span></code> instance.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;filesystem</span><span class="w"> </span><span class="na">type=</span><span class="s">'mount'</span><span class="w"> </span><span class="na">accessmode=</span><span class="s">'passthrough'</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;driver</span><span class="w"> </span><span class="na">type=</span><span class="s">'virtiofs'</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;source</span><span class="w"> </span><span class="na">dir=</span><span class="s">'/var/guests/h-virtiofs'</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;target</span><span class="w"> </span><span class="na">dir=</span><span class="s">'myfs'</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/filesystem&gt;</span>
+</pre></div>
+</div>
+<p>In the guest, you can now use this based on the tag <code class="docutils literal notranslate"><span class="pre">myfs</span></code>:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">mount</span> <span class="pre">-t</span> <span class="pre">virtiofs</span> <span class="pre">myfs</span> <span class="pre">/mnt/</span></code></span></div>
+</div>
+<p>Compared to other Host/Guest file sharing options – commonly Samba, NFS, or 9P – <code class="docutils literal notranslate"><span class="pre">virtiofs</span></code> is usually much faster and also more compatible with usual file system semantics.</p>
+<p>See the <a class="reference external" href="https://libvirt.org/formatdomain.html#filesystems">libvirt domain/filesystem documentation</a> for further details.</p>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>While <code class="docutils literal notranslate"><span class="pre">virtiofs</span></code> works with &gt;=20.10 (Groovy), &gt;=21.04 (Hirsute) made it more convenient, especially in small environments (no hard requirement to specify guest Numa topology or use huge pages). If you need to set up on 20.10 or want more details, the libvirt <a class="reference external" href="https://libvirt.org/kbase/virtiofs.html">knowledge-base about <code class="docutils literal notranslate"><span class="pre">virtiofs</span></code></a> provides additional information.</p>
+</div>
+</section>
+<section id="resources">
+<h2>Resources<a class="headerlink" href="#resources" title="連結到這個標頭">¶</a></h2>
+<ul class="simple">
+<li><p>See the <a class="reference external" href="https://linux-kvm.org/page/Main_Page">KVM home page</a> for more details.</p></li>
+<li><p>For more information on libvirt see the <a class="reference external" href="https://libvirt.org/">libvirt home page</a>.</p>
+<ul>
+<li><p>XML configuration of <a class="reference external" href="https://libvirt.org/formatdomain.html">domains</a> and <a class="reference external" href="https://libvirt.org/formatstorage.html">storage</a> are the most often used libvirt reference.</p></li>
+</ul>
+</li>
+<li><p>Another good resource is the <a class="reference external" href="https://help.ubuntu.com/community/KVM">Ubuntu Wiki KVM</a> page.</p></li>
+<li><p>For basics on how to assign VT-d devices to QEMU/KVM, please see the <a class="reference external" href="https://www.linux-kvm.org/page/How_to_assign_devices_with_VT-d_in_KVM#Assigning_the_device">linux-kvm</a> page.</p></li>
+<li><p><a class="reference external" href="https://www.youtube.com/watch?v=7aONIVSXiJ8">Introduction to Memory Management in Linux</a></p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+   
+
+<div class="related-pages">
+  
+  
+      
+  
+  
+  
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div class="copyright">
+        Copyright &#169; 2026
+    </div>
+
+    <div class="last-updated">
+      Last updated on 2026 年 12 月 11 日</div>
+  </div>
+  <div>
+    
+  </div>
+  <div class="right-details">
+
+    
+
+    
+    <div class="ask-discourse">
+      <a class="muted-link" href="https://discourse.ubuntu.com">Ask a question on Discourse</a>
+    </div>
+    
+
+    
+    <div class="ask-matrix">
+      <a class="muted-link" href="https://matrix.to/#/#community:ubuntu.com">Ask a question on Matrix</a>
+    </div>
+    
+
+    
+
+    
+    <div class="issue-github">
+      <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/issues/new?template=feedback.yml">Open a GitHub issue for this page</a>
+    </div>
+    
+
+    <div class="edit-github">
+      <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/edit/main//docs/how-to/virtualization/vm-tooling/libvirt.md">Edit this page on GitHub</a>
+    </div>
+    
+    <div class="view-page-source">
+      <a class="muted-link" href="../../../../_sources/how-to/virtualization/vm-tooling/libvirt.md.txt" rel="nofollow">View page source</a>
+    </div>
+    
+
+
+    </div>
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+<div class="toc-sticky toc-scroll">
+   
+    <div class="toc-title-container">
+      <span class="toc-title">
+       內容
+      </span>
+    </div>
+    <div class="toc-tree-container">
+      <div class="toc-tree">
+        <ul>
+<li><a class="reference internal" href="#">Libvirt</a><ul>
+<li><a class="reference internal" href="#virtual-networking">Virtual networking</a></li>
+<li><a class="reference internal" href="#install-libvirt">Install libvirt</a></li>
+<li><a class="reference internal" href="#virtual-machine-management">Virtual machine management</a></li>
+<li><a class="reference internal" href="#manage-vms-with-virsh">Manage VMs with <code class="docutils literal notranslate"><span class="pre">virsh</span></code></a><ul>
+<li><a class="reference internal" href="#system-and-session-scope"><code class="docutils literal notranslate"><span class="pre">system</span></code> and <code class="docutils literal notranslate"><span class="pre">session</span></code> scope</a><ul>
+<li><a class="reference internal" href="#how-each-mode-runs">How each mode runs</a></li>
+<li><a class="reference internal" href="#apparmor-differences">AppArmor differences</a></li>
+<li><a class="reference internal" href="#when-to-use-session-mode">When to use session mode</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#migration">Migration</a></li>
+<li><a class="reference internal" href="#cpu-model-and-topology">CPU model and topology</a><ul>
+<li><a class="reference internal" href="#host-cpu-capabilities">Host CPU capabilities</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#device-passthrough-hotplug">Device passthrough/hotplug</a></li>
+<li><a class="reference internal" href="#access-qemu-monitor-via-libvirt">Access QEMU Monitor via libvirt</a></li>
+<li><a class="reference internal" href="#huge-pages">Huge pages</a><ul>
+<li><a class="reference internal" href="#huge-page-allocation">Huge page allocation</a></li>
+<li><a class="reference internal" href="#huge-page-usage-in-libvirt">Huge page usage in libvirt</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#controlling-addressing-bits">Controlling addressing bits</a><ul>
+<li><a class="reference internal" href="#hpb-machine-types"><code class="docutils literal notranslate"><span class="pre">-hpb</span></code> machine types</a></li>
+<li><a class="reference internal" href="#maxphysaddr-guest-configuration">maxphysaddr guest configuration</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#apparmor-isolation">AppArmor isolation</a></li>
+<li><a class="reference internal" href="#sharing-files-between-host-guest">Sharing files between Host&lt;-&gt;Guest</a></li>
+<li><a class="reference internal" href="#resources">Resources</a></li>
+</ul>
+</li>
+</ul>
+
+      </div>
+    </div>
+   
+    
+  </div>
+
+    </aside>
+  </div>
+</div><script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../../_static/documentation_options.js?v=7b2a2764"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=c2bb150d"></script>
+    <script src="../../../../_static/config-options.js"></script>
+    <script src="../../../../_static/contributors.js"></script>
+    <script src="../../../../_static/js/hoverxref.js"></script>
+    <script src="../../../../_static/js/tooltipster.bundle.min.js"></script>
+    <script src="../../../../_static/js/micromodal.min.js"></script>
+    <script src="../../../../_static/translations.js?v=f1e884e3"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../../../_static/js/bundle.js?v=4baf66b4"></script>
+    <script src="../../../../_static/js/github_issue_links.js?v=3193f347"></script>
+    <script src="../../../../_static/js/overwrite_links.js?v=4c8a5801"></script>
+    <script src="../../../../_static/js/footer.js?v=5acea47a"></script>
+    <script src="../../../../_static/header-nav.js?v=e117ad08"></script>
+    
+<script>
+  const github_url = "https://github.com/canonical/ubuntu-os-documentation";
+  const feedback_link = "";
+</script>
+</body>
+</html>

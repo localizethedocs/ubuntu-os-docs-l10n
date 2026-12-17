@@ -1,0 +1,1648 @@
+<!doctype html>
+<html class="no-js" lang="en-US" data-content_root="../../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Install and configure an OpenLDAP server with slapd on Ubuntu." name="description" />
+<meta property="og:title" content="Install and configure LDAP" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ubuntu.com/os/docs/local/how-to/identity-management/openldap/install-openldap/" />
+<meta property="og:site_name" content="Ubuntu OS" />
+<meta property="og:description" content="Topics: How-to Authentication Lightweight Directory Access Protocol(LDAP) is a protocol for managing hierarchical data. OpenLDAP is the open-source implementation of LDAP used in Ubuntu. For inform..." />
+<meta property="og:image" content="https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg" />
+<meta property="og:image:alt" content="Ubuntu OS" />
+
+    <meta property="article:modified_time" content="2026-12-03T15:09:55+00:00" /><link rel="index" title="Index" href="../../../../genindex/"><link rel="search" title="Search" href="../../../../search/"><link rel="next" title="Set up LDAP access control" href="../access-control/"><link rel="prev" title="OpenLDAP" href="../">
+        <link rel="canonical" href="https://projects.localizethedocs.org/ubuntu-os-docs-l10nhow-to/identity-management/openldap/install-openldap/">
+
+    <link rel="shortcut icon" href="../../../../_static/favicon.png"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+   
+        <title>Install and configure LDAP - Ubuntu OS documentation</title>
+      
+   
+   
+   <meta name="github-url" content="https://github.com/canonical/ubuntu-os-documentation">
+   
+<link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/config-options.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/contributors.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/related-links.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/terminal.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster.custom.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster.bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-shadow.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-punk.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-noir.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-light.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-borderless.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/micromodal.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/domain-list.css?v=2424a58a" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/cookie-banner.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/github_issue_links.css?v=af88fb93" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/header.css?v=84f70f09" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=912f9c79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/footer.css?v=bd05fc90" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/furo_colors.css?v=b6ad0433" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=022106c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/header.css?v=a8078839" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/github_issue_links.css?v=3d761185" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/furo_colors.css?v=4cd1adcf" />
+    
+
+
+<script type="text/javascript" src="../../../../ltd-provenance.js"></script>
+<script type="text/javascript" src="../../../../ltd-current.js"></script>
+<script type="text/javascript" src="../../../../../../ltd-config.js"></script>
+<script type="text/javascript" src="../../../../../../ltd-flyout.js"></script>
+</head>
+  <body>
+    <header id="header" class="p-navigation">
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+      });
+      var f = d.getElementsByTagName(s)[0];
+      var j = d.createElement(s);
+      var dl = '';
+      if (l != 'dataLayer') {
+          dl = '&l=' + l;
+      }
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KNX3CJC');
+  </script>
+
+  <div class="p-navigation__nav" role="menubar">
+
+    <ul class="p-navigation__links" role="menu">
+
+      <li>
+        
+        <a class="p-logo" href="https://ubuntu.com" aria-current="page">
+          <img src="../../../../_static/tag.png" alt="Logo" class="p-logo-image">
+          <div class="p-logo-text p-heading--4">Ubuntu OS
+          </div>
+        </a>
+        
+      </li>
+
+      <li class="nav-ubuntu-com">
+        
+        <a href="https://ubuntu.com" class="p-navigation__link">ubuntu.com</a>
+        
+      </li>
+
+      <li class="nav-dropdown">
+        <a href="#" class="p-navigation__link nav-more-links"
+           id="more-resources-toggle"
+           aria-haspopup="true"
+           aria-expanded="false">
+          Ubuntu documentation
+        </a>
+        <ul class="more-links-dropdown" aria-labelledby="more-resources-toggle">
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/release-notes/" class="p-navigation__sub-link p-dropdown__link">Ubuntu release notes</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/security/" class="p-navigation__sub-link p-dropdown__link">Ubuntu security</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/wsl/latest/" class="p-navigation__sub-link p-dropdown__link">Ubuntu on WSL</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/ubuntu-for-developers/" class="p-navigation__sub-link p-dropdown__link">Ubuntu for developers</a>
+          </li>
+          
+          <li>
+            <a href="https://ubuntu.com/project/docs" class="p-navigation__sub-link p-dropdown__link">Ubuntu project</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/pro/" class="p-navigation__sub-link p-dropdown__link">Ubuntu Pro</a>
+          </li>
+          
+        </ul>
+      </li>
+
+    </ul>
+  </div>
+</header>
+   
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../../"><div class="brand">Ubuntu OS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../">
+  
+  <span class="sidebar-brand-text">Ubuntu OS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../../search/" role="search">
+    <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+    <input type="submit" value="Go">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+  <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/">Tutorials</a><input aria-label="Toggle navigation of Tutorials" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/try-ubuntu-desktop/">Try Ubuntu</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../tutorial/install-ubuntu/">Install Ubuntu</a><input aria-label="Toggle navigation of Install Ubuntu" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/install-ubuntu-desktop/">Install Ubuntu Desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/install-ubuntu-server/">Install Ubuntu Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription/">Attach your Ubuntu Pro subscription</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/">Learn the command line</a><input aria-label="Toggle navigation of Learn the command line" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/the-linux-command-line-for-beginners/">The Linux command line for beginners</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/welcome-to-the-terminal/">Welcome to the terminal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/cli-in-depth/">The command line in depth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/managing-software/">Managing your software</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/get-started-with-the-screen-reader/">Get started with the screen reader</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../../">How-to</a><input aria-label="Toggle navigation of How-to" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../installation/">Installation</a><input aria-label="Toggle navigation of Installation" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation/create-a-bootable-usb-stick/">Create a bootable USB stick</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../installation/disk-encryption/">Disk encryption</a><input aria-label="Toggle navigation of Disk encryption" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/encrypt-your-disk-with-tpm/">Encrypt your disk with TPM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/configure-hardware-backed-disk-encryption/">Configure hardware-backed disk encryption</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/recover-data-from-hardware-backed-disk-encryption/">Recover data from hardware-backed disk encryption</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/tpm-backed-luks-decryption-with-clevis/">TPM-based LUKS decryption with Clevis</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../installation/dual-boot/">Install Ubuntu in a dual-boot setup</a><input aria-label="Toggle navigation of Install Ubuntu in a dual-boot setup" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/dual-boot/turn-off-bitlocker-in-windows/">Turn off BitLocker in Windows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/dual-boot/reconfigure-windows-to-use-ahci/">Reconfigure Windows to use AHCI</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation/autoinstallation/">Automatic Ubuntu installation</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../installation/advanced-installation/">Advanced installation</a><input aria-label="Toggle navigation of Advanced installation" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/how-to-netboot-the-server-installer-on-amd64/">amd64 netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/netboot-the-server-installer-via-uefi-pxe-on-arm-aarch64-arm64-and-x86-64-amd64/">arm64 netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/choosing-between-the-arm64-and-arm64-largemem-installer-options/">Choose between the arm64 and arm64+largemem installer options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/netboot-the-live-server-installer-on-ibm-power-ppc64el-with-petitboot/">ppc64el netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot/">Virtual CD-ROM and Petitboot install on ppc64el</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/interactive-live-server-installation-on-ibm-z-vm-s390x/">s390x install via z/VM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/non-interactive-ibm-z-vm-autoinstall-s390x/">Non-interactive IBM z/VM autoinstall (s390x)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/interactive-live-server-installation-on-ibm-z-lpar-s390x/">s390x install via LPAR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/non-interactive-ibm-z-lpar-autoinstall-s390x/">Non-interactive IBM Z LPAR autoinstall (s390x)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/record-the-screen/">Record the screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/share-your-desktop-remotely/">Share your desktop remotely</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/access-a-remote-desktop/">Access a remote desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/start-an-application-at-login/">Start an application at login</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/change-the-default-terminal/">Change the default terminal</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/">GPU drivers</a><input aria-label="Toggle navigation of GPU drivers" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/install-nvidia-drivers/">Install NVIDIA drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/build-your-own-nvidia-modules-using-the-dkms-package/">Build your own NVIDIA modules using the DKMS package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/troubleshoot-nvidia/">Troubleshoot your NVIDIA GPU and drivers</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../graphical-interface/troubleshoot/">Common problems</a><input aria-label="Toggle navigation of Common problems" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/troubleshoot/bluetooth/">Troubleshoot Bluetooth</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../accessibility/">Accessibility</a><input aria-label="Toggle navigation of Accessibility" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../accessibility/visual-impairments/">Visual impairments</a><input aria-label="Toggle navigation of Visual impairments" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/read-screen-aloud/">Read the screen aloud</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/read-screen-in-braille/">Read the screen in Braille</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/navigate-the-screen-using-the-screen-reader/">Navigate the screen using the screen reader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader/">Read documents and web pages using the screen reader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/add-dictionary-entries/">Add, edit, or remove dictionary entries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/improve-screen-reader-usability/">Improve screen reader usability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/adjust-the-contrast/">Adjust the contrast</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/change-text-size-on-the-screen/">Change text size on the screen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/magnify-a-screen-area/">Magnify a screen area</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/make-the-keyboard-cursor-blink/">Make the keyboard cursor blink</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../accessibility/hearing-impairments/">Hearing impairments</a><input aria-label="Toggle navigation of Hearing impairments" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/hearing-impairments/flash-the-screen-for-alert-sounds/">Flash the screen for alert sounds</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../accessibility/mobility-impairments/">Mobility impairments</a><input aria-label="Toggle navigation of Mobility impairments" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/adjust-the-speed-of-the-mouse-and-touchpad/">Adjust the speed of the mouse and touchpad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/click-and-move-the-mouse-pointer-using-the-keypad/">Click and move the mouse pointer using the keypad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/adjust-the-double-click-speed/">Adjust the double-click speed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/simulate-a-right-mouse-click/">Simulate a right mouse click</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/simulate-clicking-by-hovering/">Simulate clicking by hovering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/navigate-the-interface-using-the-keyboard/">Navigate the interface using the keyboard</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/manage-repeated-key-presses/">Manage repeated key presses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/turn-on-bounce-keys/">Turn on bounce keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/turn-on-slow-keys/">Turn on slow keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/turn-on-sticky-keys/">Turn on sticky keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/use-an-on-screen-keyboard/">Use an on-screen keyboard</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../authentication/">Authentication</a><input aria-label="Toggle navigation of Authentication" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/smart-card-authentication/">Smart card authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/smart-card-authentication-with-ssh/">Smart card authentication with SSH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/log-in-using-a-smart-card/">Log in using a smart card</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/enable-smart-cards-in-snapped-browsers/">Enable smart cards in snapped browsers</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../software/">Software</a><input aria-label="Toggle navigation of Software" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/packages/">Software packages</a><input aria-label="Toggle navigation of Software packages" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/package-management/">Install and manage packages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/install-an-application/">Install an application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/remove-an-application/">Remove an application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/report-a-bug/">How to report a bug in Ubuntu Server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/configuration-and-sources/">Configuring your software</a><input aria-label="Toggle navigation of Configuring your software" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/configuration-and-sources/add-a-software-repository/">Add a software repository</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/updates/">Software updates</a><input aria-label="Toggle navigation of Software updates" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/updates/automatic-updates/">Automatic updates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/updates/snapshot-service/">How to use the Ubuntu snapshot service</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../system-management/">System management</a><input aria-label="Toggle navigation of System management" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/boot-process/">The boot process</a><input aria-label="Toggle navigation of The boot process" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/boot-process/grub-configuration/">GRUB2 configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../system-management/process-management/">Process management</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/system-services/">System services</a><input aria-label="Toggle navigation of System services" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-services/manage-units-with-systemctl/">Manage systemd units with systemctl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-services/system-logging/">System logging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-services/auditd/">Audit system events with auditd</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/releases-and-support/">Ubuntu releases and support</a><input aria-label="Toggle navigation of Ubuntu releases and support" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/releases-and-support/upgrade-ubuntu-desktop/">Upgrade Ubuntu Desktop</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/releases-and-support/upgrade-ubuntu-server/">How to upgrade your Ubuntu Server release</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/releases-and-support/switch-between-an-lts-and-interim-release/">Switch between an LTS and interim release</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/system-utilities/">System utilities</a><input aria-label="Toggle navigation of System utilities" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-utilities/install-languages/">Install languages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../storage/manage-logical-volumes/">How to manage logical volumes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../storage/iscsi-initiator-or-client/">iSCSI initiator (or client)</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../storage/backups/">Backups and version control</a><input aria-label="Toggle navigation of Backups and version control" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-bacula/">Install Bacula</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-rsnapshot/">Install rsnapshot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/back-up-using-shell-scripts/">Backup with shell scripts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-etckeeper/">etckeeper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-gitolite/">Install gitolite</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../storage/databases/">Databases</a><input aria-label="Toggle navigation of Databases" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/databases/install-mysql/">Install and configure a MySQL server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/databases/install-postgresql/">Install and configure PostgreSQL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../networking/">Networking</a><input aria-label="Toggle navigation of Networking" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/sharing/">Network sharing</a><input aria-label="Toggle navigation of Network sharing" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/sharing/install-nfs/">Network File System (NFS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/sharing/ftp/">Host files with an FTP server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/sharing/cups-print-server/">Install and configure a CUPS print server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/time/">Time</a><input aria-label="Toggle navigation of Time" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/time/chrony-client/">Time sync with chrony</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/time/timedatectl-and-timesyncd/">Time sync with timedatectl and timesyncd</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/time/serve-ntp-with-chrony/">Serving time with chrony</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/dhcp/">DHCP</a><input aria-label="Toggle navigation of DHCP" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/dhcp/install-isc-kea/">Install DHCP isc-kea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/dhcp/install-isc-dhcp-server/">Install DHCP isc-dhcp-server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/network-tools/">Network tools</a><input aria-label="Toggle navigation of Network tools" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/install-dns/">Set up a name server (DNS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/dpdk-with-open-vswitch/">Use Open vSwitch with DPDK</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/install-doca-ofed/">Install DOCA-OFED</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/traffic-shaping-tc-cake/">Traffic shaping with tc and CAKE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../servers/">Servers</a><input aria-label="Toggle navigation of Servers" class="toctree-checkbox" id="toctree-checkbox-34" name="toctree-checkbox-34" role="switch" type="checkbox"/><label for="toctree-checkbox-34"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../servers/mail-services/">Mail services</a><input aria-label="Toggle navigation of Mail services" class="toctree-checkbox" id="toctree-checkbox-35" name="toctree-checkbox-35" role="switch" type="checkbox"/><label for="toctree-checkbox-35"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/mail-services/install-postfix/">Install Postfix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/mail-services/install-exim4/">Install Exim4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/mail-services/install-dovecot/">Install Dovecot</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../servers/web-services/">Web services</a><input aria-label="Toggle navigation of Web services" class="toctree-checkbox" id="toctree-checkbox-36" name="toctree-checkbox-36" role="switch" type="checkbox"/><label for="toctree-checkbox-36"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-a-squid-server/">Install a Squid server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-apache2/">Install Apache2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/configure-apache2-settings/">Apache2 settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/use-apache2-modules/">Apache2 modules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-nginx/">Install nginx</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/configure-nginx/">nginx settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/use-nginx-modules/">nginx modules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-php/">Install PHP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-ruby-on-rails/">Install Ruby on Rails</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../virtualization/">Virtualization</a><input aria-label="Toggle navigation of Virtualization" class="toctree-checkbox" id="toctree-checkbox-37" name="toctree-checkbox-37" role="switch" type="checkbox"/><label for="toctree-checkbox-37"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../virtualization/virtual-machines/">Virtual machines</a><input aria-label="Toggle navigation of Virtual machines" class="toctree-checkbox" id="toctree-checkbox-38" name="toctree-checkbox-38" role="switch" type="checkbox"/><label for="toctree-checkbox-38"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/multipass/">How to create a VM with Multipass</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/cloud-image-vms-with-uvtool/">Create cloud image VMs with UVtool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/lxd/">LXD containers and virtual machines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/qemu/">QEMU</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/enable-nested-virtualization/">How to enable nested virtualization</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../virtualization/containers/">Containers</a><input aria-label="Toggle navigation of Containers" class="toctree-checkbox" id="toctree-checkbox-39" name="toctree-checkbox-39" role="switch" type="checkbox"/><label for="toctree-checkbox-39"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/lxd/">LXD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/containers/docker-for-system-admins/">Docker for system admins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/containers/skopeo/">Skopeo for sysadmins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/containers/run-rocks-on-your-server/">How to run rocks on your server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../virtualization/vm-tooling/">Virtual machine tooling</a><input aria-label="Toggle navigation of Virtual machine tooling" class="toctree-checkbox" id="toctree-checkbox-40" name="toctree-checkbox-40" role="switch" type="checkbox"/><label for="toctree-checkbox-40"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/vm-tooling/sev-snp/">AMD SEV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/vm-tooling/intel-tdx/">Intel TDX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/vm-tooling/virt-hwe/">Hardware enablement virtualization stack</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/vm-tooling/libvirt/">Libvirt and virsh</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/vm-tooling/virtual-machine-manager/">virt-manager</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../virtualization/gpu-virtualization-with-qemu-kvm/">vGPU with QEMU/KVM</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../security/">Security</a><input aria-label="Toggle navigation of Security" class="toctree-checkbox" id="toctree-checkbox-41" name="toctree-checkbox-41" role="switch" type="checkbox"/><label for="toctree-checkbox-41"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/user-management/">User management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/firewalls/">Firewall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/apparmor/">AppArmor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/console-security/">Console security</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/certificates/">Certificates</a><input aria-label="Toggle navigation of Certificates" class="toctree-checkbox" id="toctree-checkbox-42" name="toctree-checkbox-42" role="switch" type="checkbox"/><label for="toctree-checkbox-42"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/certificates/install-a-root-ca-certificate-in-the-trust-store/">Install a root CA certificate in the trust store</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/certificates/obtain-tls-certificates/">Obtain TLS certificates</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/ssh/">OpenSSH</a><input aria-label="Toggle navigation of OpenSSH" class="toctree-checkbox" id="toctree-checkbox-43" name="toctree-checkbox-43" role="switch" type="checkbox"/><label for="toctree-checkbox-43"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/openssh-server/">OpenSSH server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/openssh-gssapi/">OpenSSH with GSSAPI/Kerberos authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/two-factor-authentication-with-totp-or-hotp/">Two factor authentication with TOTP/HOTP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/two-factor-authentication-with-u2f-or-fido/">Two factor authentication with U2F/FIDO</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/dnssec/">DNSSEC</a><input aria-label="Toggle navigation of DNSSEC" class="toctree-checkbox" id="toctree-checkbox-44" name="toctree-checkbox-44" role="switch" type="checkbox"/><label for="toctree-checkbox-44"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/dnssec/install-dnssec/">Installing DNS Security Extensions (DNSSEC)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/dnssec/dnssec-troubleshooting/">Basic DNSSEC troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/vpns/">VPNs</a><input aria-label="Toggle navigation of VPNs" class="toctree-checkbox" id="toctree-checkbox-45" name="toctree-checkbox-45" role="switch" type="checkbox"/><label for="toctree-checkbox-45"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/vpns/install-openvpn/">How to install and use OpenVPN</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/">WireGuard VPN</a><input aria-label="Toggle navigation of WireGuard VPN" class="toctree-checkbox" id="toctree-checkbox-46" name="toctree-checkbox-46" role="switch" type="checkbox"/><label for="toctree-checkbox-46"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/peer-to-site/">WireGuard VPN peer-to-site</a><input aria-label="Toggle navigation of WireGuard VPN peer-to-site" class="toctree-checkbox" id="toctree-checkbox-47" name="toctree-checkbox-47" role="switch" type="checkbox"/><label for="toctree-checkbox-47"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/peer-to-site-on-router/">Peer-to-site (on router)</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/on-an-internal-system/">Peer-to-site (inside device)</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/site-to-site/">WireGuard VPN site-to-site</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/vpn-as-the-default-gateway/">Using the VPN as the default gateway</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/common-tasks/">Common tasks in WireGuard VPN</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/security-tips/">Security tips for WireGuard VPN</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/troubleshooting/">Troubleshooting WireGuard VPN</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../performance/">Performance</a><input aria-label="Toggle navigation of Performance" class="toctree-checkbox" id="toctree-checkbox-48" name="toctree-checkbox-48" role="switch" type="checkbox"/><label for="toctree-checkbox-48"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../performance/observability/">Observability</a><input aria-label="Toggle navigation of Observability" class="toctree-checkbox" id="toctree-checkbox-49" name="toctree-checkbox-49" role="switch" type="checkbox"/><label for="toctree-checkbox-49"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/observability/set-up-your-lma-stack/">Set up your LMA stack</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/observability/install-logwatch/">Install Logwatch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/observability/install-munin/">Install Munin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/observability/install-nagios/">Install Nagios Core 3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/observability/use-nagios-with-munin/">Use Nagios with Munin</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../performance/debugging/">Debugging</a><input aria-label="Toggle navigation of Debugging" class="toctree-checkbox" id="toctree-checkbox-50" name="toctree-checkbox-50" role="switch" type="checkbox"/><label for="toctree-checkbox-50"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/debugging/about-debuginfod/">About debuginfod</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/debugging/debug-symbol-packages/">Debug symbol packages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/debugging/kernel-crash-dump/">Kernel crash dump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../performance/debugging/ebpf/">Introduction to eBPF</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../windows-integration/">Windows integration</a><input aria-label="Toggle navigation of Windows integration" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../windows-integration/ubuntu-on-hyper-v/">How to set up Ubuntu on Hyper-V</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../windows-integration/active-directory/">Active Directory integration</a><input aria-label="Toggle navigation of Active Directory integration" class="toctree-checkbox" id="toctree-checkbox-52" name="toctree-checkbox-52" role="switch" type="checkbox"/><label for="toctree-checkbox-52"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-domain-with-winbind-preparation/">Prepare to join a domain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-simple-domain-with-the-rid-backend/">Join a simple domain with the rid backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-forest-with-the-rid-backend/">Join a forest with the rid backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-forest-with-the-autorid-backend/">Join a forest with the autorid backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../windows-integration/samba/">Samba</a><input aria-label="Toggle navigation of Samba" class="toctree-checkbox" id="toctree-checkbox-53" name="toctree-checkbox-53" role="switch" type="checkbox"/><label for="toctree-checkbox-53"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/provision-samba-ad-controller/">Set up a Samba AD Domain Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/member-server-in-an-ad-domain/">Join an Active Directory domain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/file-server/">Set up a file server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/print-server/">Set up a print server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/share-access-controls/">Share access controls</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/apparmor-profile/">Create AppArmor profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/mount-cifs-shares-permanently/">Mount CIFS shares permanently</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/nt4-domain-controller-legacy/">NT4 domain controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/openldap-backend-legacy/">OpenLDAP backend</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../../">Identity management</a><input aria-label="Toggle navigation of Identity management" checked="" class="toctree-checkbox" id="toctree-checkbox-54" name="toctree-checkbox-54" role="switch" type="checkbox"/><label for="toctree-checkbox-54"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 current has-children"><a class="reference internal" href="../">OpenLDAP</a><input aria-label="Toggle navigation of OpenLDAP" checked="" class="toctree-checkbox" id="toctree-checkbox-55" name="toctree-checkbox-55" role="switch" type="checkbox"/><label for="toctree-checkbox-55"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">Install and configure LDAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../access-control/">Set up access control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../replication/">OpenLDAP with replication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../users-and-groups/">User and group management</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ldap-and-tls/">OpenLDAP and TLS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../backup-and-restore/">Backup and restore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ldap-saslauthd-authentication-intro/">Introduction to passthrough authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ldap-saslauthd-kerberos/">Passthrough authentication with Kerberos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ldap-client/">Set up an LDAP client</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../kerberos/">Kerberos</a><input aria-label="Toggle navigation of Kerberos" class="toctree-checkbox" id="toctree-checkbox-56" name="toctree-checkbox-56" role="switch" type="checkbox"/><label for="toctree-checkbox-56"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../kerberos/install-a-kerberos-server/">Install a Kerberos server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../kerberos/configure-service-principals/">Configure service principals</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../kerberos/kerberos-encryption-types/">Kerberos encryption types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../kerberos/set-up-secondary-kdc/">Set up secondary KDC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../kerberos/basic-workstation-authentication/">Basic workstation authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../kerberos/kerberos-with-openldap-backend/">Kerberos with OpenLDAP backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../sssd/">Network user authentication with SSSD</a><input aria-label="Toggle navigation of Network user authentication with SSSD" class="toctree-checkbox" id="toctree-checkbox-57" name="toctree-checkbox-57" role="switch" type="checkbox"/><label for="toctree-checkbox-57"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../sssd/with-active-directory/">SSSD with Active Directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sssd/with-ldap/">SSSD with LDAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sssd/with-ldap-and-kerberos/">SSSD with LDAP and Kerberos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sssd/troubleshooting/">Troubleshooting SSSD</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-58" name="toctree-checkbox-58" role="switch" type="checkbox"/><label for="toctree-checkbox-58"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../high-availability/install-drbd/">Install a Distributed Replicated Block Device (DRBD)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../reference/">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-59" name="toctree-checkbox-59" role="switch" type="checkbox"/><label for="toctree-checkbox-59"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/hardware/">Hardware</a><input aria-label="Toggle navigation of Hardware" class="toctree-checkbox" id="toctree-checkbox-60" name="toctree-checkbox-60" role="switch" type="checkbox"/><label for="toctree-checkbox-60"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/hardware/system-requirements/">System requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-61" name="toctree-checkbox-61" role="switch" type="checkbox"/><label for="toctree-checkbox-61"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/advanced-disk-setup-features/">Advanced disk setup features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/hardware-backed-disk-encryption-requirements/">Hardware-backed disk encryption requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/bitlocker-during-ubuntu-installation/">BitLocker during Ubuntu installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/intel-rst-during-ubuntu-installation/">Intel RST during Ubuntu installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/command-line/">Command line</a><input aria-label="Toggle navigation of Command line" class="toctree-checkbox" id="toctree-checkbox-62" name="toctree-checkbox-62" role="switch" type="checkbox"/><label for="toctree-checkbox-62"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/command-line/cli-cheatsheet/">Command-line cheat sheet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/command-line/terminal-multiplexers/">Terminal multiplexers</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/system-utilities/">System utilities</a><input aria-label="Toggle navigation of System utilities" class="toctree-checkbox" id="toctree-checkbox-63" name="toctree-checkbox-63" role="switch" type="checkbox"/><label for="toctree-checkbox-63"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/system-utilities/pam-motd/">pam_motd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/system-utilities/sudo-rs/">System utility replacements</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/security-architecture/">Security architecture</a><input aria-label="Toggle navigation of Security architecture" class="toctree-checkbox" id="toctree-checkbox-64" name="toctree-checkbox-64" role="switch" type="checkbox"/><label for="toctree-checkbox-64"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/system-context/">System context and external trust boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/defense-in-depth-layers/">Layered defense-in-depth architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/network-userspace-kernel-boundaries/">Network, userspace, and kernel boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/kernel-hardware-boundary/">Kernel, hardware, boot, and storage boundary</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-65" name="toctree-checkbox-65" role="switch" type="checkbox"/><label for="toctree-checkbox-65"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/graphical-interface/keyboard-navigation-shortcuts/">Keyboard navigation shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/graphical-interface/orca-structural-navigation-commands/">Orca Structural Navigation commands</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/">Screen reader preferences</a><input aria-label="Toggle navigation of Screen reader preferences" class="toctree-checkbox" id="toctree-checkbox-66" name="toctree-checkbox-66" role="switch" type="checkbox"/><label for="toctree-checkbox-66"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-general/">General preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-profile/">Profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-key-binding/">Key bindings preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-voice/">Voice preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-speech/">Speech preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo/">Key echo preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-braille/">Braille preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes/">Text attributes preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation/">Table navigation preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck/">Spellcheck preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-chat/">Chat preferences</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/">AT-SPI DBus XML interfaces</a><input aria-label="Toggle navigation of AT-SPI DBus XML interfaces" class="toctree-checkbox" id="toctree-checkbox-67" name="toctree-checkbox-67" role="switch" type="checkbox"/><label for="toctree-checkbox-67"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Accessible/">org.a11y.atspi.Accessible</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Action/">org.a11y.atspi.Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application/">org.a11y.atspi.Application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Cache/">org.a11y.atspi.Cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection/">org.a11y.atspi.Collection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component/">org.a11y.atspi.Component</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventController/">org.a11y.atspi.DeviceEventController</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener/">org.a11y.atspi.DeviceEventListener</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Document/">org.a11y.atspi.Document</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.EditableText/">org.a11y.atspi.EditableText</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Document/">org.a11y.atspi.Event.Document</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Focus/">org.a11y.atspi.Event.Focus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Keyboard/">org.a11y.atspi.Event.Keyboard</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Mouse/">org.a11y.atspi.Event.Mouse</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Object/">org.a11y.atspi.Event.Object</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Terminal/">org.a11y.atspi.Event.Terminal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window/">org.a11y.atspi.Event.Window</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Hyperlink/">org.a11y.atspi.Hyperlink</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Hypertext/">org.a11y.atspi.Hypertext</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Image/">org.a11y.atspi.Image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Registry/">org.a11y.atspi.Registry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Selection/">org.a11y.atspi.Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Socket/">org.a11y.atspi.Socket</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table/">org.a11y.atspi.Table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.TableCell/">org.a11y.atspi.TableCell</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text/">org.a11y.atspi.Text</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Value/">org.a11y.atspi.Value</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-68" name="toctree-checkbox-68" role="switch" type="checkbox"/><label for="toctree-checkbox-68"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/pacemaker-resource-agents/">Pacemaker resource agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/pacemaker-fence-agents/">Pacemaker fence agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/migration-from-crmsh-to-pcs/">Migration from crmsh to pcs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../explanation/">Explanation</a><input aria-label="Toggle navigation of Explanation" class="toctree-checkbox" id="toctree-checkbox-69" name="toctree-checkbox-69" role="switch" type="checkbox"/><label for="toctree-checkbox-69"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/about-ubuntu/">About Ubuntu</a><input aria-label="Toggle navigation of About Ubuntu" class="toctree-checkbox" id="toctree-checkbox-70" name="toctree-checkbox-70" role="switch" type="checkbox"/><label for="toctree-checkbox-70"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/about-ubuntu/about-ubuntu-desktop/">About Ubuntu Desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/about-ubuntu/why-we-use-the-terminal-on-linux/">Why we use the terminal on Linux</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-71" name="toctree-checkbox-71" role="switch" type="checkbox"/><label for="toctree-checkbox-71"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/graphical-interface/what-is-the-menu-key/">What is the Menu key?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/graphical-interface/accessibility-stack/">Accessibility stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/software/">Software</a><input aria-label="Toggle navigation of Software" class="toctree-checkbox" id="toctree-checkbox-72" name="toctree-checkbox-72" role="switch" type="checkbox"/><label for="toctree-checkbox-72"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/software/packages/">Software packages</a><input aria-label="Toggle navigation of Software packages" class="toctree-checkbox" id="toctree-checkbox-73" name="toctree-checkbox-73" role="switch" type="checkbox"/><label for="toctree-checkbox-73"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/packages/snap-and-deb-packages/">Snap and deb packages</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/">Configuring your software</a><input aria-label="Toggle navigation of Configuring your software" class="toctree-checkbox" id="toctree-checkbox-74" name="toctree-checkbox-74" role="switch" type="checkbox"/><label for="toctree-checkbox-74"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/config-managers/">Configuration managers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/changing-package-files/">Changing package files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/third-party-repository-usage/">Third party repository usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/software/updates/">Software updates</a><input aria-label="Toggle navigation of Software updates" class="toctree-checkbox" id="toctree-checkbox-75" name="toctree-checkbox-75" role="switch" type="checkbox"/><label for="toctree-checkbox-75"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/updates/about-apt-upgrade-and-phased-updates/">About apt upgrade and phased updates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/updates/advance-testing-of-updates-in-best-practice-server-deployments/">Advance testing of updates in best-practice server deployments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/system-management/">System management</a><input aria-label="Toggle navigation of System management" class="toctree-checkbox" id="toctree-checkbox-76" name="toctree-checkbox-76" role="switch" type="checkbox"/><label for="toctree-checkbox-76"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/system-management/boot-process/">The boot process</a><input aria-label="Toggle navigation of The boot process" class="toctree-checkbox" id="toctree-checkbox-77" name="toctree-checkbox-77" role="switch" type="checkbox"/><label for="toctree-checkbox-77"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/boot-process/boot-process-overview/">Boot process overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/boot-process/about-grub2/">About GRUB2</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/system-management/system-services/">System services</a><input aria-label="Toggle navigation of System services" class="toctree-checkbox" id="toctree-checkbox-78" name="toctree-checkbox-78" role="switch" type="checkbox"/><label for="toctree-checkbox-78"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/system-services/systemd-overview/">Systemd overview</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/system-management/what-is-the-linux-kernel/">What is the Linux kernel?</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/system-management/hardware/">Hardware</a><input aria-label="Toggle navigation of Hardware" class="toctree-checkbox" id="toctree-checkbox-79" name="toctree-checkbox-79" role="switch" type="checkbox"/><label for="toctree-checkbox-79"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/hardware/hardware-stack/">Ubuntu Desktop hardware stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-80" name="toctree-checkbox-80" role="switch" type="checkbox"/><label for="toctree-checkbox-80"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/storage/about-lvm/">About Logical Volume Management (LVM)</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/storage/multipath/">Multipath</a><input aria-label="Toggle navigation of Multipath" class="toctree-checkbox" id="toctree-checkbox-81" name="toctree-checkbox-81" role="switch" type="checkbox"/><label for="toctree-checkbox-81"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/intro-to-multipath/">Introduction to device mapper multipathing (“multipath”)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/configuring-multipath/">Multipath configuration options and overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/multipath-configuration-examples/">Multipath configuration examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/common-multipath-tasks-and-procedures/">Common tasks and procedures</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/networking/">Networking</a><input aria-label="Toggle navigation of Networking" class="toctree-checkbox" id="toctree-checkbox-82" name="toctree-checkbox-82" role="switch" type="checkbox"/><label for="toctree-checkbox-82"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/intro-to-networking/">Introduction to networking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/networking-key-concepts/">Networking key concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-netplan/">About Netplan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/configuring-networks/">Configuring networks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-time-synchronization/">About time synchronization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-dhcp/">About DHCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-dpdk/">About DPDK</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/servers/">Servers</a><input aria-label="Toggle navigation of Servers" class="toctree-checkbox" id="toctree-checkbox-83" name="toctree-checkbox-83" role="switch" type="checkbox"/><label for="toctree-checkbox-83"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/servers/web-services/">Web services</a><input aria-label="Toggle navigation of Web services" class="toctree-checkbox" id="toctree-checkbox-84" name="toctree-checkbox-84" role="switch" type="checkbox"/><label for="toctree-checkbox-84"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/servers/web-services/intro-to-web-services/">Introduction to web services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/servers/web-services/about-web-servers/">About web servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/servers/web-services/about-squid-proxy-servers/">About Squid proxy servers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/virtualization/">Virtualization and containers</a><input aria-label="Toggle navigation of Virtualization and containers" class="toctree-checkbox" id="toctree-checkbox-85" name="toctree-checkbox-85" role="switch" type="checkbox"/><label for="toctree-checkbox-85"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/virtualization/intro-to-virtualization/">Introduction to virtualization</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/">Virtual machines</a><input aria-label="Toggle navigation of Virtual machines" class="toctree-checkbox" id="toctree-checkbox-86" name="toctree-checkbox-86" role="switch" type="checkbox"/><label for="toctree-checkbox-86"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space/">VM tools in the Ubuntu space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/qemu-microvm/">QEMU microvm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/qemu-machine-types/">QEMU Machine types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/live-migration/">Live migration with libvirt/QEMU</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/virtualization/containers/">Containers</a><input aria-label="Toggle navigation of Containers" class="toctree-checkbox" id="toctree-checkbox-87" name="toctree-checkbox-87" role="switch" type="checkbox"/><label for="toctree-checkbox-87"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/containers/container-tools-in-the-ubuntu-space/">Container tools in the Ubuntu space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/containers/docker-storage-networking-and-logging/">Docker storage, networking, and logging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/containers/about-rock-images/">About rock images</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/security/">Security</a><input aria-label="Toggle navigation of Security" class="toctree-checkbox" id="toctree-checkbox-88" name="toctree-checkbox-88" role="switch" type="checkbox"/><label for="toctree-checkbox-88"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/security/intro-to-security/">Introduction to security</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/security/security-suggestions/">Security suggestions</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/cryptography/">Cryptography</a><input aria-label="Toggle navigation of Cryptography" class="toctree-checkbox" id="toctree-checkbox-89" name="toctree-checkbox-89" role="switch" type="checkbox"/><label for="toctree-checkbox-89"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/intro-to-crypto-libraries/">Introduction to cryptographic libraries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/openssl/">OpenSSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/gnutls/">GnuTLS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/network-security-services-nss/">Network Security Services (NSS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/java-cryptography-configuration/">Java cryptography configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/troubleshooting-tls-ssl/">Troubleshooting TLS/SSL</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/certificates/">Certificates</a><input aria-label="Toggle navigation of Certificates" class="toctree-checkbox" id="toctree-checkbox-90" name="toctree-checkbox-90" role="switch" type="checkbox"/><label for="toctree-checkbox-90"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/certificates/about-certificates/">About certificates</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/security/hardware-backed-disk-encryption/">Hardware-backed disk encryption</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/ssh/">OpenSSH</a><input aria-label="Toggle navigation of OpenSSH" class="toctree-checkbox" id="toctree-checkbox-91" name="toctree-checkbox-91" role="switch" type="checkbox"/><label for="toctree-checkbox-91"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/ssh/openssh-crypto-configuration/">OpenSSH crypto configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/dnssec/">DNSSEC</a><input aria-label="Toggle navigation of DNSSEC" class="toctree-checkbox" id="toctree-checkbox-92" name="toctree-checkbox-92" role="switch" type="checkbox"/><label for="toctree-checkbox-92"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/dnssec/about-dnssec/">DNS Security Extensions (DNSSEC)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/dnssec/bind-9-dnssec-cryptography-selection/">BIND 9 DNSSEC cryptography selection</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/vpns/">VPNs</a><input aria-label="Toggle navigation of VPNs" class="toctree-checkbox" id="toctree-checkbox-93" name="toctree-checkbox-93" role="switch" type="checkbox"/><label for="toctree-checkbox-93"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/vpns/openvpn-client-implementations/">OpenVPN client implementations</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../../explanation/security/vpns/wireguard-vpn/">WireGuard VPN</a><input aria-label="Toggle navigation of WireGuard VPN" class="toctree-checkbox" id="toctree-checkbox-94" name="toctree-checkbox-94" role="switch" type="checkbox"/><label for="toctree-checkbox-94"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn/">Introduction to WireGuard VPN</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/performance/">Performance</a><input aria-label="Toggle navigation of Performance" class="toctree-checkbox" id="toctree-checkbox-95" name="toctree-checkbox-95" role="switch" type="checkbox"/><label for="toctree-checkbox-95"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/performance/optimization/">Optimization</a><input aria-label="Toggle navigation of Optimization" class="toctree-checkbox" id="toctree-checkbox-96" name="toctree-checkbox-96" role="switch" type="checkbox"/><label for="toctree-checkbox-96"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/profile-guided-optimization/">Profile-guided optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/hardware-locality-hwloc/">Hardware Locality (hwloc)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/cpu-power-states/">CPU Power states</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/the-cpupower-tool/">The cpupower tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/tuned-profiles/">TuneD profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/cpu-affinity-numa-placement/">CPU affinity, NUMA placement, and isolation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/windows-integration/">Ubuntu integration with Windows</a><input aria-label="Toggle navigation of Ubuntu integration with Windows" class="toctree-checkbox" id="toctree-checkbox-97" name="toctree-checkbox-97" role="switch" type="checkbox"/><label for="toctree-checkbox-97"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/">Active Directory integration</a><input aria-label="Toggle navigation of Active Directory integration" class="toctree-checkbox" id="toctree-checkbox-98" name="toctree-checkbox-98" role="switch" type="checkbox"/><label for="toctree-checkbox-98"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/intro-to-ad-integration/">Introduction to Active Directory integration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/choosing-an-integration-method/">Choosing an integration method</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/security-identifiers-sids/">Security identifiers (SIDs)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/identity-mapping-idmap-backends/">Identity Mapping (idmap) backends</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/the-rid-idmap-backend/">The RID IDMap backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/the-autorid-idmap-backend/">The AutoRID IDMap backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/windows-integration/samba/">Samba</a><input aria-label="Toggle navigation of Samba" class="toctree-checkbox" id="toctree-checkbox-99" name="toctree-checkbox-99" role="switch" type="checkbox"/><label for="toctree-checkbox-99"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/samba/intro-to-samba/">Introduction to Samba</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/identity-management/">Enterprise identity management</a><input aria-label="Toggle navigation of Enterprise identity management" class="toctree-checkbox" id="toctree-checkbox-100" name="toctree-checkbox-100" role="switch" type="checkbox"/><label for="toctree-checkbox-100"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/identity-management/intro-to-openldap/">Introduction to OpenLDAP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/identity-management/intro-to-kerberos/">Introduction to Kerberos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/identity-management/intro-to-sssd/">Introduction to network user authentication with SSSD</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-101" name="toctree-checkbox-101" role="switch" type="checkbox"/><label for="toctree-checkbox-101"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/high-availability/intro-to-high-availability/">Introduction to High Availability</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/clouds/">Cloud</a><input aria-label="Toggle navigation of Cloud" class="toctree-checkbox" id="toctree-checkbox-102" name="toctree-checkbox-102" role="switch" type="checkbox"/><label for="toctree-checkbox-102"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/clouds/cloud-init/">Introduction to cloud-init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/clouds/find-cloud-images/">Cloud images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/clouds/about-openstack/">About OpenStack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../glossary/">Glossary</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../contributing/">Contributing</a><input aria-label="Toggle navigation of Contributing" class="toctree-checkbox" id="toctree-checkbox-103" name="toctree-checkbox-103" role="switch" type="checkbox"/><label for="toctree-checkbox-103"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/">Contribute to this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/contrib-types/">Types of contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/local-development/">Local development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/writing-guidance/">Guidance for writing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/ai-tools-in-this-project/">AI tools in this project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/get-help/">Getting help</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/contributors/">Our contributors</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/edit/main/docs/how-to/identity-management/openldap/install-openldap.md" title="Contribute to this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Contribute to this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <p class="tags"><span>Topics: </span><a class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary reference internal" href="../../../../_tags/how-to/"><span class="doc">How-to</span></a><span> </span><a class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary reference internal" href="../../../../_tags/authentication/"><span class="doc">Authentication</span></a></p>
+<section class="tex2jax_ignore mathjax_ignore" id="install-and-configure-ldap">
+<span id="install-openldap"></span><h1>Install and configure LDAP<a class="headerlink" href="#install-and-configure-ldap" title="Link to this heading">¶</a></h1>
+<p><a class="reference external" href="https://ldap.com/">Lightweight Directory Access Protocol</a> (LDAP) is a protocol for managing hierarchical data. OpenLDAP is the open-source implementation of LDAP used in Ubuntu. For information about OpenLDAP and explanations of the key terminology, see <a class="reference external" href="https://ubuntu.com/server/docs/explanation/intro-to/openldap/#introduction-to-openldap" title="(in Ubuntu Server)"><span>Introduction to OpenLDAP</span></a>.</p>
+<p>Installing <a class="reference external" href="https://www.openldap.org/software/man.cgi?query=slapd">slapd (the Stand-alone LDAP Daemon)</a> creates a minimal working configuration with a top level entry, and an administrator’s Distinguished Name (DN).</p>
+<p>In particular, it creates a database instance to store your data. However, the <strong>suffix</strong> (or <strong>base DN</strong>) of this instance is determined from the host’s domain name. If you want something different, you can change it right after installation.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This guide uses a database suffix of <strong><code class="docutils literal notranslate"><span class="pre">dc=example,dc=com</span></code></strong>. Change this to match your particular setup.</p>
+</div>
+<section id="install-slapd">
+<h2>Install slapd<a class="headerlink" href="#install-slapd" title="Link to this heading">¶</a></h2>
+<p>Install the server and the main command line utilities:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">slapd</span> <span class="pre">ldap-utils</span></code></span></div>
+</div>
+<p>The installer prompts for an administrator password. This password is for the <code class="docutils literal notranslate"><span class="pre">cn=admin,dc=example,dc=com</span></code> DN (where <code class="docutils literal notranslate"><span class="pre">dc=example,dc=com</span></code> is derived from your system’s domain name). If you leave it empty, the admin entry is created without a password and you must rely on SASL EXTERNAL authentication via Unix socket as root.</p>
+<section id="change-the-instance-suffix-optional">
+<h3>Change the instance suffix (optional)<a class="headerlink" href="#change-the-instance-suffix-optional" title="Link to this heading">¶</a></h3>
+<p>The suffix (or base DN) is the top-most entry in your directory tree, under which all other entries are created. If you want to change the suffix, now is a good time since changing it discards the existing database.</p>
+<p>To reconfigure <code class="docutils literal notranslate"><span class="pre">slapd</span></code>, run:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">dpkg-reconfigure</span> <span class="pre">slapd</span></code></span></div>
+</div>
+<p>The reconfiguration wizard prompts for:</p>
+<ol class="arabic simple">
+<li><p><strong>DNS domain name</strong> — This determines your suffix. For example, entering <code class="docutils literal notranslate"><span class="pre">example.com</span></code> creates the suffix <code class="docutils literal notranslate"><span class="pre">dc=example,dc=com</span></code>.</p></li>
+<li><p><strong>Organisation name</strong> — Stored as the <code class="docutils literal notranslate"><span class="pre">o</span></code> attribute of the base DN entry.</p></li>
+<li><p><strong>Administrator password</strong> — This is the password for <code class="docutils literal notranslate"><span class="pre">cn=admin,dc=example,dc=com</span></code>.</p></li>
+<li><p><strong>Move old database</strong> — The wizard offers to move the previous database to <code class="docutils literal notranslate"><span class="pre">/var/backups/</span></code>. Accept this if you want to keep the old data.</p></li>
+</ol>
+<p>Throughout this guide we will issue many commands with the LDAP utilities. To save some typing, configure the OpenLDAP libraries with defaults in <code class="docutils literal notranslate"><span class="pre">/etc/ldap/ldap.conf</span></code> (adjust for your server name and directory suffix):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>BASE dc=example,dc=com
+URI ldap://ldap01.example.com
+</pre></div>
+</div>
+</section>
+</section>
+<section id="default-tree-contents">
+<h2>Default tree contents<a class="headerlink" href="#default-tree-contents" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">slapd</span></code> is designed to be configured within the service itself by dedicating a separate DIT for that purpose. This allows for dynamic configuration of <code class="docutils literal notranslate"><span class="pre">slapd</span></code> without needing to restart the service or edit config files. This configuration database consists of a collection of text-based LDIF files located under <code class="docutils literal notranslate"><span class="pre">/etc/ldap/slapd.d</span></code>, but these should never be edited directly. This way of working is known by several names: the “slapd-config” method, the “Real Time Configuration (RTC)” method, or the “cn=config” method. You can still use the traditional flat-file method (<code class="docutils literal notranslate"><span class="pre">slapd.conf</span></code>) but that is not covered in this guide.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Although the configuration is accessible via the LDAP protocol under the <code class="docutils literal notranslate"><span class="pre">cn=config</span></code> suffix, it is also stored on disk under <code class="docutils literal notranslate"><span class="pre">/etc/ldap/slapd.d/</span></code>. This allows the configuration to be replicated to other servers and backed up alongside the data.</p>
+</div>
+<p>Right after installation, you will get two databases, or suffixes: one for your data, which is based on your host’s domain (<strong><code class="docutils literal notranslate"><span class="pre">dc=example,dc=com</span></code></strong>), and one for your configuration, with its root at <strong><code class="docutils literal notranslate"><span class="pre">cn=config</span></code></strong>. To change the data on each we need different credentials and access methods:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">dc=example,dc=com</span></code></strong>
+The administrative user for this suffix is <code class="docutils literal notranslate"><span class="pre">cn=admin,dc=example,dc=com</span></code> and its password is the one selected during the installation of the <code class="docutils literal notranslate"><span class="pre">slapd</span></code> package.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cn=config</span></code></strong>
+The configuration of <code class="docutils literal notranslate"><span class="pre">slapd</span></code> itself is stored under this suffix. Reading and writing to it can be done by the special <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-DN"><span class="xref std std-term">DN</span></a> <code class="docutils literal notranslate"><span class="pre">gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth</span></code>. This is how the local system’s root user (<code class="docutils literal notranslate"><span class="pre">uid=0/gid=0</span></code>) is seen by the directory when using <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-SASL"><span class="xref std std-term">SASL</span></a> EXTERNAL authentication through the <code class="docutils literal notranslate"><span class="pre">ldapi:///</span></code> transport via the <code class="docutils literal notranslate"><span class="pre">/run/slapd/ldapi</span></code> Unix socket. Essentially what this means is that only the local root user can update the <code class="docutils literal notranslate"><span class="pre">cn=config</span></code> database. More details later.</p></li>
+</ul>
+<section id="default-configuration-tree">
+<h3>Default configuration tree<a class="headerlink" href="#default-configuration-tree" title="Link to this heading">¶</a></h3>
+<p>This is what the <code class="docutils literal notranslate"><span class="pre">slapd-config</span></code> DIT looks like via the LDAP protocol (listing only the DNs):
+To see what the <code class="docutils literal notranslate"><span class="pre">slapd-config</span></code> DIT looks like via the LDAP protocol, listing only the DNs, run this command:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ldapsearch</span> <span class="pre">-Q</span> <span class="pre">-LLL</span> <span class="pre">-Y</span> <span class="pre">EXTERNAL</span> <span class="pre">-H</span> <span class="pre">ldapi:///</span> <span class="pre">-b</span> <span class="pre">cn=config</span> <span class="pre">dn</span></code></span></div>
+</div>
+<p>The command-line options mean the following:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-Q</span></code>: Quiet mode for the SASL authentication setup.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-LLL</span></code>: Less verbose LDIF output. One “<code class="docutils literal notranslate"><span class="pre">L</span></code>” restricts output to LDIFv1; another disables comments; and the third one removes the LDIF version from the output.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-Y</span> <span class="pre">EXTERNAL</span></code>: Select the <code class="docutils literal notranslate"><span class="pre">EXTERNAL</span></code> SASL mechanism for authentication.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-H</span> <span class="pre">ldapi:///</span></code>: The URL to use to contact the server. In this case, it will use a local Unix socket.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">cn=config</span></code>: Start the search at the <code class="docutils literal notranslate"><span class="pre">cn=config</span></code> base.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dn</span></code>: Only retrieve the <code class="docutils literal notranslate"><span class="pre">dn</span></code> attribute.</p></li>
+</ul>
+<p>The output will be the similar to the following:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn: cn=config
+dn: cn=module{0},cn=config
+dn: cn=schema,cn=config
+dn: cn={0}core,cn=schema,cn=config
+dn: cn={1}cosine,cn=schema,cn=config
+dn: cn={2}nis,cn=schema,cn=config
+dn: cn={3}inetorgperson,cn=schema,cn=config
+dn: olcDatabase={-1}frontend,cn=config
+dn: olcDatabase={0}config,cn=config
+dn: olcDatabase={1}mdb,cn=config
+</pre></div>
+</div>
+</div>
+<p>Where the entries mean the following:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cn=config</span></code></strong>: Global settings</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cn=module{0},cn=config</span></code></strong>: A dynamically loaded module</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cn=schema,cn=config</span></code></strong>: Contains hard-coded system-level schema</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cn={0}core,cn=schema,cn=config</span></code></strong>: The hard-coded <em>core</em> schema</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cn={1}cosine,cn=schema,cn=config</span></code></strong>: The Cosine schema</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cn={2}nis,cn=schema,cn=config</span></code></strong>: The Network Information Services (NIS) schema</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">cn={3}inetorgperson,cn=schema,cn=config</span></code></strong>: The InetOrgPerson schema</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">olcDatabase={-1}frontend,cn=config</span></code></strong>: <a class="reference internal" href="../../../../glossary/#term-frontend"><span class="xref std std-term">Frontend</span></a> database, default settings for other databases</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">olcDatabase={0}config,cn=config</span></code></strong>: <code class="docutils literal notranslate"><span class="pre">slapd</span></code> configuration database (<code class="docutils literal notranslate"><span class="pre">cn=config</span></code>)</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">olcDatabase={1}mdb,cn=config</span></code></strong>: Your database instance (<code class="docutils literal notranslate"><span class="pre">dc=example,dc=com</span></code>)</p></li>
+</ul>
+<p>Since the configuration is located under the <code class="docutils literal notranslate"><span class="pre">cn=config</span></code> suffix, we can use LDAP commands to inspect or modify it.</p>
+<p>To see all the configuration, run this command:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ldapsearch</span> <span class="pre">-Q</span> <span class="pre">-LLL</span> <span class="pre">-Y</span> <span class="pre">EXTERNAL</span> <span class="pre">-H</span> <span class="pre">ldapi:///</span> <span class="pre">-b</span> <span class="pre">cn=config</span></code></span></div>
+</div>
+<p>The output is too large to show here, but it will start like this:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn: cn=config
+objectClass: olcGlobal
+cn: config
+olcArgsFile: /var/run/slapd/slapd.args
+olcLogLevel: none
+...
+</pre></div>
+</div>
+</div>
+</section>
+<section id="default-data-tree">
+<h3>Default “data” tree<a class="headerlink" href="#default-data-tree" title="Link to this heading">¶</a></h3>
+<p>After installing the <code class="docutils literal notranslate"><span class="pre">slapd</span></code> package, a default data tree is configured, based on the detected domain name of the system. Assuming a domain of <code class="docutils literal notranslate"><span class="pre">example.com</span></code>, this command can be run to show what it looks like:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ldapsearch</span> <span class="pre">-x</span> <span class="pre">-LLL</span> <span class="pre">-H</span> <span class="pre">ldap:///</span> <span class="pre">-b</span> <span class="pre">dc=example,dc=com</span> <span class="pre">dn</span></code></span></div>
+</div>
+<p>Here the only new command-line option is <code class="docutils literal notranslate"><span class="pre">-x</span></code>, and we have a new parameter for <code class="docutils literal notranslate"><span class="pre">-H</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-x</span></code>: Use simple authentication instead of SASL, which is essentially a plain text authentication. Since no <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-bindDN"><span class="xref std std-term">bindDN</span></a> was provided (via <code class="docutils literal notranslate"><span class="pre">-D</span></code>), this becomes an <em>anonymous</em> bind. Without <code class="docutils literal notranslate"><span class="pre">-x</span></code>, the default is to use a SASL bind.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-H</span> <span class="pre">ldap:///</span></code>: Use the LDAP protocol over the network (and not over a Unix socket), and since no hostname was provided, it’s assumed to be localhost. To access a server on another host, one would use <code class="docutils literal notranslate"><span class="pre">ldap://server.example.com/</span></code> as the URL, for example.</p></li>
+</ul>
+<p>The output will be the top-level entry which represents the base of the DIT.</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn: dc=example,dc=com
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="who-am-i">
+<h2>Who am I?<a class="headerlink" href="#who-am-i" title="Link to this heading">¶</a></h2>
+<p>A very handy tool to verify the authentication is <code class="docutils literal notranslate"><span class="pre">ldapwhoami</span></code>, which can be used as follows:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ldapwhoami</span> <span class="pre">-x</span></code></span></div>
+</div>
+<p>The output will say who we connected as:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>anonymous
+</pre></div>
+</div>
+</div>
+<p>Now let’s perform an authenticated call, via simple authentication:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ldapwhoami</span> <span class="pre">-x</span> <span class="pre">-D</span> <span class="pre">cn=admin,dc=example,dc=com</span> <span class="pre">-W</span></code></span></div>
+</div>
+<p>This time we will be shown our authentication DN, after the password prompt:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>Enter LDAP Password:
+dn:cn=admin,dc=example,dc=com
+</pre></div>
+</div>
+</div>
+<p>When you use simple bind (<code class="docutils literal notranslate"><span class="pre">-x</span></code>) and specify a Bind DN with <code class="docutils literal notranslate"><span class="pre">-D</span></code> as your authentication DN, the server will look for a <code class="docutils literal notranslate"><span class="pre">userPassword</span></code> attribute in the entry, and use that to verify the credentials. In this particular case above, we used the database <strong>Root DN</strong> entry, i.e., the actual administrator, and that is a special case whose password is set in the configuration when the package is installed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A simple bind without some sort of transport security mechanism is <strong>clear text</strong>, meaning the credentials are transmitted in the clear. You should <a class="reference internal" href="../ldap-and-tls/#ldap-and-tls"><span class="std std-ref">add Transport Layer Security (TLS) support</span></a> to your OpenLDAP server as soon as possible.</p>
+</div>
+<p>Let’s try some SASL EXTERNAL authentication commands:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ldapwhoami</span> <span class="pre">-Y</span> <span class="pre">EXTERNAL</span> <span class="pre">-H</span> <span class="pre">ldapi:///</span> <span class="pre">-Q</span></code></span></div>
+</div>
+<p>The authentication DN is quite different from the simple bind one from before:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn:gidNumber=1000+uidNumber=1000,cn=peercred,cn=external,cn=auth
+</pre></div>
+</div>
+</div>
+<p>Let’s try as root:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ldapwhoami</span> <span class="pre">-Y</span> <span class="pre">EXTERNAL</span> <span class="pre">-H</span> <span class="pre">ldapi:///</span> <span class="pre">-Q</span></code></span></div>
+</div>
+<p>Notice how the <code class="docutils literal notranslate"><span class="pre">uidNumber</span></code> and <code class="docutils literal notranslate"><span class="pre">gidNumber</span></code> changed:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn:gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth
+</pre></div>
+</div>
+</div>
+<p>When using SASL EXTERNAL via the <code class="docutils literal notranslate"><span class="pre">ldapi:///</span></code> transport, the Bind DN becomes a combination of the <a class="reference internal" href="../../../../glossary/#term-UID"><span class="xref std std-term">uid</span></a> and <a class="reference internal" href="../../../../glossary/#term-GID"><span class="xref std std-term">gid</span></a> of the connecting user, followed by the suffix <code class="docutils literal notranslate"><span class="pre">cn=peercred,cn=external,cn=auth</span></code>. The server ACLs know about this, and grant the local root user complete write access to <code class="docutils literal notranslate"><span class="pre">cn=config</span></code> via the SASL mechanism.</p>
+<p>You can extend this to grant the local root user write access to your data tree as well, which simplifies administration by avoiding password prompts. See <a class="reference internal" href="../access-control/#ldap-access-control"><span class="std std-ref">Set up LDAP access control</span></a> for how to set this up.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>OpenLDAP ACLs are explained in <a class="reference internal" href="../access-control/#ldap-access-control"><span class="std std-ref">Set up access control</span></a></p>
+</div>
+</section>
+<section id="populate-the-directory">
+<h2>Populate the directory<a class="headerlink" href="#populate-the-directory" title="Link to this heading">¶</a></h2>
+<p>Let’s introduce some content to our directory. We will add the following:</p>
+<ul class="simple">
+<li><p>A node called <strong>People</strong>, to store users</p>
+<ul>
+<li><p>An entry for a user called <strong>john</strong></p></li>
+</ul>
+</li>
+<li><p>A node called <strong>Groups</strong>, to store groups</p>
+<ul>
+<li><p>An entry for a group called <strong>miners</strong></p></li>
+</ul>
+</li>
+</ul>
+<p>Create the following LDIF file and call it <code class="docutils literal notranslate"><span class="pre">add_content.ldif</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dn: ou=People,dc=example,dc=com
+objectClass: organizationalUnit
+ou: People
+
+dn: ou=Groups,dc=example,dc=com
+objectClass: organizationalUnit
+ou: Groups
+
+dn: cn=miners,ou=Groups,dc=example,dc=com
+objectClass: posixGroup
+cn: miners
+gidNumber: 5000
+memberUid: john
+
+dn: uid=john,ou=People,dc=example,dc=com
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+uid: john
+sn: Doe
+givenName: John
+cn: John Doe
+displayName: John Doe
+uidNumber: 10000
+gidNumber: 5000
+userPassword: {CRYPT}x
+gecos: John Doe
+loginShell: /bin/bash
+homeDirectory: /home/john
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It’s important that <code class="docutils literal notranslate"><span class="pre">uid</span></code> and <code class="docutils literal notranslate"><span class="pre">gid</span></code> values in your directory do not collide with local Linux users’ values as defined in <code class="docutils literal notranslate"><span class="pre">/etc/passwd</span></code> and <code class="docutils literal notranslate"><span class="pre">/etc/group</span></code>. You can use higher number ranges, such as starting at 5000 or even higher.</p>
+</div>
+<p>Add the content:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ldapadd</span> <span class="pre">-x</span> <span class="pre">-D</span> <span class="pre">cn=admin,dc=example,dc=com</span> <span class="pre">-W</span> <span class="pre">-f</span> <span class="pre">add_content.ldif</span></code></span></div>
+</div>
+<p>The command will ask for the admin password, and then show the entries as they are being added:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>Enter LDAP Password: ********
+adding new entry "ou=People,dc=example,dc=com"
+
+adding new entry "ou=Groups,dc=example,dc=com"
+
+adding new entry "cn=miners,ou=Groups,dc=example,dc=com"
+
+adding new entry "uid=john,ou=People,dc=example,dc=com"
+</pre></div>
+</div>
+</div>
+<p>We can check that the information has been correctly added with the <code class="docutils literal notranslate"><span class="pre">ldapsearch</span></code> utility. For example, let’s search for the “john” entry, and request the <code class="docutils literal notranslate"><span class="pre">cn</span></code> and <code class="docutils literal notranslate"><span class="pre">gidnumber</span></code> attributes:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ldapsearch</span> <span class="pre">-x</span> <span class="pre">-LLL</span> <span class="pre">-b</span> <span class="pre">dc=example,dc=com</span> <span class="pre">'(uid=john)'</span> <span class="pre">cn</span> <span class="pre">gidNumber</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn: uid=john,ou=People,dc=example,dc=com
+cn: John Doe
+gidNumber: 5000
+</pre></div>
+</div>
+</div>
+<p>The output shows the DNs that matched the search criteria, and the requested attributes.</p>
+<p>Here we used an LDAP “filter”: <code class="docutils literal notranslate"><span class="pre">(uid=john)</span></code>. LDAP filters are very flexible and can become complex. For example, to list the group names of which <strong>john</strong> is a member, we could use the following command:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ldapsearch</span> <span class="pre">-x</span> <span class="pre">-LLL</span> <span class="pre">-b</span> <span class="pre">dc=example,dc=com</span> <span class="pre">'(&amp;(objectClass=posixGroup)(memberUid=john))'</span> <span class="pre">cn</span> <span class="pre">gidNumber</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn: cn=miners,ou=Groups,dc=example,dc=com
+cn: miners
+gidNumber: 5000
+</pre></div>
+</div>
+</div>
+<p>Which tells us that “john” is a member of the “miners” group.</p>
+<p>That filter is a logical “AND” (signalled by the “<code class="docutils literal notranslate"><span class="pre">&amp;</span></code>” character in the filter expression) between two attributes: <code class="docutils literal notranslate"><span class="pre">objectClass=posixGroup</span></code> AND <code class="docutils literal notranslate"><span class="pre">memberUid=john</span></code>. Filters are very important in LDAP and mastering their syntax is extremely helpful. They are used for simple queries like this, but can also select what content is to be replicated to a secondary server, or even in complex ACLs. The full specification is defined in <a class="reference external" href="https://www.rfc-editor.org/rfc/rfc4515.txt">RFC 4515</a>.</p>
+<p>Notice we set the <code class="docutils literal notranslate"><span class="pre">userPassword</span></code> field for the “john” entry to the cryptic value <code class="docutils literal notranslate"><span class="pre">{CRYPT}x</span></code>. This essentially is an invalid password, because no hashing will produce just <code class="docutils literal notranslate"><span class="pre">x</span></code>. It’s a common pattern when adding a user entry without a default password. To change the password to something valid, you can now use <code class="docutils literal notranslate"><span class="pre">ldappasswd</span></code>:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ldappasswd</span> <span class="pre">-x</span> <span class="pre">-D</span> <span class="pre">cn=admin,dc=example,dc=com</span> <span class="pre">-W</span> <span class="pre">-S</span> <span class="pre">uid=john,ou=people,dc=example,dc=com</span></code></span></div>
+</div>
+<p>We will be prompted for the new password twice, and at the end for the bind password corresponding to the bind DN specified via <code class="docutils literal notranslate"><span class="pre">-D</span></code>:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>New password:
+Re-enter new password:
+Enter LDAP Password:
+</pre></div>
+</div>
+</div>
+<p>To verify the change, we can use <code class="docutils literal notranslate"><span class="pre">ldapwhoami</span></code> with simple bind authentication using john’s DN as the bind DN:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ldapwhoami</span> <span class="pre">-x</span> <span class="pre">-D</span> <span class="pre">uid=john,ou=people,dc=example,dc=com</span> <span class="pre">-W</span></code></span></div>
+</div>
+<p>If the new password worked, the output will show that we authenticated as the <code class="docutils literal notranslate"><span class="pre">uid=john,ou=People,dc=example,dc=com</span></code> DN:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>Enter LDAP Password:
+dn:uid=john,ou=People,dc=example,dc=com
+</pre></div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Remember that simple binds are insecure and you should <a class="reference internal" href="../ldap-and-tls/#ldap-and-tls"><span class="std std-ref">add TLS support</span></a> to your server as soon as possible!</p>
+</div>
+</section>
+<section id="change-the-configuration">
+<span id="modifying-slapd-config"></span><h2>Change the configuration<a class="headerlink" href="#change-the-configuration" title="Link to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">slapd-config</span></code> DIT can also be queried and modified. Here are some common operations.</p>
+<section id="which-admin-dn-to-use">
+<h3>Which “admin” DN to use?<a class="headerlink" href="#which-admin-dn-to-use" title="Link to this heading">¶</a></h3>
+<p>Throughout this guide so far, we have used two different authentication mechanisms to make changes to the directory. Which one is needed for what kind of change?</p>
+<p>Each directory tree suffix has its own specific administrative DN. This is the DN that can make changes to the tree and is not subject to ACLs. It is stored in the <code class="docutils literal notranslate"><span class="pre">olcRootDN</span></code> attribute under the <code class="docutils literal notranslate"><span class="pre">cn=config</span></code> configuration tree, and the corresponding password is in the <code class="docutils literal notranslate"><span class="pre">olcRootPW</span></code> attribute.</p>
+<p>Besides this specific administrator entry, ACLs can also grant such privileges to any other DN in the directory. All of this is setup by the <code class="docutils literal notranslate"><span class="pre">slapd</span></code> package when it is installed. This results in the following DNs that can be used to make changes to each directory suffix:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Suffix</p></th>
+<th class="head"><p>DN for making changes</p></th>
+<th class="head"><p>Authentication mechanism</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cn=config</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cn=admin,cn=config</span></code></p></td>
+<td><p>Absent</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cn=config</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gidNumber=0+uidNumber=0,&lt;br&gt;cn=peercred,cn=external,cn=auth</span></code></p></td>
+<td><p>SASL EXTERNAL as root via <code class="docutils literal notranslate"><span class="pre">ldapi://</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dc=example,dc=com</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cn=admin,dc=example,dc=com</span></code></p></td>
+<td><p>Simple bind with password<br>set during install or reconfigure</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="change-the-admin-password">
+<h3>Change the “admin” password<a class="headerlink" href="#change-the-admin-password" title="Link to this heading">¶</a></h3>
+<p>There is really only one administrative DN that has an associated password, and it’s the one created at install (or reconfigure) time. To locate it in the <code class="docutils literal notranslate"><span class="pre">cn=config</span></code> suffix, run this command:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ldapsearch</span> <span class="pre">-Q</span> <span class="pre">-LLL</span> <span class="pre">-Y</span> <span class="pre">EXTERNAL</span> <span class="pre">-H</span> <span class="pre">ldapi:///</span> <span class="pre">-b</span> <span class="pre">cn=config</span> <span class="pre">'(olcSuffix=dc=example,dc=com)'</span> <span class="pre">olcSuffix</span> <span class="pre">olcRootDN</span> <span class="pre">olcRootPW</span></code></span></div>
+</div>
+<p>The output will be the configuration entry for the <code class="docutils literal notranslate"><span class="pre">dc=example,dc=com</span></code> suffix, and show only the selected attributes in the response:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn: olcDatabase={1}mdb,cn=config
+olcSuffix: dc=example,dc=com
+olcRootDN: cn=admin,dc=example,dc=com
+olcRootPW: {SSHA}Y0UjBUUmf08TC25ePVc6waI/mfvPNktk
+</pre></div>
+</div>
+</div>
+<p>Since the <code class="docutils literal notranslate"><span class="pre">olcRootPW</span></code> password attribute we want to change is located under the <code class="docutils literal notranslate"><span class="pre">cn=config</span></code> suffix, we will also have to use the SASL EXTERNAL authentication to modify it, according to the table shown earlier.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Even though this <code class="docutils literal notranslate"><span class="pre">olcRootDN</span></code> is the administrative DN for the <code class="docutils literal notranslate"><span class="pre">dc=example,dc=com</span></code> suffix, it is stored under the <code class="docutils literal notranslate"><span class="pre">cn=config</span></code> suffix!</p>
+</div>
+<p>To change the password associated with the <code class="docutils literal notranslate"><span class="pre">olcRootDN</span></code> administrative DN, we need to replace the value of the <code class="docutils literal notranslate"><span class="pre">olcRootPW</span></code> attribute. That value is not the literal password, but the hash of the password, using a specific hash algorithm.</p>
+<p>To obtain the hash of a password, suitable to be used as the value of <code class="docutils literal notranslate"><span class="pre">olcRootPW</span></code>, run the <code class="docutils literal notranslate"><span class="pre">slappasswd</span></code> command and type the password you want, with a confirmation. The output will be the hash for that password, which we will need for the next step:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>New password:
+Re-enter new password:
+{SSHA}VKrYMxlSKhONGRpC6rnASKNmXG2xHXFo
+</pre></div>
+</div>
+</div>
+<p>Now prepare a <code class="docutils literal notranslate"><span class="pre">changerootpw.ldif</span></code> file with this content, which includes the hashed password from the output above:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn: olcDatabase={1}mdb,cn=config
+changetype: modify
+replace: olcRootPW
+olcRootPW: {SSHA}VKrYMxlSKhONGRpC6rnASKNmXG2xHXFo
+</pre></div>
+</div>
+</div>
+<p>Finally, run the <code class="docutils literal notranslate"><span class="pre">ldapmodify</span></code> command on this file:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ldapmodify</span> <span class="pre">-Q</span> <span class="pre">-Y</span> <span class="pre">EXTERNAL</span> <span class="pre">-H</span> <span class="pre">ldapi:///</span> <span class="pre">-f</span> <span class="pre">changerootpw.ldif</span></code></span></div>
+</div>
+<p>If successful, the output will show the entry that is being modified:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>modifying entry "olcDatabase={1}mdb,cn=config"
+</pre></div>
+</div>
+</div>
+</section>
+<section id="add-an-index">
+<h3>Add an index<a class="headerlink" href="#add-an-index" title="Link to this heading">¶</a></h3>
+<p>Like in other database types, having an index for attributes commonly used in searches can speed up such searches dramatically, specially on large trees. The default installation of OpenLDAP already creates several common indexes, but depending on your data and queries, other indexes might be helpful.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ldapmodify</span></code> to add an “Index” to your <code class="docutils literal notranslate"><span class="pre">{1}mdb,cn=config</span></code> database definition (for <strong><code class="docutils literal notranslate"><span class="pre">dc=example,dc=com</span></code></strong>). In this example, we will add an “equality” and a “sub-string” index to the <code class="docutils literal notranslate"><span class="pre">mail</span></code> attribute. Create a file called <code class="docutils literal notranslate"><span class="pre">add_index.ldif</span></code>, and add the following contents:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn: olcDatabase={1}mdb,cn=config
+add: olcDbIndex
+olcDbIndex: mail eq,sub
+</pre></div>
+</div>
+</div>
+<p>Then issue the command:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ldapmodify</span> <span class="pre">-Q</span> <span class="pre">-Y</span> <span class="pre">EXTERNAL</span> <span class="pre">-H</span> <span class="pre">ldapi:///</span> <span class="pre">-f</span> <span class="pre">add_index.ldif</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>modifying entry "olcDatabase={1}mdb,cn=config"
+</pre></div>
+</div>
+</div>
+<p>You can confirm the change with a search:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ldapsearch</span> <span class="pre">-Q</span> <span class="pre">-LLL</span> <span class="pre">-Y</span> <span class="pre">EXTERNAL</span> <span class="pre">-H</span> <span class="pre">ldapi:///</span> <span class="pre">-b</span> <span class="pre">cn=config</span> <span class="pre">'(olcDatabase={1}mdb)'</span> <span class="pre">olcDbIndex</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn: olcDatabase={1}mdb,cn=config
+olcDbIndex: objectClass eq
+olcDbIndex: cn,uid eq
+olcDbIndex: uidNumber,gidNumber eq
+olcDbIndex: member,memberUid eq
+olcDbIndex: mail eq,sub
+</pre></div>
+</div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>To learn more about OpenLDAP indexes, check the upstream documentation at <a class="reference external" href="https://www.openldap.org/doc/admin26/tuning.html#Indexes">https://www.openldap.org/doc/admin26/tuning.html#Indexes</a></p>
+</div>
+</section>
+<section id="add-a-schema">
+<h3>Add a schema<a class="headerlink" href="#add-a-schema" title="Link to this heading">¶</a></h3>
+<p>A schema defines the structure and data types of object classes available in the LDAP tree. It specifies which attributes an entry can have and their syntax rules.</p>
+<p>Schemas can only be added to <code class="docutils literal notranslate"><span class="pre">cn=config</span></code> if they are in LDIF format. If not, they must first be converted. You can find unconverted schemas in addition to converted ones in the <code class="docutils literal notranslate"><span class="pre">/etc/ldap/schema</span></code> directory.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is not trivial to remove a schema from the slapd-config database. Practice adding schemas on a test system.</p>
+</div>
+<p>In the following example we’ll add one of the pre-installed policy schemas in <code class="docutils literal notranslate"><span class="pre">/etc/ldap/schema/</span></code>. The pre-installed schemas exists in both converted (<code class="docutils literal notranslate"><span class="pre">.ldif</span></code>) and native (<code class="docutils literal notranslate"><span class="pre">.schema</span></code>) formats, so we don’t have to convert them and can use <code class="docutils literal notranslate"><span class="pre">ldapadd</span></code> directly:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ldapadd</span> <span class="pre">-Q</span> <span class="pre">-Y</span> <span class="pre">EXTERNAL</span> <span class="pre">-H</span> <span class="pre">ldapi:///</span> <span class="pre">-f</span> <span class="pre">/etc/ldap/schema/corba.ldif</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>adding new entry "cn=corba,cn=schema,cn=config"
+</pre></div>
+</div>
+</div>
+<p>If the schema you want to add does not exist in LDIF format, a nice conversion tool that can be used is provided in the <code class="docutils literal notranslate"><span class="pre">schema2ldif</span></code> package.</p>
+</section>
+</section>
+<section id="logging">
+<h2>Logging<a class="headerlink" href="#logging" title="Link to this heading">¶</a></h2>
+<p>Activity logging for <code class="docutils literal notranslate"><span class="pre">slapd</span></code> is useful when implementing an OpenLDAP-based solution, and must be manually enabled after installation. Otherwise, only rudimentary messages appear in the logs. Logging, like any other configuration, is enabled via the <code class="docutils literal notranslate"><span class="pre">slapd-config</span></code> database.</p>
+<p>OpenLDAP comes with multiple logging levels, with each level containing the lower one (additive). A good level to try is <strong>stats</strong>. The <em class="manpage"><a class="manpage reference external" href="https://manpages.ubuntu.com/manpages/resolute/man5/slapd-config.5.html">slapd-config(5)</a></em> manual page has more to say on the different subsystems.</p>
+<section id="example-logging-with-the-stats-level">
+<h3>Example logging with the stats level<a class="headerlink" href="#example-logging-with-the-stats-level" title="Link to this heading">¶</a></h3>
+<p>Create the file <code class="docutils literal notranslate"><span class="pre">logging.ldif</span></code> with the following contents:</p>
+<div class="terminal docutils container">
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>dn: cn=config
+changetype: modify
+replace: olcLogLevel
+olcLogLevel: stats
+</pre></div>
+</div>
+</div>
+<p>Run <code class="docutils literal notranslate"><span class="pre">ldapmodify</span></code> to implement the change:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">ldapmodify</span> <span class="pre">-Q</span> <span class="pre">-Y</span> <span class="pre">EXTERNAL</span> <span class="pre">-H</span> <span class="pre">ldapi:///</span> <span class="pre">-f</span> <span class="pre">logging.ldif</span></code></span></div>
+</div>
+<p>Depending on how active your OpenLDAP server is, this may produce a significant amount of logging. Revert to a less verbose level once the need for detailed logging is gone.</p>
+<p>View the logs with:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">journalctl</span> <span class="pre">-eu</span> <span class="pre">slapd.service</span></code></span></div>
+</div>
+</section>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">¶</a></h2>
+<p>Now that you have successfully installed LDAP, you may want to <a class="reference internal" href="../users-and-groups/#ldap-users-and-groups"><span class="std std-ref">set up users and groups</span></a>, or find out more <a class="reference internal" href="../access-control/#ldap-access-control"><span class="std std-ref">about access control</span></a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+   
+
+<div class="related-pages">
+  
+  
+      
+  
+  
+  
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div class="copyright">
+        Copyright &#169; 2026
+    </div>
+
+    <div class="last-updated">
+      Last updated on Dec 03, 2026</div>
+  </div>
+  <div>
+    
+  </div>
+  <div class="right-details">
+
+    
+
+    
+    <div class="ask-discourse">
+      <a class="muted-link" href="https://discourse.ubuntu.com">Ask a question on Discourse</a>
+    </div>
+    
+
+    
+    <div class="ask-matrix">
+      <a class="muted-link" href="https://matrix.to/#/#community:ubuntu.com">Ask a question on Matrix</a>
+    </div>
+    
+
+    
+
+    
+    <div class="issue-github">
+      <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/issues/new?template=feedback.yml">Open a GitHub issue for this page</a>
+    </div>
+    
+
+    <div class="edit-github">
+      <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/edit/main//docs/how-to/identity-management/openldap/install-openldap.md">Edit this page on GitHub</a>
+    </div>
+    
+    <div class="view-page-source">
+      <a class="muted-link" href="../../../../_sources/how-to/identity-management/openldap/install-openldap.md.txt" rel="nofollow">View page source</a>
+    </div>
+    
+
+
+    </div>
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+<div class="toc-sticky toc-scroll">
+   
+    <div class="toc-title-container">
+      <span class="toc-title">
+       Contents
+      </span>
+    </div>
+    <div class="toc-tree-container">
+      <div class="toc-tree">
+        <ul>
+<li><a class="reference internal" href="#">Install and configure LDAP</a><ul>
+<li><a class="reference internal" href="#install-slapd">Install slapd</a><ul>
+<li><a class="reference internal" href="#change-the-instance-suffix-optional">Change the instance suffix (optional)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#default-tree-contents">Default tree contents</a><ul>
+<li><a class="reference internal" href="#default-configuration-tree">Default configuration tree</a></li>
+<li><a class="reference internal" href="#default-data-tree">Default “data” tree</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#who-am-i">Who am I?</a></li>
+<li><a class="reference internal" href="#populate-the-directory">Populate the directory</a></li>
+<li><a class="reference internal" href="#change-the-configuration">Change the configuration</a><ul>
+<li><a class="reference internal" href="#which-admin-dn-to-use">Which “admin” DN to use?</a></li>
+<li><a class="reference internal" href="#change-the-admin-password">Change the “admin” password</a></li>
+<li><a class="reference internal" href="#add-an-index">Add an index</a></li>
+<li><a class="reference internal" href="#add-a-schema">Add a schema</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#logging">Logging</a><ul>
+<li><a class="reference internal" href="#example-logging-with-the-stats-level">Example logging with the stats level</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#next-steps">Next steps</a></li>
+</ul>
+</li>
+</ul>
+
+      </div>
+    </div>
+   
+    
+  </div>
+
+    </aside>
+  </div>
+</div><script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../../_static/documentation_options.js?v=e62b3c2e"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=c2bb150d"></script>
+    <script src="../../../../_static/config-options.js"></script>
+    <script src="../../../../_static/contributors.js"></script>
+    <script src="../../../../_static/js/hoverxref.js"></script>
+    <script src="../../../../_static/js/tooltipster.bundle.min.js"></script>
+    <script src="../../../../_static/js/micromodal.min.js"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../../../_static/js/bundle.js?v=4baf66b4"></script>
+    <script src="../../../../_static/js/github_issue_links.js?v=3193f347"></script>
+    <script src="../../../../_static/js/overwrite_links.js?v=4c8a5801"></script>
+    <script src="../../../../_static/js/footer.js?v=5acea47a"></script>
+    <script src="../../../../_static/header-nav.js?v=e117ad08"></script>
+    
+<script>
+  const github_url = "https://github.com/canonical/ubuntu-os-documentation";
+  const feedback_link = "";
+</script>
+</body>
+</html>
