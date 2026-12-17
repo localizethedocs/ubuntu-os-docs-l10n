@@ -19,19 +19,19 @@ msgstr ""
 
 #: ../../../index.md:11
 msgid "Tutorials"
-msgstr ""
+msgstr "教學課程"
 
 #: ../../../index.md:11
 msgid "How-to"
-msgstr ""
+msgstr "操作指南"
 
 #: ../../../index.md:11
 msgid "Reference"
-msgstr ""
+msgstr "參考資料"
 
 #: ../../../index.md:11
 msgid "Explanation"
-msgstr ""
+msgstr "解釋說明"
 
 #: ../../../index.md:21
 msgid "Contributing"
@@ -39,7 +39,7 @@ msgstr ""
 
 #: ../../../index.md:1
 msgid "Ubuntu operating system documentation"
-msgstr ""
+msgstr "Ubuntu 作業系統文件"
 
 #: ../../../index.md:3
 msgid ""
@@ -78,7 +78,7 @@ msgstr ""
 
 #: ../../../index.md:39
 msgid "In this documentation"
-msgstr ""
+msgstr "本文件的內容"
 
 #: ../../../index.md:41
 msgid ""
@@ -790,7 +790,7 @@ msgstr ""
 
 #: ../../../index.md:556
 msgid "Project and community"
-msgstr ""
+msgstr "專案與社群"
 
 #: ../../../index.md:558
 msgid ""
@@ -809,7 +809,7 @@ msgstr ""
 
 #: ../../../index.md:562
 msgid "Get involved"
-msgstr ""
+msgstr "參與其中"
 
 #: ../../../index.md:564
 msgid "Get [community support](https://ubuntu.com/support/community-support)"

@@ -23,7 +23,7 @@ msgstr ""
 
 #: ../../../tutorial/index.md:2
 msgid "Tutorials"
-msgstr ""
+msgstr "教學課程"
 
 #: ../../../tutorial/index.md:4
 msgid "A hands-on introduction to Ubuntu Desktop and Server for new users."
