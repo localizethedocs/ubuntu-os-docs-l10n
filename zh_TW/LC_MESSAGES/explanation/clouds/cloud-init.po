@@ -1,0 +1,120 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/clouds/cloud-init.md:0
+msgid ""
+"Introduction to cloud-init - the industry standard tool for provisioning and "
+"configuring cloud instances across multiple providers."
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:7
+msgid "Topics: Explanation Server Clouds Virtualization"
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:15
+msgid "Introduction to cloud-init"
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:17
+msgid ""
+"Managing and configuring cloud instances and servers can be a complex and "
+"time-consuming task. [Cloud-init](https://docs.cloud-init.io/en/latest/) is "
+"the industry-standard open source tool designed to automate getting systems "
+"up and running with pre-configured settings in a repeatable way across "
+"instances and platforms."
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:22
+msgid ""
+"Although it’s commonly used to automatically configure public or private "
+"cloud instances, it can also be used to deploy virtual machines and physical "
+"machines on a network. By automating all the routine setup tasks, systems "
+"can be initialized efficiently and reliably, whether you’re a developer "
+"spinning up virtual machines or containers, or a system administrator "
+"managing infrastructure."
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:29
+msgid "How does it work?"
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:31
+msgid ""
+"Cloud-init works by taking the initial configuration that you supply, and "
+"applying it at boot time so that when the instance is launched it’s already "
+"configured the way you want."
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:35
+msgid ""
+"Your configuration can be used and re-used as often as you want to get the "
+"exact same VM environment every time, or to deploy an entire fleet of "
+"machines in exactly the same way. You get consistent results with a fraction "
+"of the time and effort it would take to do so manually."
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:39
+msgid ""
+"It can handle a range of tasks that normally happen when a new instance is "
+"created, such as setting the {term}`hostname`, configuring network "
+"interfaces, creating user accounts, and even running custom scripts."
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:43
+msgid "Related products"
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:45
+msgid ""
+"Cloud-init can automatically detect the source platform it is being run on "
+"([the datasource](https://docs.cloud-init.io/en/latest/reference/"
+"datasources.html)). It is widely-supported and works with:"
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:49
+msgid ""
+"Most public cloud offerings (including Amazon EC2, Azure, Google Compute "
+"Engine)"
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:50
+msgid "Private clouds"
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:51
+msgid "MAAS and OpenStack"
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:52
+msgid "Common virtualization and VM software such as LXD, libvirt, and QEMU"
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:54
+msgid ""
+"You can also use it on other Linux distributions (such as RedHat, OpenSUSE, "
+"and Alpine), or in concert with popular configuration managers (like "
+"Ansible, Chef, and Puppet). It even supports the Windows Subsystem for Linux "
+"(WSL)!"
+msgstr ""
+
+#: ../../../explanation/clouds/cloud-init.md:58
+msgid ""
+"To learn more about cloud-init and try it out for yourself, [check out their "
+"tutorials](https://docs.cloud-init.io/en/latest/tutorial/index.html)."
+msgstr ""

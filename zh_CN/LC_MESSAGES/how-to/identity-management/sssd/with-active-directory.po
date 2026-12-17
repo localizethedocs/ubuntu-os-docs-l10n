@@ -1,0 +1,550 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:0
+msgid ""
+"Configure SSSD with Active Directory provider to authenticate AD users on "
+"Ubuntu systems with group membership and policy support."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:7
+msgid "Topics: How-to Server Windows Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:15
+msgid "How to set up SSSD with Active Directory"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:17
+msgid ""
+"This section describes the use of SSSD to authenticate user logins against "
+"an Active Directory via using SSSD's \"ad\" provider. At the end, Active "
+"Directory users will be able to log in on the host using their AD "
+"credentials. Group membership will also be maintained."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:19
+msgid "Group Policies for Ubuntu"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:21
+msgid "SSSD manages user authentication and sets initial security policies."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:23
+msgid ""
+"{term}`ADSys` serves as a Group Policy client for Ubuntu, streamlining the "
+"configuration of Ubuntu systems within a Microsoft Active Directory "
+"environment. If you are interested in Group Policies support for Ubuntu, "
+"detailed information can be found in the [ADSys documentation](https://"
+"documentation.ubuntu.com/adsys/stable/)."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:25
+msgid "Prerequisites and assumptions"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:27
+msgid ""
+"This guide does not explain Active Directory, how it works, how to set one "
+"up, or how to maintain it. It assumes that a working Active Directory domain "
+"is already configured and you have access to the credentials to join a "
+"machine to that domain."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:29
+msgid "The domain controller is:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:30
+msgid "Acting as an authoritative {term}`DNS` server for the domain."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:31
+msgid "The primary DNS resolver (check with `resolvectl status`)."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:32
+msgid ""
+"System time is correct and in sync, maintained via a service like `chrony` "
+"or `ntp`."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:33
+msgid "The domain used in this example is `ad1.example.com` ."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:35
+msgid "Install necessary software"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:37
+msgid "Install the following packages:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:47
+msgid "Join the domain"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:49
+msgid ""
+"We will use the `realm` command, from the `realmd` package, to join the "
+"domain and create the SSSD configuration."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:51
+msgid "Let's verify the domain is discoverable via DNS:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:-1
+msgid ""
+" * Resolving: _ldap._tcp.ad1.example.com\n"
+" * Performing LDAP DSE lookup on: 10.51.0.5\n"
+" * Successfully discovered: ad1.example.com\n"
+"ad1.example.com\n"
+"  type: kerberos\n"
+"  realm-name: AD1.EXAMPLE.COM\n"
+"  domain-name: ad1.example.com\n"
+"  configured: no\n"
+"  server-software: active-directory\n"
+"  client-software: sssd\n"
+"  required-package: sssd-tools\n"
+"  required-package: sssd\n"
+"  required-package: libnss-sss\n"
+"  required-package: libpam-sss\n"
+"  required-package: adcli\n"
+"  required-package: samba-common-bin"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:78
+msgid ""
+"This performs several checks and determines the best software stack to use "
+"with SSSD. SSSD can install the missing packages via `packagekit`, but we "
+"already installed them in the previous step."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:80
+msgid "Now let's join the domain:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:-1
+msgid "Password for Administrator: "
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:92
+msgid ""
+"That was quite uneventful. If you want to see what it was doing, pass the `-"
+"v` option:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:-1
+msgid ""
+" * Resolving: _ldap._tcp.ad1.example.com\n"
+" * Performing LDAP DSE lookup on: 10.51.0.5\n"
+" * Successfully discovered: ad1.example.com\n"
+"Password for Administrator: \n"
+" * Unconditionally checking packages\n"
+" * Resolving required packages\n"
+" * LANG=C /usr/sbin/adcli join --verbose --domain ad1.example.com --domain-"
+"realm AD1.EXAMPLE.COM --domain-controller 10.51.0.5 --login-type user --"
+"login-user Administrator --stdin-password\n"
+" * Using domain name: ad1.example.com\n"
+" * Calculated computer account name from fqdn: AD-CLIENT\n"
+" * Using domain realm: ad1.example.com\n"
+" * Sending NetLogon ping to domain controller: 10.51.0.5\n"
+" * Received NetLogon info from: SERVER1.ad1.example.com\n"
+" * Wrote out krb5.conf snippet to /var/cache/realmd/adcli-krb5-hUfTUg/krb5.d/"
+"adcli-krb5-conf-hv2kzi\n"
+" * Authenticated as user: Administrator@AD1.EXAMPLE.COM\n"
+" * Looked up short domain name: AD1\n"
+" * Looked up domain SID: S-1-5-21-2660147319-831819607-3409034899\n"
+" * Using fully qualified name: ad-client.ad1.example.com\n"
+" * Using domain name: ad1.example.com\n"
+" * Using computer account name: AD-CLIENT\n"
+" * Using domain realm: ad1.example.com\n"
+" * Calculated computer account name from fqdn: AD-CLIENT\n"
+" * Generated 120 character computer password\n"
+" * Using keytab: FILE:/etc/krb5.keytab\n"
+" * Found computer account for AD-CLIENT$ at: CN=AD-"
+"CLIENT,CN=Computers,DC=ad1,DC=example,DC=com\n"
+" * Sending NetLogon ping to domain controller: 10.51.0.5\n"
+" * Received NetLogon info from: SERVER1.ad1.example.com\n"
+" * Set computer password\n"
+" * Retrieved kvno '3' for computer account in directory: CN=AD-"
+"CLIENT,CN=Computers,DC=ad1,DC=example,DC=com\n"
+" * Checking RestrictedKrbHost/ad-client.ad1.example.com\n"
+" *    Added RestrictedKrbHost/ad-client.ad1.example.com\n"
+" * Checking RestrictedKrbHost/AD-CLIENT\n"
+" *    Added RestrictedKrbHost/AD-CLIENT\n"
+" * Checking host/ad-client.ad1.example.com\n"
+" *    Added host/ad-client.ad1.example.com\n"
+" * Checking host/AD-CLIENT\n"
+" *    Added host/AD-CLIENT\n"
+" * Discovered which keytab salt to use\n"
+" * Added the entries to the keytab: AD-CLIENT$@AD1.EXAMPLE.COM: FILE:/etc/"
+"krb5.keytab\n"
+" * Added the entries to the keytab: host/AD-CLIENT@AD1.EXAMPLE.COM: FILE:/"
+"etc/krb5.keytab\n"
+" * Added the entries to the keytab: host/ad-"
+"client.ad1.example.com@AD1.EXAMPLE.COM: FILE:/etc/krb5.keytab\n"
+" * Added the entries to the keytab: RestrictedKrbHost/AD-"
+"CLIENT@AD1.EXAMPLE.COM: FILE:/etc/krb5.keytab\n"
+" * Added the entries to the keytab: RestrictedKrbHost/ad-"
+"client.ad1.example.com@AD1.EXAMPLE.COM: FILE:/etc/krb5.keytab\n"
+" * /usr/sbin/update-rc.d sssd enable\n"
+" * /usr/sbin/service sssd restart\n"
+" * Successfully enrolled machine in realm"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:148
+msgid ""
+"By default, `realm` will use the \"Administrator\" account of the domain to "
+"request the join. If you need to use another account, pass it to the tool "
+"with the `-U` option."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:150
+msgid ""
+"Another popular way of joining a domain is using a One Time Password (OTP) "
+"token. For that, use the `--one-time-password` option."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:152
+msgid "SSSD configuration"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:154
+msgid ""
+"The `realm` tool already took care of creating an SSSD configuration, adding "
+"the PAM and NSS modules, and starting the necessary services."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:156
+msgid "Let's take a look at `/etc/sssd/sssd.conf`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:158
+msgid ""
+"[sssd]\n"
+"domains = ad1.example.com\n"
+"config_file_version = 2\n"
+"services = nss, pam\n"
+"\t\n"
+"[domain/ad1.example.com]\n"
+"default_shell = /bin/bash\n"
+"krb5_store_password_if_offline = True\n"
+"cache_credentials = True\n"
+"krb5_realm = AD1.EXAMPLE.COM\n"
+"realmd_tags = manages-system joined-with-adcli \n"
+"id_provider = ad\n"
+"fallback_homedir = /home/%u@%d\n"
+"ad_domain = ad1.example.com\n"
+"use_fully_qualified_names = True\n"
+"ldap_id_mapping = True\n"
+"access_provider = ad\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:179
+msgid ""
+"Something very important to remember is that this file must have permissions "
+"`0600` and ownership `root:root`, or else SSSD won't start!"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:183
+msgid ""
+"[FAILED] Failed to listen on sssd-nss.socket...\n"
+"[FAILED] Failed to listen on sssd-pam.socket...\n"
+"[FAILED] Dependency failed for sssd-pam-priv.socket...\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:189
+msgid ""
+"If you get those errors on startup, just remove the line `services = nss, "
+"pam`"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:192
+msgid "Let's highlight a few things from this config file:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:194
+msgid ""
+"**`cache_credentials`**: This allows logins when the AD server is unreachable"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:195
+msgid ""
+"**`fallback_homedir`**: The home directory. By default, `/home/"
+"<user>@<domain>`. For example, the AD user *john* will have a home directory "
+"of */home/john@ad1.example.com*."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:196
+msgid ""
+"**`use_fully_qualified_names`**: Users will be of the form `user@domain`, "
+"not just `user`. This should only be changed if you are certain no other "
+"domains will ever join the AD forest, via one of the several possible trust "
+"relationships."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:198
+msgid "Automatic home directory creation"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:200
+msgid ""
+"What the `realm` tool didn't do for us is setup `pam_mkhomedir`, so that "
+"network users can get a home directory when they login. This remaining step "
+"can be done by running the following command:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:210
+msgid "Testing our setup"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:212
+msgid ""
+"You should now be able to fetch information about AD users. In this example, "
+"`John Smith` is an AD user:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:-1
+msgid ""
+"john@ad1.example.com:*:1725801106:1725800513:John Smith:/home/"
+"john@ad1.example.com:/bin/bash"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:224
+msgid "Let's see his groups:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:-1
+msgid ""
+"john@ad1.example.com : domain users@ad1.example.com "
+"engineering@ad1.example.com"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:237
+msgid ""
+"If you just changed the group membership of a user, it may be a while before "
+"SSSD notices due to caching."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:240
+msgid "Finally, how about we try a login:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:-1
+msgid ""
+"ad-client login: john@ad1.example.com\n"
+"Password: \n"
+"Welcome to Ubuntu 20.04 LTS (GNU/Linux 5.4.0-24-generic x86_64)\n"
+"...\n"
+"Creating directory '/home/john@ad1.example.com'.\n"
+"\n"
+"john@ad1.example.com@ad-client:~$ "
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:258
+msgid "Notice how the home directory was automatically created."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:260
+msgid ""
+"You can also use SSH, but note that the command will look a bit funny "
+"because of the multiple `@` signs:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:-1
+msgid ""
+"Welcome to Ubuntu 20.04 LTS (GNU/Linux 5.4.0-24-generic x86_64)\n"
+"(...)\n"
+"Last login: Thu Apr 16 21:22:55 2020\n"
+"\n"
+"john@ad1.example.com@ad-client:~$ "
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:277
+msgid ""
+"In the SSH example, public key authentication was used, so no password was "
+"required. Remember that SSH password authentication is disabled by default "
+"in `/etc/ssh/sshd_config`."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:280
+msgid "Kerberos tickets"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:282
+msgid ""
+"If you install `krb5-user`, your AD users will also get a Kerberos ticket "
+"upon logging in:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:-1
+msgid ""
+"Ticket cache: FILE:/tmp/krb5cc_1725801106_9UxVIz\n"
+"Default principal: john@AD1.EXAMPLE.COM\n"
+"\n"
+"Valid starting     Expires            Service principal\n"
+"04/16/20 21:32:12  04/17/20 07:32:12  krbtgt/"
+"AD1.EXAMPLE.COM@AD1.EXAMPLE.COM\n"
+"\trenew until 04/17/20 21:32:12"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:300
+msgid ""
+"`realm` also configured `/etc/krb5.conf` for you, so there should be no "
+"further configuration prompts when installing `krb5-user`."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:303
+msgid ""
+"Let's test with `smbclient` using Kerberos authentication to list the shares "
+"of the domain controller:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:-1
+msgid ""
+"\tSharename       Type      Comment\n"
+"\t---------       ----      -------\n"
+"\tADMIN$          Disk      Remote Admin\n"
+"\tC$              Disk      Default share\n"
+"\tIPC$            IPC       Remote IPC\n"
+"\tNETLOGON        Disk      Logon server share \n"
+"\tSYSVOL          Disk      Logon server share \n"
+"SMB1 disabled -- no workgroup available"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:322
+msgid ""
+"Notice how we now have a ticket for the `cifs` service, which was used for "
+"the share list above:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:-1
+msgid ""
+"Ticket cache: FILE:/tmp/krb5cc_1725801106_9UxVIz\n"
+"Default principal: john@AD1.EXAMPLE.COM\n"
+"\n"
+"Valid starting     Expires            Service principal\n"
+"04/16/20 21:32:12  04/17/20 07:32:12  krbtgt/"
+"AD1.EXAMPLE.COM@AD1.EXAMPLE.COM\n"
+"\trenew until 04/17/20 21:32:12\n"
+"04/16/20 21:32:21  04/17/20 07:32:12  cifs/"
+"server1.ad1.example.com@AD1.EXAMPLE.COM"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:340
+msgid "Ubuntu Desktop authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:342
+msgid ""
+"The desktop login only shows local users in the list to pick from, and "
+"that's on purpose."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:344
+msgid ""
+"To login with an Active Directory user for the first time, follow these "
+"steps:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:346
+msgid "Click on the \"Not listed?\" option:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:348
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:356
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:364
+msgid "<div align=\"center\">\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:350
+msgid "![Click \"not listed\"|690x517,50%](/images/291d9ae9-not_listed.png)"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:350
+msgid "Click \"not listed\"|690x517,50%"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:352
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:360
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:368
+msgid "</div>\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:354
+msgid "Type in the login name followed by the password:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:358
+msgid "![Type in username|690x517,50%](/images/6940e589-login.png)"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:358
+msgid "Type in username|690x517,50%"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:362
+msgid ""
+"Next time you login, the AD user will be listed as if it was a local user:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:366
+msgid "![Next time|690x517,50%](/images/9c174441-local_user.png)"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:366
+msgid "Next time|690x517,50%"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:370
+msgid "Known issues"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:372
+msgid ""
+"When logging in on a system joined with an Active Directory domain, `sssd` "
+"(the package responsible for this integration) will try to apply Group "
+"Policies by default. There are cases where if a specific policy is missing, "
+"the login will be denied."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:374
+msgid ""
+"This is being tracked in {lpbug}`1934997`. Until the fix becomes available, "
+"please see comment number 5 in that bug report for existing workarounds."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:376
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:378
+msgid "[GitHub SSSD Project](https://github.com/SSSD/sssd)"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/with-active-directory.md:380
+msgid ""
+"[Active Directory DNS Zone Entries](https://learn.microsoft.com/en-us/"
+"previous-versions/windows/it-pro/windows-server-2003/cc759550(v=ws.10)?"
+"redirectedfrom=MSDN)"
+msgstr ""

@@ -1,0 +1,334 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/index.md:6 ../../../explanation/index.md:38
+msgid "Graphical interface"
+msgstr ""
+
+#: ../../../explanation/index.md:6 ../../../explanation/index.md:45
+msgid "Software"
+msgstr ""
+
+#: ../../../explanation/index.md:6 ../../../explanation/index.md:62
+msgid "Storage"
+msgstr ""
+
+#: ../../../explanation/index.md:6 ../../../explanation/index.md:81
+msgid "Servers"
+msgstr ""
+
+#: ../../../explanation/index.md:6 ../../../explanation/index.md:87
+msgid "Virtualization and containers"
+msgstr ""
+
+#: ../../../explanation/index.md:6 ../../../explanation/index.md:95
+msgid "Security"
+msgstr ""
+
+#: ../../../explanation/index.md:6 ../../../explanation/index.md:121
+msgid "Enterprise identity management"
+msgstr ""
+
+#: ../../../explanation/index.md:6
+msgid "High Availability"
+msgstr ""
+
+#: ../../../explanation/index.md:6 ../../../explanation/index.md:135
+msgid "Cloud"
+msgstr ""
+
+#: ../../../explanation/index.md:2
+msgid "Explanation"
+msgstr ""
+
+#: ../../../explanation/index.md:4
+msgid ""
+"These explanations provide a better understanding of how Ubuntu works and "
+"how it can be used and configured."
+msgstr ""
+
+#: ../../../explanation/index.md:31
+msgid "About Ubuntu"
+msgstr ""
+
+#: ../../../explanation/index.md:33
+msgid ""
+"Learn what Ubuntu is and why it might be different from other systems that "
+"you know."
+msgstr ""
+
+#: ../../../explanation/index.md:35
+msgid "{ref}`about-ubuntu-desktop`"
+msgstr ""
+
+#: ../../../explanation/index.md:36
+msgid "{ref}`why-we-use-the-terminal-on-linux`"
+msgstr ""
+
+#: ../../../explanation/index.md:40
+msgid ""
+"The Ubuntu Desktop graphical interface is designed for day-to-day tasks as "
+"well as advanced features."
+msgstr ""
+
+#: ../../../explanation/index.md:42
+msgid "{ref}`what-is-the-menu-key`"
+msgstr ""
+
+#: ../../../explanation/index.md:43
+msgid "{ref}`accessibility-stack`"
+msgstr ""
+
+#: ../../../explanation/index.md:47
+msgid ""
+"Applications and other software for Ubuntu are available from official "
+"sources and third-party add-ons."
+msgstr ""
+
+#: ../../../explanation/index.md:49
+msgid "{ref}`explanation-packages`"
+msgstr ""
+
+#: ../../../explanation/index.md:50
+msgid "{ref}`explanation-configuration-and-sources`"
+msgstr ""
+
+#: ../../../explanation/index.md:51
+msgid "{ref}`explanation-software-updates`"
+msgstr ""
+
+#: ../../../explanation/index.md:53
+msgid "System management"
+msgstr ""
+
+#: ../../../explanation/index.md:55
+msgid ""
+"The Linux kernel, boot process, system services and hardware interfaces form "
+"the core of an Ubuntu system."
+msgstr ""
+
+#: ../../../explanation/index.md:57
+msgid "{ref}`explanation-boot-process`"
+msgstr ""
+
+#: ../../../explanation/index.md:58
+msgid "{ref}`explanation-system-services`"
+msgstr ""
+
+#: ../../../explanation/index.md:59
+msgid "{ref}`what-is-the-linux-kernel`"
+msgstr ""
+
+#: ../../../explanation/index.md:60
+msgid "{ref}`explanation-hardware`"
+msgstr ""
+
+#: ../../../explanation/index.md:64
+msgid ""
+"Ubuntu has various options for managing data and storage: from logical "
+"volume management (LVM) to networked storage with iSCSI."
+msgstr ""
+
+#: ../../../explanation/index.md:66
+msgid "{ref}`about-lvm`"
+msgstr ""
+
+#: ../../../explanation/index.md:67
+msgid "{ref}`explanation-multipath`"
+msgstr ""
+
+#: ../../../explanation/index.md:69
+msgid "Networking"
+msgstr ""
+
+#: ../../../explanation/index.md:71
+msgid "Networking is configured using Netplan or graphical tools on Ubuntu."
+msgstr ""
+
+#: ../../../explanation/index.md:73
+msgid "{ref}`intro-to-networking`"
+msgstr ""
+
+#: ../../../explanation/index.md:74
+msgid "{ref}`networking-key-concepts`"
+msgstr ""
+
+#: ../../../explanation/index.md:75
+msgid "{ref}`about-netplan`"
+msgstr ""
+
+#: ../../../explanation/index.md:76
+msgid "{ref}`configuring-networks`"
+msgstr ""
+
+#: ../../../explanation/index.md:77
+msgid "{ref}`about-time-synchronization`"
+msgstr ""
+
+#: ../../../explanation/index.md:78
+msgid "{ref}`about-dhcp`"
+msgstr ""
+
+#: ../../../explanation/index.md:79
+msgid "{ref}`about-dpdk`"
+msgstr ""
+
+#: ../../../explanation/index.md:83
+msgid "Ubuntu Server is often used to host network services."
+msgstr ""
+
+#: ../../../explanation/index.md:85
+msgid "{ref}`explanation-web-services-index`"
+msgstr ""
+
+#: ../../../explanation/index.md:89
+msgid ""
+"Virtualization lets you run multiple isolated systems on a single machine. "
+"Containers are a lightweight alternative to classic virtualization."
+msgstr ""
+
+#: ../../../explanation/index.md:91
+msgid "{ref}`intro-to-virtualization`"
+msgstr ""
+
+#: ../../../explanation/index.md:92
+msgid "{ref}`explanation-virtual-machines`"
+msgstr ""
+
+#: ../../../explanation/index.md:93
+msgid "{ref}`explanation-containers`"
+msgstr ""
+
+#: ../../../explanation/index.md:97
+msgid ""
+"While a fresh Ubuntu installation is usually safe for immediate use, there "
+"are some additional steps you can take to introduce a layered approach to "
+"your system's security."
+msgstr ""
+
+#: ../../../explanation/index.md:99
+msgid "{ref}`intro-to-security`"
+msgstr ""
+
+#: ../../../explanation/index.md:100
+msgid "{ref}`security-suggestions`"
+msgstr ""
+
+#: ../../../explanation/index.md:101
+msgid "{ref}`cryptography`"
+msgstr ""
+
+#: ../../../explanation/index.md:102
+msgid "{ref}`explanation-certificates`"
+msgstr ""
+
+#: ../../../explanation/index.md:103
+msgid "{ref}`hardware-backed-disk-encryption`"
+msgstr ""
+
+#: ../../../explanation/index.md:104
+msgid "{ref}`explanation-openssh`"
+msgstr ""
+
+#: ../../../explanation/index.md:105
+msgid "{ref}`explanation-dnssec`"
+msgstr ""
+
+#: ../../../explanation/index.md:106
+msgid "{ref}`explanation-vpns`"
+msgstr ""
+
+#: ../../../explanation/index.md:108
+msgid "Performance"
+msgstr ""
+
+#: ../../../explanation/index.md:110
+msgid ""
+"Getting the best performance from your system means understanding how it "
+"behaves, tuning it for your particular workload, and diagnosing issues when "
+"they arise."
+msgstr ""
+
+#: ../../../explanation/index.md:112
+msgid "{ref}`optimization`"
+msgstr ""
+
+#: ../../../explanation/index.md:114
+msgid "Windows integration"
+msgstr ""
+
+#: ../../../explanation/index.md:116
+msgid "Ubuntu can be integrated with Microsoft Windows environments."
+msgstr ""
+
+#: ../../../explanation/index.md:118
+msgid "{ref}`explanation-active-directory`"
+msgstr ""
+
+#: ../../../explanation/index.md:119
+msgid "{ref}`explanation-samba`"
+msgstr ""
+
+#: ../../../explanation/index.md:123
+msgid ""
+"Enterprise environments often centralize user accounts and authentication."
+msgstr ""
+
+#: ../../../explanation/index.md:125
+msgid "{ref}`intro-to-openldap`"
+msgstr ""
+
+#: ../../../explanation/index.md:126
+msgid "{ref}`intro-to-kerberos`"
+msgstr ""
+
+#: ../../../explanation/index.md:127
+msgid "{ref}`intro-to-sssd`"
+msgstr ""
+
+#: ../../../explanation/index.md:129
+msgid "High availability"
+msgstr ""
+
+#: ../../../explanation/index.md:131
+msgid ""
+"High Availability is a way to ensure minimal downtime if and when system "
+"failures occur by using redundancy, failover and load balancing to keep "
+"services running."
+msgstr ""
+
+#: ../../../explanation/index.md:133
+msgid "{ref}`intro-to-high-availability`"
+msgstr ""
+
+#: ../../../explanation/index.md:137
+msgid "Ubuntu runs on OpenStack and other cloud hosting platforms."
+msgstr ""
+
+#: ../../../explanation/index.md:139
+msgid "{ref}`cloud-init`"
+msgstr ""
+
+#: ../../../explanation/index.md:140
+msgid "{ref}`find-cloud-images`"
+msgstr ""
+
+#: ../../../explanation/index.md:141
+msgid "{ref}`about-openstack`"
+msgstr ""

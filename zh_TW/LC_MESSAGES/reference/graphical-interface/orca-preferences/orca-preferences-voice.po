@@ -1,0 +1,168 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:0
+msgid ""
+"Configure Orca voice preferences, including voice types, the speech system "
+"and synthesizer, plus person, rate, pitch and volume."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:7
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:13
+msgid "Voice preferences"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:15
+msgid "Voice type"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:17
+msgid "Use the **Voice Type** combo box to select distinct voices for:"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:19
+msgid "Uppercase text"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:20
+msgid "Links"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:21
+msgid "On-screen vs Orca-injected text"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:23
+msgid "Multiple voices"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:25
+msgid "Select a voice in **Voice Type**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:26
+msgid "Adjust **Person**, **Rate**, **Pitch**, and **Volume**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:28
+msgid "Speech system"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:30
+msgid "Choose your installed speech backend, e.g., Speech Dispatcher."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:32
+msgid "Speech synthesizer"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:34
+msgid "Choose the synthesizer compatible with your selected speech system."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:36
+msgid "Person"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:38
+msgid ""
+"Select the voice persona (e.g., David, Alice).   Options vary by synthesizer."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:7
+msgid "<br />\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:7
+msgid "\\\\\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:41
+msgid "Capitalization style"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:43
+msgid "**Icon**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:44
+msgid "plays a tone"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:46
+msgid "**Spell**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:47
+msgid "speaks \"capital\""
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:49
+msgid "**None**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:50
+msgid "(default)"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:52
+msgid "This can be toggled dynamically via Orca commands."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:54
+msgid "Rate, pitch, volume"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:56
+msgid "Sliders to fine-tune the selected voice output."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:58
+msgid "Global Voice Settings"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:60
+msgid "**Break speech into chunks between pauses**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:61
+msgid ""
+"Adds short pauses between spoken attributes.   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:64
+msgid "**Speak multicase strings as words**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:65
+msgid ""
+"\"MultiCaseString\" becomes \"Multi Case String\"   **Default value:** Not "
+"checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:68
+msgid "**Speak numbers as digits**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-voice.md:69
+msgid "\"123\" becomes \"1 2 3\"   **Default value:** Not checked"
+msgstr ""

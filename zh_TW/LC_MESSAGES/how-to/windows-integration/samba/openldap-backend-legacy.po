@@ -1,0 +1,452 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:0
+msgid ""
+"Legacy guide for integrating Samba NT4 mode with OpenLDAP backend for "
+"centralized authentication and account management."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:7
+msgid "Topics: How-to Windows"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:13
+msgid "OpenLDAP backend (legacy)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:16
+msgid ""
+"This section is flagged as *legacy* because nowadays, Samba 4 is best "
+"integrated with its own LDAP server in Active Directory mode. Integrating "
+"Samba with LDAP as described here covers the NT4 mode, which has been "
+"deprecated for many years."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:19
+msgid ""
+"This section covers the integration of Samba with LDAP. The Samba server's "
+"role will be that of a \"standalone\" server and the LDAP directory will "
+"provide the authentication layer in addition to containing the user, group, "
+"and machine account information that Samba requires in order to function (in "
+"any of its 3 possible roles). The pre-requisite is an OpenLDAP server "
+"configured with a directory that can accept authentication requests. See "
+"{ref}`Install LDAP <install-openldap>` and {ref}`LDAP with Transport Layer "
+"Security <ldap-and-tls>` for details on fulfilling this requirement. Once "
+"those steps are completed, you will need to decide what specifically you "
+"want Samba to do for you and then configure it accordingly."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:21
+msgid ""
+"This guide will assume that the LDAP and Samba services are running on the "
+"same server and therefore use SASL EXTERNAL authentication whenever changing "
+"something under *cn=config*. If that is not your scenario, you will have to "
+"run those LDAP commands on the LDAP server."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:23
+msgid "Install the software"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:25
+msgid ""
+"There are two packages needed when integrating Samba with LDAP: `samba` and "
+"`smbldap-tools`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:27
+msgid ""
+"Strictly speaking, the `smbldap-tools` package isn't needed, but unless you "
+"have some other way to manage the various Samba entities (users, groups, "
+"computers) in an LDAP context then you should install it."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:29
+msgid "Install these packages now:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:39
+msgid "Configure LDAP"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:41
+msgid ""
+"We will now configure the LDAP server so that it can accommodate Samba data. "
+"We will perform three tasks in this section:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:43
+msgid "Import a schema"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:45
+msgid "Index some entries"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:47
+msgid "Add objects"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:49
+msgid "Samba schema"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:51
+msgid ""
+"In order for OpenLDAP to be used as a backend for Samba, the DIT will need "
+"to use attributes that can properly describe Samba data. Such attributes can "
+"be obtained by introducing a Samba LDAP schema. Let's do this now."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:53
+msgid ""
+"The schema is found in the now-installed samba package and is already in the "
+"LDIF format. We can import it with one simple command:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:63
+msgid "To query and view this new schema:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:73
+msgid "Samba indices"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:75
+msgid ""
+"Now that `slapd` knows about the Samba attributes, we can set up some "
+"indices based on them. Indexing entries is a way to improve performance when "
+"a client performs a filtered search on the DIT."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:77
+msgid "Create the file `samba_indices.ldif` with the following contents:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:79
+msgid ""
+"dn: olcDatabase={1}mdb,cn=config\n"
+"changetype: modify\n"
+"replace: olcDbIndex\n"
+"olcDbIndex: objectClass eq\n"
+"olcDbIndex: uidNumber,gidNumber eq\n"
+"olcDbIndex: loginShell eq\n"
+"olcDbIndex: uid,cn eq,sub\n"
+"olcDbIndex: memberUid eq,sub\n"
+"olcDbIndex: member,uniqueMember eq\n"
+"olcDbIndex: sambaSID eq\n"
+"olcDbIndex: sambaPrimaryGroupSID eq\n"
+"olcDbIndex: sambaGroupType eq\n"
+"olcDbIndex: sambaSIDList eq\n"
+"olcDbIndex: sambaDomainName eq\n"
+"olcDbIndex: default sub,eq\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:97
+msgid "Using the `ldapmodify` utility load the new indices:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:107
+msgid ""
+"If all went well you should see the new indices when using `ldapsearch`:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:118
+msgid "Adding Samba LDAP objects"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:120
+msgid ""
+"Next, configure the `smbldap-tools` package to match your environment. The "
+"package comes with a configuration helper script called `smbldap-config`. "
+"Before running it, though, you should decide on two important configuration "
+"settings in `/etc/samba/smb.conf`:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:122
+msgid ""
+"**`netbios name`**  How this server will be known. The default value is "
+"derived from the server's {term}`hostname`, but truncated at 15 characters."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:125
+msgid ""
+"**`workgroup`**  The `workgroup` name for this server, or, if you later "
+"decide to make it a domain controller, this will be the domain."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:128
+msgid ""
+"It's important to make these choices now because `smbldap-config` will use "
+"them to generate the config that will be later stored in the LDAP directory. "
+"If you run `smbldap-config` now and later change these values in `/etc/samba/"
+"smb.conf` there will be an inconsistency."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:130
+msgid ""
+"Once you are happy with `netbios name` and `workgroup`, proceed to generate "
+"the `smbldap-tools` configuration by running the configuration script which "
+"will ask you some questions:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:140
+msgid "Some of the more important ones:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:142
+msgid ""
+"**`workgroup name`** Has to match what you will configure in `/etc/samba/"
+"smb.conf` later on."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:145
+msgid ""
+"**`ldap suffix`** Has to match the LDAP suffix you chose when you configured "
+"the LDAP server."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:148
+msgid ""
+"**`other ldap suffixes`** They are all relative to `ldap suffix` above. For "
+"example, for `ldap user suffix` you should use `ou=People`, and for computer/"
+"machines, use `ou=Computers`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:151
+msgid ""
+"**`ldap master bind dn`** and **`bind password`** Use the Root {term}`DN` "
+"credentials."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:154
+msgid ""
+"The `smbldap-populate` script will then add the LDAP objects required for "
+"Samba. It will ask you for a password for the \"domain root\" user, which is "
+"also the \"root\" user stored in LDAP:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:164
+msgid ""
+"The `-g`, `-u` and `-r` parameters tell `smbldap-tools` where to start the "
+"numeric `uid` and {term}`gid` allocation for the LDAP users. You should pick "
+"a range start that does not overlap with your local `/etc/passwd` users."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:166
+msgid ""
+"You can create a LDIF file containing the new Samba objects by executing "
+"`sudo smbldap-populate -e samba.ldif`. This allows you to look over the "
+"changes making sure everything is correct. If it is, rerun the script "
+"without the `'-e'` switch. Alternatively, you can take the LDIF file and "
+"import its data as per usual."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:168
+msgid ""
+"Your LDAP directory now has the necessary information to authenticate Samba "
+"users."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:170
+msgid "Samba configuration"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:172
+msgid ""
+"To configure Samba to use LDAP, edit its configuration file `/etc/samba/"
+"smb.conf` commenting out the default `passdb backend` parameter and adding "
+"some LDAP-related ones. Make sure to use the same values you used when "
+"running `smbldap-populate`:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:174
+msgid ""
+"#  passdb backend = tdbsam\n"
+"workgroup = EXAMPLE\n"
+"\n"
+"# LDAP Settings\n"
+"passdb backend = ldapsam:ldap://ldap01.example.com\n"
+"ldap suffix = dc=example,dc=com\n"
+"ldap user suffix = ou=People\n"
+"ldap group suffix = ou=Groups\n"
+"ldap machine suffix = ou=Computers\n"
+"ldap idmap suffix = ou=Idmap\n"
+"ldap admin dn = cn=admin,dc=example,dc=com\n"
+"ldap ssl = start tls\n"
+"ldap passwd sync = yes\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:190
+msgid "Change the values to match your environment."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:193
+msgid ""
+"The `smb.conf` as shipped by the package is quite long and has many "
+"configuration examples. An easy way to visualize it without any comments is "
+"to run `testparm -s`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:196
+msgid ""
+"Now inform Samba about the Root DN user's password (the one set during the "
+"installation of the `slapd` package):"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:206
+msgid ""
+"As a final step to have your LDAP users be able to connect to Samba and "
+"authenticate, we need these users to also show up in the system as \"Unix\" "
+"users. Use SSSD for that as detailed in {ref}`Network User Authentication "
+"with SSSD <introduction-to-network-user-authentication-with-sssd>`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:208
+msgid "Install `sssd-ldap`:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:218
+msgid "Configure `/etc/sssd/sssd.conf`:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:220
+msgid ""
+"[sssd]\n"
+"config_file_version = 2\n"
+"domains = example.com\n"
+"\n"
+"[domain/example.com]\n"
+"id_provider = ldap\n"
+"auth_provider = ldap\n"
+"ldap_uri = ldap://ldap01.example.com\n"
+"cache_credentials = True\n"
+"ldap_search_base = dc=example,dc=com\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:233
+msgid "Adjust permissions and start the service:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:257
+msgid "Restart the Samba services:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:267
+msgid "To quickly test the setup, see if `getent` can list the Samba groups:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:-1
+msgid "Replicators:*:552:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:280
+msgid "The names are case sensitive!"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:283
+msgid ""
+"If you have existing LDAP users that you want to include in your new LDAP-"
+"backed Samba they will, of course, also need to be given some of the extra "
+"Samba specific attributes. The `smbpasswd` utility can do this for you:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:293
+msgid ""
+"You will be prompted to enter a password. It will be considered as the new "
+"password for that user. Making it the same as before is reasonable. Note "
+"that this command cannot be used to create a new user from scratch in LDAP "
+"(unless you are using `ldapsam:trusted` and `ldapsam:editposix`, which are "
+"not covered in this guide)."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:295
+msgid ""
+"To manage user, group, and machine accounts use the utilities provided by "
+"the `smbldap-tools` package. Here are some examples:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:297
+msgid "To add a new user with a home directory:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:307
+msgid ""
+"The `-a` option adds the Samba attributes, and the `-P` option calls the "
+"`smbldap-passwd` utility after the user is created allowing you to enter a "
+"password for the user. Finally, `-m` creates a local home directory. Test "
+"with the `getent` command:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:317
+msgid "To remove a user:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:327
+msgid ""
+"In the above command, use the `-r` option to remove the user's home "
+"directory."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:329
+msgid "To add a group:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:339
+msgid "As for `smbldap-useradd`, the `-a` adds the Samba attributes."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:341
+msgid "To make an existing user a member of a group:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:351
+msgid ""
+"The `-m` option can add more than one user at a time by listing them in "
+"comma-separated format."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:353
+msgid "To remove a user from a group:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:363
+msgid "To add a Samba machine account:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:373
+msgid ""
+"Replace `username` with the name of the workstation. The `-t 0` option "
+"creates the machine account without a delay, while the `-w` option specifies "
+"the user as a machine account."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:375
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:377
+msgid ""
+"[Upstream Samba documentation collection](https://www.samba.org/samba/docs/)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/openldap-backend-legacy.md:379
+msgid "[Upstream Samba wiki](https://wiki.samba.org/index.php/Main_Page)"
+msgstr ""

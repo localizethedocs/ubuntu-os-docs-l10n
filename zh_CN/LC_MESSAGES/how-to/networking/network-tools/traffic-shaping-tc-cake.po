@@ -1,0 +1,474 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:0
+msgid ""
+"Set up traffic shaping on Ubuntu using tc and the CAKE qdisc to reduce "
+"bufferbloat and prioritize low-latency traffic."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:7
+msgid "Topics: How-to Networking Performance"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:14
+msgid "Traffic shaping with tc and CAKE"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:16
+msgid ""
+"When using an Ubuntu machine as a router, traffic shaping helps prioritize "
+"low-latency traffic (such as Voice over IP (VoIP), video calls, and gaming) "
+"over bulk transfers. This guide explains how to set up traffic shaping using "
+"`tc` (traffic control) with the Common Applications Kept Enhanced (CAKE) "
+"queuing discipline."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:18
+msgid "What is bufferbloat?"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:20
+msgid ""
+"Bufferbloat occurs when network buffers become too full, causing high "
+"latency and jitter. This happens because routers and modems queue excess "
+"packets rather than dropping them, which delays time-sensitive traffic. CAKE "
+"is designed to solve this by implementing fair queuing and active queue "
+"management."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:22
+msgid "Prerequisites"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:24
+msgid ""
+"An Ubuntu system acting as a router with a {term}`WAN` interface (e.g., "
+"`ext0`)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:25
+msgid "The `iproute2` package (installed by default)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:26
+msgid "`systemd-networkd` for network configuration"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:28
+msgid "Enable Explicit Congestion Notification (ECN)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:30
+msgid ""
+"ECN allows routers to signal congestion by marking packets rather than "
+"dropping them. This improves performance when combined with CAKE."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:32
+msgid ""
+"Create `/etc/sysctl.d/50-trafficshaping.conf` with the following contents:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:34
+msgid ""
+"# Enable explicit congestion notification for TCP (covers IPv4 and IPv6)\n"
+"net.ipv4.tcp_ecn = 1\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:39
+msgid "Apply the setting:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:49
+msgid "Create the IFB interface"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:51
+msgid ""
+"Traffic shaping with `tc` only works on egress (outbound) traffic. To shape "
+"ingress (inbound) traffic, redirect it through an Intermediate Functional "
+"Block (IFB) interface where it becomes egress traffic that can be shaped."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:53
+msgid ""
+"Create the IFB interface using `systemd-networkd`. First, create the netdev "
+"file at `/etc/systemd/network/20-wanifb.netdev` and add the following:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:55
+msgid ""
+"[NetDev]\n"
+"Kind=ifb\n"
+"Name=wanifb\n"
+"MTUBytes=1492\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:63
+msgid ""
+"Adjust `MTUBytes` to match your WAN connection. For {term}`PPPoE` "
+"connections, 1492 is typical. For standard Ethernet, use 1500. You can "
+"measure the {term}`MTU` to be sure."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:66
+msgid "Create the network file at `/etc/systemd/network/30-wanifb.network`:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:68
+msgid ""
+"[Match]\n"
+"Name=wanifb\n"
+"\n"
+"[Link]\n"
+"ActivationPolicy=always-up\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:76
+msgid "Reload networkd to create the interface:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:86
+msgid "Verify the interface exists:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:96
+msgid "Create the traffic shaping script"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:98
+msgid "Create `/usr/local/bin/traffic-shaping` with the following content:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:100
+msgid ""
+"#!/usr/bin/env python3\n"
+"\"\"\"\n"
+"Traffic shaping using CAKE qdisc.\n"
+"\n"
+"Shapes both upload (egress) and download (ingress via IFB redirect) traffic\n"
+"to reduce bufferbloat and improve latency for interactive applications.\n"
+"\n"
+"Test results at: https://www.waveform.com/tools/bufferbloat\n"
+"\"\"\"\n"
+"\n"
+"import subprocess\n"
+"import argparse\n"
+"import shlex\n"
+"\n"
+"# Configuration - adjust these values for your connection\n"
+"CONFIG = {\n"
+"    \"wan_iface\": \"ext0\",        # Physical WAN interface\n"
+"    \"ifb_iface\": \"wanifb\",      # IFB interface for download shaping\n"
+"    # set to ~90-95% of what your ISP effectively delivers (not just their "
+"promise)\n"
+"    # please measure your bandwidth, and remember it can have time-of-day "
+"dependent variations\n"
+"    \"upload_speed\": \"30mbit\",   # you -> WAN\n"
+"    \"download_speed\": \"80mbit\", # WAN -> you\n"
+"}\n"
+"\n"
+"\n"
+"def run(cmd, ignore_errors=False):\n"
+"    \"\"\"Run a shell command.\"\"\"\n"
+"    print(f\"  {cmd}\")\n"
+"    subprocess.run(shlex.split(cmd), check=(not ignore_errors))\n"
+"\n"
+"\n"
+"def clear_all():\n"
+"    \"\"\"Remove existing traffic shaping rules.\"\"\"\n"
+"    run(f\"tc qdisc del dev {CONFIG['wan_iface']} root\", "
+"ignore_errors=True)\n"
+"    run(f\"tc qdisc del dev {CONFIG['wan_iface']} ingress\", "
+"ignore_errors=True)\n"
+"    run(f\"tc qdisc del dev {CONFIG['ifb_iface']} root\", "
+"ignore_errors=True)\n"
+"\n"
+"\n"
+"def start():\n"
+"    \"\"\"Apply traffic shaping rules.\"\"\"\n"
+"    print(\"Clearing existing rules...\")\n"
+"    clear_all()\n"
+"\n"
+"    # Ensure IFB interface is up\n"
+"    run(f\"ip link set dev {CONFIG['ifb_iface']} up\", ignore_errors=True)\n"
+"\n"
+"    # Shape upload (egress on WAN interface)\n"
+"    print(f\"Setting upload limit to {CONFIG['upload_speed']}...\")\n"
+"    run(f\"tc qdisc add dev {CONFIG['wan_iface']} root cake \"\n"
+"        f\"bandwidth {CONFIG['upload_speed']} nat\")\n"
+"\n"
+"    # Redirect ingress traffic to IFB interface\n"
+"    print(\"Redirecting ingress traffic to IFB interface...\")\n"
+"    run(f\"tc qdisc add dev {CONFIG['wan_iface']} handle ffff: ingress\")\n"
+"    run(f\"tc filter add dev {CONFIG['wan_iface']} parent ffff: protocol all "
+"\"\n"
+"        f\"u32 match u32 0 0 action mirred egress redirect dev "
+"{CONFIG['ifb_iface']}\")\n"
+"\n"
+"    # Shape download (egress on IFB interface)\n"
+"    print(f\"Setting download limit to {CONFIG['download_speed']}...\")\n"
+"    run(f\"tc qdisc add dev {CONFIG['ifb_iface']} root cake \"\n"
+"        f\"bandwidth {CONFIG['download_speed']} wash\")\n"
+"\n"
+"    print(\"Traffic shaping enabled.\")\n"
+"\n"
+"\n"
+"def stop():\n"
+"    \"\"\"Remove traffic shaping rules.\"\"\"\n"
+"    print(\"Removing traffic shaping rules...\")\n"
+"    clear_all()\n"
+"    print(\"Traffic shaping disabled.\")\n"
+"\n"
+"\n"
+"def status():\n"
+"    \"\"\"Show current traffic shaping statistics.\"\"\"\n"
+"    print(f\"\\n=== Upload ({CONFIG['wan_iface']}) ===\")\n"
+"    run(f\"tc -s qdisc show dev {CONFIG['wan_iface']}\")\n"
+"    print(f\"\\n=== Download ({CONFIG['ifb_iface']}) ===\")\n"
+"    run(f\"tc -s qdisc show dev {CONFIG['ifb_iface']}\")\n"
+"\n"
+"\n"
+"def main():\n"
+"    parser = argparse.ArgumentParser(\n"
+"        description=\"Manage traffic shaping with CAKE qdisc\"\n"
+"    )\n"
+"    parser.add_argument(\n"
+"        \"action\",\n"
+"        choices=[\"start\", \"stop\", \"status\"],\n"
+"        help=\"Action to perform\"\n"
+"    )\n"
+"    args = parser.parse_args()\n"
+"\n"
+"    actions = {\"start\": start, \"stop\": stop, \"status\": status}\n"
+"    actions[args.action]()\n"
+"\n"
+"\n"
+"if __name__ == \"__main__\":\n"
+"    main()\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:200
+msgid "Make the script executable:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:210
+msgid "Edit the `CONFIG` section to match your setup:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:212
+msgid ""
+"**`wan_iface`**: Your WAN interface name (e.g., `eth0`, `enp1s0`, `ppp0`) - "
+"or rename your interface to `ext0` using {manpage}`systemd.link(5)`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:213
+msgid "**`ifb_iface`**: The IFB interface name (must match the netdev file)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:214
+msgid "**`upload_speed`**: Set to 90-95% of your actual upload speed"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:215
+msgid "**`download_speed`**: Set to 90-95% of your actual download speed"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:218
+msgid ""
+"Setting speeds slightly below your actual bandwidth leaves headroom for the "
+"shaper to work effectively. If you set the limit too high, bufferbloat can "
+"still occur in upstream devices."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:221
+msgid "Create a systemd service"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:223
+msgid "Create `/etc/systemd/system/traffic-shaping.service`:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:225
+msgid ""
+"[Unit]\n"
+"Description=Traffic shaping with CAKE\n"
+"After=network-online.target\n"
+"Wants=network-online.target\n"
+"# Bind to the WAN and IFB interfaces\n"
+"BindsTo=sys-subsystem-net-devices-ext0.device\n"
+"After=sys-subsystem-net-devices-ext0.device\n"
+"BindsTo=sys-subsystem-net-devices-wanifb.device\n"
+"After=sys-subsystem-net-devices-wanifb.device\n"
+"\n"
+"[Service]\n"
+"Type=oneshot\n"
+"ExecStart=/usr/local/bin/traffic-shaping start\n"
+"ExecStop=/usr/local/bin/traffic-shaping stop\n"
+"RemainAfterExit=yes\n"
+"\n"
+"[Install]\n"
+"WantedBy=multi-user.target\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:247
+msgid ""
+"Replace `ext0` in the `BindsTo` and `After` lines with your actual WAN "
+"interface name - or rename your external interface to `ext0`. The interface "
+"name becomes part of the systemd device unit path."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:250
+msgid "Enable and start the service:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:261
+msgid "Verify the configuration"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:263
+msgid "Check that the service is running:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:273
+msgid "View the traffic shaping statistics:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:283
+msgid ""
+"The output shows packet counts, bytes transferred, and drop statistics for "
+"both upload and download queues."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:285
+msgid "Test for bufferbloat"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:287
+msgid "Use an online bufferbloat test to verify the configuration:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:289
+msgid ""
+"Visit the [Waveform Bufferbloat Test](https://www.waveform.com/tools/"
+"bufferbloat)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:290
+msgid "Run the test and observe the latency during upload and download"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:291
+msgid "A grade of A or B indicates good bufferbloat control"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:293
+msgid ""
+"Without traffic shaping, latency typically spikes to hundreds of "
+"milliseconds during speed tests. With CAKE properly configured, latency "
+"should remain low (under 30ms increase) even under load."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:295
+msgid "CAKE options explained"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:297
+msgid "The script uses these CAKE options:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:299
+msgid "**`bandwidth`**: The target bandwidth limit"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:300
+msgid ""
+"**`nat`**: Enables {term}`NAT` lookup to identify flows correctly when the "
+"router performs NAT (used for upload)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:301
+msgid ""
+"**`wash`**: Clears {term}`DSCP` markings that may have been set incorrectly "
+"by other devices (used for download)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:303
+msgid "Additional options you may find useful:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:305
+msgid ""
+"**`diffserv4`**: Enables four-tier priority based on {term}`DSCP` markings"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:306
+msgid ""
+"**`dual-srchost`** / **`dual-dsthost`**: Fairer bandwidth sharing between "
+"hosts"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:307
+msgid "**`docsis`**: Optimizations for cable modem connections"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:309
+msgid "See the {manpage}`tc-cake(8)` manual page for the full list of options."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:311
+msgid "Troubleshooting"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:313
+msgid "If traffic shaping is not working as expected:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:315
+msgid "**Verify interfaces exist**:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:325
+msgid "**Check for errors in the service**:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:334
+msgid "**Verify CAKE module is loaded**:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:343
+msgid "**Test manually**:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:353
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:355
+msgid "[Bufferbloat project](https://www.bufferbloat.net/)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:356
+msgid "{manpage}`tc(8)` — traffic control command"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/traffic-shaping-tc-cake.md:357
+msgid "{manpage}`tc-cake(8)` — CAKE qdisc documentation"
+msgstr ""

@@ -1,0 +1,482 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:0
+msgid ""
+"Route all internet traffic through WireGuard VPN for privacy on untrusted "
+"networks like airports, coffee shops, and public WiFi."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:7
+msgid "Topics: How-to Security"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:13
+msgid "Using the VPN as the default gateway"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:15
+msgid ""
+"WireGuard can be set up to route all traffic through the VPN, and not just "
+"specific remote networks. There could be many reasons to do this, but mostly "
+"they are related to privacy."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:17
+msgid ""
+"Here we will assume a scenario where the local network is considered to be "
+"\"untrusted\", and we want to leak as little information as possible about "
+"our behavior on the Internet. This could apply to the case of an airport, or "
+"a coffee shop, a conference, a hotel, or any other public network."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:19
+msgid ""
+"                       public untrusted          ┌── wg0 10.90.90.2/24\n"
+"10.90.90.1/24          network/internet          │   VPN network\n"
+"        wg0│            xxxxxx            ┌──────┴─┐\n"
+"         ┌─┴──┐         xx   xxxxx  ──────┤ VPN gw │\n"
+"         │    ├─wlan0  xx       xx   eth0 └────────┘\n"
+"         │    │       xx        x \n"
+"         │    │        xxx    xxx\n"
+"         └────┘          xxxxxx\n"
+"         Laptop\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:31
+msgid ""
+"For the best results, we need a system we can reach on the internet and that "
+"we control. Most commonly this can be a simple small VM in a public cloud, "
+"but a home network also works. Here we will assume it's a brand new system "
+"that will be configured from scratch for this very specific purpose."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:33
+msgid "Install and configure WireGuard"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:35
+msgid ""
+"Let's start the configuration by installing WireGuard and generating the "
+"keys. On the client, run the following commands:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:73
+msgid "And on the gateway server:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:111
+msgid "On the client, we will create `/etc/wireguard/wg0.conf`:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:113
+msgid ""
+"[Interface]\n"
+"PostUp = wg set %i private-key /etc/wireguard/wg0.key\n"
+"ListenPort = 51000\n"
+"Address = 10.90.90.1/24\n"
+"\n"
+"[Peer]\n"
+"PublicKey = <contents of gateway0.pub>\n"
+"Endpoint = <public IP of gateway server>\n"
+"AllowedIPs = 0.0.0.0/0\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:125
+msgid "Key points here:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:127
+msgid ""
+"We selected the `10.90.90.1/24` IP address for the WireGuard interface. This "
+"can be any private IP address, as long as it doesn't conflict with the "
+"network you are on, so double check that. If it needs to be changed, don't "
+"forget to also change the IP for the WireGuard interface on the gateway "
+"server."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:128
+msgid ""
+"The `AllowedIPs` value is `0.0.0.0/0`, which means \"all IPv4 addresses\"."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:129
+msgid ""
+"We are using `PostUp` to load the private key instead of specifying it "
+"directly in the configuration file, so we don't have to set the permissions "
+"on the config file to `0600`."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:131
+msgid ""
+"The counterpart configuration on the gateway server is `/etc/wireguard/"
+"gateway0.conf` with these contents:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:133
+msgid ""
+"[Interface]\n"
+"PostUp = wg set %i private-key /etc/wireguard/%i.key\n"
+"Address = 10.90.90.2/24\n"
+"ListenPort = 51000\n"
+"\n"
+"[Peer]\n"
+"PublicKey = <contents of wg0.pub>\n"
+"AllowedIPs = 10.90.90.1/32\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:144
+msgid ""
+"Since we don't know where this remote peer will be connecting from, there is "
+"no `Endpoint` setting for it, and the expectation is that the peer will be "
+"the one initiating the VPN."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:146
+msgid ""
+"This finishes the WireGuard configuration on both ends, but there is one "
+"extra step we need to take on the gateway server."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:148
+msgid "Routing and masquerading"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:150
+msgid ""
+"The WireGuard configuration that we did so far is enough to send the traffic "
+"from the client (in the untrusted network) to the gateway server. But what "
+"about from there onward? There are two extra configuration changes we need "
+"to make on the gateway server:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:152
+msgid ""
+"Masquerade (or apply source NAT rules) the traffic from `10.90.90.1/24`."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:153
+msgid "Enable IPv4 forwarding so our gateway server acts as a router."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:155
+msgid ""
+"To enable routing, create `/etc/sysctl.d/70-wireguard-routing.conf` with "
+"this content:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:157
+msgid "net.ipv4.ip_forward = 1\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:161
+msgid "And run:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:171
+msgid "To masquerade the traffic from the VPN, one simple rule is needed:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:181
+msgid ""
+"Replace `eth0` with the name of the network interface on the gateway server, "
+"if it's different."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:183
+msgid ""
+"To have this rule persist across reboots, you can add it to `/etc/rc.local` "
+"(create the file if it doesn't exist and make it executable):"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:185
+msgid ""
+"#!/bin/sh\n"
+"iptables -t nat -A POSTROUTING -s 10.90.90.0/24 -o eth0 -j MASQUERADE\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:190
+msgid "This completes the gateway server configuration."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:192
+msgid "Testing"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:194
+msgid ""
+"Let's bring up the WireGuard interfaces on both peers. On the gateway server:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:-1
+msgid ""
+"[#] ip link add gateway0 type wireguard\n"
+"[#] wg setconf gateway0 /dev/fd/63\n"
+"[#] ip -4 address add 10.90.90.2/24 dev gateway0\n"
+"[#] ip link set mtu 1378 up dev gateway0\n"
+"[#] wg set gateway0 private-key /etc/wireguard/gateway0.key"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:210
+msgid "And on the client:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:-1
+msgid ""
+"[#] ip link add wg0 type wireguard\n"
+"[#] wg setconf wg0 /dev/fd/63\n"
+"[#] ip -4 address add 10.90.90.1/24 dev wg0\n"
+"[#] ip link set mtu 1420 up dev wg0\n"
+"[#] wg set wg0 fwmark 51820\n"
+"[#] ip -4 route add 0.0.0.0/0 dev wg0 table 51820\n"
+"[#] ip -4 rule add not fwmark 51820 table 51820\n"
+"[#] ip -4 rule add table main suppress_prefixlength 0\n"
+"[#] sysctl -q net.ipv4.conf.all.src_valid_mark=1\n"
+"[#] nft -f /dev/fd/63\n"
+"[#] wg set wg0 private-key /etc/wireguard/wg0.key"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:232
+msgid ""
+"From the client you should now be able to verify that your traffic reaching "
+"out to the internet is going through the gateway server via the WireGuard "
+"VPN. For example:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:-1
+msgid ""
+"Start: 2022-09-01T12:42:59+0000\n"
+"HOST: laptop.lan                 Loss%   Snt   Last   Avg  Best  Wrst StDev\n"
+"  1.|-- 10.90.90.2                 0.0%    10  184.9 185.5 184.9 186.9   "
+"0.6\n"
+"  2.|-- 10.48.128.1                0.0%    10  185.6 185.8 185.2 188.3   "
+"0.9\n"
+"  (...)\n"
+"  7.|-- one.one.one.one            0.0%    10  186.2 186.3 185.9 186.6   0.2"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:249
+msgid ""
+"Above, hop 1 is the `gateway0` interface on the gateway server, then "
+"`10.48.128.1` is the default gateway for that server, then come some in-"
+"between hops, and the final hit is the target."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:251
+msgid ""
+"If you only look at the output of `ip route`, however, it's not immediately "
+"obvious that the WireGuard VPN is the default gateway:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:-1
+msgid ""
+"default via 192.168.122.1 dev enp1s0 proto dhcp src 192.168.122.160 metric "
+"100 \n"
+"10.90.90.0/24 dev wg0 proto kernel scope link src 10.90.90.1 \n"
+"192.168.122.0/24 dev enp1s0 proto kernel scope link src 192.168.122.160 "
+"metric 100 \n"
+"192.168.122.1 dev enp1s0 proto dhcp scope link src 192.168.122.160 metric "
+"100 "
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:266
+msgid ""
+"That's because WireGuard is using `fwmarks` and policy routing. WireGuard "
+"cannot simply set the `wg0` interface as the default gateway: that traffic "
+"needs to reach the specified endpoint on port `51000/UDP` outside of the VPN "
+"tunnel."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:268
+msgid ""
+"If you want to dive deeper into how this works, check `ip rule list`, `ip "
+"route list table 51820`, and consult the documentation on \"Linux Policy "
+"Routing\"."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:270
+msgid "DNS leaks"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:272
+msgid ""
+"The traffic is now being routed through the VPN to the gateway server that "
+"you control, and from there onward, to the Internet at large. The local "
+"network you are in cannot see the contents of that traffic, because it's "
+"encrypted. But you are still leaking information about the sites you access "
+"via {term}`DNS`."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:274
+msgid ""
+"When the laptop got its IP address in the local (untrusted) network it is "
+"in, it likely also got a pair of IPs for DNS servers to use. These might be "
+"servers from that local network, or other DNS servers from the internet like "
+"`1.1.1.1` or `8.8.8.8`. When you access an internet site, a DNS query will "
+"be sent to those servers to discover their IP addresses. Sure, that traffic "
+"goes over the VPN, but at some point it exits the VPN, and then reaches "
+"those servers, which will then know what you are trying to access."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:276
+msgid ""
+"There are DNS leak detectors out there, and if you want a quick check you "
+"can try out https://dnsleaktest.com. It will tell you which DNS servers your "
+"connection is using, and it's up to you if you trust them or not. You might "
+"be surprised that even if you are in a conference network, for example, "
+"using a default gateway VPN like the one described here, you are still using "
+"the DNS servers from the conference infrastructure. In a way, the DNS "
+"traffic is leaving your machine encrypted, and then coming back in clear "
+"text to the local DNS server."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:278
+msgid ""
+"There are two things you can do about this: select a specific DNS server to "
+"use for your VPN connection, or install your own DNS server."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:280
+msgid "Selecting a DNS server"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:282
+msgid ""
+"If you can use a DNS server that you trust, or don't mind using, this is "
+"probably the easiest solution. Many people would start with the DNS server "
+"assigned to the gateway server used for the VPN. This address can be checked "
+"by running the following command in a shell on the gateway server:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:-1
+msgid ""
+"Global\n"
+"       Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\n"
+"resolv.conf mode: stub\n"
+"\n"
+"Link 2 (ens2)\n"
+"    Current Scopes: DNS\n"
+"         Protocols: +DefaultRoute +LLMNR -mDNS -DNSOverTLS DNSSEC=no/"
+"unsupported\n"
+"Current DNS Server: 10.48.0.5\n"
+"       DNS Servers: 10.48.0.5\n"
+"        DNS Domain: openstacklocal\n"
+"\n"
+"Link 5 (gateway0)\n"
+"Current Scopes: none\n"
+"     Protocols: -DefaultRoute +LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:307
+msgid "Look for `Current DNS Server`. In the example above, it's `10.48.0.5`."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:309
+msgid ""
+"Let's change the WireGuard `wg0` interface config to use that DNS server. "
+"Edit `/etc/wireguard/wg0.conf` and add a second `PostUp` line with the "
+"`resolvectl` command like below:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:311
+msgid ""
+"[Interface]\n"
+"PostUp = wg set %i private-key /etc/wireguard/wg0.key\n"
+"PostUp = resolvectl dns %i 10.48.0.5; resolvectl domain %i \\~.\n"
+"ListenPort = 51000\n"
+"Address = 10.90.90.1/24\n"
+"\n"
+"[Peer]\n"
+"PublicKey = <contents of gateway0.pub>\n"
+"Endpoint = <public IP of gateway server>\n"
+"AllowedIPs = 0.0.0.0/0\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:324
+msgid ""
+"You can run that `resolvectl` command by hand if you want to avoid having to "
+"restart the WireGuard VPN:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:334
+msgid "Or just restart the WireGuard interface:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:344
+msgid ""
+"And if you check again for DNS leaks, this time you will see that you are "
+"only using the DNS server you specified."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:346
+msgid "Installing your own DNS server"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:348
+msgid ""
+"If you don't want to use even the DNS server from the hosting provider where "
+"you have your gateway server, another alternative is to install your own DNS "
+"server."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:350
+msgid ""
+"There are multiple choices out there for this: `bind9` and `unbound` are "
+"quite popular, and it is easy to find quick tutorials and instructions on "
+"how to do it."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:352
+msgid ""
+"Here we will proceed with `bind9`, which is in the Ubuntu *main* repository."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:354
+msgid "On the gateway server, install the `bind9` package:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:364
+msgid "And that's it for the server part."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:366
+msgid ""
+"On the client, add a `PostUp` line specifying this IP (or change the line we "
+"added in the previous section):"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:368
+msgid ""
+"[Interface]\n"
+"PostUp = wg set %i private-key /etc/wireguard/wg0.key\n"
+"PostUp = resolvectl dns %i 10.90.90.2; resolvectl domain %i \\~.\n"
+"ListenPort = 51000\n"
+"Address = 10.90.90.1/24\n"
+"\n"
+"[Peer]\n"
+"PublicKey = <contents of gateway0.pub>\n"
+"Endpoint = <public IP of gateway server>\n"
+"AllowedIPs = 0.0.0.0/0\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/vpn-as-the-default-gateway.md:381
+msgid ""
+"And restart the WireGuard interface. Now your VPN client will be using the "
+"gateway server as the DNS server."
+msgstr ""

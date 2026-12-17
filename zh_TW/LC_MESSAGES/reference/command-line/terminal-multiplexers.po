@@ -1,0 +1,655 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/command-line/terminal-multiplexers.md:0
+msgid ""
+"Reference documentation for terminal multiplexers including tmux, screen, "
+"and Byobu, with detailed tmux examples and usage patterns."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:7
+msgid "Topics: Reference Desktop Server Command line"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:15
+msgid "Terminal multiplexers"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:17
+msgid ""
+"Terminal multiplexers are essential tools for system administrators and "
+"power users. They allow you to run multiple terminal sessions within a "
+"single window, detach from sessions while keeping processes running, and "
+"reattach to those sessions later. This provides protection against network "
+"disconnects, enables persistent remote sessions, and allows you to organize "
+"your workflow across multiple virtual terminals."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:19
+msgid "The key benefits of using a terminal multiplexer include:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:21
+msgid ""
+"**Session persistence**: Processes continue running even after disconnecting "
+"from SSH"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:22
+msgid "**Multiple windows**: Run multiple shells in one terminal session"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:23
+msgid ""
+"**Session sharing**: Multiple users can attach to the same session for "
+"collaboration or training"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:24
+msgid ""
+"**Split panes**: View and interact with multiple terminals simultaneously"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:25
+msgid "**Scrollback buffers**: Review command output history"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:26
+msgid ""
+"**Scripting and automation**: Create and restore complex session layouts"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:28
+msgid "tmux"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:30
+msgid ""
+"tmux (terminal multiplexer) is the modern, actively developed terminal "
+"multiplexer that has become the standard choice for most users. It offers a "
+"rich feature set, better performance than older alternatives, and active "
+"development with regular updates. For detailed information, see the {manpage}"
+"`tmux(1)` manual page."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:32
+msgid ""
+"tmux is pre-installed on Ubuntu Server, so you can start using it "
+"immediately without any installation steps."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:34
+msgid "Control key and keybindings"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:36
+msgid ""
+"tmux uses a two-step command system: first press a \"prefix\" key (also "
+"called the control key), then press a command key. This prevents tmux "
+"commands from interfering with normal terminal applications. The default "
+"prefix key is {kbd}`Ctrl+b`. After pressing the prefix, release it, then "
+"press the command key to issue various commands. These command combinations "
+"are called *keybindings*."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:38
+msgid "**Detaching from a session**:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:40
+msgid "To detach from your current session while keeping all programs running:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:42
+msgid "{kbd}`Ctrl+b` {kbd}`d` - Detach from session"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:44
+msgid ""
+"After detaching, you can safely close your terminal or disconnect from SSH - "
+"your session continues running."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:46
+msgid "Session management"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:48
+msgid ""
+"Session management is one of tmux's most powerful features. Sessions allow "
+"you to preserve your work environment - when you detach from a session, all "
+"programs continue running in the background. This is particularly valuable "
+"for long-running tasks, maintaining persistent development environments, or "
+"recovering from network disconnections during SSH sessions."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:50
+msgid "Create a named session for easy identification:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:60
+msgid "List all sessions:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:69
+#: ../../../reference/command-line/terminal-multiplexers.md:89
+msgid "or the shorthand:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:79
+msgid "Attach to a specific session by name:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:99
+msgid "To attach to a session and detach all other clients connected to it:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:109
+msgid "This is useful when you want exclusive access to a session."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:111
+msgid "Attach to the most recent session:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:121
+msgid "Kill a session:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:131
+msgid "Window management"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:133
+msgid ""
+"Windows in tmux are like tabs in a browser - each window is a separate "
+"workspace within a session. You can have multiple windows open and switch "
+"between them."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:135
+msgid "**Creating and navigating windows**:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:137
+msgid "{kbd}`Ctrl+b` {kbd}`c` - Create a new window"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:138
+msgid "{kbd}`Ctrl+b` {kbd}`n` - Switch to next window"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:139
+msgid "{kbd}`Ctrl+b` {kbd}`p` - Switch to previous window"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:140
+msgid "{kbd}`Ctrl+b` {kbd}`0-9` - Switch to window number 0-9"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:141
+msgid "{kbd}`Ctrl+b` {kbd}`,` - Rename current window"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:142
+msgid ""
+"{kbd}`Ctrl+b` {kbd}`w` - List all windows and select from an interactive menu"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:145
+msgid ""
+"When you exit the shell in a window (by typing `exit` or pressing {kbd}"
+"`Ctrl+d`), that window closes. If it was the last window in a session, the "
+"entire tmux session terminates."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:148
+msgid "Pane management"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:150
+msgid ""
+"Within a window, you can split your terminal into multiple panes to view "
+"different shells simultaneously."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:152
+msgid "**Creating and navigating panes**:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:154
+msgid "{kbd}`Ctrl+b` {kbd}`%` - Split pane vertically (side by side)"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:155
+msgid "{kbd}`Ctrl+b` {kbd}`\"` - Split pane horizontally (top and bottom)"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:156
+msgid "{kbd}`Ctrl+b` {kbd}`o` - Switch to next pane"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:157
+msgid ""
+"{kbd}`Ctrl+b` {kbd}`arrow-key` - Navigate between panes using arrow keys"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:158
+msgid "{kbd}`Ctrl+b` {kbd}`x` - Close current pane (prompts for confirmation)"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:160
+msgid ""
+"Closing a pane terminates the shell running in it. If you want to preserve "
+"the process, detach from the session instead of closing panes."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:162
+msgid "**Resizing panes**:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:164
+msgid ""
+"Once you have multiple panes, you can resize them. The easiest method is to "
+"**hold** {kbd}`Ctrl+b` and while holding use the arrow keys {kbd}`←` {kbd}"
+"`↑` {kbd}`→` {kbd}`↓` to adjust the size of the current pane. Keep {kbd}"
+"`Ctrl+b` held down while pressing arrow keys repeatedly to resize "
+"continuously and smoothly."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:167
+msgid "Alternatively, you can use explicit resize commands:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:169
+msgid "{kbd}`Ctrl+b` {kbd}`:` then type `resize-pane -D 10` (Down by 10 lines)"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:170
+msgid "{kbd}`Ctrl+b` {kbd}`:` then type `resize-pane -U 10` (Up by 10 lines)"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:171
+msgid ""
+"{kbd}`Ctrl+b` {kbd}`:` then type `resize-pane -L 10` (Left by 10 columns)"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:172
+msgid ""
+"{kbd}`Ctrl+b` {kbd}`:` then type `resize-pane -R 10` (Right by 10 columns)"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:174
+msgid ""
+"Some interactions like resizing panes can be complex, but custom key "
+"bindings can be configured to make an administrator's common actions more "
+"comfortable."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:176
+msgid "**Scrollback mode**:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:178
+msgid ""
+"Scrollback allows you to review previous command output that has scrolled "
+"off the screen. tmux maintains a buffer (history) of terminal output."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:180
+msgid "{kbd}`Ctrl+b` {kbd}`[` - Enter scrollback mode"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:182
+msgid ""
+"Once in scrollback mode, use arrow keys, {kbd}`Page Up`/{kbd}`Page Down`, or "
+"vi-style keys ({kbd}`j`/{kbd}`k`) to navigate. Press {kbd}`q` to exit "
+"scrollback mode. The default scrollback buffer stores 2000 lines, but this "
+"can be increased in the configuration (see the Configuration section)."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:184
+msgid "Console-based screen sharing"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:186
+msgid ""
+"One of tmux's powerful features is the ability to share sessions between "
+"multiple users over SSH. This is invaluable for pair programming, training, "
+"or troubleshooting."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:188
+msgid "**Basic session sharing** (same user):"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:190
+msgid "User 1 creates a session:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:200
+msgid ""
+"User 2 (logged in as the same user on another terminal/SSH connection) "
+"attaches to it:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:210
+msgid ""
+"Both users now see and can provide input to the same terminal session in "
+"real-time - any keystrokes from either user are processed by the session."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:212
+msgid "**Read-only session sharing**:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:214
+msgid ""
+"By default, all users attached to a session have read/write access to the "
+"terminal input/output. To allow someone to watch your session without being "
+"able to send input (read-only mode), they can attach with the `-r` flag:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:216
+msgid "User 2 attaches in read-only mode:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:226
+msgid ""
+"In read-only mode, User 2 can see all terminal output but cannot type "
+"commands or interfere with the session."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:228
+msgid "**Multi-user session sharing** (different users):"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:230
+msgid ""
+"For different users to share a session, you need to create a shared socket:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:232
+msgid "User 1 creates a session with a shared socket:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:243
+msgid "User 2 connects using the shared socket:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:253
+msgid ""
+"For multi-user sharing, ensure both users have appropriate permissions on "
+"the socket file. Consider security implications when sharing sessions "
+"between different users."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:256
+msgid "Configuration"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:258
+msgid ""
+"tmux can be customized through the `~/.tmux.conf` file. The configuration "
+"possibilities are extensive and depend on your specific needs. Here are two "
+"commonly useful examples:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:260
+msgid ""
+"**Enable mouse support** for easier pane/window navigation and resizing:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:270
+msgid ""
+"**Increase scrollback history** to review more command output, from default "
+"buffer size of 2000 to 10000 lines:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:280
+msgid "After creating or modifying `~/.tmux.conf`, reload it from within tmux:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:290
+msgid "Or use {kbd}`Ctrl+b` {kbd}`:` and type `source-file ~/.tmux.conf`."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:292
+msgid ""
+"Reloading the configuration preserves all your existing sessions, windows, "
+"and panes. The alternative would be to exit and restart tmux, but that would "
+"lose your current work environment."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:294
+msgid "Scripting and automation"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:296
+msgid ""
+"tmux can be scripted to automate the creation of complex session layouts "
+"with multiple windows and panes. Scripts can use commands like `new-"
+"session`, `split-window`, `new-window`, and `send-keys` to set up your "
+"preferred environment automatically. Sessions are identified by name, "
+"windows by their index within a session, and panes by their index within a "
+"window. For detailed scripting syntax and options, refer to the {manpage}"
+"`tmux(1)` manual page."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:298
+msgid "tmux plugins"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:300
+msgid ""
+"The tmux ecosystem includes a plugin manager called Tmux Plugin Manager "
+"(TPM) that extends functionality. Install it from the Ubuntu archive:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:311
+msgid ""
+"While tmux plugins can be powerful, be aware that they introduce third-party "
+"code and configuration into your system. The same considerations discussed "
+"in the {ref}`third-party-repository-usage` documentation apply here - "
+"evaluate trustworthiness, security implications, and maintenance status "
+"before using plugins, especially in production environments."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:314
+msgid "Popular plugins include:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:315
+msgid ""
+"**tmux-resurrect**: Save and restore tmux sessions across system restarts"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:316
+msgid ""
+"**tmux-continuum**: Builds on tmux-resurrect to provide automatic continuous "
+"saving of tmux sessions at regular intervals (default every 15 minutes)"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:317
+msgid "**tmux-yank**: Improved copy/paste functionality"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:319
+msgid "Other options"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:321
+msgid "Mosh (mobile shell)"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:323
+msgid ""
+"While not a terminal multiplexer itself, Mosh (mobile shell) deserves a "
+"mention as it complements SSH and terminal multiplexers. Mosh is closer to "
+"\"SSH + tmux\" than just tmux alone. Its primary strength is handling flaky "
+"network connections even more gracefully than tmux alone - it maintains "
+"connectivity through connection loss, IP address changes (roaming between "
+"networks), and even laptop sleep/wake cycles."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:325
+msgid ""
+"If your main interest in terminal multiplexers is protection against "
+"disconnects rather than the window/pane management features, Mosh combined "
+"with tmux might be the ideal solution. Mosh handles the network resilience "
+"while tmux provides session persistence and workspace management."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:327
+msgid "Install Mosh:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:337
+msgid "Connect to a remote server:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:347
+msgid "GNU Screen"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:349
+msgid ""
+"GNU Screen is the established terminal multiplexer that has been available "
+"for decades and is pre-installed on Ubuntu Server. While it's still "
+"functional and widely available, it's generally considered aging technology "
+"with development largely stalled. Screen uses similar concepts to tmux but "
+"with a different key binding scheme (default prefix {kbd}`Ctrl+a`)."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:351
+msgid ""
+"Screen also supports session sharing between users on a system. Users can "
+"share a screen session by using the `-x` flag to attach to another user's "
+"session (with appropriate permissions), enabling collaborative work or "
+"troubleshooting scenarios."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:353
+msgid ""
+"Screen remains useful to know for legacy environments, but for new "
+"workflows, tmux is recommended due to its active development, better "
+"performance, and more features."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:355
+msgid "Byobu"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:357
+msgid ""
+"Byobu is a wrapper around tmux (or screen) that provides a more beginner "
+"friendly interface with enhanced status notifications and F-key shortcuts. "
+"While Byobu was installed by default on Ubuntu Server up until 25.04 Plucky, "
+"it now needs to be installed if you want to use it:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:368
+msgid "Byobu uses tmux as its backend if available."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:370
+msgid "Invoke it with:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:380
+msgid "Bring up the configuration menu by pressing {kbd}`F9`:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:382
+msgid "Help -- Quick Start Guide"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:383
+msgid "Toggle status notifications"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:384
+msgid "Change the escape sequence"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:385
+msgid "Byobu currently does not launch at login (toggle on)"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:387
+msgid ""
+"Byobu provides a menu which displays the Ubuntu release, processor "
+"information, memory information, and the time and date. Using the *\"Byobu "
+"currently does not launch at login (toggle on)\"* option will cause Byobu to "
+"be executed any time a terminal is opened. Changes made to Byobu are on a "
+"per-user basis."
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:389
+msgid ""
+"**Scrollback mode** in Byobu: Press {kbd}`F7` to enter scrollback mode, "
+"which allows you to navigate past output using vi-like commands:"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:391
+msgid "{kbd}`h` - Move the cursor left by one character"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:392
+msgid "{kbd}`j` - Move the cursor down by one line"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:393
+msgid "{kbd}`k` - Move the cursor up by one line"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:394
+msgid "{kbd}`l` - Move the cursor right by one character"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:395
+msgid "{kbd}`0` - Move to the beginning of the current line"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:396
+msgid "{kbd}`$` - Move to the end of the current line"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:397
+msgid ""
+"{kbd}`G` - Moves to the specified line (defaults to the end of the buffer)"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:398
+msgid "{kbd}`/` - Search forward"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:399
+msgid "{kbd}`?` - Search backward"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:400
+msgid "{kbd}`n` - Moves to the next match, either forward or backward"
+msgstr ""
+
+#: ../../../reference/command-line/terminal-multiplexers.md:402
+msgid ""
+"While Byobu can be helpful for beginners, learning tmux directly provides "
+"more flexibility and is more transferable across different systems."
+msgstr ""

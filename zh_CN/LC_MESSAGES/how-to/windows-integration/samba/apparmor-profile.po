@@ -1,0 +1,137 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:0
+msgid ""
+"Create and configure AppArmor security profiles for Samba daemons smbd and "
+"nmbd to enforce mandatory access controls on Ubuntu."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:7
+msgid "Topics: How-to Windows Security"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:14
+msgid "Create a Samba AppArmor profile"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:16
+msgid ""
+"Ubuntu comes with the AppArmor security module, which provides mandatory "
+"access controls. The default AppArmor profile for Samba may need to be "
+"adapted to your configuration. More details on using AppArmor can be found "
+"in the {ref}`AppArmor guide <apparmor>`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:18
+msgid ""
+"There are default AppArmor profiles for `/usr/sbin/smbd` and `/usr/sbin/"
+"nmbd`, the Samba daemon binaries, as part of the `apparmor-profiles` package."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:20
+msgid "Install extra profiles and utilities"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:22
+msgid ""
+"To install the extra profiles and utilities, enter the following command "
+"from a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:33
+msgid "This package also contains profiles for several other applications."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:36
+msgid "AppArmor profile modes"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:38
+msgid ""
+"By default, the profiles for `smbd` and `nmbd` are set to \"enforce\" mode. "
+"There is no need to add rules for the shares, as the `smbd` service unit "
+"takes care of doing that automatically via a helper script whenever "
+"restarted. It will inspect the exported shares in `/etc/samba/smb.conf` and "
+"add the necessary AppArmor rules via a profile snippet in `/etc/apparmor.d/"
+"samba/smbd-shares`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:40
+msgid ""
+"It's very likely that the AppArmor profile is not generic enough for all "
+"types of Samba deployments. How to develop or adjust an AppArmor profile is "
+"out of scope for this documentation, but in order to allow the service to at "
+"least run, while at the same time logging security violations, you can "
+"switch the profile to \"complain\" mode."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:42
+msgid "To place the profile into \"complain\" mode and reload it, run:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:53
+msgid ""
+"Use the `aa-status` command to check the status of the AppArmor profiles."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:56
+msgid ""
+"It's advisable to monitor the output of `dmesg -T` for `audit` entries that "
+"contain AppArmor `DENIED` messages, or the `/var/log/audit/audit.log` file "
+"if you are running the `auditd` daemon. A typical AppArmor `ALLOWED` message "
+"looks like this:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:59
+msgid ""
+"`[Fri Oct 16 17:02:21 2026] audit: type=1400 audit(1791823465.352:33784): "
+"apparmor=\"ALLOWED\" operation=\"open\" class=\"file\" namespace=\"root//lxd-"
+"r-share-acls_<var-snap-lxd-common-lxd>\" profile=\"smbd\" name=\"/files/\" "
+"pid=1386536 comm=\"smbd[127.0.0.1]\" requested_mask=\"r\" denied_mask=\"r\" "
+"fsuid=1001001 ouid=1000000`"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:61
+msgid ""
+"Whereas a `DENIED` message looks exactly the same, but will state `DENIED` "
+"instead of `ALLOWED`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:63
+msgid ""
+"Actions blocked by AppArmor may surface as odd or unrelated errors in the "
+"application, so keep that in mind if you have the profile in \"enforce\" "
+"mode and are experiencing issues with Samba."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:65
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:67
+msgid ""
+"For more information on how to use AppArmor, including details of the "
+"profile modes, [the Debian AppArmor guide](https://wiki.debian.org/AppArmor/"
+"HowToUse) may be helpful."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/apparmor-profile.md:69
+msgid "Upstream [AppArmor documentation](https://apparmor.net/)."
+msgstr ""

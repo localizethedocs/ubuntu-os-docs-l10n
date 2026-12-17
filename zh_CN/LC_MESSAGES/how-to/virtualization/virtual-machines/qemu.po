@@ -1,0 +1,429 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:0
+msgid ""
+"Set up QEMU/KVM virtualisation on Ubuntu to run virtual machines using "
+"hardware virtualization with libvirt management."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:7
+msgid "Topics: How-to Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:13
+msgid "QEMU"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/notices/qemu-user-group-notice.txt:3
+msgid ""
+"Please bear in mind that invoking QEMU manually may sometimes require your "
+"user to be part of the `kvm` group."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:19
+msgid "Virtualisation with QEMU"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:21
+msgid ""
+"[QEMU](https://wiki.qemu.org/Main_Page) is a machine emulator that can run "
+"operating systems and programs for one machine on a different machine. "
+"However, it is more often used as a virtualizer in collaboration with [KVM]"
+"(https://www.linux-kvm.org/page/Main_Page) kernel components. In that case "
+"it uses the hardware virtualization technology to virtualize guests."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:23
+msgid ""
+"Although QEMU has a [command line interface](https://qemu-project.gitlab.io/"
+"qemu/system/invocation.html) and a [monitor](https://qemu-project.gitlab.io/"
+"qemu/system/monitor.html) to interact with running guests, they are "
+"typically only used for development purposes. On the other hand, {ref}"
+"`libvirt <libvirt>` provides an abstraction from specific versions and "
+"hypervisors, and encapsulates some workarounds and best practices."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:25
+msgid "Install QEMU/KVM"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:27
+msgid ""
+"The first step to using QEMU/KVM on Ubuntu is to check if your system "
+"supports KVM."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:38
+msgid ""
+"The command `kvm-ok` is part of the `cpu-checker` package. Install it with "
+"`sudo apt install cpu-checker` if it is not already present."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:41
+msgid "You should get an output saying `KVM acceleration can be used`."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:43
+msgid "The next step is to install QEMU."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:53
+msgid "Boot a VM"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:55
+msgid ""
+"The quickest way to get started with QEMU is by booting a VM directly from a "
+"live ISO. You can achieve this by running the following command:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:66
+msgid ""
+"This example is just for illustration purposes - it is not generally "
+"recommended without verifying the checksums. {ref}`Multipass <create-vms-"
+"with-multipass>` and {ref}`UVTool <cloud-image-vms-with-uvtool>` are much "
+"better ways to get actual guests easily."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:69
+msgid ""
+"If you are testing this example on a headless system, specify an alternative "
+"display method such as {term}`VNC`."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:71
+msgid "Create a virtual disk"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:73
+msgid ""
+"The command in the previous sub-section boots the system entirely in RAM "
+"without persistent storage. To maintain the OS state across reboots or "
+"install the OS, you should attach a disk to the VM:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:83
+msgid ""
+"The disk can then be added to the VM by using the argument: `-drive "
+"file=disk.qcow,format=qcow2`."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:85
+msgid ""
+"These tools can do much more, as you will discover in their respective "
+"(long) manual pages. They can also be made more consumable for specific use "
+"cases and needs through a vast selection of auxiliary tools - for example "
+"[virt-manager](https://virt-manager.org/) for UI-driven use through [libvirt]"
+"(https://libvirt.org/). But in general, it comes down to:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:95
+msgid ""
+"So take a look at the {manpage}`QEMU manpage <qemu-system(1)>`, {manpage}"
+"`qemu-img(1)` and the [QEMU documentation](https://www.qemu.org/"
+"documentation/) and see which options best suit your needs."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:97
+msgid ""
+"While a standard QEMU configuration works for most use cases, some scenarios "
+"demand high-vCPU VMs. In the next section, we’ll cover how to create QEMU "
+"virtual machines with up to 1024 vCPUs."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:100
+msgid "Create QEMU VMs with up to 1024 vCPUs"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:102
+msgid ""
+"For a long time, QEMU only supported launching virtual machines with 288 "
+"vCPUs or fewer. While this was acceptable a decade ago, nowadays it is more "
+"common to see processors with 300+ physical cores available. For this "
+"reason, QEMU has been modified to support virtual machines with up to 1024 "
+"vCPUs. The caveat is that the user has to provide a few specific (and not "
+"trivial to guess) command line options to enable such a feature, and that is "
+"the gap that this document aims to fill."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:104
+msgid "Requirement"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:106
+msgid ""
+"To support more than 288 vCPUs, some QEMU versions are only compatible with "
+"special machine types."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid "QEMU version"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid "Ubuntu release"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid "Supported machine types"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid "QEMU 8.2.1+"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid "Ubuntu 24.04 LTS (Noble)"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid "`ubuntu` (Native support, also supports Jammy and Mantic machine types)"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid "QEMU 8.0.4"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid "Ubuntu 23.10 (Mantic)"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid ""
+"`pc-q35-mantic-maxcpus`, `pc-i440fx-mantic-maxcpus` (Also supports Jammy "
+"machine types)"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid "QEMU 6.2"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid "Ubuntu 22.04 LTS (Jammy)"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:87
+msgid "`pc-q35-jammy-maxcpus`, `pc-i440fx-jammy-maxcpus`"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:114
+msgid "Configuration by Ubuntu release"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:0
+msgid "24.04 Noble"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:122
+msgid ""
+"From Noble onward, the regular `ubuntu` machine type supports up to 1024 "
+"vCPUs out of the box, which simplifies the command used to create such "
+"virtual machines:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:132
+msgid ""
+"Although the regular machine type can now be used to launch the virtual "
+"machine, it is still necessary to provide some special command line options "
+"to make sure that the VM is created with a virtual IOMMU with interrupt "
+"mapping."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:134
+msgid ""
+"Now that we've covered high-vCPU configurations for x86_64 VMs, let's look "
+"at how to boot ARM64 virtual machines on QEMU."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:0
+msgid "23.10 Mantic"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:140
+msgid ""
+"If you are using QEMU on Mantic, the special machine types are named in a "
+"similar fashion to Jammy's: `pc-q35-mantic-maxcpus` or `pc-i440fx-mantic-"
+"maxcpus`. Therefore, your command line to create a virtual machine with "
+"support for more than 288 vCPUs on Mantic should start with:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:151
+msgid ""
+"In the example above, the virtual machine will be launched using 300 vCPUs "
+"and a `pc-q35-mantic-maxcpus` machine type. You can adjust the option "
+"according to your use case."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:153
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:175
+msgid ""
+"The `kernel-irqchip=split -device intel-iommu,intremap=on` command line "
+"options are required, to make sure that the VM is created with a virtual "
+"IOMMU with interrupt mapping. This is needed due to some idiosyncrasies "
+"present in this scenario."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:155
+msgid ""
+"Note that both machine types for Mantic are supported in subsequent versions "
+"of Ubuntu, so you should be able to migrate your virtual machines to newer "
+"QEMU versions without problems. As noted in the previous section, it is also "
+"possible to create virtual machines using the special Jammy machine types on "
+"Mantic."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:0
+msgid "22.04 Jammy"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:161
+msgid ""
+"If you are using QEMU on Jammy and want to create VMs with more than 288 "
+"vCPUs, you will need to use either of the special `pc-q35-jammy-maxcpus` or "
+"`pc-i440fx-jammy-maxcpus` machine types."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:163
+msgid "The command line needs to start with:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:173
+msgid ""
+"In the example above, the virtual machine will be launched using 300 vCPUs "
+"and a `pc-q35-jammy-maxcpus` machine type. You can adjust the option "
+"according to your use case."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:177
+msgid ""
+"Note that both machine types for Jammy are supported in subsequent versions "
+"of Ubuntu, so you should be able to migrate your virtual machines to newer "
+"QEMU versions without problems."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:182
+msgid "Boot ARM64 virtual machines on QEMU"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:184
+msgid ""
+"Ubuntu ARM64 images can run inside QEMU. You can either do this fully "
+"emulated (e.g. on an x86 host) or accelerated with KVM if you have an ARM64 "
+"host. This page describes how to do both."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:187
+msgid "This requires Ubuntu 20.04 LTS or later."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:190
+msgid "Install QEMU to run ARM64 virtual machines"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:192
+msgid ""
+"The first step is to install the `qemu-system-arm` package, which needs to "
+"be done regardless of where the ARM64 virtual machine will run:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:202
+msgid "Create necessary support files"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:204
+msgid ""
+"Next, create a VM-specific flash volume for storing NVRAM variables, which "
+"are necessary when booting {term}`EFI` firmware:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:214
+msgid "We also need to copy the ARM UEFI firmware into a bigger file:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:231
+msgid "Fetch the Ubuntu cloud image"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:233
+msgid ""
+"You need to fetch the ARM64 variant of the Ubuntu cloud image you would like "
+"to use in the virtual machine. You can go to the official [Ubuntu cloud "
+"image](https://cloud-images.ubuntu.com/) website, select the Ubuntu release, "
+"and then download the variant whose filename ends in `-arm64.img`. For "
+"example, if you want to use the latest Jammy cloud image, you should "
+"download the file named `jammy-server-cloudimg-arm64.img`."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:235
+msgid "Run QEMU natively on an ARM64 host"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:237
+msgid ""
+"If you have access to an ARM64 host, you should be able to create and launch "
+"an ARM64 virtual machine there. Note that the command below assumes that you "
+"have already set up a network bridge to be used by the virtual machine."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:257
+msgid "Run an emulated ARM64 VM on x86"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:259
+msgid ""
+"You can also emulate an ARM64 virtual machine on an x86 host. To do that:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:279
+msgid "Troubleshooting"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:281
+msgid "No output and no response"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:283
+msgid ""
+"If you get no output from the QEMU command above, aligning your host and "
+"guest release versions may help. For example, if you generated `efi.img` on "
+"Focal but want to emulate Jammy (with the Jammy cloud image), the firmware "
+"may not be fully compatible. Generating `efi.img` on Jammy when emulating "
+"Jammy with the Jammy cloud image may help."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:285
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:287
+msgid ""
+"QEMU can be extended in many different ways. If you'd like to take QEMU "
+"further, you might want to explore these additional resources:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:289
+msgid ""
+"{ref}`Virtualizing graphics using QEMU/KVM <gpu-virtualization-with-qemu-"
+"kvm>`"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/qemu.md:290
+msgid "{ref}`Using QEMU to create a microvm <qemu-microvm>`."
+msgstr ""

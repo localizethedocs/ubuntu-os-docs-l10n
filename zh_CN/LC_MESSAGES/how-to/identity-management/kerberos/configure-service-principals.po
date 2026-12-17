@@ -1,0 +1,173 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:0
+msgid ""
+"Step-by-step guide to creating and configuring Kerberos service principals "
+"and keytabs for services running on your network."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:7
+msgid "Topics: How-to Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:13
+msgid "How to configure Kerberos service principals"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:16
+msgid ""
+"The specific steps to enable Kerberos for a service can vary, but in general "
+"both of the following are needed:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:18
+msgid "A principal for the service -- usually `service/host@REALM`"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:19
+msgid ""
+"A keytab accessible to the service wherever it's running -- usually in `/etc/"
+"krb5.keytab`"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:21
+msgid ""
+"For example, let's create a principal for an LDAP service running on the "
+"`ldap-server.example.com` host:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:-1
+msgid ""
+"Authenticating as principal ubuntu/admin with password.\n"
+"Password for ubuntu/admin@EXAMPLE.COM:\n"
+"kadmin:  addprinc -randkey ldap/ldap-server.example.com\n"
+"No policy specified for ldap/ldap-server.example.com@EXAMPLE.COM; defaulting "
+"to no policy\n"
+"Principal \"ldap/ldap-server.example.com@EXAMPLE.COM\" created."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:37
+msgid "Let's dig a bit into what is happening here:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:38
+msgid ""
+"The `kadmin` command is being run on the `ldap-server` machine, not on the "
+"Key Distribution Center (KDC). We are using `kadmin` remotely."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:39
+msgid ""
+"It's being run with `sudo`. The reason for this will become clear later."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:40
+msgid ""
+"We are logged in on the server as `ubuntu`, but specifying an `ubuntu/admin` "
+"principal. Remember the `ubuntu` principal has no special privileges."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:41
+msgid ""
+"The name of the principal we are creating follows the pattern `service/"
+"hostname`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:42
+msgid ""
+"In order to select a random secret, we pass the `-randkey` parameter. "
+"Otherwise we would be asked to type in a password."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:44
+msgid ""
+"With the principal created, we need to extract the key from the KDC and "
+"store it in the `ldap-server` host, so that the `ldap` service can use it to "
+"authenticate itself with the KDC. Still in the same `kadmin` session:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:46
+msgid ""
+"kadmin:  ktadd ldap/ldap-server.example.com\n"
+"Entry for principal ldap/ldap-server.example.com with kvno 2, encryption "
+"type aes256-cts-hmac-sha1-96 added to keytab FILE:/etc/krb5.keytab.\n"
+"Entry for principal ldap/ldap-server.example.com with kvno 2, encryption "
+"type aes128-cts-hmac-sha1-96 added to keytab FILE:/etc/krb5.keytab.\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:52
+msgid ""
+"This is why we needed to run `kadmin` with `sudo`: so that it can write to `/"
+"etc/krb5.keytab`. This is the system keytab file, which is the default file "
+"for all keys that might be needed for services on this host, and we can list "
+"them with `klist`. Back in the shell:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:-1
+msgid ""
+"Keytab name: FILE:/etc/krb5.keytab\n"
+"KVNO Principal\n"
+"---- "
+"--------------------------------------------------------------------------\n"
+"   2 ldap/ldap-server.example.com@EXAMPLE.COM\n"
+"   2 ldap/ldap-server.example.com@EXAMPLE.COM"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:68
+msgid ""
+"If you don't have the `kadmin` utility on the target host, one alternative "
+"is to extract the keys on a different host and into a different file, and "
+"then transfer this file *securely* to the target server. For example:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:70
+msgid ""
+"kadmin:  ktadd -k /home/ubuntu/ldap.keytab ldap/ldap-server.example.com\n"
+"Entry for principal ldap/ldap-server.example.com with kvno 3, encryption "
+"type aes256-cts-hmac-sha1-96 added to keytab WRFILE:/home/ubuntu/"
+"ldap.keytab.\n"
+"Entry for principal ldap/ldap-server.example.com with kvno 3, encryption "
+"type aes128-cts-hmac-sha1-96 added to keytab WRFILE:/home/ubuntu/"
+"ldap.keytab.\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:77
+msgid ""
+"Notice how the `kvno` changed from `2` to `3` in the example above, when "
+"using `ktadd` a second time? This is the key version, and it invalidated the "
+"previously extracted key with `kvno 2`. Every time a key is extracted with "
+"`ktadd`, its version is bumped and that invalidates the previous ones!"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:80
+msgid ""
+"In this case, as long as the target location is writable, you don't even "
+"have to run `kadmin` with `sudo`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:82
+msgid "Then use `scp` to transfer it to the target host:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/configure-service-principals.md:92
+msgid ""
+"And over there copy it to `/etc/krb5.keytab`, making sure it's mode `0600` "
+"and owned by `root:root`."
+msgstr ""

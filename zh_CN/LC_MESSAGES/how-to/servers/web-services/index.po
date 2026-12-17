@@ -1,0 +1,131 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/servers/web-services/index.md:15
+msgid "Install a Squid server"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:27
+msgid "Install Apache2"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:27
+msgid "Apache2 settings"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:27
+msgid "Apache2 modules"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:41
+msgid "Install nginx"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:41
+msgid "nginx settings"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:41
+msgid "nginx modules"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:57
+msgid "Install PHP"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:57
+msgid "Install Ruby on Rails"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:1
+msgid "Topics: Index Server"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:7
+msgid "Web services"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:9
+msgid ""
+"Web servers are used to serve content over a network (or the Internet). If "
+"you want more of an introduction to the different types of web servers "
+"available in Ubuntu, check out our {ref}`introduction-to-web-services`."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:11
+msgid "Proxy servers"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:13
+msgid "This section shows how to set up a Squid proxy caching server."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:21
+msgid "Web servers"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:23
+msgid ""
+"Two of the most popular web servers in Ubuntu are Apache2 and nginx. This "
+"section covers the installation, configuration and extension of both."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:25
+msgid "Apache2"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:35
+msgid "{ref}`Install Apache2 <install-apache2>`"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:36
+msgid "{ref}`Configure Apache2 <configure-apache2-settings>`"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:37
+msgid "{ref}`Extend Apache2 with modules <use-apache2-modules>`"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:39
+msgid "Nginx"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:49
+msgid "{ref}`Install nginx <install-nginx>`"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:50
+msgid "{ref}`Configure nginx <configure-nginx>`"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:51
+msgid "{ref}`Extend nginx with modules <use-nginx-modules>`"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:53
+msgid "Web programming"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/index.md:55
+msgid ""
+"It is common to set up server-side scripting languages to support the "
+"creation of dynamic web content. Whichever scripting language you choose, "
+"you will need to have installed and configured your web and database servers "
+"beforehand."
+msgstr ""

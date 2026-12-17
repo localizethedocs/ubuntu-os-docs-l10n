@@ -1,0 +1,628 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:0
+msgid ""
+"Use Orca commands to browse web pages, read in caret mode, check formatting, "
+"fill forms, read tables and follow live regions."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:7
+msgid "Topics: How-to Desktop Accessibility"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:14
+msgid "Read documents and web pages using the screen reader"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:16
+msgid ""
+"You can use the following screen reader commands to browse web pages, read "
+"longer text documents and navigate tables."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:18
+msgid ""
+"To start the screen reader and learn its basic control, go to {ref}`get-"
+"started-with-the-screen-reader`."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:22
+msgid ""
+"Ubuntu Desktop might present some challenges when using the screen reader. "
+"If you experience difficulty, refer to {ref}`improve-screen-reader-"
+"usability`."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:23
+msgid "Read documents using caret mode"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:25
+msgid ""
+"In caret mode, also known as caret browsing or caret navigation, you "
+"navigate a document using the text cursor (caret). You move the cursor using "
+"the arrow keys. As you navigate within the text of the document, Orca "
+"presents your current location."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:27
+msgid "Enable caret navigation:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:29
+msgid ""
+"Applications with text input, such as text editors and word processors, "
+"enable caret navigation by default. The caret is the text cursor that you "
+"use to enter text in the window."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:30
+msgid ""
+"In many GNOME applications and in web browser such as Firefox and Chrome, "
+"you can enable caret navigation by pressing {kbd}`F7`."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:31
+msgid "For other applications, consult their documentation."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:33
+msgid "Read the document using caret navigation:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:35
+msgid "Use {kbd}`Left` and {kbd}`Right` to move and read by character."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:36
+msgid "Use {kbd}`Ctrl+Left` and {kbd}`Ctrl+Right` to move and read by word."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:37
+msgid "Use {kbd}`Up` and {kbd}`Down` to move and read by line."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:38
+msgid ""
+"Use {kbd}`Shift` in combination with the previous commands to select and "
+"unselect text."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:40
+msgid ""
+"To read, spell, and obtain the Unicode value for the current text, refer to "
+"{ref}`orca-examine-a-window`."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:43
+msgid "Read the entire document"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:45
+msgid "Read the whole document from your cursor position to the end:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:0
+msgid "Laptop layout"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:52
+msgid "{kbd}`CapsLock+;`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:0
+msgid "Desktop layout"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:58
+msgid "{kbd}`Insert+;`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:61
+msgid ""
+"This is similar to the Say All command described in {ref}`orca-examine-a-"
+"window`. However, Say All reads the whole window including buttons and other "
+"interface elements, and it's limited to the currently visible content with "
+"no hierarchy. In contrast, reading the entire document respects more complex "
+"structure on web pages."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:64
+msgid "Examine text formatting"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:66
+msgid ""
+"Let Orca speak the text attributes of the current object, such as the font, "
+"style, alignment, and other formatting associated with the given characters:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:73
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:99
+msgid "{kbd}`CapsLock+F`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:79
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:105
+msgid "{kbd}`Insert+F`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:82
+msgid "Preferences"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:84
+msgid ""
+"The number of text attributes is large. You can customize which text "
+"attributes Orca presents in speech, along with the order in which Orca lists "
+"them. Optionally, Orca can indicate text attributes in braille by "
+"\"underlining\" them as you navigate a document. Go to the {guilabel}`Text "
+"Attributes` page of the Orca preferences dialog to change these settings."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:86
+msgid ""
+"You can also customize text attribute presentation for each application that "
+"you use in the application-specific settings."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:88
+msgid "Identify misspelled words"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:90
+msgid "You can learn about spelling issues in several ways:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:92
+msgid ""
+"When you examine text formatting, Orca also announces spelling issues as one "
+"of the text attributes:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:108
+msgid ""
+"Orca recognizes the spelling issue by reading the underline formatting that "
+"applications use to mark errors."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:110
+msgid ""
+"Enable key echo or word echo. When you misspell a word, Orca announces "
+"\"misspelled\" so that you can immediately go back and correct the error."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:112
+msgid ""
+"When you move the caret into a word that's misspelled, Orca announces the "
+"presence of the spelling error."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:114
+msgid ""
+"Perform detailed Where Am I to learn more details about the spelling issue:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:121
+msgid "{kbd}`CapsLock` + double-press {kbd}`Enter`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:127
+msgid "{kbd}`Insert` + double-press {kbd}`Enter`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:132
+msgid "Navigate the document structure"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:134
+msgid ""
+"The Structural Navigation feature enables you to browse elements in a "
+"document. The types of elements by which you can navigate include:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:136
+msgid "Headings and other text blocks"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:137
+msgid "Form controls"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:138
+msgid "Links"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:139
+msgid "Lists and list items"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:140
+msgid "Landmarks, separators and anchors"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:141
+msgid "Tables and table cells"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:143
+msgid "Structural Navigation is available in the following environments:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:145
+msgid "On **web pages**, you can navigate the full range of elements."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:146
+msgid ""
+"In **LibreOffice Writer** and OpenOffice Writer, you can navigate table "
+"cells."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:148
+msgid "Navigate a web page"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:150
+msgid ""
+"On web pages, you usually read the content without editing it. You can use "
+"the Structural Navigation commands directly. Refer to {ref}`orca-structural-"
+"navigation-commands`."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:152
+msgid "Navigate elements in a text editor"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:154
+msgid ""
+"In editable documents, such as those in **LibreOffice Writer** or an "
+"**online text editor**, pressing letters on the keyboard types text in the "
+"editor. Enable Structural Navigation to use letters as navigation shortcuts "
+"instead:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:161
+msgid "{kbd}`CapsLock+Z`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:167
+msgid "{kbd}`Insert+Z`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:170
+msgid "Browse elements using Structural Navigation commands:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:172
+msgid "On web pages, refer to {ref}`orca-structural-navigation-commands`."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:173
+msgid ""
+"In Writer, you can only use the commands for {ref}`orca-structural-"
+"navigation-commands-tables`."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:175
+msgid ""
+"To go back to writing, disable Structural Navigation using the same shortcut "
+"that enables it."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:178
+msgid "Read tables"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:180
+msgid ""
+"Orca provides several features to access tables on web pages and in other "
+"documents."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:182
+msgid "Read the cell or the row"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:184
+msgid ""
+"Consider the list of **messages in your Inbox**. To hear the sender, "
+"subject, date and presence of attachments, you want Orca to **speak the "
+"row**."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:186
+msgid ""
+"On the other hand, consider the **rows in a spreadsheet**. You might not "
+"want to hear the full row because of the large number of cells in each row. "
+"In that case, you want Orca to only **speak the cell with focus**. Similar "
+"situations occur in document tables."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:188
+msgid "You can switch between cell and row reading for the current table:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:195
+msgid "{kbd}`CapsLock+F11`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:201
+msgid "{kbd}`Insert+F11`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:204
+msgid ""
+"You can customize whether Orca reads the cell or the full row by default. "
+"You can also choose different table reading modes for each type of table and "
+"for specific applications. To edit the options, go to the {guilabel}`Speech` "
+"page of Orca preferences."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:206
+msgid "Structural Navigation"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:208
+msgid ""
+"With Structural Navigation commands, you can locate tables, jump to the "
+"first or last cell and move to the next cell in any direction."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:210
+msgid ""
+"As you navigate the table, Orca announces the details about your position, "
+"such as the dimensions of the table or that you have reached the edge of the "
+"table."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:212
+msgid "For details, refer to {ref}`orca-navigate-the-document-structure`."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:214
+msgid "Mark a row or column as a header"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:216
+msgid ""
+"Many tables have incorrectly marked headers. A row or column often serves as "
+"a header but it only uses bold or large text instead of semantic markup. In "
+"other cases, the header might be correct but the application or the toolkit "
+"don't provide the information to the screen reader."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:218
+msgid ""
+"In those cases, you can manually mark a row or column as a header using the "
+"Dynamic Header feature."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:220
+msgid "Set a row as a header"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:222
+msgid "Tell Orca that the current row is the one with the headers:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:229
+msgid "{kbd}`CapsLock+R`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:235
+msgid "{kbd}`Insert+R`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:238
+msgid "Set a column as a header"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:240
+msgid "Tell Orca that the current column is the one with the headers:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:247
+msgid "{kbd}`CapsLock+C`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:253
+msgid "{kbd}`Insert+C`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:256
+msgid "Reset the custom header"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:258
+msgid ""
+"To clear headers, double-press the command that you used to set them. This "
+"removes all custom row headers or column headers."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:261
+msgid "Fill out forms"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:263
+msgid ""
+"In browse mode, you can read forms. In focus mode, you can fill out form "
+"fields."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:265
+msgid "Read or write"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:267
+msgid "Switch between the modes:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:274
+msgid "{kbd}`CapsLock+A`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:280
+msgid "{kbd}`Insert+A`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:283
+msgid "To enable **sticky focus mode**, double-press the shortcut."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:285
+msgid "To enable **sticky browse mode**, triple-press the shortcut."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:287
+msgid "Browse form fields"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:289
+msgid ""
+"In **browse** and **focus mode**, you can browse all focusable objects using "
+"{kbd}`Tab` and {kbd}`Shift+Tab`. After the last form field, you exit the "
+"form."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:291
+msgid "In **browse mode**, you can also use the following navigation:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:293
+msgid ""
+"To navigate to a specific form field, use Structural Navigation commands for "
+"{ref}`orca-structural-navigation-commands-forms`."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:295
+msgid ""
+"To leave the form and navigate to another object, use {ref}`orca-structural-"
+"navigation-commands`."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:297
+msgid ""
+"In certain forms and applications, you can use {ref}`caret mode <orca-read-"
+"documents-using-caret-mode>`."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:300
+msgid "Read live regions"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:302
+msgid ""
+"A live region is a dynamically-updated portion of a web page, such as a "
+"table of sports statistics, a list of current stock prices, a log from a "
+"chat, or an alert displayed by the page you are reading."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:304
+msgid ""
+"Live regions are common on the web. However, not many web pages with live "
+"regions are fully accessible."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:306
+msgid "Browse live regions"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:308
+msgid "Monitor live regions:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:315
+msgid "{kbd}`CapsLock+Shift+\\`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:321
+msgid "{kbd}`Insert+Shift+\\`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:324
+msgid "Go to the next live region: {kbd}`D`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:326
+msgid "Go to the previous live region: {kbd}`Shift+D`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:328
+msgid "Go to last live region that made an announcement: {kbd}`Y`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:330
+msgid "Review the last **nine** announcements:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:337
+msgid "{kbd}`CapsLock` + {kbd}`F1` through {kbd}`F9`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:343
+msgid "{kbd}`Insert` + {kbd}`F1` through {kbd}`F9`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:346
+msgid "Adjust live region politeness"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:348
+msgid ""
+"Live regions have a \"politeness\" level. It tells your screen reader how "
+"important the information is and when you should hear the updates in that "
+"region."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:350
+msgid "In increasing order of importance, the politeness levels are:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:352
+msgid "Off"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:353
+msgid "Polite"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:354
+msgid "Assertive"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:355
+msgid "Rude"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:357
+msgid ""
+"You might not agree with the politeness level that the page author "
+"specified. In that case, you can modify the politeness level of live regions "
+"on the page:"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:359
+msgid "Cycle between politeness levels: {kbd}`\\`"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader.md:361
+msgid "Set the default politeness level to _off_: {kbd}`Shift+\\`"
+msgstr ""

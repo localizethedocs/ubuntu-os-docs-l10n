@@ -1,0 +1,394 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:0
+msgid ""
+"Configure Kerberos encryption algorithms and key types for server-side "
+"database security and client-side principal authentication."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:7
+msgid "Topics: How-to Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:13
+msgid "Kerberos encryption types"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:15
+msgid ""
+"Encryption is at the heart of Kerberos, and it supports multiple "
+"cryptographic algorithms. The default choices are good enough for most "
+"deployments, but specific situations might need to tweak these settings."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:17
+msgid ""
+"This document will explain the basic configuration parameters of Kerberos "
+"that control the selection of encryption algorithms used in a Kerberos "
+"deployment."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:19
+msgid "Server-side configuration"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:21
+msgid ""
+"There are two main server-side configuration parameters that control the "
+"encryption types used on the server for its database and its collection or "
+"principals. Both exist in `/etc/krb5kdc/kdc.conf` inside the `[realms]` "
+"section and are as follows:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:23
+msgid ""
+"`master_key_type`   Specifies the key type of the {spellexception}`master` "
+"key. This is used to encrypt the database, and the default is `aes256-cts-"
+"hmac-sha1-96`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:7
+msgid "<spellexception>master</spellexception>"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:26
+msgid ""
+"`supported_enctypes`   Specifies the default key/salt combinations of "
+"principals for this realm. The default is `aes256-cts-hmac-sha1-96:normal "
+"aes128-cts-hmac-sha1-96:normal`, and the encryption types should be listed "
+"in order of preference."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:29
+msgid ""
+"Possible values for the encryption algorithms are listed in the [MIT "
+"documentation on encryption types](https://web.mit.edu/kerberos/krb5-latest/"
+"doc/admin/conf_files/kdc_conf.html#encryption-types), and the salt types can "
+"be seen [in the MIT keysalt lists](https://web.mit.edu/kerberos/krb5-latest/"
+"doc/admin/conf_files/kdc_conf.html#keysalt-lists)."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:31
+msgid ""
+"Here is an example showing the default values (other settings removed for "
+"brevity):"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:33
+msgid ""
+"[realms]\n"
+"    EXAMPLE.INTERNAL = {\n"
+"        (...)\n"
+"        master_key_type = aes256-cts\n"
+"        supported_enctypes = aes256-cts-hmac-sha1-96:normal aes128-cts-hmac-"
+"sha1-96:normal\n"
+"        (...)\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:43
+msgid ""
+"The {spellexception}`master` key is created once per realm, when the realm "
+"is bootstrapped. That is usually done with the `krb5_newrealm` tool (see "
+"{ref}`how to install a Kerberos server <install-a-kerberos-server>` for "
+"details). You can check the {spellexception}`master` key type with either of "
+"these commands on the KDC server:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:-1
+msgid ""
+"kadmin.local:  getprinc K/M\n"
+"Principal: K/M@EXAMPLE.INTERNAL\n"
+"(...)\n"
+"Number of keys: 1\n"
+"Key: vno 1, aes256-cts-hmac-sha1-96\n"
+"(...)"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:-1
+msgid ""
+"Keytab name: FILE:/etc/krb5kdc/stash\n"
+"KVNO Principal\n"
+"---- "
+"--------------------------------------------------------------------------\n"
+"   1 K/M@EXAMPLE.INTERNAL (aes256-cts-hmac-sha1-96) "
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:72
+msgid ""
+"When a new Kerberos principal is created through the `kadmind` service (via "
+"the `kadmin` or `kadmin.local` utilities), the types of encryption keys it "
+"will get are controlled via the `supported_enctypes` configuration parameter."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:74
+msgid ""
+"For example, let's create an `ubuntu` principal, and check the keys that "
+"were created for it (output abbreviated):"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:-1
+msgid ""
+"Authenticating as principal root/admin@EXAMPLE.INTERNAL with password.\n"
+"kadmin.local:  addprinc ubuntu\n"
+"No policy specified for ubuntu@EXAMPLE.INTERNAL; defaulting to no policy\n"
+"Enter password for principal \"ubuntu@EXAMPLE.INTERNAL\":\n"
+"Re-enter password for principal \"ubuntu@EXAMPLE.INTERNAL\":\n"
+"Principal \"ubuntu@EXAMPLE.INTERNAL\" created.\n"
+"\n"
+"kadmin.local:  getprinc ubuntu\n"
+"Principal: ubuntu@EXAMPLE.INTERNAL\n"
+"(...)\n"
+"Number of keys: 2\n"
+"Key: vno 1, aes256-cts-hmac-sha1-96\n"
+"Key: vno 1, aes128-cts-hmac-sha1-96\n"
+"(...)"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:99
+msgid ""
+"Two keys were created for the `ubuntu` principal, following the default "
+"setting of `supported_enctypes` in `kdc.conf` for this realm."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:102
+msgid ""
+"The server config `supported_enctypes` has the *default* list of key types "
+"that are created for a principal. This list applies to the moment when that "
+"principal is **created** by `kadmind`. Changing that setting after the fact "
+"won't affect the keys that the principal in question has after that event. "
+"In particular, principals can be created with specific key types regardless "
+"of the `supported_enctypes` setting. See the `-e` parameter for the [`kadmin "
+"add_principal` command](https://web.mit.edu/kerberos/krb5-latest/doc/admin/"
+"database.html)."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:105
+msgid ""
+"If we had `supported_enctypes` set to `aes256-sha2:normal aes128-sha2:normal "
+"camellia256-cts:normal` in `kdc.conf`, then the `ubuntu` principal would get "
+"three key types:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:-1
+msgid ""
+"kadmin.local:  getprinc ubuntu\n"
+"Principal: ubuntu@EXAMPLE.INTERNAL\n"
+"(...)\n"
+"Number of keys: 3\n"
+"Key: vno 1, aes256-cts-hmac-sha384-192\n"
+"Key: vno 1, aes128-cts-hmac-sha256-128\n"
+"Key: vno 1, camellia256-cts-cmac"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:119
+msgid ""
+"Bootstrapping a new Kerberos realm via the `krb5_newrealm` command also "
+"creates some system principals required by Kerberos, such as `kadmin/admin`, "
+"`kadmin/changepw` and others. They will all also get the same number of keys "
+"each: one per encryption type in `supported_enctypes`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:122
+msgid "Client-side configuration"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:124
+msgid ""
+"When we say \"client-side\", we really mean \"applications linked with the "
+"Kerberos libraries\". These live on the server too, so keep that in mind."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:126
+msgid ""
+"The encryption types supported by the Kerberos libraries are defined in the "
+"`/etc/krb5.conf` file, inside the `[libdefaults]` section, via the "
+"`permitted_enctypes` parameter."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:128
+msgid "Example:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:130
+msgid ""
+"[libdefaults]\n"
+"(...)\n"
+"permitted_enctypes = aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:136
+msgid ""
+"This parameter contains a space-separated list of encryption type names, in "
+"order of preference. Default value: `aes256-cts-hmac-sha1-96 aes128-cts-hmac-"
+"sha1-96 aes256-cts-hmac-sha384-192 aes128-cts-hmac-sha256-128 camellia256-"
+"cts-cmac camellia128-cts-cmac`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:138
+msgid ""
+"Possible values for the encryption algorithms are listed in [the MIT "
+"documentation](https://web.mit.edu/kerberos/krb5-latest/doc/admin/conf_files/"
+"kdc_conf.html#encryption-types) (same ones as for the KDC)."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:141
+msgid ""
+"There are more encryption-related parameters in `krb5.conf`, but most take "
+"their defaults from `permitted_enctypes`. See the [MIT `libdefaults` "
+"documentation](https://web.mit.edu/kerberos/krb5-latest/doc/admin/conf_files/"
+"krb5_conf.html#libdefaults) for more information."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:144
+msgid "Putting it all together"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:146
+msgid ""
+"When a client performs Kerberos authentication and requests a ticket from "
+"the KDC, the encryption type used in that ticket is decided by picking the "
+"common set of:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:148
+msgid "The encryption types supported by the server for that principal"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:149
+msgid "The encryption types supported by the client"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:151
+msgid ""
+"If there is no common algorithm between what the client accepts, and what "
+"the server has to offer for that specific principal, then `kinit` will fail."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:153
+msgid "For example, if the principal on the server has:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:-1
+msgid ""
+"kadmin.local:  getprinc ubuntu\n"
+"Principal: ubuntu@EXAMPLE.INTERNAL\n"
+"(...)\n"
+"Number of keys: 2\n"
+"Key: vno 1, aes256-cts-hmac-sha384-192\n"
+"Key: vno 1, aes128-cts-hmac-sha256-128"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:165
+msgid "And the client's `krb5.conf` has:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:167
+msgid "permitted_enctypes = aes256-sha1 aes128-sha1\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:171
+msgid ""
+"Then `kinit` will fail, because the client only supports `sha1` variants, "
+"and the server only has `sha2` to offer for that particular principal the "
+"client is requesting:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:-1
+msgid "kinit: Generic error (see e-text) while getting initial credentials"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:183
+msgid ""
+"The server log (`journalctl -u krb5-admin-server.service`) will have more "
+"details about the error:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:185
+msgid ""
+"Apr 19 19:31:49 j-kdc krb5kdc[8597]: AS_REQ (2 etypes {aes256-cts-hmac-"
+"sha1-96(18), aes128-cts-hmac-sha1-96(17)}) "
+"fd42:78f4:b1c4:3964:216:3eff:feda:118c: GET_LOCAL_TGT: "
+"ubuntu@EXAMPLE.INTERNAL for krbtgt/EXAMPLE.INTERNAL@EXAMPLE.INTERNAL, No "
+"matching key in entry having a permitted enctype\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:189
+msgid ""
+"This log says that there was an `AS-REQ` request which accepted two "
+"encryption types, but there was no matching key type on the server database "
+"for that principal."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:191
+msgid "Changing encryption types"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:193
+msgid ""
+"Changing encryption types of an existing Kerberos realm is no small task. "
+"Just changing the configuration settings won't recreate existing keys, nor "
+"add new ones. The modifications have to be done in incremental steps."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:195
+msgid ""
+"MIT Kerberos has a [guide on updating encryption types](https://web.mit.edu/"
+"kerberos/krb5-latest/doc/admin/enctypes.html#migrating-away-from-older-"
+"encryption-types) that covers many scenarios, including deployments with "
+"multiple replicating servers:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:197
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:199
+msgid ""
+"[Encryption types in MIT Kerberos](https://web.mit.edu/kerberos/krb5-latest/"
+"doc/admin/enctypes.html)"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:200
+msgid ""
+"[`krb5.conf` encryption related configurations options](https://web.mit.edu/"
+"kerberos/krb5-latest/doc/admin/enctypes.html#configuration-variables)"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:201
+msgid ""
+"[Migrating away from older encryption types](https://web.mit.edu/kerberos/"
+"krb5-latest/doc/admin/enctypes.html#migrating-away-from-older-encryption-"
+"types)"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:202
+msgid "{manpage}`kdc.conf(5)` manual page"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:203
+msgid "{manpage}`krb5.conf(5)` manual page"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:204
+msgid ""
+"[Kerberos V5 concepts](https://web.mit.edu/kerberos/krb5-latest/doc/basic/"
+"index.html)"
+msgstr ""

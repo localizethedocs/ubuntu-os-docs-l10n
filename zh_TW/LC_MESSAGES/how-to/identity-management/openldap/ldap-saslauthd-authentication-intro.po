@@ -1,0 +1,128 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:0
+msgid ""
+"Introduction to configuring OpenLDAP passthrough authentication using SASL "
+"library and saslauthd daemon for external password storage."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:7
+msgid "Topics: How-to Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:13
+msgid "How to configure OpenLDAP with passthrough authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:15
+msgid "Background"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:17
+msgid ""
+"Managing large groups of users is great use case for OpenLDAP, and then "
+"allowing external applications to authenticate its users against this "
+"database allows the applications to offload user management to OpenLDAP. A "
+"sophisticated application can use a secure authentication method such as "
+"[Generic Security Services Application Programming Interface](https://"
+"www.openldap.org/doc/admin26/sasl.html#GSSAPI) (GSSAPI) to attempt to bind "
+"to the OpenLDAP server and obtain the authentication but a less "
+"sophisticated application may only be able to performs a simple bind request "
+"to OpenLDAP. This simple bind request supplies a username and password to "
+"OpenLDAP and then OpenLDAP checks the password against the hashed password "
+"it has stored internally and either accepts or rejects the bind. Obviously "
+"there is a security concern sending plain passwords over a network so this "
+"technique must only be used over a TLS connection see {ref}`setting up "
+"Transport Layer Security (TLS) <ldap-and-tls>`"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:23
+msgid "What is passthrough authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:25
+msgid ""
+"A complication occurs when the passwords storage mechanism is outside of "
+"OpenLDAP. How can this simple bind process be used without storing the "
+"password in the OpenLDAP database. One solution to this problem to use use "
+"the Simple Authentication and Security Layer (SASL) library to pass though "
+"this bind request to the mechanism where the password is actually stored. "
+"The application that does this is the saslauthd daemon. This daemon can be "
+"configured to use various other authentication systems and will then pass "
+"back the authentication status to OpenLDAP which in turn passes it back to "
+"the calling application."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:30
+msgid "A graphic showing this process is as follows:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:32
+msgid "![openldap with saslauthd](/images/openldap-saslauthd-diagram.png)"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:32
+msgid "openldap with saslauthd"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:35
+msgid "Saslauthd authentication providers"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:37
+msgid "Authentication providers that saslauthd can use are:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:39
+msgid "`getpwent`  -- use the `getpwent()` library function"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:40
+msgid "`kerberos5` -- use Kerberos 5"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:41
+msgid "`pam`       -- use PAM"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:42
+msgid "`rimap`     -- use a remote IMAP server"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:43
+msgid "`shadow`    -- use the local `shadow` password file"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:44
+msgid "`sasldb`    -- use the local `sasldb` database file"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:45
+msgid "`ldap`      -- use LDAP (configuration is in `/etc/saslauthd.conf`)"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:48
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-saslauthd-authentication-intro.md:50
+msgid ""
+"[OpenLDAP.org reference](https://www.openldap.org/doc/admin26/sasl.html)"
+msgstr ""

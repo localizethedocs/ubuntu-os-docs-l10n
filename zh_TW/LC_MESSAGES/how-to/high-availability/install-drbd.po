@@ -1,0 +1,214 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/high-availability/install-drbd.md:0
+msgid ""
+"Install and configure DRBD (Distributed Replicated Block Device) for "
+"transparent block device mirroring between multiple Ubuntu hosts."
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:7
+msgid "Topics: How-to Server High Availability"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:14
+msgid "Distributed Replicated Block Device (DRBD)"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:16
+msgid ""
+"Distributed Replicated Block Device (DRBD) mirrors block devices between "
+"multiple hosts. The replication is transparent to other applications on the "
+"host systems. Any block device hard disks, partitions, RAID devices, logical "
+"volumes, etc can be mirrored."
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:18
+msgid "Install DRBD"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:20
+msgid ""
+"To get started using DRBD, first install the necessary packages. In a "
+"terminal window, run the following command:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:31
+msgid ""
+"If you are using the **virtual kernel** as part of a virtual machine, the "
+"`drbd` module may not be available by default. On Ubuntu 25.04 and earlier, "
+"you can install `linux-modules-extra-$(uname -r)` to obtain additional "
+"kernel modules."
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:34
+msgid ""
+"Starting with Ubuntu 25.10 (Questing), the `linux-modules-extra-*` packages "
+"are no longer provided. All kernel modules are now provided by the `linux-"
+"modules-<version>-<flavor>` package, which is installed by default."
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:37
+msgid "Configure DRBD"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:39
+msgid ""
+"This section covers setting up a DRBD to replicate a separate `/srv` "
+"partition, with an `ext3` {term}`filesystem` between two hosts. The "
+"partition size is not particularly relevant, but both partitions need to be "
+"the same size."
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:41
+msgid ""
+"The two hosts in this example will be called **`drbd01`** and **`drbd02`**. "
+"They will need to have name resolution configured either through {term}`DNS` "
+"or the `/etc/hosts` file. See our {ref}`guide to DNS <install-dns>` for "
+"details."
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:43
+msgid "On the first host, edit `/etc/drbd.conf` as follows:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:45
+msgid ""
+"global { usage-count no; }\n"
+"common { syncer { rate 100M; } }\n"
+"resource r0 {\n"
+"        protocol C;\n"
+"        startup {\n"
+"                wfc-timeout  15;\n"
+"                degr-wfc-timeout 60;\n"
+"        }\n"
+"        net {\n"
+"                cram-hmac-alg sha1;\n"
+"                shared-secret \"secret\";\n"
+"        }\n"
+"        on drbd01 {\n"
+"                device /dev/drbd0;\n"
+"                disk /dev/sdb1;\n"
+"                address 192.168.0.1:7788;\n"
+"                meta-disk internal;\n"
+"        }\n"
+"        on drbd02 {\n"
+"                device /dev/drbd0;\n"
+"                disk /dev/sdb1;\n"
+"                address 192.168.0.2:7788;\n"
+"                meta-disk internal;\n"
+"        }\n"
+"} \n"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:74
+msgid ""
+"There are many other options in `/etc/drbd.conf`, but for this example the "
+"default values are enough."
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:77
+msgid "Now copy `/etc/drbd.conf` to the second host:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:87
+msgid "And, on `drbd02`, move the file to `/etc`:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:97
+msgid ""
+"Now using the `drbdadm` utility, initialize the meta data storage. On both "
+"servers, run:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:107
+msgid "Next, on both hosts, start the `drbd` daemon:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:117
+msgid ""
+"On `drbd01` (or whichever host you wish to be the primary), enter the "
+"following:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:127
+msgid ""
+"After running the above command, the data will start syncing with the "
+"secondary host. To watch the progress, on `drbd02` enter the following:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:137
+msgid "To stop watching the output press {kbd}`Ctrl` + {kbd}`C`."
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:139
+msgid "Finally, add a filesystem to `/dev/drbd0` and mount it:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:156
+msgid "Testing"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:158
+msgid ""
+"To test that the data is actually syncing between the hosts copy some files "
+"on `drbd01`, the primary, to `/srv`:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:168
+msgid "Next, unmount `/srv`:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:178
+msgid "Now demote the **primary** server to the **secondary** role:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:188
+msgid "Now on the **secondary** server, promote it to the **primary** role:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:198
+msgid "Lastly, mount the partition:"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:208
+msgid ""
+"Using `ls` you should see `/srv/default` copied from the former primary host "
+"`drbd01`."
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:210
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:212
+msgid ""
+"For more information on DRBD see the [DRBD web site](https://linbit.com/"
+"linbit-software-download-page-for-linstor-and-drbd-linux-driver/)."
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:214
+msgid ""
+"The {manpage}`drbd.conf(5)` manual page contains details on the options not "
+"covered in this guide."
+msgstr ""
+
+#: ../../../how-to/high-availability/install-drbd.md:216
+msgid "Also, see the {manpage}`drbdadm(8)` manual page."
+msgstr ""

@@ -1,0 +1,177 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:0
+msgid ""
+"Track /etc configuration changes with etckeeper version control system "
+"integrated with APT for automatic commit on package changes."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:7
+msgid "Topics: How-to Storage"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:13
+msgid "etckeeper"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:15
+msgid ""
+"[etckeeper](https://etckeeper.branchable.com/) allows the contents of `/etc` "
+"to be stored in a Version Control System (VCS) repository. It integrates "
+"with APT and automatically commits changes to `/etc` when packages are "
+"installed or upgraded."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:17
+msgid ""
+"Placing `/etc` under version control is considered an industry best "
+"practice, and the goal of etckeeper is to make this process as painless as "
+"possible."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:19
+msgid "Install etckeeper"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:21
+msgid "Install `etckeeper` by entering the following in a terminal:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:31
+msgid "Initialize etckeeper"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:33
+msgid ""
+"The main configuration file, `/etc/etckeeper/etckeeper.conf`, is fairly "
+"simple. The main option defines which VCS to use, and by default etckeeper "
+"is configured to use git."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:35
+msgid ""
+"The repository is automatically initialized (and committed for the first "
+"time) during package installation."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:38
+msgid "It is possible to undo this by entering the following command:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:49
+msgid "Configure autocommit frequency"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:51
+msgid ""
+"By default, etckeeper will commit uncommitted changes made to `/etc` on a "
+"daily basis. This can be disabled using the `AVOID_DAILY_AUTOCOMMITS` "
+"configuration option."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:53
+msgid ""
+"It will also automatically commit changes before and after package "
+"installation. For a more precise tracking of changes, it is recommended to "
+"commit your changes manually, together with a commit message, using:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:63
+msgid ""
+"The `vcs` etckeeper command provides access to any subcommand of the VCS "
+"that etckeeper is configured to run. It will be run in `/etc`. For example, "
+"in the case of git:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:73
+msgid ""
+"To demonstrate the integration with the package management system (APT), "
+"install `postfix`:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:83
+msgid ""
+"When the installation is finished, all the `postfix` configuration files "
+"should be committed to the repository:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:85
+msgid ""
+"[master 5a16a0d] committing changes in /etc made by \"apt install postfix\"\n"
+" Author: Your Name <xyz@example.com>\n"
+" 36 files changed, 2987 insertions(+), 4 deletions(-)\n"
+" create mode 100755 init.d/postfix\n"
+" create mode 100644 insserv.conf.d/postfix\n"
+" create mode 100755 network/if-down.d/postfix\n"
+" create mode 100755 network/if-up.d/postfix\n"
+" create mode 100644 postfix/dynamicmaps.cf\n"
+" create mode 100644 postfix/main.cf\n"
+" create mode 100644 postfix/main.cf.proto\n"
+" create mode 120000 postfix/makedefs.out\n"
+" create mode 100644 postfix/master.cf\n"
+" create mode 100644 postfix/master.cf.proto\n"
+" create mode 100755 postfix/post-install\n"
+" create mode 100644 postfix/postfix-files\n"
+" create mode 100755 postfix/postfix-script\n"
+" create mode 100755 ppp/ip-down.d/postfix\n"
+" create mode 100755 ppp/ip-up.d/postfix\n"
+" create mode 120000 rc0.d/K01postfix\n"
+" create mode 120000 rc1.d/K01postfix\n"
+" create mode 120000 rc2.d/S01postfix\n"
+" create mode 120000 rc3.d/S01postfix\n"
+" create mode 120000 rc4.d/S01postfix\n"
+" create mode 120000 rc5.d/S01postfix\n"
+"     create mode 120000 rc6.d/K01postfix\n"
+"     create mode 100755 resolvconf/update-libc.d/postfix\n"
+"     create mode 100644 rsyslog.d/postfix.conf\n"
+"     create mode 120000 systemd/system/multi-user.target.wants/"
+"postfix.service\n"
+"     create mode 100644 ufw/applications.d/postfix\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:117
+msgid ""
+"For an example of how `etckeeper` tracks manual changes, add new a host to `/"
+"etc/hosts`. Using git you can see which files have been modified:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:127
+msgid "and how:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:137
+msgid "If you are happy with the changes you can now commit them:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:147
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:149
+msgid ""
+"See the [etckeeper](https://etckeeper.branchable.com/) site for more details "
+"on using etckeeper."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-etckeeper.md:151
+msgid ""
+"For documentation on the git VCS tool see [the Git website](https://git-"
+"scm.com/)."
+msgstr ""

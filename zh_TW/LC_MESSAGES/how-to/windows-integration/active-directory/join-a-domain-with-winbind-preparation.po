@@ -1,0 +1,154 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:0
+msgid ""
+"Prepare to join an Active Directory domain with winbind by completing tasks "
+"in common to all identity mapping backends prior to selecting one."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:7
+msgid "Topics: How-to Windows"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:13
+msgid "Join a domain with winbind: preparation"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:15
+msgid ""
+"Choosing the identity mapping backend, and planning its ranges, is the first "
+"and most important aspect of joining a domain. To actually perform the join, "
+"however, a few more configuration steps are necessary. These steps are "
+"common to both backend types, the only difference being the actual idmap "
+"configuration."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:17
+msgid "To continue, this is the minimum set of packages that are needed:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:27
+msgid ""
+"Next, it will make everything much easier if the {term}`DNS` resolver is "
+"pointed at the Active Directory DNS server. If that is already the case as "
+"provided by the {term}`DHCP` server, this part can be skipped."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:29
+msgid ""
+"For example, for a default netplan configuration file which looks like this:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:31
+msgid ""
+"network:\n"
+"  version: 2\n"
+"  ethernets:\n"
+"    eth0:\n"
+"      dhcp4: true\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:39
+msgid ""
+"You can add a `nameservers` block which will override the DNS options sent "
+"by the DHCP server. For example, if the DNS server is at `10.10.4.5` and the "
+"domain search value is `example.internal`, this would be the new "
+"configuration:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:41
+msgid ""
+"network:\n"
+"  version: 2\n"
+"  ethernets:\n"
+"    eth0:\n"
+"      dhcp4: true\n"
+"      nameservers:\n"
+"        addresses: [10.10.4.5]\n"
+"        search: [example.internal]\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:52
+msgid ""
+"To make the changes effective, first make sure there are no syntax errors:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:62
+msgid "If there are no complaints, the changes can be applied:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:73
+msgid ""
+"Be careful whenever changing network parameters over an SSH connection. If "
+"there are any mistakes, you might lose remote access!"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:76
+msgid "To check if the resolver was updated, run `resolvectl status`:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:-1
+msgid ""
+"    Global\n"
+"             Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\n"
+"      resolv.conf mode: stub\n"
+"\n"
+"    Link 281 (eth0)\n"
+"        Current Scopes: DNS\n"
+"             Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/"
+"unsupported\n"
+"           DNS Servers: 10.10.4.5 10.10.4.1\n"
+"            DNS Domain: example.internal"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:96
+msgid ""
+"Now we need to configure the system to also use the winbind NSS module to "
+"look for users and groups. In Ubuntu 24.04 LTS and later, this is done "
+"automatically, but for older LTS releases, edit the file `/etc/"
+"nsswitch.conf` and add `winbind` to the end of the `passwd:` and `group:` "
+"lines:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:98
+msgid ""
+"  # /etc/nsswitch.conf\n"
+"  #\n"
+"  # Example configuration of GNU Name Service Switch functionality.\n"
+"  # If you have the `glibc-doc-reference' and `info' packages installed, "
+"try:\n"
+"  # `info libc \"Name Service Switch\"' for information about this file.\n"
+"\n"
+"  passwd:         files systemd winbind\n"
+"  group:          files systemd winbind\n"
+"  (...)\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:110
+msgid ""
+"Finally, let's enable automatic home directory creation for users as they "
+"login. Run the command:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md:120
+msgid ""
+"Now we are set to perform the final winbind configuration depending on the "
+"identity mapping backend that was chosen, and actually join the domain."
+msgstr ""

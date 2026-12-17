@@ -1,0 +1,425 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:32
+msgid "Installation"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:50
+msgid "Graphical interface"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:62
+msgid "Accessibility"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:70
+msgid "Authentication"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:79
+msgid "Software"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:87
+msgid "System management"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:97
+msgid "Storage"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:106
+msgid "Networking"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:115
+msgid "Servers"
+msgstr ""
+
+#: ../../../how-to/index.md:6
+msgid "Virtualization"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:131
+msgid "Security"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:144
+msgid "Performance"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:151
+msgid "Windows integration"
+msgstr ""
+
+#: ../../../how-to/index.md:6
+msgid "Identity management"
+msgstr ""
+
+#: ../../../how-to/index.md:6 ../../../how-to/index.md:167
+msgid "High Availability"
+msgstr ""
+
+#: ../../../how-to/index.md:2
+msgid "How-to guides"
+msgstr ""
+
+#: ../../../how-to/index.md:4
+msgid ""
+"These guides accompany you through the complete Ubuntu operations lifecycle."
+msgstr ""
+
+#: ../../../how-to/index.md:34
+msgid ""
+"While the Ubuntu installation can be as simple as following the {ref}`guided "
+"tutorials <tutorial-install-ubuntu>`, many additional options are available."
+msgstr ""
+
+#: ../../../how-to/index.md:36
+msgid "Prepare for installation:"
+msgstr ""
+
+#: ../../../how-to/index.md:38
+msgid "{ref}`create-a-bootable-usb-stick`"
+msgstr ""
+
+#: ../../../how-to/index.md:40
+msgid "Customize your installation:"
+msgstr ""
+
+#: ../../../how-to/index.md:42
+msgid "{ref}`disk-encryption`"
+msgstr ""
+
+#: ../../../how-to/index.md:43
+msgid "{ref}`dual-boot`"
+msgstr ""
+
+#: ../../../how-to/index.md:45
+msgid "Follow alternative installation paths:"
+msgstr ""
+
+#: ../../../how-to/index.md:47
+msgid "{ref}`autoinstallation`"
+msgstr ""
+
+#: ../../../how-to/index.md:48
+msgid "{ref}`advanced-installation`"
+msgstr ""
+
+#: ../../../how-to/index.md:52
+msgid ""
+"The Ubuntu Desktop graphical interface is designed for day-to-day tasks as "
+"well as advanced features."
+msgstr ""
+
+#: ../../../how-to/index.md:54
+msgid "{ref}`record-the-screen`"
+msgstr ""
+
+#: ../../../how-to/index.md:55
+msgid "{ref}`share-your-desktop-remotely`"
+msgstr ""
+
+#: ../../../how-to/index.md:56
+msgid "{ref}`access-a-remote-desktop`"
+msgstr ""
+
+#: ../../../how-to/index.md:57
+msgid "{ref}`start-an-application-at-login`"
+msgstr ""
+
+#: ../../../how-to/index.md:58
+msgid "{ref}`change-the-default-terminal`"
+msgstr ""
+
+#: ../../../how-to/index.md:59
+msgid "{ref}`gpu-drivers`"
+msgstr ""
+
+#: ../../../how-to/index.md:60
+msgid "{ref}`desktop-troubleshooting`"
+msgstr ""
+
+#: ../../../how-to/index.md:64
+msgid ""
+"Accessibility features that help with various impairments are built into the "
+"Ubuntu Desktop interface."
+msgstr ""
+
+#: ../../../how-to/index.md:66
+msgid "{ref}`visual-impairments`"
+msgstr ""
+
+#: ../../../how-to/index.md:67
+msgid "{ref}`hearing-impairments`"
+msgstr ""
+
+#: ../../../how-to/index.md:68
+msgid "{ref}`mobility-impairments`"
+msgstr ""
+
+#: ../../../how-to/index.md:72
+msgid ""
+"The system administrator can manage user accounts and configure how they log "
+"in."
+msgstr ""
+
+#: ../../../how-to/index.md:74
+msgid "{ref}`smart-card-authentication`"
+msgstr ""
+
+#: ../../../how-to/index.md:75
+msgid "{ref}`smart-card-authentication-with-ssh`"
+msgstr ""
+
+#: ../../../how-to/index.md:76
+msgid "{ref}`log-in-using-a-smart-card`"
+msgstr ""
+
+#: ../../../how-to/index.md:77
+msgid "{ref}`enable-smart-cards-in-snapped-browsers`"
+msgstr ""
+
+#: ../../../how-to/index.md:81
+msgid ""
+"Applications and other software for Ubuntu are available from official "
+"sources and third-party add-ons."
+msgstr ""
+
+#: ../../../how-to/index.md:83
+msgid "{ref}`packages`"
+msgstr ""
+
+#: ../../../how-to/index.md:84
+msgid "{ref}`configuration-and-sources`"
+msgstr ""
+
+#: ../../../how-to/index.md:85
+msgid "{ref}`software-updates`"
+msgstr ""
+
+#: ../../../how-to/index.md:89
+msgid ""
+"Certain core components that manage the system are common to every Ubuntu "
+"installation."
+msgstr ""
+
+#: ../../../how-to/index.md:91
+msgid "{ref}`boot-process`"
+msgstr ""
+
+#: ../../../how-to/index.md:92
+msgid "{ref}`process-management`"
+msgstr ""
+
+#: ../../../how-to/index.md:93
+msgid "{ref}`system-services`"
+msgstr ""
+
+#: ../../../how-to/index.md:94
+msgid "{ref}`releases-and-support`"
+msgstr ""
+
+#: ../../../how-to/index.md:95
+msgid "{ref}`system-utilities`"
+msgstr ""
+
+#: ../../../how-to/index.md:99
+msgid ""
+"Ubuntu has various options for managing data and storage: from logical "
+"volume management (LVM) to networked storage with iSCSI."
+msgstr ""
+
+#: ../../../how-to/index.md:101
+msgid "{ref}`manage-logical-volumes`"
+msgstr ""
+
+#: ../../../how-to/index.md:102
+msgid "{ref}`iscsi-initiator-or-client`"
+msgstr ""
+
+#: ../../../how-to/index.md:103
+msgid "{ref}`backups-and-version-control`"
+msgstr ""
+
+#: ../../../how-to/index.md:104
+msgid "{ref}`databases`"
+msgstr ""
+
+#: ../../../how-to/index.md:108
+msgid "Networking is configured using Netplan or graphical tools on Ubuntu."
+msgstr ""
+
+#: ../../../how-to/index.md:110
+msgid "{ref}`network-sharing`"
+msgstr ""
+
+#: ../../../how-to/index.md:111
+msgid "{ref}`time`"
+msgstr ""
+
+#: ../../../how-to/index.md:112
+msgid "{ref}`dhcp`"
+msgstr ""
+
+#: ../../../how-to/index.md:113
+msgid "{ref}`network-tools`"
+msgstr ""
+
+#: ../../../how-to/index.md:117
+msgid "Ubuntu Server is often used to host network services."
+msgstr ""
+
+#: ../../../how-to/index.md:119
+msgid "{ref}`mail-services`"
+msgstr ""
+
+#: ../../../how-to/index.md:120
+msgid "{ref}`explanation-web-services`"
+msgstr ""
+
+#: ../../../how-to/index.md:122
+msgid "Virtualization and containers"
+msgstr ""
+
+#: ../../../how-to/index.md:124
+msgid ""
+"Virtualization lets you run multiple isolated systems on a single machine. "
+"Containers are a lightweight alternative to classic virtualization."
+msgstr ""
+
+#: ../../../how-to/index.md:126
+msgid "{ref}`virtual-machines`"
+msgstr ""
+
+#: ../../../how-to/index.md:127
+msgid "{ref}`how-to-containers`"
+msgstr ""
+
+#: ../../../how-to/index.md:128
+msgid "{ref}`vm-tooling`"
+msgstr ""
+
+#: ../../../how-to/index.md:129
+msgid "{ref}`gpu-virtualization-with-qemu-kvm`"
+msgstr ""
+
+#: ../../../how-to/index.md:133
+msgid ""
+"While a fresh Ubuntu installation is usually safe for immediate use, there "
+"are some additional steps you can take to introduce a layered approach to "
+"your system's security."
+msgstr ""
+
+#: ../../../how-to/index.md:135
+msgid "{ref}`user-management`"
+msgstr ""
+
+#: ../../../how-to/index.md:136
+msgid "{ref}`firewalls`"
+msgstr ""
+
+#: ../../../how-to/index.md:137
+msgid "{ref}`apparmor`"
+msgstr ""
+
+#: ../../../how-to/index.md:138
+msgid "{ref}`console-security`"
+msgstr ""
+
+#: ../../../how-to/index.md:139
+msgid "{ref}`certificates`"
+msgstr ""
+
+#: ../../../how-to/index.md:140
+msgid "{ref}`openssh`"
+msgstr ""
+
+#: ../../../how-to/index.md:141
+msgid "{ref}`dnssec`"
+msgstr ""
+
+#: ../../../how-to/index.md:142
+msgid "{ref}`vpns`"
+msgstr ""
+
+#: ../../../how-to/index.md:146
+msgid ""
+"Getting the best performance from your system means understanding how it "
+"behaves, tuning it for your particular workload, and diagnosing issues when "
+"they arise."
+msgstr ""
+
+#: ../../../how-to/index.md:148
+msgid "{ref}`how-to-observability`"
+msgstr ""
+
+#: ../../../how-to/index.md:149
+msgid "{ref}`how-to-debugging`"
+msgstr ""
+
+#: ../../../how-to/index.md:153
+msgid "Ubuntu can be integrated with Microsoft Windows environments."
+msgstr ""
+
+#: ../../../how-to/index.md:155
+msgid "{ref}`ubuntu-on-hyper-v`"
+msgstr ""
+
+#: ../../../how-to/index.md:156
+msgid "{ref}`active-directory-integration`"
+msgstr ""
+
+#: ../../../how-to/index.md:157
+msgid "{ref}`how-to-samba`"
+msgstr ""
+
+#: ../../../how-to/index.md:159
+msgid "Enterprise identity management"
+msgstr ""
+
+#: ../../../how-to/index.md:161
+msgid ""
+"Enterprise environments often centralize user accounts and authentication."
+msgstr ""
+
+#: ../../../how-to/index.md:163
+msgid "{ref}`how-to-openldap`"
+msgstr ""
+
+#: ../../../how-to/index.md:164
+msgid "{ref}`how-to-kerberos`"
+msgstr ""
+
+#: ../../../how-to/index.md:165
+msgid "{ref}`network-user-authentication-with-sssd`"
+msgstr ""
+
+#: ../../../how-to/index.md:169
+msgid ""
+"High Availability is a way to ensure minimal downtime if and when system "
+"failures occur by using redundancy, failover and load balancing to keep "
+"services running."
+msgstr ""
+
+#: ../../../how-to/index.md:171
+msgid "{ref}`install-drbd`"
+msgstr ""

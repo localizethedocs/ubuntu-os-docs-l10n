@@ -1,0 +1,585 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:0
+msgid ""
+"Create automated backups using shell scripts with tar to archive files; "
+"Optionally do so to NFS-mounted file systems, file rotation and tape."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:7
+msgid "Topics: How-to Storage"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:13
+msgid "How to back up using shell scripts"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:15
+msgid ""
+"In general, a shell script configures which directories to backup, and "
+"passes those directories as arguments to the `tar` utility, which creates an "
+"archive file. The archive file can then be moved or copied to another "
+"location. The archive can also be created on a remote file system such as a "
+"{ref}`Network File System (NFS) <install-nfs>` mount."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:17
+msgid ""
+"The `tar` utility creates one archive file out of many files or directories. "
+"`tar` can also filter the files through compression utilities, thus reducing "
+"the size of the archive file."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:19
+msgid ""
+"In this guide, we will walk through how to use a shell script for backing up "
+"files, and how to restore files from the archive we create. The later "
+"sections will modify it to rotate archives or use tape."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:22
+msgid "The shell script"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:24
+msgid ""
+"The following example shell script uses `tar` to create an archive file on a "
+"remotely mounted NFS file system. The archive filename is determined using "
+"additional command line utilities."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:26
+msgid ""
+"This example is for the purpose of this explanation intentionally rather "
+"brief; however there are many options that can be included in such a script. "
+"For more information on shell scripting see the [Advanced Bash-Scripting "
+"Guide](https://tldp.org/LDP/abs/html/)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:28
+msgid "Conceptually this example uses:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:30
+msgid ""
+"`$backup_files`: A variable listing which directories you would like to "
+"backup. The list should be customized to fit your needs."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:32
+msgid ""
+"`$day`: A variable holding the day of the week (Monday, Tuesday, Wednesday, "
+"etc). This is used to create an archive file for each day of the week, "
+"giving a backup history of seven days. There are other ways to accomplish "
+"this including using the `date` utility."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:34
+msgid ""
+"`$hostname`: A variable containing the *short* hostname of the system. Using "
+"the hostname in the archive filename gives you the option of placing daily "
+"archive files from multiple systems in the same directory."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:36
+msgid "`$archive_file`: The full archive filename."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:38
+msgid ""
+"`$dest`: Destination of the archive file. The directory needs to be created "
+"and in this case *mounted* before executing the backup script. See {ref}"
+"`install-nfs` for details of using NFS."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:40
+msgid ""
+"`status messages`: Optional messages printed to the console using the `echo` "
+"utility."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:42
+msgid ""
+"`tar czf $dest/$archive_file $backup_files`: The tar command used to create "
+"the archive file."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:44
+msgid "`c`: Creates an archive."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:46
+msgid ""
+"`z`: Filter the archive through the `gzip` utility, compressing the archive."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:48
+msgid ""
+"`f`: Output to an archive file. Otherwise the `tar` output will be sent to "
+"STDOUT."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:50
+msgid ""
+"`ls -lh $dest`: Optional statement prints a `-l` long listing in `-h` human-"
+"readable format of the destination directory. This is useful for a quick "
+"file size check of the archive file. This check should not replace testing "
+"the archive file."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:52
+msgid ""
+"#!/bin/bash\n"
+"####################################\n"
+"#\n"
+"# Backup to NFS mount script.\n"
+"#\n"
+"####################################\n"
+"\n"
+"# What to backup.\n"
+"backup_files=\"/home /var/spool/mail /etc /root /boot /opt\"\n"
+"\n"
+"# Where to backup to.\n"
+"dest=\"/mnt/backup\"\n"
+"\n"
+"# Create archive filename.\n"
+"day=$(date +%A)\n"
+"hostname=$(hostname -s)\n"
+"archive_file=\"$hostname-$day.tgz\"\n"
+"\n"
+"# Print start status message.\n"
+"echo \"Backing up $backup_files to $dest/$archive_file\"\n"
+"date\n"
+"echo\n"
+"\n"
+"# Backup the files using tar.\n"
+"tar czf $dest/$archive_file $backup_files\n"
+"\n"
+"# Print end status message.\n"
+"echo\n"
+"echo \"Backup finished\"\n"
+"date\n"
+"\n"
+"# Long listing of files in $dest to check file sizes.\n"
+"ls -lh $dest\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:89
+msgid "Running the script"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:91
+msgid "Run from a terminal"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:93
+msgid ""
+"The simplest way to use the above backup script is to copy and paste the "
+"contents into a file (called `backup.sh`, for example). The file must be "
+"made executable:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:103
+msgid "Then from a terminal prompt, run the following command:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:113
+msgid ""
+"This is a great way to test the script to make sure everything works as "
+"expected."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:115
+msgid "Run with `cron`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:117
+msgid ""
+"The `cron` utility can be used to automate use of the script. The `cron` "
+"daemon allows scripts, or commands, to be run at a specified time and date."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:119
+msgid ""
+"`cron` is configured through entries in a `crontab` file. `crontab` files "
+"are separated into fields:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:121
+msgid "# m h dom mon dow   command\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:125
+msgid "Where:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:127
+msgid "`m`: The minute the command executes on, between 0 and 59."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:129
+msgid "`h`: The hour the command executes on, between 0 and 23."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:131
+msgid "`dom`: The day of the month the command executes on."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:133
+msgid "`mon`: The month the command executes on, between 1 and 12."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:135
+msgid ""
+"`dow`: The day of the week the command executes on, between 0 and 7. Sunday "
+"may be specified by using 0 or 7, both values are valid."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:137
+msgid "`command`: The command to run."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:139
+msgid ""
+"To add or change entries in a `crontab` file the `crontab -e` command should "
+"be used. Also note the contents of a `crontab` file can be viewed using the "
+"`crontab -l` command."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:141
+msgid ""
+"To run the `backup.sh` script listed above using `cron`, enter the following "
+"from a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:152
+msgid ""
+"Using `sudo` with the `crontab -e` command edits the *root* user's "
+"`crontab`. This is necessary if you are backing up directories only the root "
+"user has access to."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:155
+msgid "As an example, if we add the following entry to the `crontab` file:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:157
+msgid ""
+"# m h dom mon dow   command\n"
+"0 0 * * * bash /usr/local/bin/backup.sh\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:162
+msgid "The `backup.sh` script would be run every day at 12:00 pm."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:165
+msgid ""
+"The `backup.sh` script will need to be copied to the `/usr/local/bin/` "
+"directory in order for this entry to run properly. The script can reside "
+"anywhere on the file system, simply change the script path appropriately."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:168
+msgid "Restoring from the archive"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:170
+msgid ""
+"Once an archive has been created, it is important to test the archive. The "
+"archive can be tested by listing the files it contains, but the best test is "
+"to **restore** a file from the archive."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:172
+msgid ""
+"To see a listing of the archive contents, run the following command from a "
+"terminal:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:182
+msgid ""
+"To restore a file from the archive back to a different directory, enter:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:191
+msgid ""
+"The `-C` option to `tar` redirects the extracted files to the specified "
+"directory. The above example will extract the `/etc/hosts` file to `/tmp/etc/"
+"hosts`. `tar` recreates the directory structure that it contains. Also, "
+"notice the leading \"`/`\" is left off the path of the file to restore."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:193
+msgid "To restore all files in the archive enter the following:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:205
+msgid "This will overwrite the files currently on the file system."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:209
+msgid "Archive rotation shell script"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:211
+msgid ""
+"The {ref}`simple backup shell script <back-up-using-shell-scripts>` above "
+"only allows for seven different archives to be retained, afterwards the "
+"weekdays will repeat and overwrite the former content. For a server whose "
+"data doesn't change often or needs no long term retention, this may be "
+"enough. One could use the date instead of a weekday, but that would create "
+"and retain a lot of backup files. To get such potentially large amounts of "
+"data under control, a more complex rotation scheme should be considered."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:216
+msgid "Rotating NFS archives"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:218
+msgid ""
+"Here, the shell script is slightly modified to implement a grandparent-"
+"parent-child rotation scheme (monthly-weekly-daily):"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:220
+msgid "The rotation will do a *daily* backup from Sunday to Friday."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:222
+msgid ""
+"On Saturday, a *weekly* backup is done -- giving four weekly backups per "
+"month."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:224
+msgid ""
+"The *monthly* backup is done on the first day of the month, rotating two "
+"monthly backups based on whether the month is odd or even."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:226
+msgid "Here is the new script:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:228
+msgid ""
+"#!/bin/bash\n"
+"####################################\n"
+"#\n"
+"# Backup to NFS mount script with\n"
+"# grandparent-parent-child rotation.\n"
+"#\n"
+"####################################\n"
+"\n"
+"# What to backup.\n"
+"backup_files=\"/home /var/spool/mail /etc /root /boot /opt\"\n"
+"\n"
+"# Where to backup to.\n"
+"dest=\"/mnt/backup\"\n"
+"\n"
+"# Setup variables for the archive filename.\n"
+"day=$(date +%A)\n"
+"hostname=$(hostname -s)\n"
+"\n"
+"# Find which week of the month 1-4 it is.\n"
+"day_num=$(date +%-d)\n"
+"if (( $day_num <= 7 )); then\n"
+"        week_file=\"$hostname-week1.tgz\"\n"
+"elif (( $day_num > 7 && $day_num <= 14 )); then\n"
+"        week_file=\"$hostname-week2.tgz\"\n"
+"elif (( $day_num > 14 && $day_num <= 21 )); then\n"
+"        week_file=\"$hostname-week3.tgz\"\n"
+"elif (( $day_num > 21 && $day_num < 32 )); then\n"
+"        week_file=\"$hostname-week4.tgz\"\n"
+"fi\n"
+"\n"
+"# Find if the Month is odd or even.\n"
+"month_num=$(date +%m)\n"
+"month=$(expr $month_num % 2)\n"
+"if [ $month -eq 0 ]; then\n"
+"        month_file=\"$hostname-month2.tgz\"\n"
+"else\n"
+"        month_file=\"$hostname-month1.tgz\"\n"
+"fi\n"
+"\n"
+"# Create archive filename.\n"
+"if [ $day_num == 1 ]; then\n"
+"        archive_file=$month_file\n"
+"elif [ $day != \"Saturday\" ]; then\n"
+"        archive_file=\"$hostname-$day.tgz\"\n"
+"else\n"
+"        archive_file=$week_file\n"
+"fi\n"
+"\n"
+"# Print start status message.\n"
+"echo \"Backing up $backup_files to $dest/$archive_file\"\n"
+"date\n"
+"echo\n"
+"\n"
+"# Backup the files using tar.\n"
+"tar czf $dest/$archive_file $backup_files\n"
+"\n"
+"# Print end status message.\n"
+"echo\n"
+"echo \"Backup finished\"\n"
+"date\n"
+"\n"
+"# Long listing of files in $dest to check file sizes.\n"
+"ls -lh $dest/\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:294
+msgid ""
+"This modified script can be executed using the same methods already outlined "
+"in section {ref}`backup-run-the-script`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:296
+msgid "Backing up to tape drives"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:298
+msgid ""
+"A tape drive attached to the server can be used instead of an NFS share. "
+"Using a tape drive simplifies archive rotation, and makes taking the media "
+"off-site easier as well."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:300
+msgid ""
+"When using a tape drive, the filename portions of the script aren't needed "
+"because the data is sent directly to the tape device. Some commands to "
+"manipulate the tape *are* needed, however. This is accomplished using `mt`, "
+"a magnetic tape control utility -- part of the `cpio` package."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:302
+msgid "Here is the shell script modified to use a tape drive:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:304
+msgid ""
+"#!/bin/bash\n"
+"####################################\n"
+"#\n"
+"# Backup to tape drive script.\n"
+"#\n"
+"####################################\n"
+"\n"
+"# What to backup.\n"
+"backup_files=\"/home /var/spool/mail /etc /root /boot /opt\"\n"
+"\n"
+"# Where to backup to.\n"
+"dest=\"/dev/st0\"\n"
+"\n"
+"# Print start status message.\n"
+"echo \"Backing up $backup_files to $dest\"\n"
+"date\n"
+"echo\n"
+"\n"
+"# Make sure the tape is rewound.\n"
+"mt -f $dest rewind\n"
+"\n"
+"# Backup the files using tar.\n"
+"tar czf $dest $backup_files\n"
+"\n"
+"# Rewind and eject the tape.\n"
+"mt -f $dest rewoffl\n"
+"\n"
+"# Print end status message.\n"
+"echo\n"
+"echo \"Backup finished\"\n"
+"date\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:339
+msgid ""
+"The default device name for a SCSI tape drive is `/dev/st0`. Use the "
+"appropriate device path for your system."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:342
+msgid ""
+"Restoring from a tape drive is basically the same as restoring from a file. "
+"Simply rewind the tape and use the device path instead of a file path. For "
+"example, to restore the `/etc/hosts` file to `/tmp/etc/hosts`:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:359
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:361
+msgid ""
+"For more information on shell scripting see the [Advanced Bash-Scripting "
+"Guide](https://tldp.org/LDP/abs/html/)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:363
+msgid ""
+"The [`cron` how-to wiki page](https://help.ubuntu.com/community/CronHowto) "
+"contains details on advanced `cron` options."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:365
+msgid ""
+"See the [GNU `tar` manual](http://www.gnu.org/software/tar/manual/"
+"index.html) for more `tar` options."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:367
+msgid ""
+"The Wikipedia [Backup Rotation Scheme](http://en.wikipedia.org/wiki/"
+"Backup_rotation_scheme) article contains information on other backup "
+"rotation schemes."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:369
+msgid ""
+"The shell script uses `tar` to create the archive, but there many other "
+"command line utilities that can be used. For example:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:371
+msgid ""
+"[`cpio`](http://www.gnu.org/software/cpio/): used to copy files to and from "
+"archives."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:373
+msgid ""
+"[`dd`](http://www.gnu.org/software/coreutils/): part of the `coreutils` "
+"package. A low level utility that can copy data from one format to another."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:375
+msgid ""
+"[`rsnapshot`](https://rsnapshot.org/): a file system snapshot utility used "
+"to create copies of an entire file system. Also check the {ref}`Tools - "
+"rsnapshot <install-rsnapshot>` for some information."
+msgstr ""
+
+#: ../../../how-to/storage/backups/back-up-using-shell-scripts.md:377
+msgid ""
+"{manpage}`rsync(1)`: a flexible utility used to create incremental copies of "
+"files."
+msgstr ""

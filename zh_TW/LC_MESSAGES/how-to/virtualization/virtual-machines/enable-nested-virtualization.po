@@ -1,0 +1,216 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:0
+msgid ""
+"Enable nested virtualization on Ubuntu x86 systems using kvm_intel or "
+"kvm_amd kernel modules to run VMs inside VMs."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:7
+msgid "Topics: How-to Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:13
+msgid "How to enable nested virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:15
+msgid ""
+"The nested virtualization capability allows a guest virtual machine (also "
+"referred to as `level 1` or `L1`) that runs on a physical host (`level 0` or "
+"`L0`) acting as a hypervisor to create its own guest virtual machines (`L2`)."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:19
+msgid ""
+"Nested virtualization is enabled by default on Ubuntu. If you are using "
+"Ubuntu, it's unlikely that you will need to manually enable the feature. If "
+"you check (using the steps below) and discover that nested virtualization is "
+"enabled, then you will not need to do anything further."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:22
+msgid ""
+"There may be use cases where you need to enable nested virtualization so "
+"that you can deploy VMs inside other VMs. The sections below explain how to "
+"check if nested virtualization is enabled/available and how to enable it if "
+"that is not the case. Bear in mind that currently nested virtualization is "
+"only supported in Ubuntu on `x86` machine architecture."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:25
+msgid "Check if nested virtualization is enabled"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:27
+msgid ""
+"Check if the required kernel module for your CPU is already loaded. Hosts "
+"with Intel CPUs require the `kvm_intel` module, while {term}`AMD` hosts "
+"require `kvm_amd` instead. Check this with:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:-1
+msgid ""
+"kvm_intel               204800  0\n"
+"kvm                  1347584  1 kvm_intel"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:41
+msgid "If the module is loaded"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:43
+msgid ""
+"If the module is already loaded, you can check if nested virtualization is "
+"enabled by running the following command:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:53
+msgid "Or, for AMD hosts:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:63
+msgid ""
+"If the output is either `1` or `Y`, then nested virtualization is enabled "
+"and you will not need to manually enable the feature (this should be the "
+"case for Ubuntu users)."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:66
+msgid "If the module is not loaded"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:68
+msgid ""
+"If the module your host requires is not loaded, you can load it using "
+"`modprobe` in combination with the property `nested=1` to enable nested "
+"virtualization, as shown below for Intel hosts:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:78
+msgid "Or as follows for AMD hosts:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:89
+msgid "Enable nested virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:91
+msgid ""
+"If the above checks indicate that nested virtualization is not enabled, you "
+"can follow the below steps to enable it persistently on the system."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:93
+msgid ""
+"First, create a file in `/etc/modprobe.d` (e.g., `/etc/modprobe.d/kvm.conf`) "
+"and add the line `options kvm-intel nested=1` to that file (replace `kvm-"
+"intel` with `kvm-amd` for AMD hosts)."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:95
+msgid "Next, reload the kernel module to apply the changes:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:113
+msgid ""
+"Make sure to stop all running VMs that might use the kernel module and "
+"prevent its reload."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:116
+msgid "Example for Intel hosts:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:133
+msgid ""
+"You should now be able to see nested virtualization enabled (example for "
+"Intel hosts):"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:143
+msgid "If the output is `Y` or `1` then it has been enabled correctly."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:146
+msgid "Check and enable nested virtualization inside a VM"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:148
+msgid ""
+"Once the nested virtualization is enabled on the host, we can run a `L1` VM "
+"and a `L2` VM inside it. The following instructions assume that you are "
+"using libvirt to manage the VMs but other tools like `multipass` should also "
+"work out of the box."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:152
+msgid ""
+"Log into the `L1` VM and check if this can host another `L2` VM on top by "
+"running:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:162
+msgid ""
+"If any of these are present in the output (depending on whether the host is "
+"AMD or Intel respectively), then virtualization is available in that "
+"instance. If this is not the case, you need to edit the instance CPU "
+"settings:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:164
+msgid "Shut down the instance"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:165
+msgid ""
+"Edit the instance XML definition file by executing: `virsh edit <instance>`"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:166
+msgid ""
+"Search for the `cpu mode` parameter and set its value to either `host-model` "
+"or `host-passthrough` (details about these modes can be found [on the "
+"OpenStack wiki](https://wiki.openstack.org/wiki/LibvirtXMLCPUModel))."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:168
+msgid "Sample `cpu mode` parameter in XML with nested virtualization:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:170
+msgid "  <cpu mode='host-model' check='partial'/>\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:174
+msgid "Save the modifications and start the instance"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:177
+msgid "Limitations of nested virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/enable-nested-virtualization.md:179
+msgid ""
+"Nested virtualization has some key limitations you'd need to consider, "
+"namely that not all KVM features will be available for instances running "
+"nested VMs, and actions such as migrating or saving the parent instance will "
+"not be possible until the nested instance is stopped."
+msgstr ""

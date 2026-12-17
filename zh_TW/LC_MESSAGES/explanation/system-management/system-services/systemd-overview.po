@@ -1,0 +1,219 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:0
+msgid ""
+"Explanation of systemd, Ubuntu's default init system, covering units, unit "
+"files, and using systemctl to inspect and manage them."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:7
+msgid "Topics: Explanation System management"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:13
+msgid "Systemd overview"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:15
+msgid ""
+"[Systemd](https://systemd.io) is a system and service manager for Linux "
+"operating systems. It manages various aspects of the system state, "
+"including; logged-in users and system accounts, virtual machines and "
+"containers, and runtime directories. It also includes several daemons for "
+"managing network configuration, time synchronization, log forwarding and "
+"name resolution."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:17
+msgid "Systemd in the boot process"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:19
+msgid ""
+"Systemd is the {ref}`default init system <boot-process-init-system>` in "
+"Ubuntu. This makes it the first userspace program run by the kernel during "
+"the boot process -- as the first process, it is given a Process ID ({term}"
+"`PID`) of 1."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:21
+msgid ""
+"As the init system, systemd is responsible for bringing up and maintaining "
+"all subsequent processes. It starts up target services in parallel while "
+"respecting their dependency requirements, and supports automatic starting "
+"via socket activation, {term}`D-Bus` and more. It offers on-demand starting "
+"of daemons, keeps track of processes using Linux control groups, and "
+"maintains mount and auto-mount points."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:23
+msgid ""
+"To store output logs of services, systemd provides the {ref}`journald "
+"logging daemon <system-logging>`. Many other basic system configuration "
+"tools are included, like `systemd-hostnamed` for the host name, time "
+"synchronization (`systemd-timedated`), and network management (`systemd-"
+"networkd`). For more details, see the {manpage}`systemd(1)` and related "
+"manual pages."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:26
+msgid "Units"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:28
+msgid ""
+"Units represent general system resources that can be managed by systemd, "
+"such as devices, mounts, services, sockets, timers, etc. A unit is started "
+"if (and when) another unit depends on it. During the boot process, systemd "
+"starts a \"root unit\" that subsequently expands its dependencies as "
+"processes are brought up."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:31
+msgid "Unit types"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:33
+msgid ""
+"Units are similar to services, but encompass much more; they can be used to "
+"abstract services, network resources, devices, filesystem mounts, and "
+"isolated resource pools. Units are separated according to function, which "
+"makes it easier to enable, disable, or extend functionality without changing "
+"the core behavior of the unit."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:35
+msgid ""
+"Each unit can have a type-specific section, such as `*.service` for a "
+"service unit. Unit types include (but are not limited to):"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:37
+msgid "`*.service`: System services ({manpage}`systemd.service(5)`)"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:38
+msgid "`*.socket`: Socket-activated services ({manpage}`systemd.socket(5)`)"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:39
+msgid "`*.mount`: Filesystem mount points ({manpage}`systemd.mount(5)`)"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:40
+msgid "`*.timer`: Scheduled tasks ({manpage}`systemd.timer(5)`)"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:41
+msgid ""
+"`*.target`: Grouping and dependency management ({manpage}`systemd.target(5)`)"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:44
+msgid ""
+"For a full reference on available units, file types, and syntax, see the "
+"{manpage}`systemd.unit(5)` manual pages."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:48
+msgid "Unit definition files"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:50
+msgid ""
+"Units are defined in plain-text `.ini`-style files that can be found in `/"
+"etc/systemd/system` (your configuration preferences and custom units) or `/"
+"lib/systemd/system` (from installed packages), and their subdirectories. "
+"These files contain information about the unit, how it should be run, and "
+"any dependencies it has. For a unit to start during boot, it must be a "
+"dependency of an existing boot target, beginning with the initial root unit, "
+"`default.target`."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:52
+msgid ""
+"When systemd is run as a system instance, it interprets the configuration "
+"file `/etc/systemd/system.conf` and the files in the `/etc/systemd/"
+"system.conf.d directory`. When run as a user instance, it interprets the "
+"configuration file `user.conf` and the files in `user.conf.d` directories."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:54
+msgid ""
+"The following example defines a service **foo**, in a file named `/lib/"
+"systemd/system/foo.service`:"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:56
+msgid ""
+"[Unit]\n"
+"Description=Unit that runs the foo daemon\n"
+"Documentation=man:foo(1)\n"
+"[Service]\n"
+"Type=simple\n"
+"ExecStartPre=/usr/bin/mkdir -p ${statedir}\n"
+"ExecStart=/usr/bin/foo-daemon --arg1 \"hello world\" --statedir ${statedir}\n"
+"[Install]\n"
+"WantedBy=multi-user.target\n"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:69
+msgid "Customizing units"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:71
+msgid ""
+"Systemd unit files that are built into packages can be found in `/lib/"
+"systemd/system/<unit_name>.service`, but they can be overridden by creating "
+"override files in the `/etc/systemd/system/<unit_name>.service.d/` "
+"directory. These file names must end in `.conf`."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:73
+msgid "A more comfortable way to edit such overrides is using `systemctl`:"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:79
+msgid ""
+"This command opens a drop-in override file for the service under `/etc/"
+"systemd/system/<unit_name>.service.d/`, allowing customizations without "
+"editing the base unit. We can also use `edit --full` to replace the whole "
+"unit."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:81
+msgid ""
+"The full, merged content of a unit file, including any overrides, can be "
+"viewed using:"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:87
+msgid ""
+"This is especially useful for inspecting how a unit is built and which parts "
+"have been customized."
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:90
+msgid "Next steps"
+msgstr ""
+
+#: ../../../explanation/system-management/system-services/systemd-overview.md:92
+msgid "{ref}`manage-units-with-systemctl`"
+msgstr ""

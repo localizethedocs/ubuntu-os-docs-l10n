@@ -1,0 +1,370 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:0
+msgid ""
+"Understand OpenSSH cryptographic configuration options on Ubuntu Server, "
+"including cipher selection and security hardening."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:7
+msgid "Topics: Explanation Security Cryptography"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:14
+msgid "OpenSSH crypto configuration"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:16
+msgid ""
+"Establishing an SSH connection to a remote service involves multiple stages. "
+"Each one of these stages will use some form of encryption, and there are "
+"configuration settings that control which cryptographic algorithms can be "
+"used at each step."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:18
+msgid ""
+"The default selection of algorithms for each stage should be good enough for "
+"the majority of deployment scenarios. Sometimes, however, a compliance rule, "
+"or a set of legacy servers, or something else, requires a change in this "
+"selection. Perhaps a legacy system or piece of hardware that is still in "
+"production is not compatible with the current encryption schemes and "
+"requires legacy algorithms to be enabled again. Or a compliance rule that "
+"isn't up-to-date with the current crypto standards doesn't allow a more "
+"advanced cipher."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:21
+msgid ""
+"Be careful when restricting cryptographic algorithms in SSH, specially on "
+"the server side. You can inadvertently lock yourself out of a remote system!"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:24
+msgid "Algorithm configuration general rules"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:26
+msgid ""
+"Most of the configuration options that take a list of cryptographic "
+"algorithms follow a defined set of rules. The first algorithm in the list "
+"(that the **client** offers to the server) that matches an offer from the "
+"server, is what will be selected. The rules are as follows:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:28
+msgid ""
+"The lists are algorithm names separated by commas. For example, `Ciphers "
+"aes128-gcm@openssh.com,aes256-gcm@openssh.com` will replace the current set "
+"of ciphers with the two named algorithms."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:30
+msgid ""
+"Instead of specifying the full list, which will replace the existing default "
+"one, some manipulations are allowed. If the list starts with:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:32
+msgid ""
+"**`+`**  The specified algorithm(s) will be appended to the end of the "
+"default set. For example, `MACs +hmac-sha2-512,hmac-sha2-256` will append "
+"*both* Message Authentication Code (MAC) algorithms to the end of the "
+"current set."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:35
+msgid ""
+"**`-`**  The specified algorithm(s) will be removed from the default set. "
+"For example, `KexAlgorithms -diffie-hellman-group1-sha1,diffie-hellman-"
+"group14-sha1` will remove *both* key exchange algorithms from the current "
+"set."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:38
+msgid ""
+"**`^`**  The specified ciphers will be placed at the beginning of the "
+"default set. For example, `PubkeyAcceptedAlgorithms ^ssh-ed25519,ecdsa-sha2-"
+"nistp256` will move *both* signature algorithms to the start of the set."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:41
+msgid ""
+"Wildcards (**`*`**) are also allowed, but be careful to not inadvertently "
+"include or exclude something that wasn't intended."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:43
+msgid ""
+"With rare exceptions, the list of algorithms can be queried by running `ssh "
+"-Q <config>`, where `<config>` is the configuration setting name. For "
+"example, `ssh -Q ciphers` will show the available list of ciphers."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:46
+msgid ""
+"The output of the `ssh -Q <name>` command will not take into consideration "
+"the configuration changes that may have been made. It cannot therefore be "
+"used to test the crypto configuration changes."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:49
+msgid "Configuration settings"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:51
+msgid ""
+"It's not the goal of this documentation to repeat the excellent upstream "
+"documentation (see the References section at the end of this page). Instead, "
+"we will show the configuration options, and some examples of how to use them."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:53
+msgid ""
+"Here are the configuration settings that control the cryptographic "
+"algorithms selection. Unless otherwise noted, they apply to both the server "
+"and the client."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:55
+msgid ""
+"`Ciphers`   List of symmetric ciphers. Examples include `aes256-ctr` and "
+"`chacha20-poly1305@openssh.com`."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:58
+msgid ""
+"`MACs`   List of Message Authentication Code algorithms, used for data "
+"integrity protection. The `-etm` versions calculate the MAC after encryption "
+"and are considered safer. Examples include `hmac-sha2-256` and `hmac-"
+"sha2-512-etm@openssh.com`."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:61
+msgid ""
+"`GSSAPIKexAlgorithms`   This option is not available in OpenSSH upstream, "
+"and is [provided via a patch](https://git.launchpad.net/ubuntu/+source/"
+"openssh/tree/debian/patches/gssapi.patch) that Ubuntu and many other Linux "
+"Distributions carry. It lists the key exchange (kex) algorithms that are "
+"offered for {term}`Generic Security Services Application Program Interface "
+"(GSSAPI) <GSSAPI>` key exchange, and only applies to connections using "
+"GSSAPI. Examples include `gss-gex-sha1-` and `gss-group14-sha256-`."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:64
+msgid ""
+"`KexAlgorithms`   List of available key exchange (kex) algorithms. Examples "
+"include `curve25519-sha256` and `sntrup761x25519-sha512@openssh.com`."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:67
+msgid ""
+"`HostKeyAlgorithms`   This is a **server-only** configuration option. It "
+"lists the available host key signature algorithms that the server offers. "
+"Examples include `ssh-ed25519-cert-v01@openssh.com` and `ecdsa-sha2-nistp521-"
+"cert-v01@openssh.com`."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:70
+msgid ""
+"`PubkeyAcceptedAlgorithms`   List of signature algorithms that will be "
+"accepted for public key authentication. Examples include `ssh-ed25519-cert-"
+"v01@openssh.com` and `rsa-sha2-512-cert-v01@openssh.com`."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:73
+msgid ""
+"`CASignatureAlgorithms`   List of algorithms that certificate authorities "
+"(CAs) are allowed to use to sign certificates. Certificates signed using any "
+"other algorithm will not be accepted for public key or host-based "
+"authentication. Examples include `ssh-ed25519` and `ecdsa-sha2-nistp384`."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:76
+msgid ""
+"To check what effect a configuration change has on the server, it's helpful "
+"to use the `-T` parameter and `grep` the output for the configuration key "
+"you want to inspect. For example, to check the current value of the "
+"`Ciphers` configuration setting after having set `Ciphers ^3des-cbc` in "
+"`sshd_config`:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:-1
+msgid ""
+"ciphers chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-"
+"gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:88
+msgid ""
+"The output will include changes made to the configuration key. There is no "
+"need to restart the service."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:90
+msgid "OpenSSH examples"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:92
+msgid ""
+"Here are some examples of how the cryptographic algorithms can be selected "
+"in OpenSSH."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:94
+msgid "Which cipher was used?"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:96
+msgid ""
+"One way to examine which algorithm was selected is to add the `-v` parameter "
+"to the `ssh` client."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:98
+msgid ""
+"For example, assuming password-less public key authentication is being used "
+"(so no password prompt), we can use this command to initiate the connection "
+"and exit right away:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:-1
+msgid ""
+"debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: "
+"<implicit> compression: none\n"
+"debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: "
+"<implicit> compression: none"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:111
+msgid ""
+"In the above case, the `chacha20` cipher was automatically selected. We can "
+"influence this decision and only offer one algorithm:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:-1
+msgid ""
+"debug1: kex: server->client cipher: aes128-ctr MAC: umac-64-etm@openssh.com "
+"compression: none\n"
+"debug1: kex: client->server cipher: aes128-ctr MAC: umac-64-etm@openssh.com "
+"compression: none"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:124
+msgid ""
+"For the other stages in the `ssh` connection, like key exchange, or public "
+"key authentication, other expressions for the `grep` command have to be "
+"used. In general, it will all be visible in the full `-v` output."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:126
+msgid "Remove AES 128 from server"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:128
+msgid ""
+"Let's configure an OpenSSH server to only offer the {term}`AES` 256-bit "
+"variant of symmetric ciphers for an `ssh` connection."
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:130
+msgid "First, let's see what the default is:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:142
+msgid ""
+"Now let's make our change. On the server, we can create a new configuration "
+"file `/etc/ssh/sshd_config.d/crypto-hardening.conf` and add this line:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:144
+msgid "Ciphers -aes128*\n"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:148
+msgid "And then check what is left:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:-1
+msgid ""
+"ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes192-"
+"ctr,aes256-ctr"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:160
+msgid "To activate the change, `ssh` has to be restarted:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:170
+msgid ""
+"After we restart the service, clients will no longer be able to use AES 128 "
+"to connect to it:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:-1
+msgid ""
+"Unable to negotiate with 10.0.102.49 port 22: no matching cipher found. "
+"Their offer: chacha20-poly1305@openssh.com,aes192-ctr,aes256-ctr,aes256-"
+"gcm@openssh.com"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:182
+msgid "Prioritize AES 256 on the client"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:184
+msgid ""
+"If we just want to prioritize a particular cipher, we can use the \"`^`\" "
+"character to move it to the front of the list, without disabling any other "
+"cipher:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:-1
+msgid ""
+"debug1: kex: server->client cipher: aes256-ctr MAC: umac-64-etm@openssh.com "
+"compression: none\n"
+"debug1: kex: client->server cipher: aes256-ctr MAC: umac-64-etm@openssh.com "
+"compression: none"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:197
+msgid ""
+"In this way, if the server we are connecting to does not support AES 256, "
+"the negotiation will pick up the next one from the list. If we do that on "
+"the server via `Ciphers -aes256*`, this is what the same client, with the "
+"same command line, now reports:"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:210
+msgid "Further reading"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:212
+msgid ""
+"[OpenSSH upstream documentation index](https://www.openssh.org/manual.html)"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:213
+msgid "Ubuntu {manpage}`sshd_config(5)` manual page"
+msgstr ""
+
+#: ../../../explanation/security/ssh/openssh-crypto-configuration.md:214
+msgid "Ubuntu {manpage}`ssh_config(5)` manual page"
+msgstr ""

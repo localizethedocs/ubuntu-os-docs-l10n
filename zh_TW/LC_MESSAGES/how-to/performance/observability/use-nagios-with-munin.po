@@ -1,0 +1,480 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:0
+msgid ""
+"Combine Nagios 3 availability monitoring with Munin performance monitoring "
+"for comprehensive server and service monitoring on Ubuntu."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:7
+msgid "Topics: How-to Performance"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:13
+msgid "How to use Nagios with Munin"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:16
+msgid ""
+"Nagios Core 3 has been deprecated and is now replaced by Nagios Core 4. The "
+"`nagios3` package was last supported in Bionic, so subsequent releases "
+"should use `nagios4` instead."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:19
+msgid ""
+"The monitoring of essential servers and services is an important part of "
+"system administration. Most network services are monitored for performance, "
+"availability, or both. This section will cover installation and "
+"configuration of Nagios 3 for availability monitoring alongside Munin for "
+"performance monitoring."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:21
+msgid ""
+"The examples in this section will use two servers with hostnames "
+"**`server01`** and **`server02`**. `Server01` will be configured with Nagios "
+"3 to monitor services on both itself and `server02`. `Server01` will also be "
+"set up with the Munin package to gather information from the network. Using "
+"the `munin-node` package, `server02` will be configured to send information "
+"to `server01`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:23
+msgid "Install Nagios 3"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:25
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:255
+msgid "On server01"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:27
+msgid ""
+"First, on `server01`, install the `nagios3` package. In a terminal, enter:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:37
+msgid ""
+"You will be asked to enter a password for the `nagiosadmin` user. The user's "
+"credentials are stored in `/etc/nagios3/htpasswd.users`. To change the "
+"`nagiosadmin` password, or add additional users to the Nagios CGI scripts, "
+"use the `htpasswd` that is part of the `apache2-utils` package."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:39
+msgid "For example, to change the password for the `nagiosadmin` user enter:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:49
+msgid "To add a user:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:59
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:267
+msgid "On server02"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:61
+msgid ""
+"Next, on `server02` install the `nagios-nrpe-server` package. From a "
+"terminal on `server02`, enter:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:72
+msgid ""
+"NRPE allows you to run local checks on remote hosts. There are other ways of "
+"accomplishing this, including through other Nagios plugins."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:75
+msgid "Configuration overview"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:77
+msgid ""
+"There are a few directories containing Nagios configuration and check files."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:79
+msgid ""
+"`/etc/nagios3`: contains configuration files for the operation of the Nagios "
+"daemon, CGI files, hosts, etc."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:81
+msgid ""
+"`/etc/nagios-plugins`: houses configuration files for the service checks."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:83
+msgid ""
+"`/etc/nagios`: is located on the remote host and contains the `nagios-nrpe-"
+"server` configuration files."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:85
+msgid ""
+"`/usr/lib/nagios/plugins/`: where the check binaries are stored. To see the "
+"options of a check use the `-h` option."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:87
+msgid "For example: `/usr/lib/nagios/plugins/check_dhcp -h`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:89
+msgid ""
+"There are many checks Nagios can be configured to run for any particular "
+"host. In this example, Nagios will be configured to check disk space, {term}"
+"`DNS`, and a MySQL {term}`host group <hostgroup>`. The DNS check will be on "
+"`server02`, and the MySQL host group will include both `server01` and "
+"`server02`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:92
+msgid ""
+"See these additional guides for details on setting up {ref}`Apache <install-"
+"apache2>`, {ref}`Domain Name Service (DNS) <install-dns>`, and {ref}`MySQL "
+"<install-mysql>`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:95
+msgid ""
+"Additionally, there are some terms that once explained will hopefully make "
+"understanding Nagios configuration easier:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:97
+msgid ""
+"**Host**: a server, workstation, network device, etc that is being monitored."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:99
+msgid ""
+"**Host group**: a group of similar hosts. For example, you could group all "
+"web servers, file servers, etc."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:101
+msgid ""
+"**Service**: the service being monitored on the host, such as HTTP, DNS, "
+"NFS, etc."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:103
+msgid ""
+"**Service group**: allows you to group multiple services together. This is "
+"useful for grouping, e.g.,  multiple HTTP."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:105
+msgid ""
+"**Contact**: the person to be notified when an event takes place. Nagios can "
+"be configured to send emails, SMS messages, etc."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:107
+msgid ""
+"By default Nagios is configured to check HTTP, disk space, SSH, current "
+"users, processes, and load on the **localhost**. Nagios will also ping-check "
+"the **gateway**."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:109
+msgid ""
+"Large Nagios installations can be quite complex to configure. It is usually "
+"best to start small (i.e. with one or two hosts), get things configured the "
+"way you like, and then expand."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:111
+msgid "Configure Nagios"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:113
+msgid ""
+"First, create a **host** configuration file for `server02`. Unless otherwise "
+"specified, run all these commands on `server01`. In a terminal enter:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:125
+msgid ""
+"In the above and following command examples, replace \"`server01`\", "
+"\"`server02`\", `172.18.100.100`, and `172.18.100.101` with the host names "
+"and IP addresses of your servers."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:128
+msgid "Next, edit `/etc/nagios3/conf.d/server02.cfg`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:130
+msgid ""
+"define host{\n"
+"        use                     generic-host  ; Name of host template to "
+"use\n"
+"        host_name               server02\n"
+"        alias                   Server 02\n"
+"        address                 172.18.100.101\n"
+"}\n"
+"        \n"
+"# check DNS service.\n"
+"define service {\n"
+"        use                             generic-service\n"
+"        host_name                       server02\n"
+"        service_description             DNS\n"
+"        check_command                   check_dns!172.18.100.101\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:147
+msgid "Restart the Nagios daemon to enable the new configuration:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:157
+msgid ""
+"Now add a service definition for the MySQL check by adding the following to "
+"`/etc/nagios3/conf.d/services_nagios2.cfg`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:159
+msgid ""
+"# check MySQL servers.\n"
+"define service {\n"
+"        hostgroup_name        mysql-servers\n"
+"        service_description   MySQL\n"
+"        check_command         check_mysql_cmdlinecred!nagios!secret!"
+"$HOSTADDRESS\n"
+"        use                   generic-service\n"
+"        notification_interval 0 ; set > 0 if you want to be renotified\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:170
+msgid ""
+"A **mysql-servers** host group now needs to be defined. Edit `/etc/nagios3/"
+"conf.d/hostgroups_nagios2.cfg` adding:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:172
+msgid ""
+"# MySQL hostgroup.\n"
+"define hostgroup {\n"
+"        hostgroup_name  mysql-servers\n"
+"                alias           MySQL servers\n"
+"                members         localhost, server02\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:181
+msgid ""
+"The Nagios check needs to authenticate to MySQL. To add a `nagios` user to "
+"MySQL, enter:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:192
+msgid ""
+"The `nagios` user will need to be added all hosts in the `mysql-servers` "
+"host group."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:195
+msgid "Restart Nagios to start checking the MySQL servers."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:205
+msgid ""
+"Lastly, configure NRPE to check the disk space on `server02`. On `server01` "
+"add the service check to `/etc/nagios3/conf.d/server02.cfg`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:207
+msgid ""
+"# NRPE disk check.\n"
+"define service {\n"
+"        use                     generic-service\n"
+"        host_name               server02\n"
+"        service_description     nrpe-disk\n"
+"        check_command           check_nrpe_1arg!check_all_disks!"
+"172.18.100.101\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:217
+msgid "Now on `server02` edit `/etc/nagios/nrpe.cfg`, changing:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:219
+msgid "allowed_hosts=172.18.100.100\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:223
+msgid "And below in the command definition area add:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:225
+msgid ""
+"command[check_all_disks]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% "
+"-e\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:229
+msgid "Finally, restart `nagios-nrpe-server`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:239
+msgid "Also, on `server01` restart `nagios3`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:249
+msgid ""
+"You should now be able to see the host and service checks in the Nagios CGI "
+"files. To access them, point a browser to `http://server01/nagios3`. You "
+"will then be prompted for the `nagiosadmin` username and password."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:251
+msgid "Install Munin"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:253
+msgid ""
+"Before installing Munin on `server01` Apache2 will need to be installed. The "
+"default configuration is fine for running a Munin server. For more "
+"information see {ref}`setting up Apache <install-apache2>`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:257
+msgid ""
+"First, on `server01` install `munin` by running the following command in a "
+"terminal:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:269
+msgid "Now on `server02` install the `munin-node` package:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:279
+msgid "Configure Munin on server01"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:281
+msgid ""
+"On `server01` edit the `/etc/munin/munin.conf` to add the IP address for "
+"`server02`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:283
+msgid ""
+"## First our \"normal\" host.\n"
+"[server02]\n"
+"       address 172.18.100.101\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:290
+msgid ""
+"Replace `server02` and `172.18.100.101` with the actual hostname and IP "
+"address of your server."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:293
+msgid "Configure munin-node on server02"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:295
+msgid ""
+"To configure `munin-node` on `server02`, edit `/etc/munin/munin-node.conf` "
+"to allow access by `server01`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:297
+msgid "allow ^172\\.18\\.100\\.100$\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:302
+msgid "Replace `^172\\.18\\.100\\.100$` with IP address for your Munin server."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:305
+msgid "Now restart `munin-node` on `server02` for the changes to take effect:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:315
+msgid ""
+"Finally, in a browser go to `http://server01/munin`, and you should see "
+"links to some graphs displaying information from the standard `munin-"
+"plugins` for disk, network, processes, and system."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:318
+msgid ""
+"Since this is a new install it may take some time for the graphs to display "
+"anything useful."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:321
+msgid "Additional plugins"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:323
+msgid ""
+"The `munin-plugins-extra` package contains performance checks and additional "
+"services such as DNS, {term}`DHCP`, Samba, etc. To install the package, from "
+"a terminal enter:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:333
+msgid "Be sure to install the package on both the server and node machines."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:335
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:337
+msgid ""
+"See the [Munin](https://munin-monitoring.org/) and [Nagios](https://"
+"www.nagios.org/) websites for more details on these packages."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:338
+msgid ""
+"The [Munin Documentation](https://munin.readthedocs.io/en/latest/) page "
+"includes information on additional plugins, writing plugins, etc."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:339
+msgid ""
+"The [Nagios Online Documentation](https://www.nagios.org/documentation/) "
+"site."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:340
+msgid ""
+"There is also a [list of books](https://www.nagios.org/about/propaganda/"
+"books-2/) related to Nagios and network monitoring."
+msgstr ""
+
+#: ../../../how-to/performance/observability/use-nagios-with-munin.md:341
+msgid ""
+"The [Nagios Ubuntu Wiki](https://help.ubuntu.com/community/Nagios3) page "
+"also has more details."
+msgstr ""

@@ -1,0 +1,191 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:0
+msgid ""
+"Explore virtualization tools available on Ubuntu, including QEMU, KVM, "
+"libvirt, and other VM management technologies."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:7
+msgid "Topics: Explanation Virtualization"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:13
+msgid "VM tools in the Ubuntu space"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:15
+msgid ""
+"Let's take a look at some of the major tools and technologies available in "
+"the Ubuntu virtualization stack, in order of increasing abstraction."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:17
+msgid "KVM"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:19
+msgid "**Abstraction layer**: Hardware virtualization"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:21
+msgid ""
+"[Kernel-Based Virtual Machine (KVM)](https://www.linux-kvm.org/page/"
+"Main_Page) is a Linux kernel module that enables hardware-assisted "
+"virtualization. It is the default virtualization technology supported by "
+"Ubuntu."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:23
+msgid ""
+"For Intel and {term}`AMD` hardware, KVM requires virtualization extensions "
+"in order to run. KVM is also available for IBM Z and LinuxONE, IBM POWER, "
+"and ARM64."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:25
+msgid "QEMU"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:27
+msgid "**Abstraction layer**: Emulation"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:29
+msgid ""
+"[Quick Emulator (QEMU)](https://www.qemu.org/) is a versatile and powerful "
+"open source machine emulator. It emulates complete virtual machines, which "
+"allows users to run machines with different operating systems than the "
+"underlying host system -- without needing to purchase dedicated hardware."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:31
+msgid ""
+"QEMU primarily functions as the user-space backend for KVM. When used in "
+"collaboration with KVM kernel components, it harnesses the hardware "
+"virtualization capability that KVM provides in order to efficiently "
+"virtualize guests."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:33
+msgid ""
+"It also has a [command line interface](https://qemu-project.gitlab.io/qemu/"
+"system/invocation.html) and [a monitor](https://qemu-project.gitlab.io/qemu/"
+"system/monitor.html) for interacting with running guests. However, these are "
+"typically only used for development purposes."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:35
+msgid ""
+"To find out how to get started with QEMU quickly, check out this guide on "
+"{ref}`how to set up QEMU <qemu>`."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:37
+msgid "libvirt"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:39
+msgid "**Abstraction layer**: API and toolkit"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:41
+msgid ""
+"[libvirt](https://libvirt.org/) provides an abstraction layer away from "
+"specific versions and hypervisors, giving users a command-line toolkit and "
+"API for managing virtualizations."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:43
+msgid ""
+"By providing an abstraction away from the underlying technologies (such as "
+"QEMU/KVM), libvirt makes it possible to manage all kinds of virtual "
+"resources -- across different platforms and hypervisors -- using one single, "
+"common interface. This can greatly simplify administration and automation "
+"tasks."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:45
+msgid ""
+"For details of how to get libvirt set up and the basics of how to use it, "
+"see this guide on {ref}`how to use libvirt <libvirt>`."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:47
+msgid "Multipass and UVtool"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:49
+msgid "**Abstraction layer**: User-friendly, CLI-based VM management"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:51
+msgid ""
+"[Multipass](https://canonical.com/multipass) and [UVtool](https://"
+"launchpad.net/uvtool) provide an abstraction layer away from libvirt, using "
+"command-line interfaces to simplify VM management. Both Multipass and UVtool "
+"are widely used in development and testing; they are lightweight and "
+"straightforward to use, and can greatly simplify the process of creating and "
+"managing VMs."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:53
+msgid ""
+"UVtool is essentially a wrapper around libvirt, providing an additional "
+"abstraction layer to simplify its use. Multipass is not based on libvirt, "
+"but can be integrated with it. This means that both tools can be used as "
+"part of a virtualization \"stack\" based around QEMU and libvirt."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:55
+msgid ""
+"If you want to get started with either of these tools, you can see our "
+"guides on {ref}`how to use Multipass <create-vms-with-multipass>` or {ref}"
+"`how to use UVtool <cloud-image-vms-with-uvtool>`."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:57
+msgid "virt-manager"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:59
+msgid "**Abstraction layer**: GUI-based VM management"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:61
+msgid ""
+"[Virt-manager](https://virt-manager.org/), the Virtual Machine Manager, "
+"provides another high-level way to manage VMs. Like UVtool, virt-manager "
+"uses libvirt on the backend. However, unlike UVtool, its abstraction is "
+"presented in the form of a {term}`graphical user interface (GUI) <GUI>`."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:63
+msgid ""
+"Although in many ways this makes virt-manager easier to use than Multipass "
+"and UVtool, it also introduces more complex tooling that supports more "
+"advanced users."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space.md:65
+msgid ""
+"To get started with virt-manager, {ref}`this how-to guide <virtual-machine-"
+"manager>` showcases all the basic functionality and tooling."
+msgstr ""
