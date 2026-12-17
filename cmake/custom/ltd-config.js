@@ -10,10 +10,10 @@ var CONFIG_OPTIONS = {
     ["main",    "Development"],
   ],
   CONFIG_PROJECTS: [
-    ["Index",   "https://projects.ltdorgtest.org"],
-    ["Crowdin", "https://ltdorgtest.crowdin.com/ubuntu-os-docs-l10n"],
-    ["GitHub",  "https://github.com/ltdorgtest/ubuntu-os-docs-l10n"],
-    ["AtomGit", "https://atomgit.com/ltdorgtest/ubuntu-os-docs-l10n"],
-    ["GitFlic", "https://gitflic.ru/project/ltdorgtest/ubuntu-os-docs-l10n"],
+    ["Index",   "https://projects.localizethedocs.org"],
+    ["Crowdin", "https://localizethedocs.crowdin.com/ubuntu-os-docs-l10n"],
+    ["GitHub",  "https://github.com/localizethedocs/ubuntu-os-docs-l10n"],
+    ["AtomGit", "https://atomgit.com/localizethedocs/ubuntu-os-docs-l10n"],
+    ["GitFlic", "https://gitflic.ru/project/localizethedocs/ubuntu-os-docs-l10n"],
   ]
 };
