@@ -1,0 +1,275 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:0
+msgid ""
+"Set up peer-to-site WireGuard VPN on an internal system when router "
+"installation isn't possible using NAT port forwarding."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:7
+msgid "Topics: How-to Security"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:13
+msgid "WireGuard on an internal system (peer-to-site)"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:15
+msgid ""
+"Sometimes it's not possible to install WireGuard {ref}`on the home router "
+"itself <wireguard-vpn-peer-to-site-on-router>`. Perhaps it's a closed system "
+"to which you do not have access, or there is no easy build for that "
+"architecture, or any of the other possible reasons."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:17
+msgid ""
+"However, you do have a spare system inside your network that you could use. "
+"Here we are going to show one way to make this work. There are others, but "
+"we believe this to be the least \"involved\" as it only requires a couple of "
+"(very common) changes in the router itself: NAT port forwarding, and {term}"
+"`DHCP` range editing."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:19
+msgid ""
+"To recap, our home network has the `10.10.10.0/24` address, and we want to "
+"connect to it from a remote location and be \"inserted\" into that network "
+"as if we were there:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:47
+msgid "Router changes"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:49
+msgid ""
+"Since, in this scenario, we don't have a new network dedicated to our VPN "
+"users, we need to \"carve out\" a section of the home network and reserve it "
+"for the VPN."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:51
+msgid ""
+"The easiest way to reserve IPs for the VPN is to change the router "
+"configuration (assuming it's responsible for DHCP in this network) and tell "
+"its DHCP server to only hand out addresses from a specific range, leaving a "
+"\"hole\" for our VPN users."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:53
+msgid ""
+"For example, in the case of the `10.10.10.0/24` network, the DHCP server on "
+"the router might already be configured to hand out IP addresses from "
+"`10.10.10.2` to `10.10.10.254`. We can carve out a \"hole\" for our VPN "
+"users by reducing the DHCP range, as in this table:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:21
+msgid "Network"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:21
+msgid "`10.10.10.0/24`"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:21
+msgid "Usable addresses"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:21
+msgid "`10.10.10.2` -- `10.10.10.254` (`.1` is the router)"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:21
+msgid "DHCP range"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:21
+msgid "`10.10.10.50` -- `10.10.10.254`"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:21
+msgid "VPN range"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:21
+msgid "`10.10.10.10` -- `10.10.10.49`"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:63
+msgid ""
+"Or via any other layout that is better suited for your case. In this way, "
+"the router will never hand out a DHCP address that conflicts with one that "
+"we selected for a VPN user."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:65
+msgid ""
+"The second change we need to do in the router is to **port forward** the "
+"WireGuard traffic to the internal system that will be the endpoint. In the "
+"diagram above, we selected the `10.10.10.10` system to be the internal "
+"WireGuard endpoint, and we will run it on the `51000/udp` port. Therefore, "
+"you need to configure the router to forward all `51000/udp` traffic to "
+"`10.10.10.10` on the same `51000/udp` port."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:67
+msgid ""
+"Finally, we also need to allow hosts on the internet to send traffic to the "
+"router on the `51000/udp` port we selected for WireGuard. This is done in "
+"the firewall rules of the device. Sometimes, performing the port forwarding "
+"as described earlier also configures the firewall to allow that traffic, but "
+"it's better to check."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:69
+msgid "Now we are ready to configure the internal endpoint."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:71
+msgid "Configure the internal WireGuard endpoint"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:73
+msgid "Install the `wireguard` package:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:83
+msgid "Generate the keys for this host:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:107
+msgid "And create the `/etc/wireguard/wg0.conf` file with these contents:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:109
+msgid ""
+"[Interface]\n"
+"Address = 10.10.10.10/32\n"
+"ListenPort = 51000\n"
+"PrivateKey = <contents of internal-private.key>\n"
+"\n"
+"[Peer]\n"
+"# laptop\n"
+"PublicKey = <contents of laptop-public.key>\n"
+"AllowedIPs = 10.10.10.11/32 # any available IP in the VPN range\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:122
+msgid ""
+"Just like in the {ref}`peer-to-site <wireguard-vpn-peer-to-site-on-router>` "
+"scenario with WireGuard on the router, there is no `Endpoint` configuration "
+"here for the laptop peer, because we don't know where it will be connecting "
+"from beforehand."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:125
+msgid ""
+"The final step is to configure this internal system as a router for the VPN "
+"users. For that, we need to enable a couple of settings:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:127
+msgid ""
+"**`ip_forward`**: to enable forwarding (aka, routing) of traffic between "
+"interfaces."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:128
+msgid ""
+"**`proxy_arp`**: to reply to Address Resolution Protocol (ARP) requests on "
+"behalf of the VPN systems, as if they were locally present on the network "
+"segment."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:130
+msgid ""
+"To do that, and make it persist across reboots, create the file `/etc/"
+"sysctl.d/70-wireguard-routing.conf` file with this content:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:132
+msgid ""
+"net.ipv4.ip_forward = 1\n"
+"net.ipv4.conf.all.proxy_arp = 1\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:137
+msgid "Then run this command to apply those settings:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:147
+msgid "Now the WireGuard interface can be brought up:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:157
+msgid "Configuring the peer"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:159
+msgid ""
+"The peer configuration will be very similar to what was done before. What "
+"changes will be the address, since now it won't be on an exclusive network "
+"for the VPN, but will have an address carved out of the home network block."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:161
+msgid "Let's call this new configuration file `/etc/wireguard/home0.conf`:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:163
+msgid ""
+"[Interface]\n"
+"ListenPort = 51000\n"
+"Address = 10.10.10.11/24\n"
+"PrivateKey = <contents of the private key for this system>\n"
+"\n"
+"[Peer]\n"
+"PublicKey = <contents of internal-public.key>\n"
+"Endpoint = <home-ppp0-IP-or-hostname>:51000\n"
+"AllowedIPs = 10.10.10.0/24\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:175
+msgid "And bring up this WireGuard interface:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:186
+msgid ""
+"There is no need to add an index number to the end of the interface name. "
+"That is a convention, but not strictly a requirement."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:189
+msgid "Testing"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:191
+msgid ""
+"With the WireGuard interfaces up on both peers, traffic should flow "
+"seamlessly in the `10.10.10.0/24` network between remote and local systems."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/on-an-internal-system.md:193
+msgid ""
+"More specifically, it's best to test the non-trivial cases, that is, traffic "
+"between the remote peer and a host other than the one with the WireGuard "
+"interface on the home network."
+msgstr ""

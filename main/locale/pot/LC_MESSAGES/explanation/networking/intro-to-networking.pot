@@ -1,0 +1,163 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/networking/intro-to-networking.md:0
+msgid ""
+"Introduction to networking fundamentals on Ubuntu Server including TCP/IP, "
+"DNS, DHCP, routing, and network configuration basics."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:7
+msgid "Topics: Explanation Networking"
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:13
+msgid "Introduction to networking"
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:15
+msgid ""
+"Networks consist of two or more devices which are connected by either "
+"physical cabling or wireless links for the purpose of sharing information. "
+"Devices can be computer systems, printers, and related equipment."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:17
+msgid ""
+"In this overview, we'll take a look at some of the key principles involved "
+"in networks, and some of the most popular tools available to help you manage "
+"your networks."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:19
+msgid "Networking key concepts"
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:21
+msgid ""
+"If you're new to networking, our explanatory {ref}`Networking key concepts "
+"<networking-key-concepts>` section provides an overview of some important "
+"concepts. It includes detailed discussion of the popular network protocols: "
+"TCP/IP; IP routing; TCP and UDP; and ICMP."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:23
+msgid "Network configuration with Netplan"
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:25
+msgid ""
+"Ubuntu uses [Netplan](https://netplan.io/) to configure networks. Netplan is "
+"a high-level, distribution-agnostic tool that uses a [YAML configuration "
+"file](https://netplan.readthedocs.io/en/stable/netplan-yaml/) to define your "
+"network setup. Read {ref}`more about Netplan <about-netplan>`."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:27
+msgid ""
+"If you are a server administrator, check out our explanatory guide on {ref}"
+"`configuring networks <configuring-networks>`."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:29
+msgid "Network tools and services"
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:31
+msgid "DHCP"
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:33
+msgid ""
+"The Dynamic Host Configuration Protocol (DHCP) enables host computers to be "
+"automatically assigned settings from a server. To learn more about DHCP and "
+"how configuration works, we have {ref}`an explanatory guide <about-dhcp>`."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:35
+msgid ""
+"The recommended DHCP server for Ubuntu is **`isc-kea`** (available from "
+"23.04 onward). There are also other DHCP servers available, including "
+"`dnsmasq` which provides combined DHCP and DNS functionality."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:37
+msgid ""
+"Learn how to {ref}`install isc-kea <install-isc-kea>` or explore other {ref}"
+"`DHCP server options <about-dhcp>`."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:39
+msgid "Time synchronization"
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:41
+msgid ""
+"Network Time Protocol (NTP) synchronizes time between all devices on a "
+"network to within a few milliseconds of Coordinated Universal Time (UTC). "
+"Learn more about {ref}`time synchronization <about-time-synchronisation>`."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:43
+msgid ""
+"Time is primarily synchronized in Ubuntu by `chrony`. To find out how to "
+"configure this service, including Network Time Security (NTS) {ref}`read our "
+"how-to guide <chrony-client>`."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:45
+msgid ""
+"If you want to set up a server to *provide* NTP information, we suggest "
+"`chrony`. Learn {ref}`how to serve NTP using chrony <serve-ntp-with-chrony>` "
+"with this guide."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:47
+msgid "The DPDK library"
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:49
+msgid ""
+"The [Data Plane Development Kit (DPDK)](https://www.dpdk.org/) is a set of "
+"libraries that improve network performance. Learn more {ref}`about DPDK and "
+"its use in Ubuntu <about-dpdk>`."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:51
+msgid ""
+"One popular piece of software that uses DPDK is Open vSwitch (OVS). It "
+"functions as a virtual switch in virtual machine (VM) environments, "
+"providing connectivity between VMs. OVS can run inside a VM or at the "
+"hypervisor level. Check out our guide to find out {ref}`how to use DPDK with "
+"Open vSwitch <dpdk-with-open-vswitch>`."
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:53
+msgid "Other networking functionality"
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:55
+msgid "Samba"
+msgstr ""
+
+#: ../../../explanation/networking/intro-to-networking.md:57
+msgid ""
+"If you need to network Ubuntu and Microsoft devices together, use Samba. To "
+"get started, check out our {ref}`introduction to Samba <introduction-to-"
+"samba>`."
+msgstr ""

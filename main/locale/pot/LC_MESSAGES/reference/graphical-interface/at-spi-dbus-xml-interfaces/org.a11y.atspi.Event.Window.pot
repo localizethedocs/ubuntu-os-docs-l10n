@@ -1,0 +1,431 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:1
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:7
+msgid "org.a11y.atspi.Event.Window"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:9
+msgid "Description"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:11
+msgid "Signals"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:13
+msgid "org.a11y.atspi.Event.Window::PropertyChange"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:17
+msgid ""
+"PropertyChange (\n"
+"  property s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:25
+msgid "property"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:27
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:49
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:71
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:93
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:115
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:137
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:159
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:181
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:203
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:225
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:247
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:269
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:291
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:313
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:335
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:357
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:379
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:401
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:423
+msgid "unnamed_arg1"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:29
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:51
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:73
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:95
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:117
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:139
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:161
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:183
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:205
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:227
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:249
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:271
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:293
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:315
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:337
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:359
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:381
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:403
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:425
+msgid "unnamed_arg2"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:31
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:53
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:75
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:97
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:119
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:141
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:163
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:185
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:207
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:229
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:251
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:273
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:295
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:317
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:339
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:361
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:383
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:405
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:427
+msgid "unnamed_arg3"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:33
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:55
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:77
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:99
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:121
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:143
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:165
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:187
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:209
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:231
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:253
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:275
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:297
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:319
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:341
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:363
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:385
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:407
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:429
+msgid "properties"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:35
+msgid "org.a11y.atspi.Event.Window::Minimize"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:39
+msgid ""
+"Minimize (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:47
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:69
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:91
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:113
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:135
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:157
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:179
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:201
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:223
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:245
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:267
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:289
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:311
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:333
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:355
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:377
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:399
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:421
+msgid "unnamed_arg0"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:57
+msgid "org.a11y.atspi.Event.Window::Maximize"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:61
+msgid ""
+"Maximize (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:79
+msgid "org.a11y.atspi.Event.Window::Restore"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:83
+msgid ""
+"Restore (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:101
+msgid "org.a11y.atspi.Event.Window::Close"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:105
+msgid ""
+"Close (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:123
+msgid "org.a11y.atspi.Event.Window::Create"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:127
+msgid ""
+"Create (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:145
+msgid "org.a11y.atspi.Event.Window::Reparent"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:149
+msgid ""
+"Reparent (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:167
+msgid "org.a11y.atspi.Event.Window::DesktopCreate"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:171
+msgid ""
+"DesktopCreate (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:189
+msgid "org.a11y.atspi.Event.Window::DesktopDestroy"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:193
+msgid ""
+"DesktopDestroy (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:211
+msgid "org.a11y.atspi.Event.Window::Destroy"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:215
+msgid ""
+"Destroy (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:233
+msgid "org.a11y.atspi.Event.Window::Activate"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:237
+msgid ""
+"Activate (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:255
+msgid "org.a11y.atspi.Event.Window::Deactivate"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:259
+msgid ""
+"Deactivate (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:277
+msgid "org.a11y.atspi.Event.Window::Raise"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:281
+msgid ""
+"Raise (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:299
+msgid "org.a11y.atspi.Event.Window::Lower"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:303
+msgid ""
+"Lower (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:321
+msgid "org.a11y.atspi.Event.Window::Move"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:325
+msgid ""
+"Move (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:343
+msgid "org.a11y.atspi.Event.Window::Resize"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:347
+msgid ""
+"Resize (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:365
+msgid "org.a11y.atspi.Event.Window::Shade"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:369
+msgid ""
+"Shade (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:387
+msgid "org.a11y.atspi.Event.Window::uUshade"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:391
+msgid ""
+"uUshade (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:409
+msgid "org.a11y.atspi.Event.Window::Restyle"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window.md:413
+msgid ""
+"Restyle (\n"
+"  unnamed_arg0 s,\n"
+"  unnamed_arg1 i,\n"
+"  unnamed_arg2 i,\n"
+"  unnamed_arg3 v,\n"
+"  properties a{sv}\n"
+")\n"
+msgstr ""

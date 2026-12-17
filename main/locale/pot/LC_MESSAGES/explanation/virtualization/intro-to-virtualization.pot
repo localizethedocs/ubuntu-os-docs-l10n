@@ -1,0 +1,111 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:0
+msgid ""
+"Introduction to the concepts of virtualization and containers on Ubuntu "
+"Server."
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:7
+msgid "Topics: Explanation Virtualization"
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:13
+msgid "Introduction to virtualization"
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:15
+msgid ""
+"Virtualization is a technology that allows you to create safe, isolated "
+"environments on your server. Developers can use virtualization to create "
+"self-contained sandboxes for development and testing that cannot negatively "
+"affect the host machine. System administrators can use virtualization to "
+"scale network resources to meet changing demand, giving greater control and "
+"flexibility in managing infrastructure."
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:17
+msgid ""
+"The virtualization stack is made using layers of **abstraction**. Each layer "
+"hides some of the complexity of the layer (or layers) beneath, presenting an "
+"increasingly high-level view of the technology. This makes the underlying "
+"technology progressively easier to understand and work with."
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:19
+msgid "Virtual machines"
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:21
+msgid ""
+"Virtual machines (VMs) are essentially computers-within-computers. Every VM "
+"includes its own operating system and simulated resources, making it "
+"completely independent of the host machine and any other VM. Although more "
+"resource-intensive than a container, a VM provides strong isolation and "
+"reduces the need for additional hardware to run different operating system "
+"environments. To find out more, see this overview of {ref}`the different VM "
+"tools and technologies <vm-tools-in-the-ubuntu-space>` available for Ubuntu."
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:23
+msgid "Containers"
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:25
+msgid ""
+"Containers, on the other hand, are a more lightweight virtualization "
+"technology. They share the operating system of the host machine, so they are "
+"much quicker to provision when demand for resources is high. They are often "
+"used for packaging and running applications. They contain everything the "
+"application needs including any required dependencies and libraries. This "
+"ensures consistency across different environments. Containers come in two "
+"main flavors: **system** containers, and **application** containers."
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:27
+msgid "System containers"
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:29
+msgid ""
+"System containers simulate a full machine in a similar way to a VM. However, "
+"since containers run on the host kernel they don't need to install an "
+"operating system, making them quick to start and stop. They are often used "
+"for separating user spaces."
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:31
+msgid "Application containers"
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:33
+msgid ""
+"Application containers package all of the components needed for a specific "
+"application or process to run, including any required dependencies and "
+"libraries. This means the application can run consistently, even across "
+"different environments, without running into problems of missing "
+"dependencies. Application containers are particularly useful for running "
+"microservices."
+msgstr ""
+
+#: ../../../explanation/virtualization/intro-to-virtualization.md:35
+msgid ""
+"For more details about container tools available in the Ubuntu space, {ref}"
+"`take a look at this overview <container-tools-in-the-ubuntu-space>`."
+msgstr ""

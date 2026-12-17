@@ -1,0 +1,256 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:0
+msgid ""
+"How Ubuntu mediates network input, privilege elevation, and system calls at "
+"the network, userspace, and kernel boundaries."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:8
+msgid "Network, userspace, and kernel boundaries"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:10
+msgid ""
+"This page looks at the two upper (see {ref}`layered-defense-in-depth-"
+"architecture`) boundaries in more detail: where network input enters "
+"userspace, and where userspace processes request services from the kernel. "
+"It shows how Ubuntu validates untrusted input and mediates privilege "
+"transitions at each boundary, in three steps: from the network to a service, "
+"from an unprivileged user to privileged actions, and from a process to the "
+"kernel."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:17
+msgid ""
+"The diagrams on this page follow the {ref}`diagram conventions <security-"
+"architecture-legend>`. To go to the explanation of a box, select the box in "
+"the diagram."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:22
+msgid "Network to userspace"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:24
+msgid ""
+"Three main mechanisms - packet filtering, encrypted and authenticated access "
+"and service sandboxing - protect the path from the network to a service."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:26
+msgid "From the network to a service"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:111
+msgid ""
+"Other pages describe further elements of this diagram. See {ref}`security-"
+"architecture-network-peers`."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:114
+msgid "Packet filtering"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:116
+msgid ""
+"Netfilter processes every packet in the kernel before a service receives it. "
+"Rules defined with {manpage}`nft(8)` or `ufw` can drop or limit traffic. TCP "
+"SYN cookies keep services reachable during SYN flood attacks. See [SYN "
+"cookies](https://documentation.ubuntu.com/security/security-features/network/"
+"syn-cookies/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:122
+msgid "Encrypted and authenticated access"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:124
+msgid ""
+"OpenSSH and Transport Layer Security (TLS) libraries protect remote sessions "
+"and service traffic. Ubuntu configures these libraries to reject legacy "
+"protocol versions and weak algorithms. See {ref}`explanation-cryptography`."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:129
+msgid "Service sandboxing"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:131
+msgid ""
+"Network-facing services usually run as `systemd` units. The unit file can "
+"declare the dropping privileges and thereby have systemd restrict the "
+"service, for example with a dedicated user, `NoNewPrivileges=`, "
+"`ProtectSystem=`, and system call filters. See {manpage}`systemd.exec(5)`."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:137
+msgid "Privilege elevation and authentication"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:139
+msgid ""
+"Three components mediate the transition from an unprivileged user or service "
+"to privileged actions."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:142
+msgid "From an unprivileged user to privileged actions"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:236
+msgid ""
+"Other pages describe further elements of this diagram. See {ref}`security-"
+"architecture-users`."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:239
+msgid "PAM"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:241
+msgid ""
+"Login services, such as the console login, SSH, and the display manager, use "
+"{manpage}`pam(7)` to authenticate users, check account restrictions, and set "
+"up sessions. PAM modules add multi-factor authentication, smart cards, or "
+"network identity providers if you configure them. See {ref}`two-factor-"
+"authentication-with-totp-or-hotp`, {ref}`smart-card-authentication`, and the "
+"[authd documentation](https://documentation.ubuntu.com/authd/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:250
+msgid "`sudo-rs`"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:252
+msgid ""
+"`sudo-rs` lets authorized users run commands as root with their own "
+"credentials. The root account has no usable password by default. See {ref}"
+"`user-management` and {ref}`sudo-rs`."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:257
+msgid "Ubuntu 24.04 LTS uses `sudo` instead of `sudo-rs` by default."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:261
+msgid "polkit"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:263
+msgid ""
+"polkit lets privileged daemons decide whether an unprivileged caller may "
+"perform an action, such as mounting a disk or changing network settings. See "
+"{manpage}`polkit(8)`."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:268
+msgid "Userspace to kernel"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:270
+msgid ""
+"Every request from a userspace process to the kernel passes through the "
+"system call interface. The kernel validates the arguments of each system "
+"call, and copies data from and to process memory only through dedicated "
+"functions, such as `copy_from_user()`, which check that the memory belongs "
+"to the calling process. The kernel then applies the following checks."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:276
+msgid "From a process to the kernel"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:364
+msgid ""
+"Other pages describe further elements of this diagram. See {ref}`security-"
+"architecture-layer-userspace`."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:367
+msgid "seccomp-bpf"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:369
+msgid ""
+"seccomp-bpf rejects system calls that the process's filter does not allow. "
+"`snapd`, `systemd`, and many applications install filters. See [seccomp "
+"filtering](https://documentation.ubuntu.com/security/security-features/"
+"privilege-restriction/#seccomp-filtering) and {manpage}`seccomp(2)`."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:375
+msgid "Discretionary access control and capabilities"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:377
+msgid ""
+"The kernel checks the process's user and group IDs against file permissions "
+"and {manpage}`acl(5)` entries, and checks {manpage}`capabilities(7)` for "
+"privileged operations."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:382
+msgid "AppArmor"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:384
+msgid ""
+"AppArmor restricts each confined program to the files, network access, and "
+"capabilities listed in its profile, even if the program runs as root. "
+"AppArmor also restricts the use of unprivileged user namespaces. See {ref}"
+"`apparmor` and [AppArmor](https://documentation.ubuntu.com/security/security-"
+"features/privilege-restriction/apparmor/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:391
+msgid "Yama"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:393
+msgid ""
+"Yama allows a process to attach to another process with `ptrace` only if it "
+"is an ancestor of that process, or has the required capability. See "
+"[`ptrace` scope](https://documentation.ubuntu.com/security/security-features/"
+"process-memory/#ptrace-scope)."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:398
+msgid "Namespaces and cgroups"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:400
+msgid ""
+"Namespaces and cgroups limit which resources a process can see, and how much "
+"of them it can use. Containers and snaps build on them. See {manpage}"
+"`namespaces(7)` and [cgroups](https://documentation.ubuntu.com/security/"
+"security-features/privilege-restriction/cgroups/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:406
+msgid "Security policy"
+msgstr ""
+
+#: ../../../reference/security-architecture/network-userspace-kernel-boundaries.md:408
+msgid ""
+"Policies for these mechanisms, such as AppArmor profiles, seccomp filters, "
+"and `nftables` rules, are written and managed in userspace. Once loaded, the "
+"kernel enforces them, and a process cannot bypass them without the "
+"privileges to replace the policy."
+msgstr ""

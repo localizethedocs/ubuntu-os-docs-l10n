@@ -1,0 +1,543 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:0
+msgid ""
+"Switch Windows from Intel RST to AHCI so Ubuntu can install alongside it, "
+"and repair Windows boot problems afterward."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:8
+msgid "Topics: How-to Windows Installation"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:15
+msgid "Reconfigure Windows to use AHCI"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:17
+msgid ""
+"If the Ubuntu installer detects RST, and Windows is installed on your "
+"system, these steps enable Ubuntu to install side by side with Windows, "
+"without any loss of data and functionality."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:19
+msgid ""
+"To learn more about RST and its behavior with Ubuntu, see {ref}`intel-rst-"
+"during-ubuntu-installation`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:22
+msgid "Back up your data"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:24
+msgid ""
+"Any hard drive structure or configuration change, or installation of new "
+"operating systems on a hard drive that already contains data might "
+"potentially lead to a data loss."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:26
+msgid ""
+"Make sure that your personal data is safe. Even simply copying the important "
+"files to an external drive minimizes the risk of data loss."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:29
+msgid "Find the current controller mode"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:31
+msgid "Open the Device Manager."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:33
+msgid ""
+"Under {guilabel}`IDE ATA/ATAPI controllers`, verify which controller mode is "
+"in use in Windows."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:35
+msgid ""
+"If the controller mode is set to anything other than {guilabel}`Standard "
+"SATA AHCI Controller`, you need to make a change that allows Windows to boot "
+"safely in AHCI mode. This can be done using the Registry Editor."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:38
+msgid "Change the controller mode"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:40
+msgid ""
+"Use the following steps to switch your Windows storage controller to AHCI."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:42
+msgid "Change registry keys"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:44
+msgid "Start Registry Editor, and navigate to the following path:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:46
+msgid "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\iaStorV\\\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:50
+msgid "![Regedit](/images/windows-ahci/Regedit.png)"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:50
+msgid "Regedit"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:52
+msgid ""
+"In the right column, double-click the `Start` key, and change its value to "
+"`0`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:54
+msgid ""
+"Double-click the `iaStorV` entry in the left column to expand it and select "
+"the `StartOverride` entry."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:56
+msgid "In the right column, change the value of the key `0` to `0`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:58
+msgid "![Regedit override](/images/windows-ahci/Regedit-override-dword.png)"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:58
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:100
+msgid "Regedit override"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:60
+msgid ""
+"Repeat these changes for the following path in the Registry Editor, if the "
+"path exists on your system:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:62
+msgid "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\storahci\\\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:66
+msgid "Disable additional storage features"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:68
+msgid ""
+"If your system uses BitLocker, disable it. See {ref}`turn-off-bitlocker-in-"
+"windows`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:70
+msgid ""
+"If your system uses Intel Optane Memory, disable it. See [How to Disable "
+"System Acceleration with Intel® Optane™ Memory](https://www.intel.com/"
+"content/www/us/en/support/articles/000024626/memory-and-storage/intel-optane-"
+"memory.html)."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:72
+msgid "Switch to safe boot mode"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:74
+msgid ""
+"Open the System Configuration app. You can find it by entering `msconfig` in "
+"the Windows search menu."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:76
+msgid ""
+"On the {guilabel}`Boot` tab, enable {guilabel}`Safe boot` in the {guilabel}"
+"`Boot options` frame. Confirm by clicking {guilabel}`OK`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:78
+msgid "Change firmware settings"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:80
+msgid "Reboot the system and start your computer’s firmware (BIOS or UEFI)."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:82
+msgid ""
+"Usually, you can access the firmware by pressing the {kbd}`F2` or {kbd}`Del` "
+"key during the early boot sequence."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:84
+msgid "In the firmware menu, change the disk controller type to AHCI."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:86
+msgid ""
+"The exact terminology and steps to manage the controller type in the "
+"firmware depend on the implementation by the platform vendor."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:88
+msgid "Finish and verify the changes"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:90
+msgid "Exit the firmware and let the system boot."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:92
+msgid ""
+"Windows enters safe mode and sets up the hardware using the temporarily "
+"enabled drivers."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:94
+msgid ""
+"After Windows starts, open the System Configuration app again and disable "
+"{guilabel}`Safe boot`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:96
+msgid "Check the controller mode in the Device Manager."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:98
+msgid "It should read: {guilabel}`Standard SATA AHCI Controller`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:100
+msgid "![Regedit override](/images/windows-ahci/Regedit-override.png)"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:102
+msgid "Reboot. Windows starts normally."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:104
+msgid "Troubleshooting boot problems"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:106
+msgid ""
+"After making the necessary changes to enable Ubuntu to install side by side "
+"with Windows, Windows might no longer boot. For instance, this might happen "
+"if you made the firmware change without making the registry changes in "
+"Windows. In this case, you need to recover your Windows installation."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:108
+msgid ""
+"![The INACCESSIBLE BOOT DEVICE error screen](/images/windows-ahci/"
+"INACCESSIBLE-BOOT-DEVICE.png)"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:108
+msgid "The INACCESSIBLE BOOT DEVICE error screen"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:110
+msgid ""
+"You will most likely see a blue screen with a Stop code: `INACCESSIBLE BOOT "
+"DEVICE`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:112
+msgid ""
+"Windows attempts to restart and automatically diagnose and repair the boot-"
+"related problems, but it will probably fail to complete the task itself. You "
+"need to manually launch the command prompt from the recovery screen and fix "
+"the issue."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:114
+msgid "Open the command prompt"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:116
+msgid ""
+"On the screen that gives you the result of the Automatic Repair, click "
+"{guilabel}`Advanced options`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:118
+msgid ""
+"![The Automatic Repair screen](/images/windows-ahci/Automatic-repair.png)"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:118
+msgid "The Automatic Repair screen"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:120
+msgid ""
+"From the {guilabel}`Choose an option` screen, go to {menuselection}"
+"`Troubleshoot --> Advanced options --> Command Prompt`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:122
+msgid ""
+"![Automatic repair did not work](/images/windows-ahci/Automatic-repair-did-"
+"not-work.png)"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:122
+msgid "Automatic repair did not work"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:124
+msgid "Diagnose the problem"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:126
+msgid ""
+"The Windows command prompt opens. Here, you can run commands to diagnose and "
+"repair problems, including boot-related issues."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:128
+msgid "![The command prompt](/images/windows-ahci/Windows-command-prompt.png)"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:128
+msgid "The command prompt"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:130
+msgid ""
+"From the command prompt, run the disk partition tool to see and understand "
+"the disk layout:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:132
+msgid "diskpart\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:136
+msgid "Display the list of volumes:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:138
+msgid "list volume\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:142
+msgid ""
+"Make sure the volume that contains Windows is correctly assigned the letter "
+"`C:`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:144
+msgid ""
+"If the Windows volume isn't `C:`, you need to change this using the "
+"following commands:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:146
+msgid "select volume [number]\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:150
+msgid "assign letter=[letter]\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:154
+msgid ""
+"For example, a \"wrong\" volume might be assigned the letter `C:`. Select it "
+"first, assign it a different letter (e.g. `F:` or `H:`), select the volume "
+"that contains Windows, and then assign it the letter `C:`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:156
+msgid ""
+"![Disk partitioning example](/images/windows-ahci/windows-10-diskpart.png)"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:156
+msgid "Disk partitioning example"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:158
+msgid "Exit the `diskpart` utility:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:160
+msgid "exit\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:164
+msgid "Repair the problem"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:166
+msgid "Run the `bcdedit repair` command:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:168
+msgid "bcdedit /deletevalue {default} safeboot\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:172
+msgid "If the previous command does not work, try alternative commands:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:174
+msgid "bcdedit /deletevalue {current} safeboot\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:178
+msgid "bcdedit /deletevalue safeboot\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:182
+msgid ""
+"If the previous command completes successfully, exit the command prompt, the "
+"Windows recovery console will restart, and Windows should load normally, "
+"with the controller mode set to AHCI."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:184
+msgid ""
+"If Windows does not start correctly, you can then manually recreate the boot "
+"loader file."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:186
+msgid "Recreating the boot loader file"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:188
+msgid ""
+"To this end, you need to access either the System partition or the EFI "
+"partition on your computer. The Windows disk layout typically includes one "
+"of these two configurations:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:190
+msgid ""
+"A volume that contains Windows (`C:`) and a small hidden partition, usually "
+"100MB in size called System partition, formatted as NTFS. It contains the "
+"files needed to start (boot) Windows, as well as recovery tools to help you "
+"diagnose and repair your system when it does not start correctly."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:192
+msgid ""
+"On UEFI-based computers, a volume that contains Windows (`C:`) and a boot "
+"partition (also called EFI), typically 256-512MB in size, formatted as "
+"FAT32. This partition contains the files needed to start (boot) Windows."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:194
+msgid "You need to access the partition to make the necessary changes."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:196
+msgid ""
+"If you have already run the `diskpart` utility, you do not need to do "
+"anything at this point, you only need to check the letter that is assigned "
+"to this partition (e.g. letter `F:`)."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:198
+msgid ""
+"Assuming letter `F:` for the boot partition, use the following commands:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:200
+msgid "Switch to the boot partition:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:202
+msgid "F:\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:206
+msgid "cd boot\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:210
+msgid "Move the existing boot file aside:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:212
+msgid "ren BCD BCD.bak\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:216
+msgid "Create a new one:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:218
+msgid "bcdboot c:\\windows /l en-us /s f: /f ALL\n"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:222
+msgid ""
+"The `bcdboot` command initializes the system partition by using BCD files "
+"from the `C:\\Windows` folder."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:224
+msgid "The options used in the command:"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:226
+msgid "`/l en-us`"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:227
+msgid "Use the `en-us` locale."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:229
+msgid "`/s f:`"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:230
+msgid "Target the system partition assigned letter `F:`."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:232
+msgid "`/f ALL`"
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:233
+msgid "Create boot files both for UEFI and BIOS."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:235
+msgid ""
+"Once the previous command completes, reboot. Windows should start normally."
+msgstr ""
+
+#: ../../../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md:237
+msgid ""
+"You can now re-launch the Ubuntu installer and finish the side-by-side setup "
+"of the two operating systems."
+msgstr ""

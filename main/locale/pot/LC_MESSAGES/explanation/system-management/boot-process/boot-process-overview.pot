@@ -1,0 +1,208 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:0
+msgid ""
+"Explanation of the Ubuntu boot process, from firmware initialization through "
+"GRUB2, the kernel, systemd, and the graphical login."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:7
+msgid "Topics: Explanation System management"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:13
+msgid "Boot process overview"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:15
+msgid ""
+"This page outlines the boot flow used in Ubuntu: from the moment the device "
+"is powered on, to the point where it ready for you to use."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:18
+msgid "Hardware initialization"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:20
+msgid "**Components involved:** UEFI"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:22
+msgid ""
+"The system's firmware wakes up and performs a {term}`Power-On Self-Test "
+"(POST) <POST>`. This is to verify that important hardware (like memory, CPU, "
+"and connected devices like keyboards) are functioning."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:24
+msgid ""
+"The firmware checks its boot order sequence, finds the bootable drive, and "
+"once found, locates the EFI System Partition (ESP) and runs the {term}"
+"`bootloader`."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:26
+msgid ""
+"For legacy BIOS systems that don't have an ESP, the boot code is read from "
+"the {term}`MBR`. For more information, see {ref}`about-grub2`."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:28
+msgid "The bootloader"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:30
+msgid "**Components involved:** GRUB2"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:32
+msgid ""
+"The Grand Unified Bootloader (GRUB2) takes over. If you are dual-booting "
+"your machine, this is the step where you are asked which OS you want to use "
+"(e.g. Ubuntu or Windows)."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:34
+msgid ""
+"GRUB2 locates the compressed Ubuntu Linux kernel (`vmlinuz`) and the Initial "
+"RAM Filesystem, `initramfs` (sometimes called `initrd.img` for backwards "
+"compatibility) on your disk. It loads both of these and hands off execution "
+"control to the kernel."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:36
+msgid "see {ref}`about-grub2` for more details about GRUB2."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:39
+msgid "The kernel"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:41
+msgid "**Components involved:** `vmlinuz` and `initramfs`"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:43
+msgid ""
+"In Ubuntu, the Linux kernel manages system resources, and is the layer of "
+"software between the hardware itself, and the applications run by users. The "
+"kernel assigns each application a {ref}`process ID (PID) <process-"
+"management>` and actively manages the resources allocated for each process."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:45
+msgid ""
+"During the boot process, after the bootloader is done, the kernel "
+"decompresses itself, initializes the CPU cores, and sets up system memory. "
+"Since the kernel can't yet read complex storage setups (like encrypted "
+"drives or RAID arrays), it mounts `initramfs` as a temporary/ephemeral root "
+"filesystem."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:47
+msgid ""
+"Using `initramfs` as a temporary filesystem provides the kernel with the "
+"essential components it needs to unlock and mount the real, physical root "
+"partition (`/`). After the real root filesystem is mounted, the kernel drops "
+"`initramfs` and switches over to the real disk."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:51
+msgid "The init system"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:53
+msgid "**Components involved:** `systemd`"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:55
+msgid ""
+"The first {term}`userspace` program run by the kernel is `/sbin/init` -- the "
+"init system -- which, in Ubuntu, is a symlink to `systemd`."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:57
+msgid ""
+"`systemd` is the system service manager that loads all the necessary "
+"foundational processes and tools needed to prepare the user environment. It "
+"mounts additional drives that may be listed in `/etc/fstab`, and brings up "
+"all system services in parallel (logging, networking, Bluetooth)."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:59
+msgid ""
+"At this stage, there is a divergence depending on whether you are loading "
+"Ubuntu Desktop or Ubuntu Server."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:61
+msgid ""
+"For Ubuntu Server, `systemd` targets its default goal to `multi-"
+"user.target`, and provides a terminal view to the user."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:62
+msgid ""
+"For Ubuntu Desktop, `systemd` targets `graphical.target` instead, and after "
+"fulfilling the requirements of `multi-user.target`, continues to setting up "
+"the graphical user display as outlined below."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:64
+msgid "See {ref}`systemd-overview` for more details on `systemd` services."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:66
+msgid "Display Manager"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:68
+msgid "**Components involved:** `gdm3`"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:70
+msgid ""
+"After `systemd` has brought up the foundational services and they are "
+"running, it launches the GNOME Display Manager (GDM3). GDM3 starts the "
+"display server (Wayland or X.Org) to handle graphics, and renders the "
+"graphical login screen that the user interacts with."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:74
+msgid "User Session"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:76
+msgid ""
+"**Components involved:** display manager (e.g. GNOME Desktop, KDE, Sway)"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:78
+msgid ""
+"At this point, the user is asked to authenticate. After the password has "
+"been accepted, the GDM3 hands off control to the user session. It launches "
+"the desktop environment, applies the user's personal settings, and starts "
+"the {ref}`systemd <systemd-overview>` user session, which can then start "
+"systemd user units such as services and timers, etc."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/boot-process-overview.md:81
+msgid "Process summary"
+msgstr ""

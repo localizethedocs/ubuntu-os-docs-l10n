@@ -1,0 +1,135 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/hardware/system-requirements.md:0
+msgid ""
+"Minimum and suggested resource requirements for installing or deploying "
+"Ubuntu Server."
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:7
+msgid "Topics: Reference Server Installation"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:14
+msgid "System requirements"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:16
+msgid ""
+"Ubuntu Server provides a flexible base for your solution that can run on a "
+"wide range of hardware, from small virtual machines to enterprise-scale "
+"computing."
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:18
+msgid ""
+"Hard requirements depend on the scenario, but they're generally constrained "
+"by the following recommended values."
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:20
+msgid "Architecture"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:22
+msgid "Ubuntu Server supports various 64-bit architectures and 32-bit arm."
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:24
+msgid "amd64 (64-bit Intel/{term}`AMD`)"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:25
+msgid "arm64 (64-bit Arm)"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:26
+msgid "armhf (32-bit Arm)"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:27
+msgid "ppc64el (64-bit Power)"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:28
+msgid "riscv64 (64-bit RISC-V)"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:29
+msgid "s390x (64-bit Mainframe)"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:31
+msgid ""
+"For specific platforms, see our list of [Ubuntu certified servers](https://"
+"ubuntu.com/certified/servers)."
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:33
+msgid ""
+"The numbers below are true for Ubuntu 24.04 LTS (Noble Numbat) amd64. Other "
+"releases and architectures might differ slightly."
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:35
+msgid "Memory"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:37
+msgid ""
+"**Minimum RAM**: 1.5 GB (ISO installs) **Minimum RAM**: 1 GB (cloud images)"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:40
+msgid ""
+"It's likely that your system might need more memory than that if you, for "
+"instance, have more hardware to initialize, have more complex setup plans, "
+"or are using other architectures. To cover better for any of those scenarios:"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:42
+msgid "**Suggested minimum RAM**: 3 GB or more"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:44
+msgid "Upper limits depend on the system hardware and setup."
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:46
+msgid "Storage"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:48
+msgid ""
+"**Minimum storage**: 5 GB (ISO installs) **Minimum storage**: 4 GB (cloud "
+"images)"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:51
+msgid ""
+"In theory you could go even lower, like 2.5 GB for cloud image installs, but "
+"in practise it's quite likely that your system will need more disk storage "
+"than that to be really useful. Your setup plans could be more complex or you "
+"need more software to be installed, that could lead to increased storage "
+"needs. To cover better for any of those scenarios:"
+msgstr ""
+
+#: ../../../reference/hardware/system-requirements.md:53
+msgid "**Suggested minimum storage**: 25 GB or more"
+msgstr ""

@@ -1,0 +1,278 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:0
+msgid ""
+"Configure Orca speech preferences, including enabling speech, verbosity, "
+"punctuation level and spoken context."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:7
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:14
+msgid "Speech preferences"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:16
+msgid "Enable speech"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:18
+msgid "Controls whether Orca uses a speech synthesizer."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:20
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:104
+msgid "**Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:22
+msgid "Verbosity"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:24
+msgid "Determines how much information Orca speaks in different contexts."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:26
+msgid "**Default value:** Verbose"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:28
+msgid "Punctuation level"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:30
+msgid "Controls how much punctuation is spoken:"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:32
+msgid "**None**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:33
+msgid "no punctuation (except symbols like bullets, Unicode fractions)"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:35
+msgid "**Some**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:36
+msgid "adds math and currency symbols, `^`, `@`, `/`, `&`, `#`"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:38
+msgid "**Most**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:39
+msgid "adds nearly all punctuation except `!`, `'`, `,`, `.`, `?`"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:41
+msgid "**All**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:42
+msgid "every known punctuation symbol"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:44
+msgid "**Default value:** Most"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:46
+msgid "Spoken Context"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:48
+msgid "Provides system-level info about the focused item via the System voice."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:50
+msgid "**Only speak displayed text**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:51
+msgid "restricts speech to visible on-screen text"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:53
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:123
+msgid "**Default value:** Not checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:55
+msgid "Enabling \"Only speak displayed text\" disables the following options:"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:57
+msgid "**Speak blank lines**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:58
+msgid "says \"blank\" for empty lines   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:7
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:106
+msgid "<br />\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:7
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:106
+msgid "\\\\\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:61
+msgid "**Speak indentation and justification**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:62
+msgid "useful when working with code   **Default value:** Not checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:65
+msgid "**Speak misspelled-word indicator**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:66
+msgid "announces \"misspelled\" when relevant   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:69
+msgid "**Speak object mnemonics**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:70
+msgid ""
+"announces shortcut keys (e.g., Alt+O for OK)   **Default value:** Not checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:73
+msgid "**Speak child position**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:74
+msgid ""
+"announces item position in menus/lists/trees (e.g., \"9 of 16\")   **Default "
+"value:** Not checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:77
+msgid "**Speak tutorial messages**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:78
+msgid ""
+"provides interaction tips for focused items   **Default value:** Not checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:81
+msgid "**Speak description**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:82
+msgid ""
+"includes accessible description along with name   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:85
+msgid "**System messages are detailed**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:86
+msgid "enables verbose system messages   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:89
+msgid "**Speak colors as names**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:90
+msgid ""
+"says names like \"midnight blue\" instead of RGB values   **Default value:** "
+"Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:93
+msgid "Announce contextual information during navigation"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:95
+msgid "Orca will notify you when navigating into/out of containers."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:97
+msgid "Announce blockquotes"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:98
+msgid "Announce forms"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:99
+msgid "Announce landmarks"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:100
+msgid "Announce lists"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:101
+msgid "Announce panels"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:102
+msgid "Announce tables"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:107
+msgid "These are independent of **Say All** settings."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:110
+msgid "Speak full row settings"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:112
+msgid "Orca will speak the full row rather than just the focused cell in:"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:114
+msgid "**GUI tables**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:115
+msgid "e.g., as email list   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:118
+msgid "**Document tables**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:119
+msgid "e.g., in Writer or web   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-speech.md:122
+msgid "**Spreadsheets**"
+msgstr ""

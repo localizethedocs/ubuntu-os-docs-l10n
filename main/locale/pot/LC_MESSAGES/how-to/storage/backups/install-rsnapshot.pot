@@ -1,0 +1,245 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:0
+msgid ""
+"Install and configure rsnapshot for incremental, scheduled backups of local "
+"and remote filesystems using rsync with hard links."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:7
+msgid "Topics: How-to Storage"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:13
+msgid "How to install and configure rsnapshot"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:15
+msgid ""
+"[`rsnapshot`](https://rsnapshot.org/) is an `rsync`-based {term}`filesystem` "
+"snapshot utility. It can take incremental backups of local and remote "
+"filesystems for any number of machines. rsnapshot makes extensive use of "
+"hard links, so disk space is only used when absolutely necessary. It "
+"leverages the power of `rsync` to create scheduled, incremental backups."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:17
+msgid "Install rsnapshot"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:19
+msgid "To install `rsnapshot` open a terminal shell and run:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:29
+msgid ""
+"If you want to backup a remote filesystem, the rsnapshot server needs to be "
+"able to access the target machine over SSH without password. For more "
+"information on how to enable this please see {ref}`OpenSSH documentation "
+"<openssh-server>`. If the backup target is a local filesystem there is no "
+"need to set up OpenSSH."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:31
+msgid "Configure rsnapshot"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:33
+msgid ""
+"The `rsnapshot` configuration resides in `/etc/rsnapshot.conf`. Below you "
+"can find some of the options available there."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:35
+msgid "The root directory where all snapshots will be stored is found at:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:37
+msgid "snapshot_root       /var/cache/rsnapshot/\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:41
+msgid "Number of backups to keep"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:43
+msgid ""
+"Since `rsnapshot` uses incremental backups, we can afford to keep older "
+"backups for a while before removing them. You set these up under the `BACKUP "
+"LEVELS / INTERVALS` section. You can tell `rsnapshot` to retain a specific "
+"number of backups of each kind of interval."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:45
+msgid ""
+"retain  daily   6\n"
+"retain  weekly    7\n"
+"retain  monthly   4\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:51
+msgid ""
+"In this example we will keep 6 snapshots of our daily strategy, 7 snapshots "
+"of our weekly strategy, and 4 snapshots of our monthly strategy. These data "
+"will guide the rotation made by `rsnapshot`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:53
+msgid "Remote machine access"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:55
+msgid ""
+"If you are accessing a remote machine over SSH and the port to bind is not "
+"the default (port `22`), you need to set the following variable with the "
+"port number:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:57
+msgid "ssh_args       -p 22222\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:61
+msgid "What to backup"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:63
+msgid ""
+"Now the most important part; you need to decide what you would like to "
+"backup."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:65
+msgid ""
+"If you are backing up locally to the same machine, this is as easy as "
+"specifying the directories that you want to save and following it with "
+"`localhost/` which will be a sub-directory in the `snapshot_root` that you "
+"set up earlier."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:67
+msgid ""
+"backup  /home/          localhost/\n"
+"backup  /etc/           localhost/\n"
+"backup  /usr/local/     localhost/\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:73
+msgid ""
+"If you are backing up a remote machine you just need to tell `rsnapshot` "
+"where the server is and which directories you would like to back up."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:-1
+msgid ""
+"backup root@example.com:/home/ example.com/    +rsync_long_args=--"
+"bwlimit=16,exclude=core\n"
+"backup root@example.com:/etc/  example.com/    exclude=mtab,exclude=core"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:81
+msgid ""
+"As you can see, you can pass extra `rsync` parameters (the `+` appends the "
+"parameter to the default list -- if you remove the `+` sign you override it) "
+"and also exclude directories."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:83
+msgid ""
+"You can check the comments in `/etc/rsnapshot.conf` and the {manpage}"
+"`rsnapshot(1)` manual page for more options."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:85
+msgid "Test configuration"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:87
+msgid ""
+"After modifying the configuration file, it is good practice to check if the "
+"syntax is OK:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:97
+msgid "You can also test your backup levels with the following command:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:107
+msgid ""
+"If you are happy with the output and want to see it in action you can run:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:117
+msgid "Scheduling backups"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:119
+msgid ""
+"With `rsnapshot` working correctly with the current configuration, the only "
+"thing left to do is schedule it to run at certain intervals. We will use "
+"cron to make this happen since `rsnapshot` includes a default cron file in `/"
+"etc/cron.d/rsnapshot`. If you open this file there are some entries "
+"commented out as reference."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:121
+msgid ""
+"0 4  * * *           root    /usr/bin/rsnapshot daily\n"
+"0 3  * * 1           root    /usr/bin/rsnapshot weekly\n"
+"0 2  1 * *           root    /usr/bin/rsnapshot monthly\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:127
+msgid "The settings above added to `/etc/cron.d/rsnapshot` run:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:129
+msgid "The **daily snapshot** everyday at 4:00 am"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:130
+msgid "The **weekly snapshot** every Monday at 3:00 am"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:131
+msgid "The **monthly snapshot** on the first of every month at 2:00 am"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:133
+msgid ""
+"For more information on how to schedule a backup using cron please take a "
+"look at the `Executing with cron` section in {ref}`Backups - Shell Scripts "
+"<back-up-using-shell-scripts>`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:135
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:137
+msgid "[rsnapshot official web page](https://rsnapshot.org/)"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:138
+msgid "{manpage}`rsnapshot(1)` manual page"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-rsnapshot.md:139
+msgid "{manpage}`rsync(1)` manual page"
+msgstr ""

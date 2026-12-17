@@ -1,0 +1,161 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:0
+msgid ""
+"Understand web server options for Ubuntu Server, including Apache, Nginx, "
+"and other HTTP server technologies."
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:7
+msgid "Topics: Explanation Server"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:13
+msgid "About web servers"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:15
+msgid ""
+"The primary function of a **web server** is to store, process and deliver "
+"**web pages** to clients. The clients communicate with the server by sending "
+"{term}`HTTP` requests."
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:17
+msgid ""
+"Clients, mostly via **web browsers**, request specific resources and the "
+"server responds with the content of that resource (or an error message). The "
+"response is usually a web page in the form of {term}`HTML` documents -- "
+"which may include images, style sheets, scripts, and text."
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:19
+msgid "URLs"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:21
+msgid ""
+"Users enter a Uniform Resource Locator (URL) to point to a web server by "
+"means of its {term}`Fully Qualified Domain Name (FQDN) <FQDN>` and a path to "
+"the required resource. For example, to view the home page of the [Ubuntu Web "
+"site](https://ubuntu.com/) a user will enter only the FQDN:"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:23
+msgid "www.ubuntu.com\n"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:27
+msgid ""
+"To view the [community](https://ubuntu.com/community) sub-page, a user will "
+"enter the FQDN followed by a path:"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:29
+msgid "www.ubuntu.com/community\n"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:33
+msgid "Transfer protocols"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:35
+msgid ""
+"The most common protocol used to transfer web pages is the Hyper Text "
+"Transfer Protocol ({term}`HTTP`). Protocols such as Hyper Text Transfer "
+"Protocol over Secure Sockets Layer ({term}`HTTPS`), and File Transfer "
+"Protocol (FTP), a protocol for uploading and downloading files, are also "
+"supported."
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:37
+msgid "HTTP status codes"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:39
+msgid ""
+"When accessing a web server, every {term}`HTTP` request received is "
+"responded to with content and a HTTP status code. HTTP status codes are "
+"three-digit codes, which are grouped into five different classes. The class "
+"of a status code can be quickly identified by its first digit:"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:41
+msgid "**1xx** :  *Informational* - Request received, continuing process"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:42
+msgid ""
+"**2xx** :  *Success* - The action was successfully received, understood, and "
+"accepted"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:43
+msgid ""
+"**3xx** :  *Redirection* - Further action must be taken in order to complete "
+"the request"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:44
+msgid ""
+"**4xx** :  *Client Error* - The request contains bad syntax or cannot be "
+"fulfilled"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:45
+msgid ""
+"**5xx** :  *Server Error* - The server failed to fulfill an apparently valid "
+"request"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:47
+msgid ""
+"For more information about status codes, [check the RFC 2616](https://"
+"www.w3.org/Protocols/rfc2616/rfc2616-sec6.html#sec6.1.1)."
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:49
+msgid "Implementation"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:51
+msgid ""
+"Web servers are heavily used in the deployment of websites, and there are "
+"two different implementations:"
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:53
+msgid ""
+"**Static web server**: The content of the server's response will be the "
+"hosted files \"as-is\"."
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:54
+msgid ""
+"**Dynamic web server**:  Consists of a web server plus additional software "
+"(usually an *application server* and a *database*)."
+msgstr ""
+
+#: ../../../explanation/servers/web-services/about-web-servers.md:56
+msgid ""
+"For example, to produce the web pages you see in your web browser, the "
+"application server might fill an {term}`HTML` template with contents from a "
+"database. We can therefore say that the content of the server's response is "
+"generated dynamically."
+msgstr ""

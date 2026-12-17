@@ -1,0 +1,587 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:1
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:7
+msgid "org.a11y.atspi.Component"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:9
+msgid "Description"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:11
+msgid ""
+"Interface that provides spatial and graphical information about the GUI "
+"component."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:13
+msgid "Methods"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:15
+msgid "org.a11y.atspi.Component.Contains"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:19
+msgid ""
+"Contains (\n"
+"  IN x i,\n"
+"  IN y i,\n"
+"  IN coord_type u,\n"
+"  OUT unnamed_arg3 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:28
+msgid "Component\\'s top level window; see the description."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:30
+msgid "Queries whether a point (x, y) is inside the component."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:32
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:72
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:112
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:142
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:295
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:340
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:449
+msgid "The `coord_type` values are as follows, and correspond to AtkCoordType:"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:36
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:74
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:114
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:144
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:297
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:342
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:451
+msgid ""
+"0 - Coordinates are relative to the screen. 1 - Coordinates are relative to "
+"the component\\'s toplevel window. 2 - Coordinates are relative to the "
+"component\\'s immediate parent."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:40
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:82
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:154
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:303
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:348
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:461
+msgid "x"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:42
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:84
+msgid "X coordinate of point."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:44
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:86
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:156
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:307
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:352
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:463
+msgid "y"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:46
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:88
+msgid "Y coordinate of point."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:48
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:90
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:121
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:150
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:319
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:356
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:457
+msgid "coord_type"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:50
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:92
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:123
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:152
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:321
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:358
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:459
+msgid "Whether the coordinates are relative to the screen or to the"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:52
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:94
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:360
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:465
+msgid "unnamed_arg3"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:54
+msgid "org.a11y.atspi.Component.GetAccessibleAtPoint"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:58
+msgid ""
+"GetAccessibleAtPoint (\n"
+"  IN x i,\n"
+"  IN y i,\n"
+"  IN coord_type u,\n"
+"  OUT unnamed_arg3 (so)\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:67
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:108
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:138
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:291
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:336
+msgid "component\\'s top level window; see the description."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:69
+msgid ""
+"Gets a reference to the accessible object that contains an (x, y) pair of "
+"coordinates."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:78
+msgid ""
+"Returns: A D-Bus name and object reference (so) for the sought object, or a "
+"null object reference \\\"/org/a11y/atspi/null\\\" if there is no object at "
+"the specified coordinates."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:96
+msgid "org.a11y.atspi.Component.GetExtents"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:101
+msgid ""
+"GetExtents (\n"
+"  IN coord_type u,\n"
+"  OUT unnamed_arg1 (iiii)\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:110
+msgid "Queries the pixel extents of a component."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:118
+msgid ""
+"Returns: a tuple (x, y, width, height) corresponding to the rectangle for "
+"the component\\'s extents."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:125
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:429
+msgid "unnamed_arg1"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:127
+msgid "org.a11y.atspi.Component.GetPosition"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:132
+msgid ""
+"GetPosition (\n"
+"  IN coord_type u,\n"
+"  OUT x i,\n"
+"  OUT y i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:140
+msgid "Queries the upper-left position of a component."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:148
+msgid "Returns: (x, y) coordinates of the component\\'s upper-left corner."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:158
+msgid "org.a11y.atspi.Component.GetSize"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:163
+msgid ""
+"GetSize (\n"
+"  OUT width i,\n"
+"  OUT height i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:168
+msgid "Queries the pixel size of a component."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:170
+msgid "Returns: (width, height) of the component\\'s rectangular area."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:172
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:311
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:376
+msgid "width"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:174
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:315
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:380
+msgid "height"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:176
+msgid "org.a11y.atspi.Component.GetLayer"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:181
+msgid ""
+"GetLayer (\n"
+"  OUT unnamed_arg0 u\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:185
+msgid ""
+"Queries the UI layer at which a component is rendered, which can help in "
+"determining when components occlude one another."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:188
+msgid ""
+"The layer of a component indicates its relative stacking order with respect "
+"to the onscreen visual representation of the UI. The layer index, in "
+"combination with the component\\'s extents, can be used to compute the "
+"visibility of all or part of a component. This is important in programmatic "
+"determination of region-of-interest for magnification, and in flat screen "
+"review models of the screen, as well as for other uses. Objects residing in "
+"two of the Layer categories support further z-ordering information, with "
+"respect to their peers in the same layer: namely, WINDOW and MDI. Relative "
+"stacking order for other objects within the same layer is not available; the "
+"recommended heuristic is first child paints first. In other words, assume "
+"that the first siblings in the child list are subject to being overpainted "
+"by later siblings if their bounds intersect. The order of layers, from "
+"bottom to top, is as follows:"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:203
+msgid "0 - INVALID: Error condition."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:205
+msgid ""
+"1 - BACKGROUND: Reserved for the desktop background; this is the bottom-most "
+"layer, over which everything else is painted."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:208
+msgid ""
+"2 - CANVAS: The \\'background\\' layer for most content renderers and UI "
+"component containers."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:211
+msgid ""
+"3 - WIDGET: The layer in which the majority of ordinary \\'foreground\\' "
+"widgets reside."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:214
+msgid ""
+"4 - MDI: A special layer between CANVAS and WIDGET, in which the \\'pseudo-"
+"windows\\' (e.g. the Multiple-Document Interface frames) reside. See the "
+"GetMDIZOrder method."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:218
+msgid "5 - POPUP: Layer for popup window content, above WIDGET."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:220
+msgid "6 - OVERLAY: The topmost layer."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:222
+msgid ""
+"7 - WINDOW: The layer in which a toplevel window background usually resides."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:225
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:243
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:258
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:275
+msgid "unnamed_arg0"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:227
+msgid "org.a11y.atspi.Component.GetMDIZOrder"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:232
+msgid ""
+"GetMDIZOrder (\n"
+"  OUT unnamed_arg0 n\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:236
+msgid ""
+"Queries the Z stacking order of a component which is in the MDI or WINDOW "
+"layer, per the GetLayer method. Bigger z-order numbers are nearer the top."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:240
+msgid ""
+"Returns: The z order of the component, or -1 if it is not in the MDI layer."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:245
+msgid "org.a11y.atspi.Component.GrabFocus"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:250
+msgid ""
+"GrabFocus (\n"
+"  OUT unnamed_arg0 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:254
+msgid "Attempts to set the keyboard input focus to the component."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:256
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:301
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:346
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:374
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:422
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:455
+msgid "Returns: true if successful, or false otherwise."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:260
+msgid "org.a11y.atspi.Component.GetAlpha"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:265
+msgid ""
+"GetAlpha (\n"
+"  OUT unnamed_arg0 d\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:269
+msgid ""
+"Gets the opacity/alpha value of a component, if alpha blending is in use."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:272
+msgid ""
+"Returns: opacity value in the \\[0.0, 1.0\\] range. 0 is fully transparent "
+"and 1 is fully opaque."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:277
+msgid "org.a11y.atspi.Component.SetExtents"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:282
+msgid ""
+"SetExtents (\n"
+"  IN x i,\n"
+"  IN y i,\n"
+"  IN width i,\n"
+"  IN height i,\n"
+"  IN coord_type u,\n"
+"  OUT unnamed_arg5 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:293
+msgid "Moves and resizes the component."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:305
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:350
+msgid "the new horizontal position to which the component should be moved."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:309
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:354
+msgid "the new vertical position to which the component should be moved."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:313
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:378
+msgid "the width to which the component should be resized."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:317
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:382
+msgid "the height to which the component should be resized."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:323
+msgid "unnamed_arg5"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:325
+msgid "org.a11y.atspi.Component.SetPosition"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:329
+msgid ""
+"SetPosition (\n"
+"  IN x i,\n"
+"  IN y i,\n"
+"  IN coord_type u,\n"
+"  OUT unnamed_arg3 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:338
+msgid "Moves the component to the specified position."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:362
+msgid "org.a11y.atspi.Component.SetSize"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:366
+msgid ""
+"SetSize (\n"
+"  IN width i,\n"
+"  IN height i,\n"
+"  OUT unnamed_arg2 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:372
+msgid "Resizes the component to the given pixel dimensions."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:384
+msgid "unnamed_arg2"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:386
+msgid "org.a11y.atspi.Component.ScrollTo"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:390
+msgid ""
+"ScrollTo (\n"
+"  IN type u,\n"
+"  OUT unnamed_arg1 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:395
+msgid ""
+"Makes the component visible on the screen by scrolling all necessary parents."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:398
+msgid "The `type` corresponds to AtkScrollType:"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:400
+msgid ""
+"0 - TOP_LEFT: Scroll the object vertically and horizontally to bring its top "
+"left corner to the top left corner of the window."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:403
+msgid ""
+"1 - BOTTOM_RIGHT: Scroll the object vertically and horizontally to bring its "
+"bottom right corner to the bottom right corner of the window."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:406
+msgid ""
+"2 - TOP_EDGE: Scroll the object vertically to bring its top edge to the top "
+"edge of the window."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:409
+msgid ""
+"3 - BOTTOM_EDGE: Scroll the object vertically to bring its bottom edge to "
+"the bottom edge of the window."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:412
+msgid ""
+"4 - LEFT_EDGE: Scroll the object vertically and horizontally to bring its "
+"left edge to the left edge of the window."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:415
+msgid ""
+"5 - RIGHT_EDGE: Scroll the object vertically and horizontally to bring its "
+"right edge to the right edge of the window."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:418
+msgid ""
+"6 - ANYWHERE: Scroll the object vertically and horizontally so that as much "
+"as possible of the object becomes visible. The exact placement is determined "
+"by the application."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:424
+msgid "type"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:426
+msgid "How to position the component within its parent; see the   description."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:431
+msgid "org.a11y.atspi.Component.ScrollToPoint"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:435
+msgid ""
+"ScrollToPoint (\n"
+"  IN coord_type u,\n"
+"  IN x i,\n"
+"  IN y i,\n"
+"  OUT unnamed_arg3 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:442
+msgid ""
+"component\\'s top level window; see the description. `x`: X coordinate "
+"within the component to make visible. `y`: Y coordinate within the component "
+"to make visible."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component.md:446
+msgid ""
+"Similar to the ScrollTo method, but makes a specific point from the "
+"component visible in its parent."
+msgstr ""

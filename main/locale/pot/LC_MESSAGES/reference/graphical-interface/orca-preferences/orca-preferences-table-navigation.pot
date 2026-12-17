@@ -1,0 +1,87 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:0
+msgid ""
+"Configure how Orca announces cell coordinates, spans and headers and skips "
+"blank cells when you navigate tables."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:7
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:13
+msgid "Table navigation preferences"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:15
+msgid ""
+"The following options allow you to customize how Orca behaves when "
+"navigating within a table in applications that support Structural "
+"Navigation, see {ref}`orca-navigate-the-document-structure`."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:17
+msgid "Speak cell coordinates"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:19
+msgid ""
+"If checked, Orca announces the coordinates of each cell you navigate to."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:21
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:27
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:33
+msgid "**Default value**: checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:23
+msgid "Speak multiple cell spans"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:25
+msgid ""
+"If checked, Orca announces how many rows or columns a cell spans when it "
+"spans more than one."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:29
+msgid "Announce cell header"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:31
+msgid ""
+"If checked, Orca announces changes in the header if the headers for the "
+"current cell can be determined."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:35
+msgid "Skip blank cells"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:37
+msgid ""
+"If checked, Orca skips blank cells when you are using {ref}`orca-structural-"
+"navigation-commands` to access the table."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation.md:39
+msgid "**Default value**: not checked"
+msgstr ""

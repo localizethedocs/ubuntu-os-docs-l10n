@@ -1,0 +1,69 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/accessibility/index.md:1
+msgid "Topics: Index Desktop Accessibility"
+msgstr ""
+
+#: ../../../how-to/accessibility/index.md:8
+msgid "Accessibility on Ubuntu"
+msgstr ""
+
+#: ../../../how-to/accessibility/index.md:10
+msgid ""
+"Ubuntu aims at making the operating system, and its derivatives, usable by "
+"as many people as possible across ages, languages and physical abilities. "
+"This includes providing an accessible platform with high quality assistive "
+"tools, and ensuring that other applications work well with these. The system "
+"includes assistive technologies to support users with various impairments "
+"and special needs, and to interact with common assistive devices."
+msgstr ""
+
+#: ../../../how-to/accessibility/index.md:12
+msgid "Visual accessibility"
+msgstr ""
+
+#: ../../../how-to/accessibility/index.md:14
+msgid ""
+"Tools and settings for visual accessibility, including the Orca screen "
+"reader, screen magnification, larger text and contrast adjustments."
+msgstr ""
+
+#: ../../../how-to/accessibility/index.md:22
+msgid "Hearing accessibility"
+msgstr ""
+
+#: ../../../how-to/accessibility/index.md:24
+msgid "Settings that provide visual alternatives to audio cues."
+msgstr ""
+
+#: ../../../how-to/accessibility/index.md:32
+msgid "Mobility accessibility"
+msgstr ""
+
+#: ../../../how-to/accessibility/index.md:34
+msgid "Options to adapt the mouse, touchpad, and keyboard."
+msgstr ""
+
+#: ../../../how-to/accessibility/index.md:42
+msgid "Additional resources"
+msgstr ""
+
+#: ../../../how-to/accessibility/index.md:44
+msgid "{ref}`what-is-the-menu-key`"
+msgstr ""

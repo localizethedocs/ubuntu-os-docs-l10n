@@ -1,0 +1,796 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:0
+msgid ""
+"Understand multipath configuration options and settings for device mapper "
+"multipathing on Ubuntu Server."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:7
+msgid "Topics: Explanation Storage"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:13
+msgid "Multipath configuration options and overview"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:15
+msgid ""
+"It is recommended that you first read the {ref}`device mapper multipathing "
+"introduction <intro-to-multipath>` if you are unfamiliar with the concepts "
+"and terms. For consistency, we refer to device mapper multipathing as "
+"**multipath**."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:17
+msgid ""
+"Multipath usually works out-of-the-box with most common storage. This "
+"doesn't mean the default configuration variables should be used in "
+"production: they don't treat important parameters your storage might need."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:19
+msgid ""
+"It's a good idea to consult your storage manufacturer's install guide for "
+"the Linux Multipath configuration options. Storage vendors often provide the "
+"most adequate options for Linux, including minimal versions required for "
+"kernel and multipath-tools."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:21
+msgid ""
+"Default multipath configuration values can be overridden by editing the `/"
+"etc/multipath.conf` file and restarting the `multipathd` service. This page "
+"provides information on parsing and modifying the `multipath.conf` file."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:23
+msgid "Configuration file overview"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:25
+msgid "The `multipath.conf` configuration file contains entries of the form:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:27
+msgid ""
+"<section> {\n"
+"       <attribute> <value>\n"
+"       ...\n"
+"       <subsection> {\n"
+"              <attribute> <value>\n"
+"              ...\n"
+"       }\n"
+"}\n"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:38
+msgid "The following keywords are recognized:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:40
+msgid ""
+"**`defaults`**: Defines default values for attributes used whenever no "
+"values are given in the appropriate device or multipath sections."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:42
+msgid ""
+"**`blacklist`**: Defines which devices should be excluded from the multipath "
+"topology discovery."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:44
+msgid ""
+"**`blacklist_exceptions`**: Defines which devices should be included in the "
+"multipath topology discovery, despite being listed in the blocklist section."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:46
+msgid ""
+"**`multipaths`**: Defines the multipath topologies. They are indexed by a "
+"World Wide Identifier (WWID). Attributes set in this section take precedence "
+"**over all others**."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:48
+msgid ""
+"**`devices`**: Defines the device-specific settings. Devices are identified "
+"by vendor, product, and revision."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:50
+msgid ""
+"**`overrides`**: This section defines values for attributes that should "
+"override the device-specific settings for all devices."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:52
+msgid "Configuration file defaults"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:54
+msgid ""
+"Currently, the multipath configuration file ONLY includes a minor `defaults` "
+"section that sets the `user_friendly_names` parameter to 'yes':"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:56
+msgid ""
+"defaults {\n"
+"    user_friendly_names yes\n"
+"}\n"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:62
+msgid ""
+"This overwrites the default value of the `user_friendly_names` parameter."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:64
+msgid ""
+"All the multipath attributes that can be set in the `defaults` section of "
+"the `multipath.conf` file can be found {manpage}`in the manual pages "
+"<multipath.conf(5)>` with an explanation of what they mean. The attributes "
+"are:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:66
+msgid "`verbosity`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:67
+msgid "`polling_interval`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:68
+msgid "`max_polling_interval`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:69
+msgid "`reassign_maps`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:70
+msgid "`multipath_dir`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:71
+#: ../../../explanation/storage/multipath/configuring-multipath.md:212
+#: ../../../explanation/storage/multipath/configuring-multipath.md:287
+msgid "`path_selector`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:72
+#: ../../../explanation/storage/multipath/configuring-multipath.md:211
+#: ../../../explanation/storage/multipath/configuring-multipath.md:284
+msgid "`path_grouping_policy`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:73
+msgid "`uid_attrs`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:74
+#: ../../../explanation/storage/multipath/configuring-multipath.md:285
+msgid "`uid_attribute`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:75
+#: ../../../explanation/storage/multipath/configuring-multipath.md:286
+msgid "`getuid_callout`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:76
+#: ../../../explanation/storage/multipath/configuring-multipath.md:213
+#: ../../../explanation/storage/multipath/configuring-multipath.md:289
+msgid "`prio`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:77
+#: ../../../explanation/storage/multipath/configuring-multipath.md:214
+#: ../../../explanation/storage/multipath/configuring-multipath.md:290
+msgid "`prio_args`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:78
+#: ../../../explanation/storage/multipath/configuring-multipath.md:221
+#: ../../../explanation/storage/multipath/configuring-multipath.md:291
+msgid "`features`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:79
+#: ../../../explanation/storage/multipath/configuring-multipath.md:288
+msgid "`path_checker`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:80
+msgid "`alias_prefix`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:81
+#: ../../../explanation/storage/multipath/configuring-multipath.md:215
+#: ../../../explanation/storage/multipath/configuring-multipath.md:292
+msgid "`failback`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:82
+#: ../../../explanation/storage/multipath/configuring-multipath.md:218
+#: ../../../explanation/storage/multipath/configuring-multipath.md:295
+msgid "`rr_min_io`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:83
+#: ../../../explanation/storage/multipath/configuring-multipath.md:219
+#: ../../../explanation/storage/multipath/configuring-multipath.md:296
+msgid "`rr_min_io_rq`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:84
+msgid "`max_fds`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:85
+#: ../../../explanation/storage/multipath/configuring-multipath.md:216
+#: ../../../explanation/storage/multipath/configuring-multipath.md:293
+msgid "`rr_weight`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:86
+#: ../../../explanation/storage/multipath/configuring-multipath.md:217
+#: ../../../explanation/storage/multipath/configuring-multipath.md:294
+msgid "`no_path_retry`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:87
+msgid "`queue_without_daemon`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:88
+msgid "`checker_timeout`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:89
+#: ../../../explanation/storage/multipath/configuring-multipath.md:220
+#: ../../../explanation/storage/multipath/configuring-multipath.md:299
+msgid "`flush_on_last_del`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:90
+#: ../../../explanation/storage/multipath/configuring-multipath.md:223
+#: ../../../explanation/storage/multipath/configuring-multipath.md:300
+msgid "`user_friendly_names`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:91
+#: ../../../explanation/storage/multipath/configuring-multipath.md:297
+msgid "`fast_io_fail_tmo`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:92
+#: ../../../explanation/storage/multipath/configuring-multipath.md:298
+msgid "`dev_loss_tmo`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:93
+msgid "`bindings_file`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:94
+msgid "`wwids_file`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:95
+msgid "`prkeys_file`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:96
+msgid "`log_checker_err`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:97
+#: ../../../explanation/storage/multipath/configuring-multipath.md:222
+msgid "`reservation_key`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:98
+#: ../../../explanation/storage/multipath/configuring-multipath.md:317
+msgid "`all_tg_pt`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:99
+#: ../../../explanation/storage/multipath/configuring-multipath.md:301
+msgid "`retain_attached_hw_handler`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:100
+#: ../../../explanation/storage/multipath/configuring-multipath.md:302
+msgid "`detect_prio`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:101
+#: ../../../explanation/storage/multipath/configuring-multipath.md:303
+msgid "`detect_checker`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:102
+msgid "`force_sync`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:103
+msgid "`strict_timing`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:104
+#: ../../../explanation/storage/multipath/configuring-multipath.md:224
+#: ../../../explanation/storage/multipath/configuring-multipath.md:304
+msgid "`deferred_remove`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:105
+msgid "`partition_delimiter`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:106
+msgid "`config_dir`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:107
+#: ../../../explanation/storage/multipath/configuring-multipath.md:225
+#: ../../../explanation/storage/multipath/configuring-multipath.md:305
+msgid "`san_path_err_threshold`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:108
+#: ../../../explanation/storage/multipath/configuring-multipath.md:226
+#: ../../../explanation/storage/multipath/configuring-multipath.md:306
+msgid "`san_path_err_forget_rate`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:109
+#: ../../../explanation/storage/multipath/configuring-multipath.md:227
+#: ../../../explanation/storage/multipath/configuring-multipath.md:307
+msgid "`san_path_err_recovery_time`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:110
+#: ../../../explanation/storage/multipath/configuring-multipath.md:231
+#: ../../../explanation/storage/multipath/configuring-multipath.md:311
+msgid "`marginal_path_double_failed_time`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:111
+#: ../../../explanation/storage/multipath/configuring-multipath.md:228
+#: ../../../explanation/storage/multipath/configuring-multipath.md:308
+msgid "`marginal_path_err_sample_time`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:112
+#: ../../../explanation/storage/multipath/configuring-multipath.md:229
+#: ../../../explanation/storage/multipath/configuring-multipath.md:309
+msgid "`marginal_path_err_rate_threshold`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:113
+#: ../../../explanation/storage/multipath/configuring-multipath.md:230
+#: ../../../explanation/storage/multipath/configuring-multipath.md:310
+msgid "`marginal_path_err_recheck_gap_time`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:114
+#: ../../../explanation/storage/multipath/configuring-multipath.md:232
+#: ../../../explanation/storage/multipath/configuring-multipath.md:312
+msgid "`delay_watch_checks`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:115
+#: ../../../explanation/storage/multipath/configuring-multipath.md:233
+#: ../../../explanation/storage/multipath/configuring-multipath.md:313
+msgid "`delay_wait_checks`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:116
+msgid "`marginal_pathgroups`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:117
+msgid "`find_multipaths`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:118
+msgid "`find_multipaths_timeout`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:119
+msgid "`uxsock_timeout`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:120
+msgid "`retrigger_tries`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:121
+msgid "`retrigger_delay`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:122
+msgid "`missing_uev_wait_timeout`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:123
+#: ../../../explanation/storage/multipath/configuring-multipath.md:234
+#: ../../../explanation/storage/multipath/configuring-multipath.md:314
+msgid "`skip_kpartx`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:124
+msgid "`disable_changed_wwids`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:125
+msgid "`remove_retries`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:126
+#: ../../../explanation/storage/multipath/configuring-multipath.md:235
+#: ../../../explanation/storage/multipath/configuring-multipath.md:315
+msgid "`max_sectors_kb`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:127
+#: ../../../explanation/storage/multipath/configuring-multipath.md:236
+#: ../../../explanation/storage/multipath/configuring-multipath.md:316
+msgid "`ghost_delay`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:128
+msgid "`enable_foreign`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:131
+msgid ""
+"Previously, the `multipath-tools` project provided a complete configuration "
+"file with all the most commonly used options for each of the most-used "
+"storage devices. Currently, you can see all those default options by running "
+"`sudo multipath -t`. This will dump a used configuration file including all "
+"the embedded default options."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:134
+msgid "Configuration file blocklist and exceptions"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:136
+msgid ""
+"The blocklist section is used to exclude specific devices from the multipath "
+"topology. It is most commonly used to exclude local disks, non-multipathed "
+"devices, or non-disk devices."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:138
+msgid "By `devnode`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:140
+msgid ""
+"The default blocklist consists of the regular expressions `\"^(ram|zram|raw|"
+"loop|fd|md|dm-|sr|scd|st|dcssblk)[0-9]\"` and `\"^(td|hd|vd)[a-z]\"`. This "
+"causes virtual devices, non-disk devices, and some other device types to be "
+"excluded from multipath handling by default."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:142
+msgid ""
+"blacklist {\n"
+"    devnode \"^(ram|zram|raw|loop|fd|md|dm-|sr|scd|st|dcssblk)[0-9]\"\n"
+"    devnode \"^(td|hd|vd)[a-z]\"\n"
+"    devnode \"^cciss!c[0-9]d[0-9]*\"\n"
+"}\n"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:150
+msgid "By `wwid`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:152
+msgid ""
+"Regular expression for the World Wide Identifier of a device to be excluded/"
+"included"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:154
+msgid "By device"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:156
+msgid ""
+"Subsection for the device description. This subsection recognizes the "
+"`vendor` and `product` keywords. Both are regular expressions."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:158
+msgid ""
+"device {\n"
+"    vendor \"LENOVO\"\n"
+"    product \"Universal Xport\"\n"
+"}\n"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:165
+msgid "By property"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:167
+msgid ""
+"Regular expression for a `udev` property. All devices that have matching "
+"`udev` properties will be excluded/included. The handling of the property "
+"keyword is special, because devices must have at least one allowlisted "
+"`udev` property; otherwise they're treated as blocklisted, and the message "
+"\"{spellexception}`blacklisted`, `udev` property missing\" is displayed in "
+"the logs."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:130
+msgid "<spellexception>blacklisted</spellexception>"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:169
+msgid "Blocklist by protocol"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:171
+msgid ""
+"The protocol strings that multipath recognizes are `scsi:fcp`, `scsi:spi`, "
+"`scsi:ssa`, `scsi:sbp`, `scsi:srp`, `scsi:iscsi`, `scsi:sas`, `scsi:adt`, "
+"`scsi:ata`, `scsi:unspec`, `ccw`, `cciss`, `nvme`, and `undef`. The protocol "
+"that a path is using can be viewed by running:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:181
+msgid "Blocklist exceptions"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:183
+msgid ""
+"The `blacklist_exceptions` section is used to revert the actions of the "
+"blocklist section. This allows one to selectively include (\"{spellexception}"
+"`whitelist`\") devices which would normally be excluded via the blocklist "
+"section."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:173
+msgid "<spellexception>whitelist</spellexception>"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:185
+msgid ""
+"blacklist_exceptions {\n"
+"    property \"(SCSI_IDENT_|ID_WWN)\"\n"
+"}\n"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:192
+msgid ""
+"A common use is to blocklist \"everything\" using a catch-all regular "
+"expression, and create specific `blacklist_exceptions` entries for those "
+"devices that should be handled by `multipath-tools`."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:195
+msgid "Configuration file multipath section"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:197
+msgid ""
+"The `multipaths` section allows setting attributes of **multipath maps**. "
+"The attributes set via the multipaths section (see list below) take "
+"precedence over all other configuration settings, including those from the "
+"overrides section."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:199
+msgid ""
+"The only recognized attribute for the multipaths section is the multipath "
+"subsection. If there is more than one multipath subsection matching a given "
+"WWID, the contents of these sections are merged, and settings from later "
+"entries take precedence."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:201
+msgid "The multipath subsection recognizes the following attributes:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:203
+msgid ""
+"`wwid`: (Mandatory) World Wide Identifier. Detected multipath maps are "
+"matched against this attribute. Note that, unlike the `wwid` attribute in "
+"the blocklist section, this is not a regular expression or a sub-string; "
+"WWIDs must match exactly inside the multipaths section."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:205
+msgid ""
+"`alias`: Symbolic name for the multipath map. This takes precedence over an "
+"entry for the same WWID in the `bindings_file`."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:207
+#: ../../../explanation/storage/multipath/configuring-multipath.md:280
+msgid "Optional attributes"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:209
+msgid ""
+"The following attributes are optional; if not set, the default values are "
+"taken from the overrides, devices, or defaults section of the {manpage}"
+"`multipath.conf(5)` manual page:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:238
+#: ../../../explanation/storage/multipath/configuring-multipath.md:319
+msgid "Example"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:240
+msgid ""
+"multipaths {\n"
+"    multipath {\n"
+"        wwid                    3600508b4000156d700012000000b0000\n"
+"        alias                   yellow\n"
+"        path_grouping_policy    multibus\n"
+"        path_selector           \"round-robin 0\"\n"
+"        failback                manual\n"
+"        rr_weight               priorities\n"
+"        no_path_retry           5\n"
+"    }\n"
+"    multipath {\n"
+"        wwid                    1DEC_____321816758474\n"
+"        alias                   red\n"
+"    }\n"
+"}\n"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:258
+msgid "Configuration file devices section"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:260
+msgid ""
+"`multipath-tools` has a built-in **device table** with reasonable defaults "
+"for more than 100 known multipath-capable storage devices. The `devices` "
+"section can be used to override these settings. If there are multiple "
+"matches for a given device, the attributes of all matching entries are "
+"applied to it. If an attribute is specified in several matching device "
+"subsections, later entries take precedence."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:262
+msgid ""
+"The only recognized attribute for the `devices` section is the `device` "
+"subsection. Devices detected in the system are matched against the device "
+"entries using the vendor, product, and revision fields."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:264
+msgid ""
+"The vendor, product, and revision fields that multipath or `multipathd` "
+"detect for devices in a system depend on the device type. For SCSI devices, "
+"they correspond to the respective fields of the \"SCSI INQUIRY\" page. In "
+"general, the command `multipathd show paths format \"%d %s\"` command can be "
+"used to see the detected properties for all devices in the system."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:266
+msgid "The device subsection recognizes the following attributes:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:268
+msgid "**`vendor`**: (Mandatory) Regular expression to match the vendor name."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:269
+msgid ""
+"**`product`**: (Mandatory) Regular expression to match the product name."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:270
+msgid "**`revision`**: Regular expression to match the product revision."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:271
+msgid ""
+"**`product_blacklist`**: Products with the given vendor matching this string "
+"are blocklisted."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:272
+msgid ""
+"**`alias_prefix`**: The `user_friendly_names` prefix to use for this device "
+"type, instead of the default `mpath`."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:273
+msgid ""
+"**`hardware_handler`**: The hardware handler to use for this device type. "
+"The following hardware handlers are implemented (all of these are hardware-"
+"dependent):"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:274
+msgid ""
+"**`1 emc`**: Hardware handler for {term}`DGC` class arrays as CLARiiON CX/AX "
+"and EMC VNX and Unity families."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:275
+msgid ""
+"**`1 rdac`**: Hardware handler for LSI / {term}`Engenio` / NetApp RDAC class "
+"as NetApp {spellexception}`SANtricity` E/EF Series, and OEM arrays from IBM "
+"DELL SGI STK and SUN."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:191
+msgid "<spellexception>SANtricity</spellexception>"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:276
+msgid ""
+"**`1 hp_sw`**: Hardware handler for HP/COMPAQ/DEC HSG80 and MSA/HSV arrays "
+"with Active/Standby mode exclusively."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:277
+msgid "**`1 alua`**: Hardware handler for SCSI-3 ALUA-compatible arrays."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:278
+msgid "**`1 ana`**: Hardware handler for NVMe ANA-compatible arrays."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:282
+msgid ""
+"The following attributes are optional -- if not set, the default values are "
+"taken from the defaults section:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/configuring-multipath.md:321
+msgid ""
+"devices {\n"
+"    device {\n"
+"        vendor \"3PARdata\"\n"
+"        product \"VV\"\n"
+"        path_grouping_policy \"group_by_prio\"\n"
+"        hardware_handler \"1 alua\"\n"
+"        prio \"alua\"\n"
+"        failback \"immediate\"\n"
+"        no_path_retry 18\n"
+"        fast_io_fail_tmo 10\n"
+"        dev_loss_tmo \"infinity\"\n"
+"    }\n"
+"    device {\n"
+"        vendor \"DEC\"\n"
+"        product \"HSG80\"\n"
+"        path_grouping_policy \"group_by_prio\"\n"
+"        path_checker \"hp_sw\"\n"
+"        hardware_handler \"1 hp_sw\"\n"
+"        prio \"hp_sw\"\n"
+"        no_path_retry \"queue\"\n"
+"    }\n"
+"}\n"
+msgstr ""

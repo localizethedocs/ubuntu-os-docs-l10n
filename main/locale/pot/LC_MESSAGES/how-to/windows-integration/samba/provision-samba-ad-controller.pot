@@ -1,0 +1,560 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:0
+msgid ""
+"Bootstrap and provision a Samba Active Directory Domain Controller for "
+"authentication services without file or print sharing."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:7
+msgid "Topics: How-to Windows"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:13
+msgid "Provisioning a Samba Active Directory Domain Controller"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:15
+msgid ""
+"A Samba Active Directory Domain Controller (also known as just Samba AD/DC) "
+"is a server running Samba services that can provide authentication to domain "
+"users and computers, linux or Windows. It should be dedicated to "
+"authentication and authorization services, and not provide file or print "
+"services: that should be the role of member servers joined to the domain."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:18
+msgid ""
+"For more information on why the Samba AD/DC server should not be used to "
+"provide file and print services, please refer to this [list of reasons and "
+"caveats in the Samba Wiki](https://wiki.samba.org/index.php/"
+"Setting_up_Samba_as_an_Active_Directory_Domain_Controller#Using_the_Domain_Controller_as_a_File_Server_(Optional))."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:21
+msgid ""
+"This guide will show how to bootstrap a Samba AD/DC server and verify it's "
+"functioning properly."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:23
+msgid "Installation"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:25
+msgid ""
+"This command will install the packages necessary for bootstrapping and "
+"testing the Samba AD/DC services:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:35
+msgid ""
+"Note that the installation of `krb5-user` might prompt some questions. It's "
+"fine to answer with just the default values (just hit ENTER) at this stage, "
+"including when it asks about what the Kerberos realm and servers are."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:37
+msgid ""
+"Next, we should make sure that the normal Samba services `smbd`, `nmbd`, and "
+"`windind`, are disabled:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:54
+msgid "And enable the Samba AD/DC service, but without starting it yet:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:72
+msgid ""
+"A Samba AD/DC deployment represents a collection of services connected to "
+"each other, and needs its own specific systemd service unit."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:75
+msgid ""
+"The Samba AD/DC provisioning tool will want to create a new Samba "
+"configuration file, dedicated to the AD/DC role, but it will refrain from "
+"replacing an existing one. We have to therefore move it away before "
+"continuing:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:85
+msgid "Provisioning"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:87
+msgid ""
+"With the packages installed, the Samba AD/DC service can be provisioned. For "
+"this how-to, we will use the following values:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:89
+msgid "Domain: `EXAMPLE`"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:90
+msgid "Realm: `EXAMPLE.INTERNAL`"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:91
+msgid "Administrator password: `Passw0rd` (pick your own)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:93
+msgid "To perform the provisioning, run this command:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:109
+msgid ""
+"If you omit the `--adminpass` option, a random password will be chosen and "
+"be included in the provisioning output. Be sure to save it!"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:112
+msgid ""
+"Providing passwords in the command line is generally unsafe. Other users on "
+"the system who can see the process listing can spot the password, and it "
+"will also be saved in the shell history, unless the command starts with a "
+"blank space."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:115
+msgid ""
+"The command will take a few seconds to run, and will output a lot of "
+"information. In the end, it should be like this (long lines truncated for "
+"better readability):"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:-1
+msgid ""
+"(...)\n"
+"INFO ... #498: Server Role:     active directory domain controller\n"
+"INFO ... #499: Hostname:        ad\n"
+"INFO ... #500: NetBIOS Domain:  EXAMPLE\n"
+"INFO ... #501: DNS Domain:      example.internal\n"
+"INFO ... #502: DOMAIN SID:      S-1-5-21-2373640847-2123283686-338028823"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:127
+msgid ""
+"If you didn't use the `--adminpass` option, the administrator password will "
+"be part of the output above in a line like this:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:-1
+msgid "INFO ... #497: Admin password:  sbruR-Py>];k=KDn1H58PB#"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:134
+msgid "Post-installation steps"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:136
+msgid ""
+"The AD/DC services are not running yet. Some post-installation steps are "
+"necessary before the services can be started."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:138
+msgid ""
+"First, adjust `dns forwarder` in `/etc/samba/smb.conf` to point at your "
+"{term}`DNS` server. It will be used for all queries that are not local to "
+"the Active Directory domain we just deployed (`EXAMPLE.INTERNAL`). The "
+"provisioning script simply copied the server IP from `/etc/resolv.conf` to "
+"this parameter, but if we leave it like that, it will point back to itself:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:140
+msgid ""
+"[global]\n"
+"    dns forwarder = 127.0.0.53\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:145
+msgid ""
+"If unsure, it's best to use the current DNS server this system is already "
+"using. That can be seen with the `resolvectl status` command. Look for the "
+"`Current DNS Server` line and note the IP address:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:-1
+msgid ""
+"Global\n"
+"            Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\n"
+"    resolv.conf mode: stub\n"
+"\n"
+"Link 2 (enp5s0)\n"
+"    Current Scopes: DNS\n"
+"            Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/"
+"unsupported\n"
+"Current DNS Server: 10.10.17.1\n"
+"        DNS Servers: 10.10.17.1\n"
+"        DNS Domain: lxd"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:161
+msgid ""
+"In the above example, the DNS server is `10.10.17.1`, so that should be used "
+"in `/etc/samba/smb.conf`'s `dns forwarder`:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:163
+msgid ""
+"[global]\n"
+"    dns forwarder = 10.10.17.1\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:168
+msgid ""
+"Next, we need to be sure this system will be using the Samba DNS server for "
+"its queries, and for that we need to adjust `/etc/resolv.conf`. That file "
+"will be a symlink, so instead of just rewriting its contents, first we have "
+"to remove it:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:179
+msgid ""
+"This will make `sudo` issue complaints about DNS from this point on, until "
+"the Samba DNS service is up and running."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:182
+msgid "And now recreate the file `/etc/resolv.conf` with this content:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:184
+msgid ""
+"nameserver 127.0.0.1\n"
+"search example.internal\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:189
+msgid ""
+"Stop and disable `systemd-resolved` as the resolver will now be using the "
+"Samba DNS server directly:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:199
+msgid ""
+"Finally, we need to update `/etc/krb5.conf` with the content generated by "
+"the Samba provisioning script. Since this system is dedicated to being a "
+"Samba AD/DC server, we can just copy the generated file over:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:209
+msgid ""
+"If there are other Kerberos realms involved, you should manually merge the "
+"two files."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:211
+msgid "We are now ready to start the Samba AD/DC services:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:221
+msgid ""
+"And this concludes the installation. The next section will show how to "
+"perform some basic checks."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:223
+msgid "Verification"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:225
+msgid ""
+"Here are some verification steps that can be run to check that the "
+"provisioning was done correctly and the service is ready."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:227
+msgid "Kerberos authentication"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:229
+msgid ""
+"A Kerberos ticket for the *Administrator* principal can be obtained with the "
+"`kinit` command. Note you don't have to be *root* to run this command. It's "
+"perfectly fine to get a ticket for a different principal than your own user, "
+"even a privileged one:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:239
+msgid ""
+"The command will ask for a password. The password is the one supplied to the "
+"`samba-tool` command earlier, when the domain was provisioned, or the "
+"randomly chosen one if the `--adminpass` option was not used."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:241
+msgid "Password for Administrator@EXAMPLE.INTERNAL:\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:246
+msgid ""
+"If you are not familiar with Kerberos, please see our {ref}`Introduction to "
+"Kerberos<introduction-to-kerberos>`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:249
+msgid ""
+"To verify the ticket was obtained, use `klist`, which should have output "
+"similar to the following:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:-1
+msgid ""
+"Ticket cache: FILE:/tmp/krb5cc_1000\n"
+"Default principal: Administrator@EXAMPLE.INTERNAL\n"
+"\n"
+"Valid starting     Expires            Service principal\n"
+"07/24/24 13:52:33  07/24/24 23:52:33  krbtgt/"
+"EXAMPLE.INTERNAL@EXAMPLE.INTERNAL\n"
+"        renew until 07/25/24 13:52:02"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:261
+msgid "DNS tests"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:263
+msgid ""
+"Using the Kerberos ticket from the step above, we can check the DNS server "
+"that Samba is running."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:265
+msgid ""
+"If everything is correct, the `hostname` command should be able to return "
+"both the short {term}`hostname`, and the fully qualified hostname."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:267
+msgid "For the short hostname, use the command:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:277
+msgid "For the fully qualified hostname, run this instead:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:287
+msgid ""
+"For example, `hostname -f` would return something like "
+"`ad.example.internal`, while `hostname` returns only `ad`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:289
+msgid "Server Information"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:291
+msgid ""
+"With that information at hand and verified, we can perform further checks. "
+"Let's get information about the DNS service provided by this domain "
+"controller (the output here is quite long and has been truncated):"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:-1
+msgid ""
+"dwVersion                   : 0xece0205\n"
+"fBootMethod                 : DNS_BOOT_METHOD_DIRECTORY\n"
+"fAdminConfigured            : FALSE\n"
+"fAllowUpdate                : TRUE\n"
+"fDsAvailable                : TRUE\n"
+"pszServerName               : AD.example.internal\n"
+"pszDsContainer              : "
+"CN=MicrosoftDNS,DC=DomainDnsZones,DC=example,DC=internal\n"
+"(...)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:310
+msgid ""
+"Even though it doesn't look like it, the `samba-tool dns serverinfo` command "
+"used Kerberos authentication. The `klist` command output now shows another "
+"ticket that was obtained automatically:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:-1
+msgid ""
+"Ticket cache: FILE:/tmp/krb5cc_1000\n"
+"Default principal: Administrator@EXAMPLE.INTERNAL\n"
+"\n"
+"Valid starting     Expires            Service principal\n"
+"07/24/24 14:29:55  07/25/24 00:29:55  krbtgt/"
+"EXAMPLE.INTERNAL@EXAMPLE.INTERNAL\n"
+"        renew until 07/25/24 14:29:53\n"
+"07/24/24 14:29:59  07/25/24 00:29:55  host/"
+"ad.example.internal@EXAMPLE.INTERNAL\n"
+"        renew until 07/25/24 14:29:53"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:324
+msgid ""
+"A ticket for the `host/ad.example.internal@EXAMPLE.INTERNAL` principal is "
+"now also part of the ticket cache."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:326
+msgid "DNS records"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:328
+msgid ""
+"The DNS server backing the Samba Active Directory deployment also needs to "
+"have some specific DNS records in its zones, which are needed for service "
+"discoverability. Let's check if they were added correctly with this simple "
+"script:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:330
+msgid ""
+"for srv in _ldap._tcp _kerberos._tcp _kerberos._udp _kpasswd._udp; do\n"
+"    echo -n \"${srv}.example.internal: \"\n"
+"    dig @localhost +short -t SRV ${srv}.example.internal\n"
+"done\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:337
+msgid ""
+"The output should have no errors, and show the DNS records for each query:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:-1
+msgid ""
+"_ldap._tcp.example.internal: 0 100 389 ad.example.internal.\n"
+"_kerberos._tcp.example.internal: 0 100 88 ad.example.internal.\n"
+"_kerberos._udp.example.internal: 0 100 88 ad.example.internal.\n"
+"_kpasswd._udp.example.internal: 0 100 464 ad.example.internal."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:347
+msgid "And, of course, our own hostname must be in DNS as well:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:357
+msgid "The above command should return your own IP address."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:359
+msgid "User creation test"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:361
+msgid ""
+"Users (and groups, and other entities as well) can be created with the "
+"`samba-tool` command. It can be used remotely, to manage users on a remote "
+"Samba AD server, or locally on the same server it is managing."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:363
+msgid "When run **_locally as root_**, no further authentication is required:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:373
+msgid ""
+"The command above will prompt for the desired password for the `noble` user, "
+"and if it satisfies the password complexity criteria, the user will be "
+"created. As with the *Administrator* Samba user, `kinit noble` can be used "
+"to test that the `noble` user can be authenticated."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:376
+msgid ""
+"`samba-tool` creates **Samba** users, not local Linux users! These Samba "
+"users only exist for domain joined computers and other SMB connections/"
+"shares."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:379
+msgid ""
+"The default password policy is quite severe, requiring complex passwords. To "
+"display the current policy (which shows the default password policy for the "
+"domain), run:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:-1
+msgid ""
+"Password information for domain 'DC=example,DC=internal'\n"
+"\n"
+"Password complexity: on\n"
+"Store plaintext passwords: off\n"
+"Password history length: 24\n"
+"Minimum password length: 7\n"
+"Minimum password age (days): 1\n"
+"Maximum password age (days): 42\n"
+"Account lockout duration (mins): 30\n"
+"Account lockout threshold (attempts): 0\n"
+"Reset account lockout after (mins): 30"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:401
+msgid ""
+"Each one of these can be changed, including the password complexity. For "
+"example, to set the minimum password length to 12:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:411
+msgid "To see all the options, run:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:421
+msgid "Next steps"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:423
+msgid ""
+"This Samba AD/DC server can be treated as an Active Directory server for "
+"Window and Linux systems. Typically next steps would be to create users and "
+"groups, and join member servers and workstations to this domain. Workstation "
+"users would login using the domain credentials, and member servers are used "
+"to provide file and print services."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:425
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:427
+msgid ""
+"[Active Directory Domain Services Overview](https://learn.microsoft.com/en-"
+"us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-"
+"domain-services-overview)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:428
+msgid "{manpage}`samba-tool(8)` manual page"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:429
+msgid "Active Directory integration:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:430
+msgid "{ref}`Choosing an integration method <choosing-an-integration-method>`"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:431
+msgid "{ref}`Joining a Member Server <join-a-domain-with-winbind-preparation>`"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/provision-samba-ad-controller.md:432
+msgid ""
+"{ref}`Joining Workstations (without Samba services) <sssd-with-active-"
+"directory>`"
+msgstr ""

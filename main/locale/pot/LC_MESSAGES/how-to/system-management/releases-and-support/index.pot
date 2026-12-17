@@ -1,0 +1,32 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/system-management/releases-and-support/index.md:1
+msgid "Topics: Index System management"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/index.md:7
+msgid "Ubuntu releases and support"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/index.md:9
+msgid ""
+"Ubuntu follows a regular release cadence with long-term support (LTS) and "
+"interim releases. These guides cover upgrading your system and choosing "
+"between release types."
+msgstr ""

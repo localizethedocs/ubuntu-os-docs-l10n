@@ -1,0 +1,299 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:0
+msgid ""
+"Install and configure the Common UNIX Printing System (CUPS) on Ubuntu for "
+"managing print jobs, queues, and network printers."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:7
+msgid "Topics: How-to Networking"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:13
+msgid "Install and configure a CUPS print server"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:15
+msgid ""
+"The [Common UNIX Printing System, or CUPS](https://openprinting.github.io/"
+"cups/doc/overview.html), is the most widely-used way to manage printing and "
+"print services in Ubuntu. This freely-available printing system has become "
+"the standard for printing in most Linux distributions, and uses the standard "
+"Internet Printing Protocol (IPP) to handle network printing."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:17
+msgid ""
+"CUPS manages print jobs and queues, and provides support for a wide range of "
+"printers, from dot-matrix to laser, and many in between. CUPS also supports "
+"PostScript Printer Description (PPD) and auto-detection of network printers, "
+"and features a simple web-based configuration and administration tool."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:19
+msgid "Install CUPS"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:21
+msgid ""
+"A complete CUPS install has many package dependencies, but they can all be "
+"specified on the same command line. To perform a basic installation of CUPS, "
+"enter the following command in your terminal:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:31
+msgid ""
+"Once the download and installation have finished, the CUPS server will be "
+"started automatically."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:33
+msgid "Configure the CUPS server"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:35
+msgid ""
+"The CUPS server's behavior is configured through directives found in the `/"
+"etc/cups/cupsd.conf` configuration file. This CUPS configuration file "
+"follows the same syntax as the main configuration file for the Apache HTTP "
+"server. Some examples of commonly-configured settings will be presented here."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:37
+msgid "Make a copy of the configuration file"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:39
+msgid ""
+"We recommend that you make a copy of the original CUPS configuration file "
+"and protect it from writing, before you start configuring CUPS. You will "
+"then have the original settings as a reference, which you can reuse or "
+"restore as necessary."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:56
+msgid "Configure Server administrator"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:58
+msgid ""
+"To configure the email address of the designated CUPS server administrator, "
+"edit the `/etc/cups/cupsd.conf` configuration file with your preferred text "
+"editor, and add or modify the **ServerAdmin** line accordingly. For example, "
+"if you are the administrator for the CUPS server, and your e-mail address is "
+"`bjoy@somebigco.com`, then you would modify the ServerAdmin line to appear "
+"as follows:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:60
+msgid "ServerAdmin bjoy@somebigco.com\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:64
+msgid "Configure Listen"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:66
+msgid ""
+"By default on Ubuntu, CUPS listens only on the loopback interface at IP "
+"address `127.0.0.1`."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:68
+msgid ""
+"To instruct CUPS to listen on an actual network adapter's IP address, you "
+"must specify either a {term}`hostname`, the IP address, or (optionally) an "
+"IP address/port pairing via the addition of a **Listen** directive."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:70
+msgid ""
+"For example, if your CUPS server resides on a local network at the IP "
+"address `192.168.10.250` and you'd like to make it accessible to the other "
+"systems on this subnetwork, you would edit the `/etc/cups/cupsd.conf` and "
+"add a Listen directive, as follows:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:72
+msgid ""
+"Listen 127.0.0.1:631           # existing loopback Listen\n"
+"Listen /var/run/cups/cups.sock # existing socket Listen\n"
+"Listen 192.168.10.250:631      # Listen on the LAN interface, Port 631 "
+"(IPP)\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:78
+msgid ""
+"In the example above, you can comment out or remove the reference to the "
+"loopback address (`127.0.0.1`) if you do not want the CUPS daemon (`cupsd`) "
+"to listen on that interface, but would rather have it only listen on the "
+"Ethernet interfaces of the Local Area Network (LAN). To enable listening for "
+"all network interfaces for which a certain hostname is bound, including the "
+"loopback, you could create a Listen entry for the hostname `socrates` like "
+"this:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:80
+msgid ""
+"Listen socrates:631  # Listen on all interfaces for the hostname 'socrates'\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:84
+msgid "or by omitting the Listen directive and using **Port** instead, as in:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:86
+msgid "Port 631  # Listen on port 631 on all interfaces\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:90
+msgid ""
+"For more examples of configuration directives in the CUPS server "
+"configuration file, view the associated system manual page by entering the "
+"following command:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:100
+msgid "Configure network access"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:102
+msgid ""
+"Configuring CUPS to listen on a network interface is not sufficient on its "
+"own to make it accessible from other hosts. CUPS also enforces access "
+"control through `<Location>` directives in `cupsd.conf`, which by default "
+"restrict access to `localhost` only. Without updating these directives, "
+"remote hosts will receive a **\"Forbidden\"** error when trying to reach the "
+"web interface or submit print jobs."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:104
+msgid ""
+"To allow access from your local network add or update the `<Location>` "
+"blocks in `/etc/cups/cupsd.conf` as follows:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:106
+msgid ""
+"# Allow access to the web interface from the local network\n"
+"<Location />\n"
+"  Order allow,deny\n"
+"  Allow localhost\n"
+"  Allow 192.168.10.*\n"
+"</Location>\n"
+"\n"
+"# Allow access to the administration pages from the local network\n"
+"<Location /admin>\n"
+"  Order allow,deny\n"
+"  Allow localhost\n"
+"  Allow 192.168.10.*\n"
+"</Location>\n"
+"\n"
+"# Allow access to the admin configuration from the local network\n"
+"<Location /admin/conf>\n"
+"  AuthType Default\n"
+"  Require user @SYSTEM\n"
+"  Order allow,deny\n"
+"  Allow localhost\n"
+"  Allow 192.168.10.*\n"
+"</Location>\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:131
+msgid "Replace `192.168.10.*` with the subnet of your local network."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:133
+msgid ""
+"If you have a {ref}`firewall <firewalls>` enabled (e.g. `ufw`), you must "
+"also open port 631 to allow incoming connections:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:143
+msgid "Post-configuration restart"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:145
+msgid ""
+"Whenever you make changes to the `/etc/cups/cupsd.conf` configuration file, "
+"you'll need to restart the CUPS server by typing the following command at a "
+"terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:155
+msgid "Web Interface"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:157
+msgid ""
+"CUPS can be configured and monitored using a web interface, which by default "
+"is available at `http://localhost:631/admin`. The web interface can be used "
+"to perform all printer management tasks."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:159
+msgid ""
+"To perform administrative tasks via the web interface, you must either have "
+"the root account enabled on your server, or authenticate as a user in the "
+"`lpadmin` group. For security reasons, CUPS won't authenticate a user that "
+"doesn't have a password."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:161
+msgid "To add a user to the `lpadmin` group, run at the terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:171
+msgid ""
+"Further documentation is available in the \"Documentation/Help\" tab of the "
+"web interface."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:173
+msgid "Error logs"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:175
+msgid ""
+"For troubleshooting purposes, you can access CUPS server errors via the "
+"error log file at: `/var/log/cups/error_log`. If the error log does not show "
+"enough information to troubleshoot any problems you encounter, the verbosity "
+"of the CUPS log can be increased by changing the **LogLevel** directive in "
+"the configuration file (discussed above) from the default of \"info\" to "
+"\"debug\" or even \"debug2\", which logs everything."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:177
+msgid ""
+"If you make this change, remember to change it back once you've solved your "
+"problem, to prevent the log file from becoming overly large."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:179
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:181
+msgid "[CUPS Website](http://www.cups.org/)"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/cups-print-server.md:183
+msgid "[Debian Printing Wiki](https://wiki.debian.org/Printing)"
+msgstr ""

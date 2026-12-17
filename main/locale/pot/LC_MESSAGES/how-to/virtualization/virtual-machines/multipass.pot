@@ -1,0 +1,307 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:0
+msgid ""
+"Install and use Multipass to quickly create Ubuntu VMs with a single command "
+"on Linux, Windows, and macOS using snap packages."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:7
+msgid "Topics: How-to Windows macOS Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:15
+msgid "How to create a VM with Multipass"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:17
+msgid ""
+"[Multipass](https://canonical.com/multipass) is the recommended method for "
+"creating Ubuntu VMs on Ubuntu. It's designed for developers who want a fresh "
+"Ubuntu environment with a single command, and it works on Linux, Windows and "
+"macOS."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:19
+msgid "On Linux it's available as a snap:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:29
+msgid ""
+"If you're running an older version of Ubuntu where `snapd` isn't pre-"
+"installed, you will need to install it first:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:39
+msgid "Find available images"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:41
+msgid ""
+"To find available images you can use the `multipass find` command, which "
+"will produce a list like this:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:-1
+msgid ""
+"Image                       Aliases           Version          Description\n"
+"core                        core16            20200818         Ubuntu Core "
+"16\n"
+"core18                                        20211124         Ubuntu Core "
+"18\n"
+"core20                                        20230119         Ubuntu Core "
+"20\n"
+"core22                                        20230717         Ubuntu Core "
+"22\n"
+"22.04                       jammy             20260515         Ubuntu 22.04 "
+"LTS\n"
+"24.04                       noble             20260518         Ubuntu 24.04 "
+"LTS\n"
+"25.10                       questing          20260520         Ubuntu 25.10\n"
+"26.04                       resolute,lts      20260520         Ubuntu 26.04 "
+"LTS\n"
+"charm-dev                                     latest           A development "
+"and testing environment for charmers\n"
+"docker                                        latest           A Docker "
+"environment with Portainer and related tools\n"
+"minikube                                      latest           minikube is "
+"local Kubernetes"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:59
+msgid "Launch a fresh instance of Ubuntu 26.04 LTS"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:61
+msgid ""
+"You can launch a fresh instance by specifying either the image name from the "
+"list (in this example, 26.04) or using an alias, if the image has one."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:-1
+msgid "Launched: cleansing-guanaco"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:73
+msgid ""
+"This command is equivalent to: `multipass launch resolute` or `multipass "
+"launch lts` in the list above. It will launch an instance based on the "
+"specified image, and provide it with a random name -- in this case, "
+"`cleansing-guanaco`."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:75
+msgid "Check out the running instances"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:77
+msgid ""
+"You can check out the currently running instance(s) by using the `multipass "
+"list` command:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:-1
+msgid ""
+"Name                    State             IPv4             Image\n"
+"cleansing-guanaco       Running           10.140.26.17     Ubuntu 26.04 LTS"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:90
+msgid "Learn more about the VM instance you just launched"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:92
+msgid ""
+"You can use the `multipass info` command to find out more details about the "
+"VM instance parameters:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:-1
+msgid ""
+"Name:           cleansing-guanaco\n"
+"State:          Running\n"
+"Snapshots:      0\n"
+"IPv4:           10.140.26.17\n"
+"Release:        Ubuntu 26.04 LTS\n"
+"Image hash:     dc5b5a43c267 (Ubuntu 26.04 LTS)\n"
+"CPU(s):         1\n"
+"Load:           0.74 0.35 0.13\n"
+"Disk usage:     2.2GiB out of 4.8GiB\n"
+"Memory usage:   347.4MiB out of 950.8MiB\n"
+"Mounts:         --"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:114
+msgid "Connect to a running instance"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:116
+msgid "To enter the VM you created, use the `shell` command:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:-1
+msgid ""
+"Welcome to Ubuntu 26.04 LTS (GNU/Linux 7.0.0-15-generic x86_64)\n"
+"(...)\n"
+"\n"
+"ubuntu@cleansing-guanaco:~$"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:131
+msgid "Disconnect from the instance"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:133
+msgid ""
+"Don't forget to log out (or {kbd}`Ctrl` + {kbd}`D`) when you are done, or "
+"you may find yourself heading all the way down the Inception levels..."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:135
+msgid "Run commands inside an instance from outside"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:-1
+msgid ""
+"No LSB modules are available.\n"
+"Distributor ID:\tUbuntu\n"
+"Description:\tUbuntu 26.04 LTS\n"
+"Release:\t26.04\n"
+"Codename:\tresolute"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:151
+msgid "Stop or start an instance"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:153
+msgid "You can stop an instance to save resources using the `stop` command:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:163
+msgid "You can start it back up again using the `start` command:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:173
+msgid "Delete the instance"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:175
+msgid "Once you are finished with the instance, you can delete it as follows:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:185
+msgid "It will now show up as deleted when you use the `list` command:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:-1
+msgid ""
+"Name                    State             IPv4             Image\n"
+"cleansing-guanaco       Deleted           --               Not Available"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:199
+msgid ""
+"And when you want to completely get rid of it (and any other deleted "
+"instances), you can use the `purge` command:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:209
+msgid "Which we can check again using `list`:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:-1
+msgid "No instances found."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:221
+msgid "Integrate with the rest of your virtualisation"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:223
+msgid ""
+"If you already have a hypervisor interacting with {ref}`libvirt`, such as "
+"{term}`QEMU`, {term}`KVM`, or {term}`ESXi`, you might be managing virtual "
+"machines through tools like [virt-manager](https://virt-manager.org/) or the "
+"older {ref}`uvtool <cloud-image-vms-with-uvtool>`."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:226
+msgid ""
+"In that case, integrating Multipass with your existing setup would allow VMs "
+"to share the same network bridge for communication and be managed using "
+"`virsh`. However, Multipass runs as a headless system, so you don't have "
+"direct GUI access through virt-viewer. Follow this [guide](https://"
+"documentation.ubuntu.com/multipass/latest/how-to-guides/customise-multipass/"
+"set-up-a-graphical-interface/) to set up a GUI."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:229
+msgid ""
+"To begin, integrate Multipass into your existing setup by selecting "
+"`libvirt` as your local driver:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:240
+msgid ""
+"If you are having issues interacting with Multipass after switching to the "
+"libvirt driver, check if there is a restriction by {term}`AppArmor`, for "
+"example. AppArmor may have a default policy which restricts the Multipass "
+"service from interacting with the [libvirt service](https://libvirt.org/"
+"daemons.html). So you need to add an explicit permission that allows it."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:243
+msgid ""
+"Start a guest, and access it via tools like [virt-manager](https://virt-"
+"manager.org/) or `virsh`:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:-1
+msgid "Launched: engaged-amberjack"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:-1
+msgid ""
+" Id    Name                           State\n"
+"----------------------------------------------------\n"
+" 15    engaged-amberjack              running"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:266
+msgid ""
+"For more detailed and comprehensive instructions on changing your drivers, "
+"refer to the [Multipass drivers documentation](https://"
+"documentation.ubuntu.com/multipass/latest/how-to-guides/customise-multipass/"
+"set-up-the-driver/)."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:268
+msgid "Get help"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:270
+msgid "You can use the following commands on the CLI:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/multipass.md:294
+msgid ""
+"Or, check out the [Multipass documentation](https://documentation.ubuntu.com/"
+"multipass/latest/) for more details on how to use it."
+msgstr ""

@@ -1,0 +1,319 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:0
+msgid ""
+"Configure Firefox or Chromium installed from a snap to use your smart card "
+"for authentication and signing content."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:7
+msgid "Topics: How-to Authentication Security"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:14
+msgid "Enable smart cards in snapped browsers"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:16
+msgid ""
+"<!--\n"
+"Authors: Marek Suchánek <marek.suchanek@canonical.com>, Nathan Teodosio "
+"<nathan.teodosio@canonical.com>\n"
+"-->\n"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:20
+msgid ""
+"Enable smart card authentication in Firefox or Chromium installed from snap."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:22
+msgid "Overview"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:24
+msgid ""
+"With this configuration, you can use your smart card to authenticate and "
+"sign content in Firefox or Chromium installed from snap. By default, smart "
+"cards do not work in snapped web browsers due to strict confinement in the "
+"snap."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:26
+msgid ""
+"If instead you want to use your smart card to **log in and authenticate the "
+"user**, see {ref}`log-in-using-a-smart-card`."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:28
+msgid "What you’ll need"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:30
+msgid ""
+"A web browser installed from snap: [Firefox](https://snapcraft.io/firefox) "
+"or [Chromium](https://snapcraft.io/chromium)."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:32
+msgid ""
+"A smart card, ideally one that is [supported by OpenSC](https://github.com/"
+"OpenSC/OpenSC/wiki/Supported-hardware-%28smart-cards-and-USB-tokens%29)."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:34
+msgid "Select your smart card driver"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:36
+msgid ""
+"Check if your smart card is supported by OpenSC. See [Supported hardware "
+"(smart cards and USB tokens)](https://github.com/OpenSC/OpenSC/wiki/"
+"Supported-hardware-%28smart-cards-and-USB-tokens%29)."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:38
+msgid ""
+"If you can see your smart card on the list, you can skip this whole section."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:40
+msgid ""
+"If your smart card isn't supported by OpenSC, you need a binary driver for "
+"your smart card. Your organization or government usually provides this "
+"driver."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:43
+msgid ""
+"Using third-party smart card drivers in snap is experimental and "
+"unsupported. The driver might not work."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:46
+msgid ""
+"Install the smart card driver that you received from your organization or "
+"government. For example, **Bit4id** cards require the `libbit4xpki.so` "
+"driver, which is a proprietary `p11k` library. When you install the driver, "
+"it's available at the `/usr/lib/libbit4xpki.so` file path."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:48
+msgid ""
+"In the following commands, **replace** `libbit4xpki.so` with the file name "
+"of your driver and `/usr/lib/libbit4xpki.so` with the full path to the "
+"driver."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:50
+msgid ""
+"Move the smart card driver, such as `libbit4xpki.so`, into the snap "
+"environment in your home directory."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:52
+msgid "For Firefox:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:62
+msgid "For Chromium:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:72
+msgid "Configure Firefox"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:74
+msgid ""
+"Enable smart card access in the Firefox snap. You can choose the graphical "
+"or terminal interface:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:76
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:126
+msgid "In the GNOME graphical interface:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:78
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:128
+msgid "Open Settings."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:79
+msgid "Go to {menuselection}`Apps --> Firefox`."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:80
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:130
+msgid "Enable `pcscd`."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:82
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:132
+msgid "In the terminal, enter the following command:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:92
+msgid "Load the smart card module in Firefox:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:94
+msgid ""
+"Open Firefox and go to {menuselection}`Settings --> Privacy & Security --> "
+"Security --> Security devices`."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:96
+msgid "Click the **Load** button."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:98
+msgid "Enter the following line into the **Module filename** field:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:100
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:156
+msgid "If your card is supported by OpenSC:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:102
+msgid "/usr/lib/x86_64-linux-gnu/opensc-pkcs11.so\n"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:106
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:166
+msgid ""
+"If you're running Ubuntu on a different CPU architecture than Intel 64 and "
+"AMD64, replace `x86_64-linux-gnu` with your architecture code name."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:108
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:168
+msgid "If you provided a proprietary smart card driver:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:110
+msgid "/home/MY_USER_NAME/snap/firefox/common/libbit4xpki.so\n"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:114
+msgid ""
+"Replace `MY_USER_NAME` with your user name and `libbit4xpki.so` with the "
+"proprietary driver file name."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:117
+msgid "Do not use the *Browse* button."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:120
+msgid "Click **OK** to confirm."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:122
+msgid "Configure Chromium"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:124
+msgid ""
+"Enable smart card access in the Chromium snap. You can choose the graphical "
+"or terminal interface:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:129
+msgid "Go to {menuselection}`Apps --> Chromium Web Browser`."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:142
+msgid "Load the smart card module in Chromium:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:144
+msgid "Install the `modutil` tool:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:154
+msgid "Add the smart card module to the NSS Database:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:178
+msgid ""
+"Replace `MY_USER_NAME` with your user name, `Bit4id` with your smart card "
+"name or brand and `libbit4xpki.so` with the proprietary driver file name."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:180
+msgid "Test if the authentication works"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:182
+msgid "Open your web browser and try authenticating with your smart card."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:184
+msgid "Did it work? If not:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:186
+msgid "Report any bugs"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:188
+msgid ""
+"If your card is supported by OpenSC and you encounter an issue with the "
+"workflow, please add your comment to [OpenSC smart cards do not work in the "
+"snapped browsers (LP#2089141)](https://launchpad.net/bugs/2089141)."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:190
+msgid ""
+"If you provided a proprietary smart card driver, it might not work for a "
+"variety of reasons. Please file a new issue at [Launchpad Bugs](https://"
+"launchpad.net/bugs)."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:192
+msgid ""
+"Your driver might depend on missing libraries. See the full list of "
+"dependencies and attach them to your bug report:"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:202
+msgid ""
+"Replace `libbit4xpki.so` with your driver's file name. Replace `firefox` "
+"with `chromium` if you use Chromium."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:204
+msgid ""
+"If your card isn't supported by OpenSC, see the known issue tracked in "
+"[[snap] `apparmor` denied when trying to load `pkcs11` module for smart card "
+"authentication (LP#1967632)](https://launchpad.net/bugs/1967632)."
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:206
+msgid "Additional resources"
+msgstr ""
+
+#: ../../../how-to/authentication/enable-smart-cards-in-snapped-browsers.md:208
+msgid ""
+"This tutorial connects the `pcscd` smart card plug to the web browser snap. "
+"For details about `pcscd`, see [The `pcscd` interface](https://snapcraft.io/"
+"docs/pcscd-interface)."
+msgstr ""

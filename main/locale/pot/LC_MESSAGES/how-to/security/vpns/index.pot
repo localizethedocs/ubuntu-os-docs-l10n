@@ -1,0 +1,60 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/security/vpns/index.md:1
+msgid "Topics: Index Security"
+msgstr ""
+
+#: ../../../how-to/security/vpns/index.md:7
+msgid "VPNs"
+msgstr ""
+
+#: ../../../how-to/security/vpns/index.md:9
+msgid ""
+"VPNs are commonly used to provide encrypted, secure access to a network."
+msgstr ""
+
+#: ../../../how-to/security/vpns/index.md:11
+msgid ""
+"{ref}`Introduction to WireGuard VPN <introduction-to-wireguard-vpn>`, a "
+"popular and modern VPN implementation"
+msgstr ""
+
+#: ../../../how-to/security/vpns/index.md:12
+msgid ""
+"{ref}`OpenVPN clients <openvpn-client-implementations>` provides a list of "
+"client implementations that can be used with a GUI across platforms."
+msgstr ""
+
+#: ../../../how-to/security/vpns/index.md:14
+msgid ""
+"VPNs are commonly used to provide encrypted, secure access to a network. Two "
+"of the most popular choices in Ubuntu are OpenVPN and WireGuard VPN."
+msgstr ""
+
+#: ../../../how-to/security/vpns/index.md:16
+msgid ""
+"{ref}`OpenVPN <install-openvpn>` is a well-established option that supports "
+"many platforms besides Linux"
+msgstr ""
+
+#: ../../../how-to/security/vpns/index.md:17
+msgid ""
+"{ref}`how-to-wireguard-vpn` is a modern and performant option that removes a "
+"lot of the complexity from configuring a VPN"
+msgstr ""

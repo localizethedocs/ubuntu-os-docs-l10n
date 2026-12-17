@@ -1,0 +1,299 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/openldap/access-control.md:0
+msgid ""
+"Configure OpenLDAP access control lists (ACLs) to manage read, write, and "
+"authentication permissions."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:7
+msgid "Topics: How-to Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:13
+msgid "Set up LDAP access control"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:15
+msgid ""
+"The management of what type of access (read, write, etc) users should be "
+"granted for resources is known as **access control**. The configuration "
+"directives involved are called **access control lists** or {term}`ACL`s."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:17
+msgid ""
+"When we {ref}`installed the slapd package <install-openldap>`, various ACLs "
+"were set up automatically. We will look at a few important consequences of "
+"those defaults and, in so doing, we'll get an idea of how ACLs work and how "
+"they're configured."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:19
+msgid ""
+"To get the effective ACL for an LDAP query we need to look at the ACL "
+"entries of both the database being queried, and those of the special {term}"
+"`frontend` database instance. Note that the ACLs belonging to the frontend "
+"database are always appended to the database-specific ACLs, and the first "
+"match 'wins'."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:21
+msgid "Getting the ACLs"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:23
+msgid ""
+"The following commands give the ACLs of the `mdb` database "
+"(`dc=example,dc=com`) and those of the frontend database respectively."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:25
+msgid "For the main database:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:-1
+msgid ""
+"dn: olcDatabase={1}mdb,cn=config\n"
+"olcAccess: {0}to attrs=userPassword by self write by anonymous auth by * "
+"none\n"
+"olcAccess: {1}to attrs=shadowLastChange by self write by * read\n"
+"olcAccess: {2}to * by * read"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:40
+msgid "For the frontend database:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:-1
+msgid ""
+"dn: olcDatabase={-1}frontend,cn=config\n"
+"olcAccess: {0}to * by "
+"dn.exact=gidNumber=0+uidNumber=0,cn=peercred,cn=external\n"
+" ,cn=auth manage by * break\n"
+"olcAccess: {1}to dn.exact=\"\" by * read\n"
+"olcAccess: {2}to dn.base=\"cn=Subschema\" by * read"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:57
+msgid ""
+"The Root {term}`DN` always has full rights to its database and does not need "
+"to be included in any ACL."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:60
+msgid "Interpreting the results"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:62
+msgid "The first two ACLs are crucial:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:64
+msgid ""
+"olcAccess: {0}to attrs=userPassword by self write by anonymous auth by * "
+"none\n"
+"olcAccess: {1}to attrs=shadowLastChange by self write by * read\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:69
+msgid "This can be represented differently for easier reading:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:71
+msgid ""
+"to attrs=userPassword\n"
+"    by self write\n"
+"    by anonymous auth\n"
+"    by * none\n"
+"\n"
+"to attrs=shadowLastChange\n"
+"    by self write\n"
+"    by * read\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:82
+msgid "These ACLs enforce the following:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:84
+msgid ""
+"Anonymous 'auth' access is provided to the **`userPassword`** attribute so "
+"that users can authenticate, or **bind**. Perhaps counter-intuitively, 'by "
+"anonymous auth' is needed even when anonymous access to the {term}`DIT` is "
+"unwanted, otherwise this would be a chicken-and-egg problem: before "
+"authentication, all users are anonymous."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:86
+msgid ""
+"The 'by self write' ACL grants write access to the **`userPassword`** "
+"attribute to users who authenticated as the DN where the attribute lives. In "
+"other words, users can update the **`userPassword`** attribute of their own "
+"entries."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:88
+msgid ""
+"The **`userPassword`** attribute is otherwise inaccessible by all other "
+"users, with the exception of the Root DN, who always has access and doesn't "
+"need to be mentioned explicitly."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:90
+msgid ""
+"In order for users to change their own password, using `passwd` or other "
+"utilities, the user's own **shadowLastChange** attribute needs to be "
+"writable. All other directory users get to read this attribute's contents."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:92
+msgid ""
+"This DIT can be searched anonymously because of `to * by * read` in this "
+"ACL, which grants read access to everything else, by anyone (including "
+"anonymous):"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:94
+msgid ""
+"to *\n"
+"    by * read\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:99
+msgid ""
+"If this is unwanted then you need to change the ACL. To force authentication "
+"during a bind request you can alternatively (or in combination with the "
+"modified ACL) use the `olcRequire: authc` directive."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:101
+msgid "SASL identity"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:103
+msgid ""
+"There is no administrative account (\"Root DN\") created for the `slapd-"
+"config` database. There is, however, a SASL identity that is granted full "
+"access to it. It represents the localhost's superuser (`root`/`sudo`). Here "
+"it is:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:105
+msgid "dn.exact=gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:109
+msgid "The following command displays the ACLs of the `slapd-config` database:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:-1
+msgid ""
+"dn: olcDatabase={0}config,cn=config\n"
+"olcAccess: {0}to * by dn.exact=gidNumber=0+uidNumber=0,cn=peercred,\n"
+"              cn=external,cn=auth manage by * break"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:123
+msgid ""
+"Since this is a SASL identity we need to use a SASL **mechanism** when "
+"invoking the LDAP utility in question -- the **EXTERNAL** mechanism (see the "
+"previous command for an example). Note that:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:125
+msgid ""
+"You must use `sudo` to become the root identity in order for the ACL to "
+"match."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:127
+msgid ""
+"The EXTERNAL mechanism works via **Inter-process Communication** (IPC, UNIX "
+"domain sockets). This means you must use the `ldapi` URI format."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:130
+msgid "Grant root passwordless access to the data tree"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:132
+msgid ""
+"By default, the local root user can manage `cn=config` via SASL EXTERNAL, "
+"but not the data tree (`dc=example,dc=com`). To allow root to also manage "
+"the data tree without entering a password, add an ACL rule."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:134
+msgid "Create a file called `peercred.ldif`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:136
+msgid ""
+"# Allow root user (via peercred) to manage the primary database (mdb)\n"
+"dn: olcDatabase={1}mdb,cn=config\n"
+"changetype: modify\n"
+"add: olcAccess\n"
+"# Inserted as the first ACL rule\n"
+"olcAccess: {0}to * by "
+"dn.exact=\"gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth\" manage "
+"by * break\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:145
+msgid "Apply the change:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:155
+msgid ""
+"Now you can run LDAP commands to modify the data tree, as root, without a "
+"LDAP password (when you run this on the OpenLDAP server machine):"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:165
+msgid ""
+"This simplifies administration and is used throughout the other guides in "
+"this series."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:167
+msgid "A succinct way to get all the ACLs is:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:177
+msgid "Next steps"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:179
+msgid "See how to {ref}`set up LDAP users and groups <ldap-users-and-groups>`."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:181
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:183
+msgid "See the manual page for {manpage}`slapd.access(5)`"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/access-control.md:184
+msgid ""
+"The [access control topic](https://openldap.org/doc/admin26/"
+"guide.html#Access%20Control) in the OpenLDAP administrator's guide."
+msgstr ""
