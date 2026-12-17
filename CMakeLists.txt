@@ -100,7 +100,7 @@ set(GETTEXT_WRAP_WIDTH 79
 set(BRANCH_OF_WORKTREE "l10n"
     CACHE STRING "The branch of the 'l10n' git worktree.")
 
-set(REMOTE_URL_OF_L10N "https://github.com/ltdorgtest/ubuntu-os-docs-l10n.git"
+set(REMOTE_URL_OF_L10N "https://github.com/localizethedocs/ubuntu-os-docs-l10n.git"
     CACHE STRING "The remote URL of the 'l10n' repository.")
 
 set(REMOTE_URL_OF_DOCS "https://github.com/canonical/ubuntu-os-documentation.git"
