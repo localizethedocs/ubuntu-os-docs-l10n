@@ -813,7 +813,7 @@ msgstr "參與其中"
 
 #: ../../../index.md:564
 msgid "Get [community support](https://ubuntu.com/support/community-support)"
-msgstr ""
+msgstr "取得[社群支援](https://ubuntu.com/support/community-support)"
 
 #: ../../../index.md:565
 msgid ""
@@ -858,7 +858,7 @@ msgstr ""
 
 #: ../../../index.md:575
 msgid "Governance and policies"
-msgstr ""
+msgstr "治理與方針"
 
 #: ../../../index.md:577
 msgid "[Code of conduct](https://ubuntu.com/community/code-of-conduct)"
@@ -866,7 +866,7 @@ msgstr ""
 
 #: ../../../index.md:579
 msgid "Commercial support"
-msgstr ""
+msgstr "商業支援"
 
 #: ../../../index.md:581
 msgid ""
