@@ -1,0 +1,92 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/index.md:0
+msgid ""
+"Ubuntu Server networking guides covering Netplan configuration, DNS/DNSSEC, "
+"FTP, DHCP, time synchronization, and network troubleshooting."
+msgstr ""
+
+#: ../../../how-to/networking/index.md:7
+msgid "Topics: Index Networking"
+msgstr ""
+
+#: ../../../how-to/networking/index.md:13
+msgid "Networking"
+msgstr ""
+
+#: ../../../how-to/networking/index.md:15
+msgid ""
+"If you are new to networking, start with our {ref}`intro-to-networking` and "
+"`networking-key-concepts` to understand the key terms and concepts."
+msgstr ""
+
+#: ../../../how-to/networking/index.md:18
+msgid "Configuration"
+msgstr ""
+
+#: ../../../how-to/networking/index.md:20
+msgid ""
+"Network configuration in Ubuntu is done using Netplan. Find out more {ref}"
+"`About Netplan <about-netplan>` or get started with our {ref}`network "
+"configuration <configuring-networks>` walk-through, which gives a practical "
+"demonstration."
+msgstr ""
+
+#: ../../../how-to/networking/index.md:23
+msgid "Network shares"
+msgstr ""
+
+#: ../../../how-to/networking/index.md:25
+msgid "Sharing files and resources across a network is a common requirement."
+msgstr ""
+
+#: ../../../how-to/networking/index.md:33
+msgid ""
+"If you need to share network resources between Linux and Windows systems, "
+"see our sections on {ref}`Samba <intro-to-samba>` and {ref}`Active Directory "
+"<active-directory-integration>`."
+msgstr ""
+
+#: ../../../how-to/networking/index.md:36
+msgid "Time"
+msgstr ""
+
+#: ../../../how-to/networking/index.md:38
+msgid "Keep your system clock accurate by synchronizing it over the network."
+msgstr ""
+
+#: ../../../how-to/networking/index.md:47
+msgid "DHCP"
+msgstr ""
+
+#: ../../../how-to/networking/index.md:49
+msgid ""
+"Automatically assign IP addresses to devices on your network with a DHCP "
+"server."
+msgstr ""
+
+#: ../../../how-to/networking/index.md:58
+msgid "Network tools"
+msgstr ""
+
+#: ../../../how-to/networking/index.md:60
+msgid ""
+"Additional networking services and utilities, including DNS name resolution, "
+"virtual switching and traffic management."
+msgstr ""

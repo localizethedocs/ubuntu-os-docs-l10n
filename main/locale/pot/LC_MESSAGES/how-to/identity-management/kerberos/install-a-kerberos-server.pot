@@ -1,0 +1,279 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:0
+msgid ""
+"Install and configure an MIT Kerberos server on Ubuntu with primary and "
+"secondary KDC setup, including DNS and NTP prerequisites."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:7
+msgid "Topics: How-to Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:13
+msgid "How to install a Kerberos server"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:15
+msgid ""
+"For this discussion, we will create an MIT Kerberos domain with the "
+"following features (edit them to fit your needs):"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:17
+msgid "**Realm**: `EXAMPLE.COM`"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:18
+msgid "**Primary KDC**: `kdc01.example.com`"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:19
+msgid "**Secondary KDC**: `kdc02.example.com`"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:20
+msgid "**User principal**: `ubuntu`"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:21
+msgid "**Admin principal**: `ubuntu/admin`"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:23
+msgid "Prerequisites"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:25
+msgid ""
+"Before installing the Kerberos server, a properly configured {term}`DNS` "
+"server is needed for your domain. Since the Kerberos realm (by convention) "
+"matches the domain name, this section uses the `EXAMPLE.COM` domain "
+"configured in the primary server section of the {ref}`DNS documentation "
+"<install-dns>`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:27
+msgid ""
+"Also, Kerberos is a time sensitive protocol. If the local system time "
+"between a client machine and the server differs by more than five minutes "
+"(by default), the workstation will not be able to authenticate. To correct "
+"the problem all hosts should have their time synchronized using the same "
+"Network Time Protocol (NTP) server. Check out the {ref}`NTP chapter <about-"
+"time-synchronisation>` for more details."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:29
+msgid "Install the Kerberos packages"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:31
+msgid ""
+"The first step in creating a Kerberos realm is to install the `krb5-kdc` and "
+"`krb5-admin-server` packages. From a terminal enter:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:41
+msgid ""
+"You will be asked at the end of the install to supply the {term}`hostname` "
+"for the Kerberos and Admin servers for the realm, which may or may not be "
+"the same server. Since we are going to create the realm, and thus these "
+"servers, type in the full hostname of this server."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:44
+msgid ""
+"By default the realm name will be domain name of the Key Distribution Center "
+"(KDC) server."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:47
+msgid "Next, create the new realm with the `kdb5_newrealm` utility:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:57
+msgid ""
+"It will ask you for a database {spellexception}`master` password, which is "
+"used to encrypt the local database. Chose a secure password: its strength is "
+"not verified for you."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:49
+msgid "<spellexception>master</spellexception>"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:60
+msgid "Configure the Kerberos server"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:62
+msgid ""
+"The questions asked during installation are used to configure the `/etc/"
+"krb5.conf` and `/etc/krb5kdc/kdc.conf` files. The former is used by the "
+"Kerberos 5 libraries, and the latter configures the KDC. If you need to "
+"adjust the KDC settings, edit the file and restart the `krb5-kdc` daemon. If "
+"you need to reconfigure Kerberos from scratch, perhaps to change the realm "
+"name, you can do so by typing:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:73
+msgid "The manual page for `krb5.conf` is in the `krb5-doc` package."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:76
+msgid ""
+"Let's create our first principal. Since there is no principal create yet, we "
+"need to use `kadmin.local`, which uses a local UNIX socket to talk to the "
+"KDC, and requires root privileges:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:-1
+msgid ""
+"Authenticating as principal root/admin@EXAMPLE.COM with password.\n"
+"kadmin.local: addprinc ubuntu\n"
+"WARNING: no policy specified for ubuntu@EXAMPLE.COM; defaulting to no "
+"policy\n"
+"Enter password for principal \"ubuntu@EXAMPLE.COM\": \n"
+"Re-enter password for principal \"ubuntu@EXAMPLE.COM\": \n"
+"Principal \"ubuntu@EXAMPLE.COM\" created.\n"
+"kadmin.local: quit"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:94
+msgid ""
+"To be able to use `kadmin` remotely, we should create an **admin "
+"principal**. Convention suggests it should be an **admin instance**, as that "
+"also makes creating a generic Access Control List ({term}`ACL`) easier. "
+"Let's create an admin instance for the `ubuntu` principal:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:-1
+msgid ""
+"Authenticating as principal root/admin@EXAMPLE.COM with password.\n"
+"kadmin.local: addprinc ubuntu/admin\n"
+"WARNING: no policy specified for ubuntu/admin@EXAMPLE.COM; defaulting to no "
+"policy\n"
+"Enter password for principal \"ubuntu/admin@EXAMPLE.COM\": \n"
+"Re-enter password for principal \"ubuntu/admin@EXAMPLE.COM\": \n"
+"Principal \"ubuntu/admin@EXAMPLE.COM\" created.\n"
+"kadmin.local: quit"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:112
+msgid ""
+"Next, the new admin principal needs to have the appropriate ACL permissions. "
+"The permissions are configured in the `/etc/krb5kdc/kadm5.acl` file:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:114
+msgid "ubuntu/admin@EXAMPLE.COM        *\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:118
+msgid "You can also use a more generic form for this ACL:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:120
+msgid "*/admin@EXAMPLE.COM        *\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:124
+msgid ""
+"The above will grant all privileges to any admin instance of a principal. "
+"See the {manpage}`kadm5.acl(5)` manual page for details."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:126
+msgid "Now restart the `krb5-admin-server` for the new ACL to take effect:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:136
+msgid "The new user principal can be tested using the `kinit` utility:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:-1
+msgid "Password for ubuntu/admin@EXAMPLE.COM:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:148
+msgid ""
+"After entering the password, use the `klist` utility to view information "
+"about the Ticket Granting Ticket (TGT):"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:-1
+msgid ""
+"Ticket cache: FILE:/tmp/krb5cc_1000\n"
+"Default principal: ubuntu/admin@EXAMPLE.COM\n"
+"\n"
+"Valid starting     Expires            Service principal\n"
+"04/03/20 19:16:57  04/04/20 05:16:57  krbtgt/EXAMPLE.COM@EXAMPLE.COM\n"
+"     renew until 04/04/20 19:16:55"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:165
+msgid ""
+"Where the cache filename `krb5cc_1000` is composed of the prefix `krb5cc_` "
+"and the user id (UID), which in this case is `1000`."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:167
+msgid ""
+"`kinit` will inspect `/etc/krb5.conf` to find out which KDC to contact, and "
+"the corresponding address. The KDC can also be found via DNS lookups for "
+"special TXT and SRV records. You can add these records to your `example.com` "
+"DNS zone:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:169
+msgid ""
+"_kerberos._udp.EXAMPLE.COM.     IN SRV 1  0 88  kdc01.example.com.\n"
+"_kerberos._tcp.EXAMPLE.COM.     IN SRV 1  0 88  kdc01.example.com.\n"
+"_kerberos._udp.EXAMPLE.COM.     IN SRV 10 0 88  kdc02.example.com. \n"
+"_kerberos._tcp.EXAMPLE.COM.     IN SRV 10 0 88  kdc02.example.com. \n"
+"_kerberos-adm._tcp.EXAMPLE.COM. IN SRV 1  0 749 kdc01.example.com.\n"
+"_kpasswd._udp.EXAMPLE.COM.      IN SRV 1  0 464 kdc01.example.com.\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:178
+msgid ""
+"See the {ref}`DNS chapter <install-dns>` for detailed instructions on "
+"setting up DNS."
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:180
+msgid ""
+"A very quick and useful way to troubleshoot what `kinit` is doing is to set "
+"the environment variable `KRB5_TRACE` to a file, or `stderr`, and it will "
+"show extra information. The output is quite verbose:"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:-1
+msgid ""
+"[2898] 1585941845.278578: Getting initial credentials for ubuntu/"
+"admin@EXAMPLE.COM\n"
+"[2898] 1585941845.278580: Sending unauthenticated request\n"
+"[2898] 1585941845.278581: Sending request (189 bytes) to EXAMPLE.COM\n"
+"[2898] 1585941845.278582: Resolving hostname kdc01.example.com\n"
+"(...)"
+msgstr ""
+
+#: ../../../how-to/identity-management/kerberos/install-a-kerberos-server.md:196
+msgid "Your new Kerberos realm is now ready to authenticate clients."
+msgstr ""

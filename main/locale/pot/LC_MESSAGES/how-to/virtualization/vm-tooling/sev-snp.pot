@@ -1,0 +1,210 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:0
+msgid ""
+"Enable AMD SEV-SNP confidential computing on Ubuntu 25.04 to run encrypted "
+"VMs with memory and register protection from the host."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:7
+msgid "Topics: How-to AMD Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:14
+msgid "Confidential Computing with AMD"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:16
+msgid ""
+"AMD offers a suite of security features designed to protect virtual machine "
+"workloads from unauthorized access by the host operating system and "
+"hypervisor. These technologies form a progression of capabilities, with each "
+"building upon previous generations:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:18
+msgid ""
+"{term}`AMD-SME`: **AMD Secure Memory Encryption (SME)** is the foundation, "
+"providing transparent encryption of physical memory for both the host OS and "
+"guest VMs. It protects against physical attacks on memory but doesn't "
+"prevent the hypervisor from accessing VM memory contents."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:20
+msgid ""
+"{term}`AMD-SEV`: **Secure Encrypted Virtualization (SEV)** extends SME "
+"specifically to virtual machines, encrypting each VM's memory with its own "
+"key. This prevents the hypervisor from reading or modifying VM memory, but "
+"the hypervisor can still access unencrypted CPU registers and state."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:22
+msgid ""
+"{term}`AMD-SEV-ES`: **SEV with Encrypted State (SEV-ES)** enhances SEV by "
+"also encrypting the VM's CPU registers and sensitive state information, "
+"preventing the hypervisor from reading or tampering with the guest's "
+"execution state during initial VM setup and operation."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:24
+msgid ""
+"{term}`AMD-SEV-SNP`: **SEV with Secure Nested Paging (SEV-SNP)** represents "
+"the most comprehensive protection, adding memory integrity verification to "
+"SEV-ES. SEV-SNP prevents the hypervisor from manipulating the memory mapping "
+"and encrypts guest memory pages with per-page authentication tags, ensuring "
+"data integrity and preventing rollback attacks. These features are available "
+"on the latest AMD EPYC CPUs (starting from \"Milan\"). While using Ubuntu as "
+"a guest OS on SEV-SNP VMs has been supported since Ubuntu 24.04 LTS, the "
+"host enablement (QEMU and OVMF support) was only added later with Ubuntu "
+"25.04."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:26
+msgid ""
+"This documentation focuses only on {term}`AMD-SEV-SNP`, the latest "
+"generation of the AMD Confidential Computing technologies."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:28
+msgid "Host configuration"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:30
+msgid ""
+"To enable `SEV-SNP` on the host, first enable memory-encryption features and "
+"SNP in the firmware settings, then allocate Address-Space Identifiers "
+"(ASIDs) for SNP use. For further details, see [AMD's documentation](https://"
+"docs.amd.com/v/u/en-US/58207-using-sev-with-amd-epyc-processors) and consult "
+"the documentation for your specific motherboard or Baseboard Management "
+"Controller ({term}`BMC`)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:32
+msgid "To check if the host supports `SEV-SNP`:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:-1
+msgid "Y"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:-1
+msgid ""
+"CPU:\n"
+"   AMD Secure Encryption (0x8000001f):\n"
+"      SME: secure memory encryption support    = true\n"
+"      SEV: secure encrypted virtualize support = true\n"
+"      VM page flush MSR support                = false\n"
+"      SEV-ES: SEV encrypted state support      = true\n"
+"      SEV-SNP: SEV secure nested paging        = true"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:59
+msgid ""
+"To launch a SEV-SNP-enabled VM using `QEMU`, first install `qemu-system-"
+"x86_64` and launch a VM with the following parameters:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:82
+msgid ""
+"`OVMF.amdsev.fd` is a specific version of [EDK II](https://en.wikipedia.org/"
+"wiki/TianoCore_EDK_II)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:84
+msgid ""
+"The important argument that tells `QEMU` that this VM is a SEV-SNP VM is:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:86
+msgid ""
+"  -object sev-snp-guest,id=sev0,cbitpos=47,reduced-phys-bits=1,kernel-"
+"hashes=on \\\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:90
+msgid ""
+"`cbitpos`: Specifies the position of the C-bit in the physical address. This "
+"is a platform-specific value required for SEV to operate correctly."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:91
+msgid ""
+"`reduced-phys-bits`: Informs the hypervisor that one bit of the physical "
+"address space is reserved for memory encryption state (the C-bit) and "
+"therefore cannot be used for addressing. As a result, the usable physical "
+"address space is reduced by one bit; this is commonly set to 1."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:92
+msgid ""
+"`kernel-hashes=on`: Ensures that the kernel, initramfs, and kernel command "
+"line are measured at VM launch. This option can be disabled; however, when "
+"enabled, the kernel must be supplied explicitly using the `-kernel` option."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:93
+msgid ""
+"`policy`: Defines the SEV-SNP guest security policy enforced at launch. This "
+"bitmask controls which features and restrictions are enabled for the guest, "
+"such as whether debugging is permitted, whether SMT is allowed, or whether "
+"migration is restricted. The policy must be compatible with both the "
+"platform firmware and the guest workload, as it directly affects guest "
+"capabilities and security guarantees. For further details, see the [QEMU "
+"documentation](https://www.qemu.org/docs/master/system/i386/amd-memory-"
+"encryption.html)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:95
+msgid ""
+"For more details about these parameters, refer to QEMU documentation pages "
+"for [invocation](https://www.qemu.org/docs/master/system/invocation.html) "
+"and [AMD SEV](https://www.qemu.org/docs/master/system/i386/amd-memory-"
+"encryption.html#sevapi)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:97
+msgid "Guest configuration"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:99
+msgid ""
+"On the guest side, Ubuntu 24.04 LTS and newer fully support AMD SEV-SNP. You "
+"can download the disk image and kernel for your VM from `cloud-"
+"images.ubuntu.com`. The latest image and kernel can be found here:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:100
+msgid ""
+"https://cloud-images.ubuntu.com/releases/noble/release/ubuntu-24.04-server-"
+"cloudimg-amd64.img"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:101
+msgid "https://cloud-images.ubuntu.com/releases/noble/release/unpacked/"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/sev-snp.md:103
+msgid ""
+"Once the VM is launched, install `linux-generic` to get the `sev-guest` "
+"module and insert it with `modprobe sev-guest`. This will create a new "
+"character device on the guest that can be used to generate attestation "
+"reports from the TEE: `/dev/sev-guest`. Finally, you can use AMD's "
+"[`snpguest`](https://github.com/virtee/snpguest) to generate an attestation "
+"report that can be used for a remote attestation:"
+msgstr ""

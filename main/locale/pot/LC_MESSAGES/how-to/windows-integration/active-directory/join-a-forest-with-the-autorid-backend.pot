@@ -1,0 +1,264 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:0
+msgid ""
+"Join a complex Active Directory forest using winbind with the autorid "
+"backend for automatic UID/GID range allocation across domains."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:7
+msgid "Topics: How-to Windows"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:13
+msgid "Join a forest with the autorid backend"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:15
+msgid ""
+"Joining a more complex Active Directory forest with the autorid backend is "
+"very similar to the rid backend. The only difference is in the idmap "
+"configuration in `/etc/samba/smb.conf`:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:17
+msgid ""
+"[global]\n"
+"    security = ads\n"
+"    realm = EXAMPLE.INTERNAL\n"
+"    workgroup = EXAMPLE\n"
+"\n"
+"    idmap config * : backend = autorid\n"
+"    # 1,000,000 - 19,999,999\n"
+"    idmap config * : range   = 1000000 - 19999999\n"
+"    # 1,000,000\n"
+"    idmap config * : rangesize = 1000000\n"
+"\n"
+"    # allow logins when the DC is unreachable\n"
+"    winbind offline logon = yes\n"
+"    # this *can* be yes if there is absolute certainty that there is only a\n"
+"    # single domain involved\n"
+"    winbind use default domain = no\n"
+"    # setting these enumeration options to yes has a high performance "
+"impact\n"
+"    # and can cause instabilities\n"
+"    winbind enum groups = no\n"
+"    winbind enum users = no\n"
+"    winbind refresh tickets = yes\n"
+"    # if domain users should be allowed to login, they will need a login "
+"shell\n"
+"    template shell = /bin/bash\n"
+"    # the home directory template for domain users\n"
+"    template homedir = /home/%D/%U\n"
+"    kerberos method = secrets and keytab\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:46
+msgid ""
+"Note that there is no specific domain mentioned in the idmap configuration. "
+"That's because the autorid backend does the allocations on demand, according "
+"to the defined slots. The configuration above defines the following:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:48
+msgid "1 million IDs per slot"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:49
+msgid "19 slots (or domains)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:50
+msgid "full ID range, covering all slots, is from 1,000,000 to 19,999,999"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:52
+msgid ""
+"That being said, the machine still needs to be joined to a specific domain "
+"of that forest, and in this example that will be *EXAMPLE.INTERNAL*."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:54
+msgid ""
+"Running the recommended `testparm` command gives us confidence that the "
+"configuration is at least free from syntax and other logical errors:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:-1
+msgid ""
+"Load smb config files from /etc/samba/smb.conf\n"
+"Loaded services file OK.\n"
+"Weak crypto is allowed by GnuTLS (e.g. NTLM as a compatibility fallback)\n"
+"\n"
+"Server role: ROLE_DOMAIN_MEMBER\n"
+"\n"
+"Press enter to see a dump of your service definitions"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:72
+msgid ""
+"Like with the *rid* idmap backend, if this system is not yet in the AD {term}"
+"`DNS` server, it's best to change its {term}`hostname` (including the short "
+"hostname) to be the fully qualified domain name (FQDN), as that will allow "
+"the joining procedure to also update the DNS records, if so allowed by the "
+"AD server (normally it is)."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:74
+msgid ""
+"For this example, the system's hostname is `n2` in the `example.internal` "
+"domain, so the FQDN is `n2.example.internal`:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:84
+msgid "Now the domain join can be performed:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:-1
+msgid ""
+"Password for [EXAMPLE\\Administrator]:\n"
+"Using short domain name -- EXAMPLE\n"
+"Joined 'N2' to dns domain 'example.internal'"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:98
+msgid "And we can revert the hostname change:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:108
+msgid ""
+"If the DNS server was updated correctly (and there were no errors about that "
+"in the join output above), then the hostname should now be correctly set, "
+"even though we have just the short name in `/etc/hostname`:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:-1
+msgid "n2"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:-1
+msgid "n2.example.internal"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:129
+msgid "The last step is to restart the `winbind` service:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:139
+msgid "Verifying the join"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:141
+msgid ""
+"The quickest way to test the integrity of the domain join is via the "
+"*`wbinfo`* command:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:-1
+msgid "checking the trust secret for domain EXAMPLE via RPC calls succeeded"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:153
+msgid ""
+"The next verification step should be to actually try to resolve an existing "
+"username from the domain. In the *EXAMPLE.INTERNAL* domain, for example, we "
+"have some test users we can check:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:-1
+msgid ""
+"uid=2001103(EXAMPLE\\jammy) gid=2000513(EXAMPLE\\domain users) "
+"groups=2000513(EXAMPLE\\domain users),2001103(EXAMPLE\\jammy)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:165
+msgid ""
+"If you compare this with the *rid* domain join, note how the ID that the "
+"*jammy* user got is different. That's why it's important to correctly chose "
+"an idmap backend, and correctly assess if deterministic IDs are important "
+"for your use case or not."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:167
+msgid ""
+"Another valid syntax for domain users is prefixing the name with the domain, "
+"like this:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:179
+msgid "And here we try a console login:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:-1
+msgid ""
+"Password:\n"
+"Welcome to Ubuntu 24.04 LTS (GNU/Linux 6.5.0-26-generic x86_64)\n"
+"(...)\n"
+"Creating directory '/home/EXAMPLE/jammy'.\n"
+"\n"
+"EXAMPLE\\jammy@n1:~$"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:196
+msgid ""
+"The output above also shows the automatic on-demand home directory creation, "
+"according to the template defined in `/etc/samba/smb.conf`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:198
+msgid ""
+"Since we joined a forest, we should also be able to verify users from other "
+"domains in that forest. For example, in this example, the domain "
+"*MYDOMAIN.INTERNAL* is also part of the forest, and we can verify its users:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:-1
+msgid ""
+"uid=3001104(MYDOMAIN\\noble) gid=3000513(MYDOMAIN\\domain users) "
+"groups=3000513(MYDOMAIN\\domain users),3001104(MYDOMAIN\\noble)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:219
+msgid "A console login also works:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:-1
+msgid ""
+"Password:\n"
+"Welcome to Ubuntu 24.04 LTS (GNU/Linux 6.8.0-31-generic x86_64)\n"
+"(...)\n"
+"Creating directory '/home/MYDOMAIN/noble'.\n"
+"\n"
+"MYDOMAIN\\noble@n2:~$"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:236
+msgid ""
+"Notice how the domain name being part of the home directory path is useful: "
+"it separates the users from different domains, avoiding collisions for the "
+"same username."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md:239
+msgid ""
+"The actual login name used can have multiple formats: `DOMAIN\\user` at the "
+"terminal login prompt, `DOMAIN\\\\user` when referred to in shell scripts "
+"(note the escaping of the '`\\`' character), and `user@domain` is also "
+"accepted."
+msgstr ""

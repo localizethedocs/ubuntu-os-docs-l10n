@@ -1,0 +1,83 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/containers/index.md:21
+msgid "LXD"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:41
+msgid "Skopeo for sysadmins"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:0
+msgid ""
+"Deploy and manage containers on Ubuntu using LXD, Docker, and ROCK images "
+"with these practical guides."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:7
+msgid "Topics: Index Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:13
+msgid "Containers"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:15
+msgid ""
+"Containers are a lightweight, portable virtualization technology. They "
+"package software together with its dependencies so that applications can run "
+"consistently even across different environments."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:17
+msgid "LXD containers"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:19
+msgid ""
+"LXD provides system containers that behave like lightweight virtual machines."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:27
+msgid "Docker containers"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:29
+msgid ""
+"Run and manage application containers with Docker, including storage, "
+"networking and logging."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:37
+msgid "Skopeo containers"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:39
+msgid "Handle container images and image registries with Skopeo."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:47
+msgid "Rocks"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/index.md:49
+msgid ""
+"Rocks are Ubuntu-based OCI container images. Learn what they are and how to "
+"run them."
+msgstr ""

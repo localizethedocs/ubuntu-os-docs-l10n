@@ -1,0 +1,1317 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:0
+msgid ""
+"Usage of libvirt to control Qemu/KVM guests; including more advanced tasks "
+"like migration, setting up huge pages and more."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:7
+msgid "Topics: How-to Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:13
+msgid "Libvirt"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:15
+msgid ""
+"The [libvirt library](https://libvirt.org/) interfaces with many different "
+"virtualisation technologies. Before getting started with libvirt, verify "
+"that your hardware supports the necessary virtualisation extensions for "
+"[Kernel-based Virtual Machine (KVM)](https://www.linux-kvm.org/page/"
+"Main_Page). To check this, enter the following from a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:26
+msgid ""
+"This command is part of the package `cpu-checker`, you might need to install "
+"it because it is not installed by default."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:29
+msgid ""
+"This command prints a message informing you whether your CPU supports "
+"hardware virtualisation."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:32
+msgid ""
+"On many computers with processors supporting hardware-assisted "
+"virtualisation, you must activate an option in the {term}`BIOS` to enable it."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:35
+msgid "Virtual networking"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:37
+msgid ""
+"Virtual machines can access the external network in several ways. The "
+"default virtual network configuration includes **bridging** and "
+"**`iptables`** rules implementing **usermode** networking, which uses the "
+"[SLiRP](https://en.wikipedia.org/wiki/Slirp) protocol. Traffic is Network "
+"Address Translation (NAT)-ed through the host interface to the outside "
+"network."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:39
+msgid ""
+"To enable external hosts to directly access services on virtual machines, "
+"configure a different type of *bridge* than the default. This allows the "
+"virtual interfaces to connect to the outside network through the physical "
+"interface, making them appear as normal hosts to the rest of the network."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:41
+msgid ""
+"There is a great example of [how to configure a bridge](https://"
+"netplan.readthedocs.io/en/latest/netplan-yaml/#properties-for-device-type-"
+"bridges) and combine it with libvirt so that guests will use it at the "
+"[netplan.io documentation](https://netplan.readthedocs.io/en/latest/)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:43
+msgid "Install libvirt"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:45
+msgid "To install the necessary packages, from a terminal prompt enter:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:62
+msgid ""
+"After installing `libvirt-daemon-system`, add the user who will manage "
+"virtual machines to the *libvirt* group. Members of the *sudo* group are "
+"added automatically, but you must manually add other users who need access "
+"to system-wide libvirt resources. This grants the user access to advanced "
+"networking options."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:64
+msgid "In a terminal enter:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:75
+msgid ""
+"If you add the current user, log out and back in for the new group "
+"membership to take effect."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:78
+msgid ""
+"You are now ready to install a *Guest* operating system. Installing a "
+"virtual machine follows the same process as installing the operating system "
+"directly on the hardware."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:80
+msgid "Use **one** of the following:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:82
+msgid "A way to automate the installation."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:83
+msgid "A keyboard and monitor attached to the physical machine."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:84
+msgid ""
+"To use cloud images which are meant to self-initialize (see {ref}`Multipass "
+"<create-vms-with-multipass>` and {ref}`UVTool <cloud-image-vms-with-"
+"uvtool>`)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:86
+msgid ""
+"In the case of virtual machines, a {term}`Graphical User Interface (GUI) "
+"<GUI>` is analogous to using a physical keyboard and mouse on a real "
+"computer. Instead of installing a GUI, use the `virt-viewer` or `virt-"
+"manager` application to connect to a virtual machine's console using VNC. "
+"See {ref}`Virtual Machine Manager / Viewer <virtual-machine-manager>` for "
+"more information."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:88
+msgid "Virtual machine management"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:90
+msgid ""
+"The following section covers `virsh`, a virtual machine management tool that "
+"is a part of libvirt. But there are other tools available at different "
+"levels of complexities and feature-sets, like:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:92
+msgid "{ref}`Multipass <create-vms-with-multipass>`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:93
+msgid "{ref}`UVTool <cloud-image-vms-with-uvtool>`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:94
+msgid "{ref}`virt-* tools <virtual-machine-manager>`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:95
+msgid "[OpenStack](https://ubuntu.com/openstack)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:97
+msgid "Manage VMs with `virsh`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:99
+msgid ""
+"Several utilities are available to manage virtual machines and libvirt. "
+"`libvirt` comes with the command line utility `virsh`, which allows you to "
+"interact with the libvirt daemon to manage VMs. Some examples:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:101
+msgid "To list running virtual machines:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:111
+msgid "To start a virtual machine:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:121
+msgid "Similarly, to start a virtual machine at boot:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:131
+msgid "Reboot a virtual machine with:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:141
+msgid ""
+"Save the **state** of virtual machines to a file to restore later. The "
+"following command saves the virtual machine state into a file:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:151
+msgid "Once saved, the virtual machine stops running."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:153
+msgid "Restore a saved virtual machine using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:163
+msgid "To shut down a virtual machine you can do:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:173
+msgid "Mount a CD-ROM device in a virtual machine:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:183
+msgid "To change the definition of a guest, `virsh` exposes the domain via:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:193
+msgid ""
+"This allows you to edit the [XML representation that defines the guest]"
+"(https://libvirt.org/formatdomain.html). When saving, the system applies "
+"format and integrity checks on these definitions."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:195
+msgid ""
+"Editing the XML directly is the most powerful method, but also the most "
+"complex. Tools like {ref}`Virtual Machine Manager / Viewer <virtual-machine-"
+"manager>` can help inexperienced users perform most common tasks."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:198
+msgid ""
+"If `virsh` (or other `vir*` tools) connects to something other than the "
+"default `qemu-kvm`/system hypervisor, you can find alternatives for the `--"
+"connect` option using `man virsh` or the [libvirt docs](https://libvirt.org/"
+"uri.html)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:201
+msgid "`system` and `session` scope"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:203
+msgid ""
+"`libvirt` has two execution contexts for VMs: system mode and session mode. "
+"For system mode, the `libvirtd` daemon runs as `root` and VMs run as "
+"`libvirt-qemu` user. For the session mode, both the `libvirtd` daemon and VM "
+"processes run as the session's user."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:205
+msgid ""
+"On Ubuntu, the system mode is used as the default execution context if no "
+"mode is explicitly requested. When working with virtualization clients "
+"(`virsh`), you can specify the mode by using the appropriate URI:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:215
+msgid ""
+"Or set it for the current shell with the `LIBVIRT_DEFAULT_URI` environment "
+"variable:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:225
+msgid "How each mode runs"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:227
+msgid ""
+"In **system mode**, the root daemon sets up resources on the guest's behalf "
+"— disk images, networking, and a dynamic AppArmor profile — so that a guest "
+"can reach the host devices it needs (disks and I/O devices) even though the "
+"QEMU process itself runs as the unprivileged `libvirt-qemu` user. System "
+"guests are shared across all users on the host and can auto-start at boot, "
+"independently of any login session."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:229
+msgid ""
+"In **session mode**, both the daemon and the guests run as your unprivileged "
+"user, so a guest can only reach what your account can reach. By default, "
+"guest definitions and disk images use your XDG directories (`~/.config/"
+"libvirt/` and `~/.local/share/libvirt/images/`), but a guest can reference "
+"any path your account can access. Networking is restricted to user-mode "
+"([SLiRP](https://en.wikipedia.org/wiki/Slirp)): you cannot easily attach "
+"guests to host bridges or manipulate system network interfaces without a "
+"setuid helper such as `qemu-bridge-helper`."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:231
+msgid ""
+"Because session mode is per user, libvirt runs a separate daemon for each "
+"user that connects:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:-1
+msgid ""
+"root       11351  0.0  4.3 752264 39292 ?        Ssl  15:15   0:00 /usr/sbin/"
+"libvirtd --timeout 120\n"
+"ubuntu     13104  0.0  4.3 748272 39360 ?        Sl   23:01   0:00 /usr/sbin/"
+"libvirtd --timeout=120\n"
+"debian     14364  2.4  4.1 747848 37660 ?        Sl   23:18   0:00 /usr/sbin/"
+"libvirtd --timeout=120"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:240
+msgid ""
+"The session daemon is started on demand in one of two ways, and exits again "
+"after an idle period (the `--timeout` shown above):"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:242
+msgid ""
+"**systemd socket activation** — if the user socket unit is enabled "
+"(`systemctl --user enable --now virtqemud.socket`, or `libvirtd.socket` on "
+"the monolithic daemon), the per-user `systemd --user` instance listens on "
+"`$XDG_RUNTIME_DIR/libvirt/` and launches the daemon on the first connection."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:243
+msgid ""
+"**Client auto-spawn** — if no socket is set up, the libvirt client library "
+"inside `virsh` starts the daemon itself as a child of your login session. "
+"This is why a session daemon can appear even when `systemctl --user list-"
+"sockets` shows no libvirt socket."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:245
+msgid "AppArmor differences"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:247
+msgid ""
+"Unlike system guests, which have a dedicated and dynamically generated "
+"AppArmor profile to control system access, session guests have no AppArmor "
+"confinement."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:249
+msgid ""
+"In system mode, the daemon runs as `root`. Before launching a guest, it "
+"dynamically creates, loads, and registers a specialized AppArmor profile "
+"under `/etc/apparmor.d/libvirt/`. Together with the static `libvirt-qemu` "
+"policy, the profile applies guest-specific rules to the resources declared "
+"in the guest's XML."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:251
+msgid ""
+"In session mode, the daemon runs as your unprivileged user. Loading or "
+"compiling AppArmor profiles requires `root` (write access to `/etc/"
+"apparmor.d/` and kernel security capabilities), so a session daemon cannot "
+"generate these per-guest profiles. Isolation then relies entirely on "
+"standard Linux file permissions: the QEMU process runs with your user's "
+"privileges and can access any file your account owns. For example despite "
+"feeling safer by being \"only\" a normal user, an exploited guest could read "
+"your home directory."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:253
+msgid ""
+"We can see the list of active AppArmor profiles for system guests using `aa-"
+"status`:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:-1
+msgid ""
+"[...]\n"
+"7 processes are in enforce mode.\n"
+"  ...\n"
+"   /usr/bin/qemu-system-x86_64 (13660) "
+"libvirt-03cf1350-1de5-4400-96e3-16dce6a9a921\n"
+"   /usr/sbin/libvirtd (11351) libvirtd"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:269
+msgid ""
+"The profile `libvirt-03cf1350-1de5-4400-96e3-16dce6a9a921` (`/etc/apparmor.d/"
+"libvirt/libvirt-03cf1350-1de5-4400-96e3-16dce6a9a921` on disk) corresponds "
+"to a system guest, whose UUID you can confirm with:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:276
+msgid "The same guest run in session mode has no AppArmor profile generated."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:278
+msgid "When to use session mode"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:280
+msgid ""
+"Applications will usually decide on their primary use-case. Desktop-centric "
+"applications often choose `qemu:///session` while most solutions that "
+"involve an administrator anyway continue to default to `qemu:///system`."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:282
+msgid ""
+"The two execution contexts differ in more than permissions. They use "
+"separate daemons, configuration directories, storage locations, and "
+"defaults, so a domain defined under one context is not visible under the "
+"other:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "Aspect"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "`qemu:///system`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "`qemu:///session`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "Runs as"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "`root` (via a system-wide daemon)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "the invoking user"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "Guest process owner"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "the `libvirt-qemu` user by default"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "Configuration directory"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "`/etc/libvirt/`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "`~/.config/libvirt/`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "Default storage pool"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "`/var/lib/libvirt/images/`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "`~/.local/share/libvirt/images/`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "Default networking"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "NAT-ed `default` network (`virbr0`)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "user-mode ([SLiRP](https://en.wikipedia.org/wiki/Slirp)) only"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "Bridged networking"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "managed by libvirt"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:271
+msgid "requires the setuid `qemu-bridge-helper`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:293
+msgid "Use `qemu:///session` if:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:295
+msgid ""
+"You are a desktop developer who wants to spin up test VMs without giving "
+"elevated/root permissions to libvirt."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:296
+msgid ""
+"You want your VM disks and configurations completely confined to your user "
+"home directory."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:297
+msgid ""
+"Basic outbound access over user-mode networking is enough and you do not "
+"need complex virtual networks."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:298
+msgid ""
+"You do not need advanced I/O device capabilities such as device passthrough, "
+"VFIO or SR-IOV."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:301
+msgid ""
+"There is more information about this topic in the [libvirt FAQ](https://"
+"wiki.libvirt.org/FAQ.html#what-is-the-difference-between-qemu-system-and-"
+"qemu-session-which-one-should-i-use) and this [blog post](https://"
+"blog.wikichoon.com/2016/01/qemusystem-vs-qemusession.html) about the topic."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:304
+msgid "Migration"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:306
+msgid ""
+"Different types of migration are available depending on the versions of "
+"libvirt and the hypervisor being used. In general those types are:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:308
+msgid ""
+"[Offline migration](https://libvirt.org/migration.html#offline-migration)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:310
+msgid "[Live migration](https://libvirt.org/migration.html)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:312
+msgid ""
+"[Postcopy migration](https://wiki.qemu.org/Features/PostCopyLiveMigration)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:314
+msgid ""
+"Various options exist for these methods, but the entry point for all of them "
+"is `virsh migrate`. Read the integrated help for more detail."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:324
+msgid "For further details on live migration, see {ref}`live-migration`."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:326
+msgid "CPU model and topology"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:328
+msgid ""
+"libvirt abstracts CPU configuration and provides several options to specify "
+"the VM CPU model in the domain definition:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:330
+msgid "custom"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:331
+msgid "host-model"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:332
+msgid "host-passthrough"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:333
+msgid "maximum"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:335
+msgid ""
+"While most of these modes are straightforward, the behavior of `host-model` "
+"is more subtle and the source of many common misunderstandings. There is no "
+"direct translation of `host-model` into a single QEMU `-cpu` argument. "
+"Instead, libvirt selects a baseline CPU model and appends a list of features:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:339
+msgid ""
+"# example snippet from qemu command line generated by libvirt\n"
+"... -cpu Haswell-noTSX-IBRS,vmx=on,pdcm=off,...,vmx-entry-load-efer=on,vmx-"
+"eptp-switching=on ...\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:344
+msgid ""
+"Because libvirt cannot include every known CPU model and variant, it chooses "
+"the model that shares the largest set of features with the host's physical "
+"CPU and then lists the remaining features explicitly. In many cases, libvirt "
+"therefore cannot detect the exact host CPU model. At first this may seem "
+"like a flaw, but in practice, knowing the exact model is not necessary."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:348
+msgid ""
+"For example, running `virsh capabilities` on a host with an Intel "
+"**Broadwell CPU** may produce the following output, where libvirt uses "
+"**Haswell-noTSX-IBRS** as the baseline:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:351
+msgid ""
+"<capabilities>\n"
+"  <host>\n"
+"    <uuid>30303837-3831-584d-5135-323430354a38</uuid>\n"
+"    <cpu>\n"
+"      <arch>x86_64</arch>\n"
+"      <model>Haswell-noTSX-IBRS</model>\n"
+"      <vendor>Intel</vendor>\n"
+"      <microcode version='73'/>\n"
+"      <signature family='6' model='63' stepping='2'/>\n"
+"      <counter name='tsc' frequency='2397195000' scaling='no'/>\n"
+"      <topology sockets='1' dies='1' cores='6' threads='2'/>\n"
+"      <maxphysaddr mode='emulate' bits='46'/>\n"
+"      <feature name='vme'/>\n"
+"      <feature name='ds'/>\n"
+"      <feature name='acpi'/>\n"
+"      <feature name='ss'/>\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:370
+msgid ""
+"This mismatch between the baseline model reported by libvirt and the actual "
+"physical CPU model is not a bug and you can safely ignore it."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:372
+msgid ""
+"For more details, refer to the [upstream CPU model and features "
+"documentation](https://libvirt.org/formatcaps.html#host-cpu-model-and-"
+"features)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:374
+msgid "Host CPU capabilities"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:377
+msgid "Device passthrough/hotplug"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:379
+msgid ""
+"To pass through a device rather than using the hotplugging method described "
+"here, add the XML content of the device to your static guest XML "
+"representation via `virsh edit <guestname>`. In that case, you won't need to "
+"use *attach/detach*. Different kinds of passthrough exist, and the types "
+"available to you depend on your hardware and software setup."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:381
+msgid "USB {term}`hotplug`/passthrough"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:383
+msgid "VF hotplug/Passthrough"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:385
+msgid ""
+"Handle both kinds in a similar way. While there are various ways to do it "
+"(e.g., also via QEMU monitor), using libvirt is recommended. This way, "
+"libvirt can manage all sorts of special cases for you and also masks version "
+"differences."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:387
+msgid ""
+"In general, when driving hotplug via libvirt, you create an XML snippet that "
+"describes the device as you would in a static [guest description](https://"
+"libvirt.org/formatdomain.html). Identify a USB device by vendor/product ID:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:389
+msgid ""
+"<hostdev mode='subsystem' type='usb' managed='yes'>\n"
+"  <source>\n"
+"    <vendor id='0x0b6d'/>\n"
+"    <product id='0x3880'/>\n"
+"  </source>\n"
+"</hostdev>\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:398
+msgid ""
+"Assign virtual functions via their PCI ID (domain, bus, slot, and function)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:400
+msgid ""
+"<hostdev mode='subsystem' type='pci' managed='yes'>\n"
+"  <source>\n"
+"    <address domain='0x0000' bus='0x04' slot='0x10' function='0x0'/>\n"
+"  </source>\n"
+"</hostdev>\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:409
+msgid ""
+"Getting the virtual function is device-dependent and cannot be fully covered "
+"here. In general, it involves setting up an {term}`IOMMU`, registering via "
+"[VFIO](https://www.kernel.org/doc/Documentation/vfio.txt), and sometimes "
+"requesting a number of VFs."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:412
+msgid ""
+"Here is an example of configuring a [ppc64el](https://wiki.debian.org/"
+"ppc64el) system to create four VFs on a device:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:414
+msgid ""
+"$ sudo modprobe vfio-pci\n"
+"# identify device\n"
+"$ lspci -n -s 0005:01:01.3\n"
+"0005:01:01.3 0200: 10df:e228 (rev 10)\n"
+"# register and request VFs\n"
+"$ echo 10df e228 | sudo tee /sys/bus/pci/drivers/vfio-pci/new_id\n"
+"$ echo 4 | sudo tee /sys/bus/pci/devices/0005\\:01\\:00.0/sriov_numvfs\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:424
+msgid ""
+"You then attach or detach the device via libvirt by relating the guest with "
+"the XML snippet."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:426
+msgid ""
+"virsh attach-device <guestname> <device-xml>\n"
+"# Use the Device in the Guest\n"
+"virsh detach-device <guestname> <device-xml>\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:432
+msgid "Access QEMU Monitor via libvirt"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:434
+msgid ""
+"The [QEMU Monitor](https://en.wikibooks.org/wiki/QEMU/Monitor) is the way to "
+"interact with QEMU/KVM while a guest is running. This interface has many "
+"powerful features for experienced users. When running under libvirt, the "
+"monitor interface is bound by libvirt itself for management purposes, but "
+"you can still run QEMU monitor commands via libvirt. The general syntax is "
+"`virsh qemu-monitor-command [options] [guest] 'command'`."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:436
+msgid ""
+"Libvirt covers most needed use cases, but if you need to work around libvirt "
+"or tweak special options, you can, for example, add a device as follows:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:446
+msgid ""
+"The monitor is a powerful tool, especially for debugging. For example, you "
+"can use the monitor to show the guest registers:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:-1
+msgid ""
+"RAX=00ffffc000000000 RBX=ffff8f0f5d5c7e48 RCX=0000000000000000 "
+"RDX=ffffea00007571c0\n"
+"RSI=0000000000000000 RDI=ffff8f0fdd5c7e48 RBP=ffff8f0f5d5c7e18 "
+"RSP=ffff8f0f5d5c7df8\n"
+"[...]"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:460
+msgid "Huge pages"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:462
+msgid ""
+"Let's start with a summary of the allocation and structuring of memory in an "
+"OS, and its relationship to transparent huge pages and {term}`huge pages "
+"<hugepage>`."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:464
+msgid ""
+"When you launch an application, the OS allocates virtual memory to it as a "
+"range of virtual addresses. The virtual memory is not *truly* allocated on "
+"the physical memory; it allows the application to appear to have more memory "
+"than what's physically available."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:466
+msgid ""
+"However, the CPU architecture will determine the amount of virtual memory "
+"allocated to the application; [64-bit CPUs](https://en.wikipedia.org/wiki/64-"
+"bit_computing) support 16 EB, whereas [32-bit CPUs](https://en.wikipedia.org/"
+"wiki/32-bit_computing) support 4 GB. [x86_64](https://en.wikipedia.org/wiki/"
+"X86-64), however, typically supports only 256 TB of virtual memory."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:469
+msgid ""
+"The OS splits the virtual memory into pages (4 KB each). A page contains "
+"several virtual addresses ([1 byte each](https://en.wikipedia.org/wiki/"
+"Memory_address)). These pages contain different parts of the application, "
+"like the code, data, stack, and heap. The OS maps these pages to real memory "
+"(RAM) because the virtual memory is not physical."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:471
+msgid ""
+"Although the OS allocates the virtual memory, the CPU generates the range of "
+"virtual addresses whenever the application accesses memory (e.g., reading a "
+"variable, fetching an instruction, or writing data). The [Memory Management "
+"Unit (MMU)](https://en.wikipedia.org/wiki/Memory_management_unit) receives "
+"these virtual addresses and uses the page table to convert them into "
+"physical addresses."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:473
+msgid ""
+"With a 4 KB page size in the table, a large application (200 MB, for "
+"example) could have thousands of pages. Constantly looking up the page table "
+"in RAM would be slow. To address this, the CPU uses a {term}`Translation "
+"Lookaside Buffer (TLB) <TLB>` to cache recent page table entries to speed up "
+"memory access. However, the TLB can hold a limited number of entries."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:475
+msgid ""
+"To reduce this overhead, you can use huge pages, which increase the page "
+"size from 4 KB to larger sizes (e.g., 2 MB or 1 GB). This reduces the number "
+"of page table entries in the TLB, making lookups faster."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:477
+msgid ""
+"Huge pages must typically be {ref}`pre-allocated <huge-page-allocation>` on "
+"the host for Libvirt to {ref}`map the VM's memory to the host <huge-page-"
+"usage-in-libvirt>`. This is because VMs rely on two layers of address "
+"translation — one for the VM and one for the host — making memory lookups "
+"CPU-intensive. Since you can configure huge pages on Libvirt, the page table "
+"entries are reduced, speeding up memory access from the VM."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:480
+msgid ""
+"It's now clear how huge pages can lessen page table entries and TLB overhead."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:482
+msgid ""
+"Huge pages can have some disadvantages too, as they frequently require "
+"manual setup. To address this, [transparent huge pages](https://"
+"www.kernel.org/doc/html/next/admin-guide/mm/transhuge.html) are used to "
+"manage pages dynamically."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:484
+msgid ""
+"Dynamic page resizing can be an issue when using libvirt since huge pages "
+"must be pre-allocated. If huge pages are preferred, making them explicit "
+"usually provides performance gains."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:486
+msgid ""
+"Huge pages are harder to manage (especially later in the system's lifetime "
+"if memory is fragmented), but they provide a useful boost, especially for "
+"large guests."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:489
+msgid ""
+"When using device passthrough on very large guests, there is an extra "
+"benefit of using huge pages, as it is faster to do the initial memory clear "
+"on the VFIO {term}`DMA` pin."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:493
+msgid "Huge page allocation"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:495
+msgid ""
+"Huge pages come in different sizes. A *normal* page is usually 4k and huge "
+"pages are either 2M or 1G, but depending on the architecture, other options "
+"are possible."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:497
+msgid ""
+"The simplest yet least reliable way to allocate some huge pages is to just "
+"echo a value to `sysfs`:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:507
+msgid "Be sure to re-check if it worked:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:-1
+msgid "256"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:519
+msgid ""
+"One of these sizes is the \"default huge page size\", which is used in the "
+"auto-mounted `/dev/hugepages`. Changing the default size requires a reboot "
+"and is set via [default_hugepagesz](https://www.kernel.org/doc/html/v5.4/"
+"admin-guide/kernel-parameters.html)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:521
+msgid "You can check the current default size:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:-1
+msgid "Hugepagesize:       2048 kB"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:533
+msgid ""
+"However, more than one size can exist at the same time, so it's a good idea "
+"to check:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:-1
+msgid ""
+"==> /sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages <==\n"
+"0\n"
+"==> /sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages <==\n"
+"2"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:548
+msgid ""
+"On larger systems, this can be further split per [Numa node](https://"
+"www.kernel.org/doc/html/v5.4/vm/numa.html)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:550
+msgid ""
+"You can allocate huge pages at [boot or runtime](https://www.kernel.org/doc/"
+"Documentation/vm/hugetlbpage.txt), but due to fragmentation there is no "
+"guarantee that it works later. The [kernel documentation](https://"
+"www.kernel.org/doc/Documentation/vm/hugetlbpage.txt) lists details on both "
+"ways."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:552
+msgid ""
+"The kernel must allocate huge pages as mentioned above, but to be "
+"consumable, they must also be mounted. By default, `systemd` makes `/dev/"
+"hugepages` available for the default huge page size."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:554
+msgid ""
+"Add more mount points if you need different sized ones. Query an overview "
+"with [`hugeadm`](https://linux.die.net/man/8/hugeadm):"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:-1
+msgid ""
+"Mount Point          Options\n"
+"/dev/hugepages       rw,relatime,pagesize=2M"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:574
+msgid ""
+"A one-stop info for the overall huge page status of the system can be "
+"reported with:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:585
+msgid "Huge page usage in libvirt"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:587
+msgid ""
+"With the above in place, libvirt can map guest memory to huge pages. In a "
+"guest definition add the most simple form of:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:589
+msgid ""
+"<memoryBacking>\n"
+"  <hugepages/>\n"
+"</memoryBacking>\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:595
+msgid ""
+"This allocates the huge pages using the default huge page size from an auto-"
+"detected mount point. For more control, e.g., how memory is spread over "
+"[Numa nodes](https://www.kernel.org/doc/html/v5.4/vm/numa.html) or which "
+"page size to use, see the [libvirt memory backing documentation](https://"
+"libvirt.org/formatdomain.html#memory-backing)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:598
+msgid "Controlling addressing bits"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:600
+msgid ""
+"This is a topic that rarely matters on a single computer with virtual "
+"machines for generic use; libvirt will automatically use the hypervisor "
+"default, which in the case of QEMU is 40 bits. This default aims for "
+"compatibility since it will be the same on all systems, which simplifies "
+"migration between them and usually is compatible even with older hardware."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:602
+msgid ""
+"However, it can be very important when driving more advanced use cases. If "
+"you need larger guest sizes with more than a terabyte of memory, then "
+"controlling the addressing bits is crucial."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:604
+msgid "`-hpb` machine types"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:606
+msgid ""
+"Since Ubuntu 18.04 LTS, the QEMU in Ubuntu has {lpbug}`provided special "
+"machine-types <1776189>`. These include machine types like `pc-q35-jammy` or "
+"`pc-i440fx-jammy`, but with a `-hpb` suffix. The \"{term}`HPB`\" "
+"abbreviation stands for \"host-physical-bits\", which is the QEMU option "
+"that this represents."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:608
+msgid ""
+"For example, by using `pc-q35-jammy-hpb`, the guest would use the number of "
+"physical bits that the Host CPU has available."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:610
+msgid ""
+"Providing the configuration that a guest should use more address bits as a "
+"machine type has the benefit that many higher-level management stacks (for "
+"example, OpenStack) can already control it through libvirt."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:612
+msgid "You can check the bits available to a given CPU via the `procfs`:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:-1
+msgid ""
+"...\n"
+"# an older server with a E5-2620\n"
+"address sizes   : 46 bits physical, 48 bits virtual\n"
+"# a laptop with an i7-8550U\n"
+"address sizes   : 39 bits physical, 48 bits virtual"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:628
+msgid "maxphysaddr guest configuration"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:630
+msgid ""
+"Since libvirt version 8.7.0 (>= Ubuntu 22.10 Lunar), you can control "
+"`maxphysaddr` via the [CPU model and topology section](https://libvirt.org/"
+"formatdomain.html#cpu-model-and-topology) of the guest configuration. If you "
+"need a large guest (as with the `-hpb` types), use the following libvirt "
+"guest `xml` configuration:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:633
+msgid "  <maxphysaddr mode='passthrough' />\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:637
+msgid ""
+"Since libvirt 9.2.0 and 9.3.0 (>= Ubuntu 23.10 Mantic), you can specify an "
+"explicit number of emulated bits or a limit to the passthrough. Combined, "
+"this pairing is useful for computing clusters where the CPUs have different "
+"hardware physical addressing  bits. Without these features, guests could be "
+"large but potentially unable to migrate freely between all nodes since not "
+"all systems support the same number of addressing bits."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:640
+msgid "You can either set a fixed value of addressing bits:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:642
+msgid "  <maxphysaddr mode='emulate' bits='42'/>\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:646
+msgid ""
+"Or, use the best available by a given hardware without exceeding a certain "
+"limit to retain some compute node compatibility."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:648
+msgid "  <maxphysaddr mode='passthrough' limit='41/>\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:652
+msgid "AppArmor isolation"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:654
+msgid ""
+"By default, libvirt will spawn QEMU guests using AppArmor isolation for "
+"enhanced security. The [AppArmor rules for a guest](https://gitlab.com/"
+"apparmor/apparmor/-/wikis/Libvirt#implementation-overview) will consist of "
+"multiple elements:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:656
+msgid ""
+"A static part that all guests share => `/etc/apparmor.d/abstractions/libvirt-"
+"qemu`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:657
+msgid ""
+"A dynamic part created at guest start time and modified on hotplug/unplug => "
+"`/etc/apparmor.d/libvirt/libvirt-f9533e35-6b63-45f5-96be-7cccc9696d5e.files`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:659
+msgid ""
+"Of the above, the `libvirt-daemon` package provides and updates the former, "
+"and the system generates the latter on guest start. Do not manually edit "
+"either of these files. By default, they cover the vast majority of use cases "
+"and work fine. However, certain cases exist where users want to:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:661
+msgid ""
+"Further lock down the guest, e.g. by explicitly denying access that usually "
+"would be allowed."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:662
+msgid ""
+"Open up the guest isolation. Most of the time this is needed if the setup on "
+"the local machine does not follow the commonly used paths."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:664
+msgid ""
+"Two files are available for this purpose. Both are local overrides which "
+"allow you to modify them without getting them clobbered or seeing file "
+"prompts on package upgrades."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:666
+msgid ""
+"`/etc/apparmor.d/local/abstractions/libvirt-qemu` This will be applied to "
+"every guest. Therefore, it is a powerful (if rather blunt) tool and a useful "
+"place to add additional [deny rules](https://gitlab.com/apparmor/apparmor/-/"
+"wikis/FAQ#what-is-default-deny-allow-listing)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:668
+msgid ""
+"`/etc/apparmor.d/local/usr.lib.libvirt.virt-aa-helper` The above-mentioned "
+"*dynamic part* that is individual per guest is generated by a tool called "
+"`libvirt.virt-aa-helper`. That is under AppArmor isolation as well. This is "
+"most commonly used if you want to use uncommon paths as it allows one to "
+"have those uncommon paths in the [guest XML](https://libvirt.org/"
+"formatdomain.html) (see `virsh edit`) and have those paths rendered to the "
+"per-guest dynamic rules."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:671
+msgid "Sharing files between Host<->Guest"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:673
+msgid ""
+"To be able to exchange data, allocate the guest memory as \"shared\". To do "
+"so, add the following to the guest config:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:675
+msgid ""
+"<memoryBacking>\n"
+"  <access mode='shared'/>\n"
+"</memoryBacking>\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:681
+msgid ""
+"For performance reasons (it helps `virtiofs`, but is generally wise to "
+"consider), using huge pages is recommended, which would look like:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:683
+msgid ""
+"<memoryBacking>\n"
+"  <hugepages>\n"
+"    <page size='2048' unit='KiB'/>\n"
+"  </hugepages>\n"
+"  <access mode='shared'/>\n"
+"</memoryBacking>\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:692
+msgid ""
+"In the guest definition, you can add `filesystem` sections to specify host "
+"paths to share with the guest. The *target dir* is special as it is not "
+"really a directory -- instead, it is a *tag* that the guest can use to "
+"access this particular `virtiofs` instance."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:694
+msgid ""
+"<filesystem type='mount' accessmode='passthrough'>\n"
+"  <driver type='virtiofs'/>\n"
+"  <source dir='/var/guests/h-virtiofs'/>\n"
+"  <target dir='myfs'/>\n"
+"</filesystem>\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:702
+msgid "In the guest, you can now use this based on the tag `myfs`:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:712
+msgid ""
+"Compared to other Host/Guest file sharing options -- commonly Samba, NFS, or "
+"9P -- `virtiofs` is usually much faster and also more compatible with usual "
+"file system semantics."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:714
+msgid ""
+"See the [libvirt domain/filesystem documentation](https://libvirt.org/"
+"formatdomain.html#filesystems) for further details."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:717
+msgid ""
+"While `virtiofs` works with >=20.10 (Groovy), >=21.04 (Hirsute) made it more "
+"convenient, especially in small environments (no hard requirement to specify "
+"guest Numa topology or use huge pages). If you need to set up on 20.10 or "
+"want more details, the libvirt [knowledge-base about `virtiofs`](https://"
+"libvirt.org/kbase/virtiofs.html) provides additional information."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:720
+msgid "Resources"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:722
+msgid ""
+"See the [KVM home page](https://linux-kvm.org/page/Main_Page) for more "
+"details."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:724
+msgid ""
+"For more information on libvirt see the [libvirt home page](https://"
+"libvirt.org/)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:726
+msgid ""
+"XML configuration of [domains](https://libvirt.org/formatdomain.html) and "
+"[storage](https://libvirt.org/formatstorage.html) are the most often used "
+"libvirt reference."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:728
+msgid ""
+"Another good resource is the [Ubuntu Wiki KVM](https://help.ubuntu.com/"
+"community/KVM) page."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:730
+msgid ""
+"For basics on how to assign VT-d devices to QEMU/KVM, please see the [linux-"
+"kvm](https://www.linux-kvm.org/page/How_to_assign_devices_with_VT-"
+"d_in_KVM#Assigning_the_device) page."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/libvirt.md:732
+msgid ""
+"[Introduction to Memory Management in Linux](https://www.youtube.com/watch?"
+"v=7aONIVSXiJ8)"
+msgstr ""

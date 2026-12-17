@@ -1,0 +1,874 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../index.md:11
+msgid "Tutorials"
+msgstr ""
+
+#: ../../../index.md:11
+msgid "How-to"
+msgstr ""
+
+#: ../../../index.md:11
+msgid "Reference"
+msgstr ""
+
+#: ../../../index.md:11
+msgid "Explanation"
+msgstr ""
+
+#: ../../../index.md:21
+msgid "Contributing"
+msgstr ""
+
+#: ../../../index.md:1
+msgid "Ubuntu operating system documentation"
+msgstr ""
+
+#: ../../../index.md:3
+msgid ""
+"Ubuntu is an open-source operating system powering millions of PCs, laptops "
+"and servers around the world."
+msgstr ""
+
+#: ../../../index.md:6
+msgid ""
+"We appreciate your patience as we bring together the Ubuntu Operating System "
+"documentation, which is still under construction. The documentation was most "
+"recently synced with the [Ubuntu Desktop](https://ubuntu.com/desktop/docs/en/"
+"latest/) and [Ubuntu Server](https://ubuntu.com/server/docs/) docs between "
+"9th and 11th December 2026 and the contents are now up-to-date and accurate."
+msgstr ""
+
+#: ../../../index.md:8
+msgid ""
+"Your feedback is valuable to us. If you find any issues while looking around "
+"this documentation, please use the \"Give feedback\" button above to file an "
+"issue and bring it to our attention. We look forward to hearing from you!"
+msgstr ""
+
+#: ../../../index.md:29
+msgid ""
+"<!--\n"
+":::{toctree}\n"
+":caption: Content by topics\n"
+":hidden:\n"
+":titlesonly:\n"
+":titlesonly:\n"
+"_tags/tagsindex\n"
+":::\n"
+"-->\n"
+msgstr ""
+
+#: ../../../index.md:39
+msgid "In this documentation"
+msgstr ""
+
+#: ../../../index.md:41
+msgid ""
+"<!--\n"
+"Point of entry\n"
+"---------------->\n"
+msgstr ""
+
+#: ../../../index.md:45
+msgid "Try Ubuntu"
+msgstr ""
+
+#: ../../../index.md:47
+msgid ""
+"**{ref}`The Ubuntu live system <try-ubuntu-desktop>`** enables you to run "
+"Ubuntu on your existing system without installing anything."
+msgstr ""
+
+#: ../../../index.md:49
+msgid "Installation"
+msgstr ""
+
+#: ../../../index.md:51
+msgid ""
+"**Basic installation:** <!-- TODO: {ref}`Overview of options --> {ref}"
+"`create-a-bootable-usb-stick` • {ref}`install-ubuntu-desktop` • {ref}"
+"`install-ubuntu-server` • {ref}`attach-your-ubuntu-pro-subscription` • {ref}"
+"`system-requirements`"
+msgstr ""
+
+#: ../../../index.md:51
+msgid "<!-- TODO: {ref}`Overview of options -->"
+msgstr ""
+
+#: ../../../index.md:57
+msgid ""
+"**Disk encryption:** {ref}`hardware-backed-disk-encryption` • {ref}`encrypt-"
+"your-disk-with-tpm` • {ref}`configure-hardware-backed-disk-encryption` • "
+"{ref}`hardware-backed-disk-encryption-requirements` • {ref}`recover-data-"
+"from-hardware-backed-disk-encryption` • {ref}`tpm-backed-luks-decryption-"
+"with-clevis`"
+msgstr ""
+
+#: ../../../index.md:64
+msgid ""
+"**Dual-booting:** {ref}`BitLocker and Windows <bitlocker-during-ubuntu-"
+"installation>` • {ref}`Turn off BitLocker <turn-off-bitlocker-in-windows>` • "
+"{ref}`Intel RST <intel-rst-during-ubuntu-installation>` • {ref}`Reconfigure "
+"Windows to use AHCI <reconfigure-windows-to-use-ahci>`"
+msgstr ""
+
+#: ../../../index.md:71
+msgid ""
+"<!--\n"
+"#### Installation styles\n"
+"\n"
+"TODO:\n"
+"* **Installation styles:** overview\n"
+"-->\n"
+msgstr ""
+
+#: ../../../index.md:78
+msgid "Automatic installation options"
+msgstr ""
+
+#: ../../../index.md:80
+msgid ""
+"<!--\n"
+"TODO: placeholder for Subiquity docs\n"
+"-->\n"
+msgstr ""
+
+#: ../../../index.md:83
+msgid ""
+"**Introduction:** [Introduction to Automated Server installer](https://"
+"canonical-subiquity.readthedocs-hosted.com/en/latest/intro-to-"
+"autoinstall.html)"
+msgstr ""
+
+#: ../../../index.md:85
+msgid ""
+"**Quickstart:** [Autoinstall quickstart](https://canonical-"
+"subiquity.readthedocs-hosted.com/en/latest/howto/autoinstall-"
+"quickstart.html) • [Autoinstall quickstart on s390x](https://canonical-"
+"subiquity.readthedocs-hosted.com/en/latest/howto/autoinstall-quickstart-"
+"s390x.html)"
+msgstr ""
+
+#: ../../../index.md:89
+msgid "Advanced installation"
+msgstr ""
+
+#: ../../../index.md:91
+msgid ""
+"<!--\n"
+"TODO:\n"
+"* **Netboot: overview •\n"
+"-->\n"
+msgstr ""
+
+#: ../../../index.md:96
+msgid ""
+"**AMD:** {ref}`amd64 netboot install <how-to-netboot-the-server-installer-on-"
+"amd64>`"
+msgstr ""
+
+#: ../../../index.md:98
+msgid ""
+"**ARM:** {ref}`arm64 netboot install <netboot-the-server-installer-via-uefi-"
+"pxe-on-arm-aarch64-arm64-and-x86-64-amd64>` • {ref}`choosing-between-the-"
+"arm64-and-arm64-largemem-installer-options`"
+msgstr ""
+
+#: ../../../index.md:101
+msgid ""
+"**ppc64el:** {ref}`ppc64el netboot install <netboot-the-live-server-"
+"installer-on-ibm-power-ppc64el-with-petitboot>` • {ref}`Virtual CD-ROM and "
+"Petitboot install on ppc64el <how-to-start-a-live-server-installation-on-ibm-"
+"power-ppc64el-with-a-virtual-cd-rom-and-petitboot>`"
+msgstr ""
+
+#: ../../../index.md:104
+msgid ""
+"**s390x:** {ref}`s390x install via z/VM <interactive-live-server-"
+"installation-on-ibm-z-vm-s390x>` • {ref}`Non-interactive IBM z/VM "
+"autoinstall (s390x) <non-interactive-ibm-z-vm-autoinstall-s390x>` • {ref}"
+"`s390x install via LPAR <interactive-live-server-installation-on-ibm-z-lpar-"
+"s390x>` • {ref}`Non-interactive IBM Z LPAR autoinstall (s390x) <non-"
+"interactive-ibm-z-lpar-autoinstall-s390x>`"
+msgstr ""
+
+#: ../../../index.md:110
+msgid ""
+"<!--\n"
+"This is the syntax with the sphinx-structured-toc extension and MyST. It "
+"isn't quite working yet, hence disabling for now.\n"
+"\n"
+":::{domain}\n"
+"::::{slice} Basic installation\n"
+"{doc}`installation/create-a-bootable-usb-stick`\n"
+"{doc}`installation/install-ubuntu-desktop`\n"
+"{doc}`installation/install-ubuntu-server`\n"
+"{doc}`installation/attach-your-ubuntu-pro-subscription`\n"
+"{doc}`installation/system-requirements`\n"
+"::::\n"
+"::::{slice} Disk encryption\n"
+"{doc}`installation/disk-encryption/hardware-backed-disk-encryption`\n"
+"{doc}`installation/disk-encryption/encrypt-your-disk-with-tpm`\n"
+"{doc}`installation/disk-encryption/configure-hardware-backed-disk-"
+"encryption`\n"
+"{doc}`installation/disk-encryption/hardware-backed-disk-encryption-"
+"requirements`\n"
+"{doc}`installation/disk-encryption/recover-data-from-hardware-backed-disk-"
+"encryption`\n"
+"{doc}`installation/disk-encryption/tpm-backed-luks-decryption-with-clevis`\n"
+"::::\n"
+"::::{slice} Dual-booting\n"
+"{doc}`installation/dual-boot/bitlocker-during-ubuntu-installation`\n"
+"{doc}`installation/dual-boot/turn-off-bitlocker-in-windows`\n"
+"{doc}`Intel RST <installation/dual-boot/intel-rst-during-ubuntu-"
+"installation>`\n"
+"{doc}`installation/dual-boot/reconfigure-windows-to-use-ahci`\n"
+"::::\n"
+":::\n"
+"-->\n"
+msgstr ""
+
+#: ../../../index.md:139
+msgid "Learn the command line"
+msgstr ""
+
+#: ../../../index.md:141
+msgid ""
+"**Getting started:** {ref}`welcome-to-the-terminal` • {ref}`why-we-use-the-"
+"terminal-on-linux` • {ref}`the-linux-command-line-for-beginners`"
+msgstr ""
+
+#: ../../../index.md:145
+msgid ""
+"**Going further:** {ref}`cli-in-depth` • {ref}`terminal-multiplexers` • {ref}"
+"`cli-cheatsheet`"
+msgstr ""
+
+#: ../../../index.md:150
+msgid ""
+"<!-- TODO:\n"
+"* Switching to Ubuntu from other systems: Windows • Macintosh • RedHat • "
+"etc\n"
+"-->\n"
+msgstr ""
+
+#: ../../../index.md:154
+msgid ""
+"<!--\n"
+"Essential layers\n"
+"------------------>\n"
+msgstr ""
+
+#: ../../../index.md:158
+msgid "Graphical interface"
+msgstr ""
+
+#: ../../../index.md:160
+msgid "**Introduction:** {ref}`about-ubuntu-desktop`"
+msgstr ""
+
+#: ../../../index.md:162
+msgid ""
+"**Desktop navigation:** {ref}`keyboard-navigation-shortcuts` • {ref}`what-is-"
+"the-menu-key`"
+msgstr ""
+
+#: ../../../index.md:165
+msgid ""
+"**Screen sharing and recording:** {ref}`record-the-screen` • {ref}`share-"
+"your-desktop-remotely` • {ref}`access-a-remote-desktop`"
+msgstr ""
+
+#: ../../../index.md:169
+msgid ""
+"**Configuration:** {ref}`start-an-application-at-login` • {ref}`change-the-"
+"default-terminal`"
+msgstr ""
+
+#: ../../../index.md:172
+msgid "**Troubleshooting:** {ref}`troubleshoot-bluetooth`"
+msgstr ""
+
+#: ../../../index.md:175
+msgid "Software management"
+msgstr ""
+
+#: ../../../index.md:177
+msgid "**Introduction:** {ref}`Managing software tutorial <managing-software>`"
+msgstr ""
+
+#: ../../../index.md:179
+msgid ""
+"**Packages:** {ref}`snap-and-deb-packages` • {ref}`package-management` • "
+"{ref}`install-an-application` • {ref}`Remove-an-application` • {ref}`report-"
+"a-bug`"
+msgstr ""
+
+#: ../../../index.md:185
+msgid ""
+"**Configuration and sources:** {ref}`config-managers` • {ref}`changing-"
+"package-files` • {ref}`add-a-software-repository` • {ref}`third-party-"
+"repository-usage`"
+msgstr ""
+
+#: ../../../index.md:190
+msgid ""
+"**Updates:** {ref}`automatic-updates` • {ref}`snapshot-service` • {ref}"
+"`about-apt-upgrade-and-phased-updates` • {ref}`advance-testing-of-updates-in-"
+"best-practice-server-deployments`"
+msgstr ""
+
+#: ../../../index.md:195
+msgid ""
+"**System releases and support:** {ref}`upgrade-ubuntu-desktop` • {ref}"
+"`upgrade-ubuntu-server` • {ref}`switch-between-an-lts-and-interim-release`"
+msgstr ""
+
+#: ../../../index.md:199
+msgid ""
+"**System utilities:** {ref}`sudo-rs` • {ref}`pam-motd` • {ref}`install-"
+"languages`"
+msgstr ""
+
+#: ../../../index.md:203
+msgid "**Drivers:** {ref}`install-nvidia-drivers`"
+msgstr ""
+
+#: ../../../index.md:206
+msgid "System management"
+msgstr ""
+
+#: ../../../index.md:208
+msgid ""
+"**Releases and support:** {ref}`upgrade-ubuntu-desktop` • {ref}`upgrade-"
+"ubuntu-server` • {ref}`switch-between-an-lts-and-interim-release`"
+msgstr ""
+
+#: ../../../index.md:213
+msgid ""
+"**Utilities:** {ref}`sudo-rs` • {ref}`pam-motd` • {ref}`install-languages`"
+msgstr ""
+
+#: ../../../index.md:218
+msgid "**Hardware:** {ref}`hardware-stack`"
+msgstr ""
+
+#: ../../../index.md:221
+msgid "Storage"
+msgstr ""
+
+#: ../../../index.md:223
+msgid ""
+"**Introduction:** {ref}`about-lvm` • {ref}`manage-logical-volumes` • {ref}"
+"`iscsi-initiator-or-client`"
+msgstr ""
+
+#: ../../../index.md:227
+msgid ""
+"**Multipath:** {ref}`intro-to-multipath` • {ref}`configuring-multipath` • "
+"{ref}`multipath-configuration-examples` • {ref}`common-multipath-tasks-and-"
+"procedures`"
+msgstr ""
+
+#: ../../../index.md:232
+msgid ""
+"**Databases:** {ref}`databases` • {ref}`install-mysql` • {ref}`install-"
+"postgresql`"
+msgstr ""
+
+#: ../../../index.md:236
+msgid ""
+"**Backups and version control:** {ref}`backups-and-version-control` • {ref}"
+"`install-bacula` • {ref}`install-rsnapshot` • {ref}`back-up-using-shell-"
+"scripts` • {ref}`install-etckeeper` • {ref}`install-gitolite`"
+msgstr ""
+
+#: ../../../index.md:244
+msgid "Networking"
+msgstr ""
+
+#: ../../../index.md:246
+msgid ""
+"**Introduction:** {ref}`intro-to-networking` • {ref}`networking-key-"
+"concepts` • {ref}`about-netplan` • {ref}`configuring-networks`"
+msgstr ""
+
+#: ../../../index.md:251
+msgid ""
+"**Network tools:** {ref}`install-dns` • {ref}`dpdk-with-open-vswitch` • {ref}"
+"`install-doca-ofed` • {ref}`traffic-shaping-tc-cake` • {ref}`about-dpdk`"
+msgstr ""
+
+#: ../../../index.md:257
+msgid "**Sharing:** {ref}`ftp` • {ref}`cups-print-server` • {ref}`install-nfs`"
+msgstr ""
+
+#: ../../../index.md:261
+msgid ""
+"**DHCP:** {ref}`about-dhcp` • {ref}`install-isc-kea` • {ref}`install-isc-"
+"dhcp-server`"
+msgstr ""
+
+#: ../../../index.md:265
+msgid ""
+"**Time:** {ref}`about-time-synchronization` • {ref}`serve-ntp-with-chrony` • "
+"{ref}`chrony-client` • {ref}`timedatectl-and-timesyncd`"
+msgstr ""
+
+#: ../../../index.md:271
+msgid "Authentication"
+msgstr ""
+
+#: ../../../index.md:273
+msgid ""
+"**Smart cards:** {ref}`smart-card-authentication` • {ref}`smart-card-"
+"authentication-with-ssh` • {ref}`log-in-using-a-smart-card` • {ref}`enable-"
+"smart-cards-in-snapped-browsers`"
+msgstr ""
+
+#: ../../../index.md:279
+msgid ""
+"<!--\n"
+"Features\n"
+"---------->\n"
+msgstr ""
+
+#: ../../../index.md:283
+msgid "Services"
+msgstr ""
+
+#: ../../../index.md:285
+msgid ""
+"**Web services:** {ref}`intro-to-web-services` • {ref}`about-web-servers` • "
+"{ref}`about-squid-proxy-servers` • {ref}`install-a-squid-server` • {ref}"
+"`install-apache2` • {ref}`configure-apache2-settings` • {ref}`use-apache2-"
+"modules` • {ref}`install-nginx` • {ref}`configure-nginx` • {ref}`use-nginx-"
+"modules` • {ref}`install-php` • {ref}`install-ruby-on-rails`"
+msgstr ""
+
+#: ../../../index.md:298
+msgid ""
+"**Mail services:** {ref}`mail-services` • {ref}`install-postfix` • {ref}"
+"`install-exim4` • {ref}`install-dovecot`"
+msgstr ""
+
+#: ../../../index.md:304
+msgid "Virtualization and containers in Ubuntu"
+msgstr ""
+
+#: ../../../index.md:306
+msgid "**Introduction:** {ref}`intro-to-virtualization`"
+msgstr ""
+
+#: ../../../index.md:308
+msgid ""
+"**Virtual machines:** {ref}`vm-tools-in-the-ubuntu-space` • {ref}`multipass` "
+"• {ref}`cloud-image-vms-with-uvtool` • {ref}`lxd` • {ref}`qemu` • {ref}`qemu-"
+"machine-types` • {ref}`live-migration` • {ref}`qemu-microvm` • {ref}`enable-"
+"nested-virtualization`"
+msgstr ""
+
+#: ../../../index.md:318
+msgid ""
+"**Containers:** {ref}`container-tools-in-the-ubuntu-space` • {ref}`lxd` • "
+"{ref}`docker-for-system-admins` • {ref}`docker-storage-networking-and-"
+"logging` • {ref}`about-rock-images` • {ref}`run-rocks-on-your-server`"
+msgstr ""
+
+#: ../../../index.md:325
+msgid ""
+"**VM tooling:** {ref}`sev-snp` • {ref}`intel-tdx` • {ref}`virt-hwe` • {ref}"
+"`libvirt` • {ref}`virtual-machine-manager` • {ref}`gpu-virtualization-with-"
+"qemu-kvm`"
+msgstr ""
+
+#: ../../../index.md:333
+msgid ""
+"<!--\n"
+"Resources and interfaces\n"
+"-------------------------->\n"
+msgstr ""
+
+#: ../../../index.md:337
+msgid "Windows integration"
+msgstr ""
+
+#: ../../../index.md:339
+msgid ""
+"**Active Directory:** {ref}`intro-to-AD-integration` • {ref}`join-a-domain-"
+"with-winbind-preparation` • {ref}`choosing-an-integration-method` • {ref}"
+"`join-a-simple-domain-with-the-rid-backend` • {ref}`join-a-forest-with-the-"
+"rid-backend` • {ref}`join-a-forest-with-the-autorid-backend` • {ref}"
+"`security-identifiers-sids` • {ref}`identity-mapping-idmap-backends` • {ref}"
+"`the-rid-idmap-backend` • {ref}`the-autorid-idmap-backend`"
+msgstr ""
+
+#: ../../../index.md:350
+msgid ""
+"**Samba:** {ref}`intro-to-samba` • {ref}`provision-samba-ad-controller` • "
+"{ref}`member-server-in-an-ad-domain` • {ref}`samba-file-server` • {ref}"
+"`samba-print-server` • {ref}`share-access-controls` • {ref}`samba-apparmor-"
+"profile` • {ref}`mount-cifs-shares-permanently` • {ref}`nt4-domain-"
+"controller-legacy` • {ref}`openldap-backend-legacy`"
+msgstr ""
+
+#: ../../../index.md:361
+msgid "**Virtualization on Windows:** {ref}`ubuntu-on-hyper-v`"
+msgstr ""
+
+#: ../../../index.md:364
+msgid ""
+"<!--\n"
+"Quality\n"
+"--------->\n"
+msgstr ""
+
+#: ../../../index.md:368
+msgid "Accessibility"
+msgstr ""
+
+#: ../../../index.md:370
+msgid "Visual impairments"
+msgstr ""
+
+#: ../../../index.md:372
+msgid ""
+"**Blindness:** {ref}`get-started-with-the-screen-reader` • {ref}`read-screen-"
+"aloud` • {ref}`read-screen-in-braille` • {ref}`navigate-the-screen-using-the-"
+"screen-reader` • {ref}`read-documents-and-web-pages-using-the-screen-reader` "
+"• {ref}`add-dictionary-entries` • {ref}`orca-preferences` • {ref}`orca-"
+"structural-navigation-commands`  • {ref}`improve-screen-reader-usability`"
+msgstr ""
+
+#: ../../../index.md:383
+msgid ""
+"**Low vision:** {ref}`adjust-the-contrast` • {ref}`change-text-size-on-the-"
+"screen` • {ref}`magnify-a-screen-area` • {ref}`make-the-keyboard-cursor-"
+"blink`"
+msgstr ""
+
+#: ../../../index.md:389
+msgid "Hearing impairments"
+msgstr ""
+
+#: ../../../index.md:391
+msgid "**Alerts:** {ref}`flash-the-screen-for-alert-sounds`"
+msgstr ""
+
+#: ../../../index.md:394
+msgid "Mobility impairments"
+msgstr ""
+
+#: ../../../index.md:396
+msgid ""
+"**Mouse movement:** {ref}`adjust-the-speed-of-the-mouse-and-touchpad` • {ref}"
+"`click-and-move-the-mouse-pointer-using-the-keypad`"
+msgstr ""
+
+#: ../../../index.md:400
+msgid ""
+"**Clicking and dragging:** {ref}`adjust-the-double-click-speed` • {ref}"
+"`simulate-a-right-mouse-click` • {ref}`simulate-clicking-by-hovering`"
+msgstr ""
+
+#: ../../../index.md:405
+msgid ""
+"**Keyboard use:** {ref}`navigate-the-interface-using-the-keyboard` • {ref}"
+"`manage-repeated-key-presses` • {ref}`turn-on-bounce-keys` • {ref}`turn-on-"
+"slow-keys` • {ref}`turn-on-sticky-keys` • {ref}`use-an-on-screen-keyboard`"
+msgstr ""
+
+#: ../../../index.md:413
+msgid ""
+"**Development reference:** {ref}`accessibility-stack` • {ref}`at-spi-dbus-"
+"xml-interfaces`"
+msgstr ""
+
+#: ../../../index.md:417
+msgid "Security"
+msgstr ""
+
+#: ../../../index.md:419
+msgid ""
+"**Introduction:** {ref}`intro-to-security` • {ref}`security-suggestions` • "
+"{ref}`apparmor` • {ref}`firewalls` • {ref}`user-management` • {ref}`console-"
+"security`"
+msgstr ""
+
+#: ../../../index.md:426
+msgid ""
+"**SSH:** {ref}`openssh-server` • {ref}`openssh-crypto-configuration` • {ref}"
+"`two-factor-authentication-with-totp-or-hotp` • {ref}`two-factor-"
+"authentication-with-u2f-or-fido`"
+msgstr ""
+
+#: ../../../index.md:431
+msgid ""
+"**VPNs:** {ref}`openvpn-client-implementations` • {ref}`install-openvpn`"
+msgstr ""
+
+#: ../../../index.md:434
+msgid ""
+"**WireGuard VPN:** {ref}`intro-to-wireguard-vpn` • {ref}`wireguard-vpn-peer-"
+"to-site` • {ref}`wireguard-vpn-peer-to-site-on-router` • {ref}`wireguard-on-"
+"an-internal-system` • {ref}`wireguard-vpn-site-to-site` • {ref}`vpn-as-the-"
+"default-gateway` • {ref}`common-tasks-in-wireguard-vpn` • {ref}`security-"
+"tips-for-wireguard-vpn` • {ref}`troubleshooting-wireguard-vpn`"
+msgstr ""
+
+#: ../../../index.md:444
+msgid ""
+"**Cryptography:** {ref}`intro-to-crypto-libraries` • {ref}`openssl` • {ref}"
+"`gnutls` • {ref}`network-security-services-nss` • {ref}`java-cryptography-"
+"configuration` • {ref}`troubleshooting-tls-ssl`"
+msgstr ""
+
+#: ../../../index.md:451
+msgid ""
+"**DNSSEC:** {ref}`dnssec` • {ref}`install-dnssec` • {ref}`bind-9-dnssec-"
+"cryptography-selection` • {ref}`dnssec-troubleshooting`"
+msgstr ""
+
+#: ../../../index.md:456
+msgid ""
+"**Certificates:** {ref}`certificates` • {ref}`obtain-tls-certificates` • "
+"{ref}`install-a-root-ca-certificate-in-the-trust-store`"
+msgstr ""
+
+#: ../../../index.md:460
+msgid ""
+"**Ubuntu's security architecture:** {ref}`security-architecture` • {ref}"
+"`defense-in-depth-layers` • {ref}`kernel-hardware-boundary` • {ref}`network-"
+"userspace-kernel-boundaries` • {ref}`system-context` •"
+msgstr ""
+
+#: ../../../index.md:468
+msgid "Performance"
+msgstr ""
+
+#: ../../../index.md:470
+msgid ""
+"**Optimization:** {ref}`profile-guided-optimization` • {ref}`hardware-"
+"locality-hwloc` • {ref}`cpu-power-states` • {ref}`the-cpupower-tool` • {ref}"
+"`tuned-profiles`"
+msgstr ""
+
+#: ../../../index.md:476
+msgid ""
+"**Observability:** {ref}`set-up-your-lma-stack` • {ref}`install-logwatch` • "
+"{ref}`install-munin` • {ref}`install-nagios` • {ref}`use-nagios-with-munin`"
+msgstr ""
+
+#: ../../../index.md:482
+msgid ""
+"**Debugging:** {ref}`about-debuginfod` • {ref}`debug-symbol-packages` • {ref}"
+"`kernel-crash-dump` • {ref}`ebpf`"
+msgstr ""
+
+#: ../../../index.md:488
+msgid ""
+"<!--\n"
+"Lifecycle\n"
+"Note: This section is excluded\n"
+"----------->\n"
+msgstr ""
+
+#: ../../../index.md:493
+msgid ""
+"<!--\n"
+"Customer/industry use-case\n"
+"---------------------------->\n"
+msgstr ""
+
+#: ../../../index.md:497
+msgid "Enterprise"
+msgstr ""
+
+#: ../../../index.md:499
+msgid "Identity management"
+msgstr ""
+
+#: ../../../index.md:501
+msgid ""
+"**OpenLDAP:** {ref}`intro-to-openldap` • {ref}`install-openldap` • {ref}"
+"`ldap-access-control` • {ref}`ldap-replication` • {ref}`ldap-users-and-"
+"groups` • {ref}`ldap-and-tls` • {ref}`ldap-backup-and-restore` • {ref}`ldap-"
+"saslauthd-authentication-intro` • {ref}`ldap-saslauthd-kerberos` • {ref}"
+"`ldap-client`"
+msgstr ""
+
+#: ../../../index.md:512
+msgid ""
+"**Kerberos:** {ref}`intro-to-kerberos` • {ref}`install-a-kerberos-server` • "
+"{ref}`configure-service-principals` • {ref}`kerberos-encryption-types` • "
+"{ref}`set-up-secondary-kdc` • {ref}`basic-workstation-authentication` • {ref}"
+"`kerberos-with-openldap-backend`"
+msgstr ""
+
+#: ../../../index.md:520
+msgid ""
+"**Network user authentication:** {ref}`intro-to-sssd` • {ref}`sssd-with-"
+"active-directory` • {ref}`sssd-with-ldap` • {ref}`sssd-with-ldap-and-"
+"kerberos` • {ref}`troubleshooting-sssd`"
+msgstr ""
+
+#: ../../../index.md:527
+msgid "Clouds"
+msgstr ""
+
+#: ../../../index.md:529
+msgid "**Cloud images:** {ref}`find-cloud-images` • {ref}`cloud-init`"
+msgstr ""
+
+#: ../../../index.md:532
+msgid "**OpenStack:** {ref}`about-openstack`"
+msgstr ""
+
+#: ../../../index.md:535
+msgid "Clusters"
+msgstr ""
+
+#: ../../../index.md:537
+msgid ""
+"**High Availability:** {ref}`intro-to-high-availability` • {ref}`pacemaker-"
+"resource-agents` • {ref}`pacemaker-fence-agents` • {ref}`migrate-from-crmsh-"
+"to-pcs` • {ref}`install-drbd`"
+msgstr ""
+
+#: ../../../index.md:545
+msgid "How this documentation is organized"
+msgstr ""
+
+#: ../../../index.md:547
+msgid ""
+"This documentation is divided into several subject areas, each covering a "
+"distinct aspect of Ubuntu. Within each area, content follows the [Diátaxis "
+"documentation structure](https://diataxis.fr/)."
+msgstr ""
+
+#: ../../../index.md:549
+msgid ""
+"**Tutorials** take you step-by-step through installing Ubuntu and exploring "
+"the user interface."
+msgstr ""
+
+#: ../../../index.md:550
+msgid ""
+"**How-to guides** assume you have basic familiarity with Ubuntu. They cover "
+"various common tasks and specialized use cases."
+msgstr ""
+
+#: ../../../index.md:551
+msgid ""
+"**References** provide cheat sheets, specifications and details on the "
+"Ubuntu architecture."
+msgstr ""
+
+#: ../../../index.md:552
+msgid ""
+"**Explanations** include topic overviews, background and context and "
+"detailed discussion."
+msgstr ""
+
+#: ../../../index.md:556
+msgid "Project and community"
+msgstr ""
+
+#: ../../../index.md:558
+msgid ""
+"The Ubuntu operating system is available in several versions, including "
+"[Ubuntu Desktop](https://ubuntu.com/desktop), [Ubuntu Server](https://"
+"ubuntu.com/server), [Ubuntu on WSL](https://ubuntu.com/wsl) and [Ubuntu Core]"
+"(https://ubuntu.com/core). Each is tailored to a different audience. If you "
+"aren't sure which one to install, you're probably looking for Ubuntu Desktop."
+msgstr ""
+
+#: ../../../index.md:560
+msgid ""
+"As an open source project, Ubuntu warmly welcomes community projects, "
+"contributions, suggestions, fixes and constructive feedback."
+msgstr ""
+
+#: ../../../index.md:562
+msgid "Get involved"
+msgstr ""
+
+#: ../../../index.md:564
+msgid "Get [community support](https://ubuntu.com/support/community-support)"
+msgstr ""
+
+#: ../../../index.md:565
+msgid ""
+"Join our [Discourse forum](https://discourse.ubuntu.com/) with spaces for "
+"[Ubuntu Desktop](https://discourse.ubuntu.com/c/project/desktop/) and "
+"[Ubuntu Server](https://discourse.ubuntu.com/c/project/server/17)."
+msgstr ""
+
+#: ../../../index.md:566
+msgid ""
+"Join our [online chat on Matrix](https://matrix.to/#/#community:ubuntu.com) "
+"with rooms for [Ubuntu Desktop](https://matrix.to/#/#desktop-dev:ubuntu.com) "
+"and [Ubuntu Server](https://matrix.to/#/#server:ubuntu.com)."
+msgstr ""
+
+#: ../../../index.md:567
+msgid ""
+"[Contribute to this documentation](https://github.com/ubuntu/ubuntu-os-"
+"documentation/blob/main/CONTRIBUTING.md)"
+msgstr ""
+
+#: ../../../index.md:569
+msgid "Releases"
+msgstr ""
+
+#: ../../../index.md:571
+msgid ""
+"{external:ref}`Release notes for Ubuntu 26.10 <ubuntu-26.10-release-notes>`"
+msgstr ""
+
+#: ../../../index.md:572
+msgid ""
+"{external:ref}`Release notes for Ubuntu 26.04 LTS <ubuntu-26.04-lts-release-"
+"notes>`"
+msgstr ""
+
+#: ../../../index.md:573
+msgid ""
+"{external:ref}`Release notes for Ubuntu 24.04 LTS <ubuntu-24.04-lts-release-"
+"notes>`"
+msgstr ""
+
+#: ../../../index.md:575
+msgid "Governance and policies"
+msgstr ""
+
+#: ../../../index.md:577
+msgid "[Code of conduct](https://ubuntu.com/community/code-of-conduct)"
+msgstr ""
+
+#: ../../../index.md:579
+msgid "Commercial support"
+msgstr ""
+
+#: ../../../index.md:581
+msgid ""
+"Get a subscription for security fixes and compliance profiles with [Ubuntu "
+"Pro](https://ubuntu.com/pro)."
+msgstr ""

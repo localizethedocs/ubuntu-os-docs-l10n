@@ -1,0 +1,130 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/samba/index.md:25
+msgid "Set up a Samba AD Domain Controller"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:25
+msgid "Join an Active Directory domain"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:36
+msgid "Set up a file server"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:36
+msgid "Set up a print server"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:47
+msgid "Share access controls"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:47
+msgid "Create AppArmor profile"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:47
+msgid "Mount CIFS shares permanently"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:59
+msgid "NT4 domain controller"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:59
+msgid "OpenLDAP backend"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:0
+msgid ""
+"Configure Samba on Ubuntu Server as an Active Directory Domain Controller, "
+"file server, or print server with share access controls."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:7
+msgid "Topics: Index Windows"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:13
+msgid "Samba"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:15
+msgid ""
+"A Samba server can be deployed as a full Active Directory Domain Controller "
+"(Samba AD/DC), providing authentication to domain users -- whether Linux or "
+"Windows."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:17
+msgid "Introduction to Samba"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:19
+msgid ""
+"If you are new to Samba, start with our overview of what it is and what it "
+"can do."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:21
+msgid "With Active Directory"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:23
+msgid ""
+"Set up Samba as an Active Directory domain controller, or join an existing "
+"AD domain."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:32
+msgid "Set up sharing services"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:34
+msgid ""
+"Samba can be configured as a file server or print server, to share files and "
+"printers with Windows clients."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:43
+msgid "Access controls"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:45
+msgid ""
+"Control access to Samba shares, including share permissions, AppArmor "
+"profiles and mounting CIFS shares permanently."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:55
+msgid "Legacy options"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:57
+msgid "These options are now deprecated, but still available."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:66
+msgid "See also"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/index.md:68
+msgid "Explanation: {ref}`introduction-to-samba`"
+msgstr ""

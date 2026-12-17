@@ -1,0 +1,141 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/clouds/about-openstack.md:0
+msgid ""
+"Understand OpenStack cloud computing platform and its integration with "
+"Ubuntu Server for building private and public clouds."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:7
+msgid "Topics: Explanation Server Clouds"
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:14
+msgid "About OpenStack"
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:16
+msgid ""
+"OpenStack is the most popular open source cloud computing platform that "
+"enables the management of distributed compute, network and storage resources "
+"in the data center."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:18
+msgid ""
+"While the reference virtualisation stack (consisting of {ref}`QEMU/KVM "
+"<qemu>` and {ref}`libvirt <libvirt>`) enables hardware virtualisation and "
+"the management of virtual machines (VMs) on a single host, in most cases the "
+"computing, network and storage resources are distributed across multiple "
+"hosts in the data center."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:20
+msgid ""
+"This creates an obvious challenge with centralised management of those "
+"resources, scheduling VMs, etc. OpenStack solves this problem by aggregating "
+"distributed pools of resources, allocating them to VMs on-demand and "
+"enabling automated VM provisioning through a self-service portal."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:22
+msgid "OpenStack consists of the following primary components:"
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:24
+msgid ""
+"**Keystone**:  Serves as an identity service, providing authentication and "
+"authorisation functions for the users and enabling multi-tenancy."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:27
+msgid ""
+"**Glance**:   Manages cloud images for VMs, handling uploading, retrieval "
+"and storage of images across OpenStack."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:30
+msgid ""
+"**Nova**:  Serves as the primary compute engine of OpenStack, responsible "
+"for VM scheduling, creation and termination."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:33
+msgid ""
+"**Neutron**:  Provides network connectivity between VMs, enabling multi-VM "
+"deployments."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:36
+msgid ""
+"**Cinder**:  Manages provisioning, operation and termination of persistent "
+"block storage devices."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:39
+msgid ""
+"**Swift**:  Provides highly available and scalable object storage service."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:42
+msgid ""
+"There are also many other [OpenStack components](https://www.openstack.org/"
+"software/project-navigator/openstack-components#openstack-services) and "
+"supporting services available in the OpenStack ecosystem, enabling more "
+"advanced functions such as load balancing and secrets management."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:44
+msgid "OpenStack installation"
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:46
+msgid ""
+"The most straightforward way to get started with OpenStack on Ubuntu is to "
+"use [Canonical OpenStack](https://canonical-openstack.readthedocs-hosted.com/"
+"en/latest/tutorial/get-started-with-openstack/) since the entire "
+"installation process requires only a few commands and takes around 20 "
+"minutes."
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:48
+msgid ""
+"Apart from Canonical OpenStack, multiple installation methods for OpenStack "
+"on Ubuntu are available. These include:"
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:50
+msgid ""
+"[OpenStack Charms](https://docs.openstack.org/project-deploy-guide/charm-"
+"deployment-guide/latest/)"
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:52
+msgid ""
+"[OpenStack Ansible](https://docs.openstack.org/project-deploy-guide/"
+"openstack-ansible/latest/)"
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:54
+msgid "[Manual Installation](https://docs.openstack.org/install-guide/)"
+msgstr ""
+
+#: ../../../explanation/clouds/about-openstack.md:56
+msgid "[DevStack](https://docs.openstack.org/devstack/latest/)"
+msgstr ""

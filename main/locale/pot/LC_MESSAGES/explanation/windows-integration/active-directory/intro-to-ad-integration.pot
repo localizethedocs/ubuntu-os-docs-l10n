@@ -1,0 +1,181 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:0
+msgid ""
+"Introduction to integrating Ubuntu Server with Microsoft Active Directory "
+"domains including authentication methods and identity mapping options."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:7
+msgid "Topics: Explanation Windows"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:13
+msgid "Introduction to Active Directory integration"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:15
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:20
+msgid "Active Directory integration overview"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:25
+msgid ""
+"Active Directory deployments can range from single-domain, one tree, with "
+"one or more servers, up to multiple domains and servers geographically "
+"dispersed spawning a structure that is referred to as a \"forest\". "
+"Furthermore, such a forest is not necessarily static, allowing its multiple "
+"delegated administrators to add and remove domains from it. Depending on the "
+"desired level of integration and the complexity of the domain or forest, "
+"joining an Ubuntu system to Active Directory requires different tooling, "
+"configuration, and planning."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:27
+msgid ""
+"Joining an Ubuntu system to an Active Directory domain (or a forest) means "
+"that the Ubuntu system will get an account in that domain, and be able to "
+"identify and authenticate users from that domain. In other words, a joined "
+"Ubuntu system should be able to:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:29
+msgid "authenticate Active Directory users, including changing their passwords"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:30
+msgid ""
+"recognize the Active Directory users as valid users on the Ubuntu system, "
+"with linux-compatible user and group identifiers (more on that later)"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:31
+msgid "recognize group memberships"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:33
+msgid ""
+"Depending on how the join was performed, and the software stack available on "
+"the Ubuntu system, the following is also possible:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:35
+msgid ""
+"authenticate and recognize users from different domains that make up the "
+"forest"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:36
+msgid ""
+"apply certain {term}`group policy objects <Group Policy Object>` (not "
+"covered here)"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:37
+msgid "provide file and print services to users from the domain"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:39
+msgid ""
+"To set up your Active Directory integrations, we suggest first familiarising "
+"yourself with the following key topics:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:41
+msgid "{ref}`Choosing an integration method <choosing-an-integration-method>`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:42
+msgid "{ref}`Security identifiers <security-identifiers-sids>`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:43
+msgid "{ref}`Identity mapping backends <identity-mapping-idmap-backends>`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:44
+msgid "{ref}`The rid idmap backend <the-rid-idmap-backend>`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:45
+msgid "{ref}`The autorid idmap backend <the-autorid-idmap-backend>`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:47
+msgid "Further reading"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:49
+msgid "About Active Directory:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:50
+msgid ""
+"[Security Identifiers (SIDs)](https://learn.microsoft.com/en-us/windows-"
+"server/identity/ad-ds/manage/understand-security-identifiers)"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:51
+msgid ""
+"[Active Directory Domain Services Overview](https://learn.microsoft.com/en-"
+"us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-"
+"domain-services-overview)"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:52
+msgid "Samba Wiki pages:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:53
+msgid ""
+"[Choosing an identity mapping backend](https://wiki.samba.org/index.php/"
+"Setting_up_Samba_as_a_Domain_Member#Choosing_an_idmap_backend)"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:54
+msgid ""
+"[rid identity mapping backend](https://wiki.samba.org/index.php/"
+"Idmap_config_rid)"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:55
+msgid ""
+"[autorid identity mapping backend](https://wiki.samba.org/index.php/"
+"Idmap_config_autorid)"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:56
+msgid "Manual pages:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:57
+msgid "{manpage}`idmap_tdb(8)`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:58
+msgid "{manpage}`idmap_rid(8)`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:59
+msgid "{manpage}`idmap_autorid(8)`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:60
+msgid "{manpage}`wbinfo(1)`"
+msgstr ""
