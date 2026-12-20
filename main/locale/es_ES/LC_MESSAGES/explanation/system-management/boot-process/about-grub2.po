@@ -1,0 +1,175 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:0
+msgid ""
+"Explanation of the GRUB2 bootloader on Ubuntu, including UEFI and BIOS boot "
+"support, LVM root setups, and configuration file structure."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:7
+msgid "Topics: Explanation System management"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:13
+msgid "About GRUB2"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:15
+msgid ""
+"Modern Ubuntu systems typically use {term}`UEFI firmware <UEFI>` in "
+"combination with {term}`GUID Partition Table (GPT) <GPT>` disk layout. In "
+"this setup, the UEFI firmware reads the {term}`EFI System Partition (ESP) "
+"<ESP>`, which contains the {term}`bootloader`. In Ubuntu, the default "
+"bootloader and manager is {term}`GRUB2 <GRUB>`."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:17
+msgid ""
+"GRUB2 is a complete rewrite of the original GRUB, with increased "
+"flexibility, better scripting support, and enhanced platform compatibility. "
+"It supports both legacy BIOS/MBR systems, and modern UEFI/GPT systems, and "
+"is capable of booting multiple operating systems. GRUB2 loads its modular "
+"components as needed, based on the configuration and environment. Menu "
+"display behavior is generally determined by settings in `/etc/default/grub`."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:20
+msgid "GRUB2 features"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:22
+msgid "Scripting support (including conditional logic and functions)"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:23
+msgid "Dynamic module loading"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:24
+msgid "Rescue mode"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:25
+msgid "Support for custom menus, themes, and graphical boot interfaces"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:26
+msgid "Booting ISO images directly from disk"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:27
+msgid "Non-x86 platform support (e.g., ARM64)"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:28
+msgid "Full support for {term}`UUIDs`"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:31
+msgid "During boot"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:33
+msgid ""
+"GRUB2 loads before any operating system. As the system starts, GRUB2 either "
+"presents a boot menu (and waits for user input) or automatically boots into "
+"a default operating system kernel. It is responsible for locating and "
+"loading the compressed Ubuntu Linux kernel (`vmlinuz`) and the Initial RAM "
+"Filesystem (`initramfs`). These files (and others) are stored in the `/boot` "
+"directory."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:35
+msgid ""
+"In older, {term}`BIOS`-based systems, the **{term}`Master Boot Record (MBR) "
+"<MBR>`** is used to store the initial bootloader code. If nothing is written "
+"to the MBR, the BIOS cannot locate a bootable system. Both legacy operating "
+"systems, and GRUB in BIOS mode, write initial boot code to the MBR to enable "
+"booting from the disk."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:38
+msgid "GRUB2 and LVM root setups"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:40
+msgid ""
+"Ubuntu systems can be installed using Logical Volume Manager (LVM) to manage "
+"the root (`/`) filesystem."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:42
+msgid ""
+"In these cases, GRUB2 needs to be able to read from logical volumes so it "
+"can locate the kernel and initrd. GRUB handles this by loading the `lvm.mod` "
+"module at boot time, which allows it to read LVM metadata and access both `/"
+"boot` and `/` (if they reside on logical volumes)."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:44
+msgid ""
+"When using full LVM setups, it is generally recommended to keep `/boot` on a "
+"non-LVM partition, but GRUB2 is capable of booting even from LVM-based root "
+"filesystems as long as the necessary modules are included in the "
+"configuration."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:46
+msgid "GRUB2 configuration structure:"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:48
+msgid "**`/etc/default/grub`**: Default menu and boot parameters"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:49
+msgid "**`/etc/grub.d/`**: Scripts used to build the final GRUB menu"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:50
+msgid "**`/boot/grub/grub.cfg`**: Generated menu configuration used at boot"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:53
+msgid ""
+"Do not edit the `/boot/grub/grub.cfg` file directly; it gets regenerated."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:56
+msgid ""
+"Changes should be made in `/etc/default/grub` or in `/etc/grub.d/`. After "
+"making changes, run:"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:62
+msgid ""
+"This command reads the configuration from both `/etc/default/grub` and the "
+"scripts in `/etc/grub.d/`, then generates the updated `/boot/grub/grub.cfg` "
+"file."
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:64
+msgid "Next steps"
+msgstr ""
+
+#: ../../../explanation/system-management/boot-process/about-grub2.md:66
+msgid ""
+"See {ref}`grub-configuration` for instructions on how to configure GRUB2."
+msgstr ""

@@ -1,0 +1,194 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/performance/observability/install-munin.md:0
+msgid ""
+"Set up Munin performance monitoring system with master and node "
+"configuration for network-wide server resource monitoring on Ubuntu."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:7
+msgid "Topics: How-to Performance"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:13
+msgid "How to install and configure Munin"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:15
+msgid ""
+"The monitoring of essential servers and services is an important part of "
+"system administration. This guide will show you how to set up [Munin]"
+"(https://munin-monitoring.org/) for performance monitoring."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:17
+msgid ""
+"In this example, we will use two servers with {term}`hostnames <hostname>`: "
+"**`server01`** and **`server02`**."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:19
+msgid ""
+"`Server01` will be set up with the `munin` package to gather information "
+"from the network. Using the `munin-node` package, `server02` will be "
+"configured to send information to `server01`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:21
+msgid "Prerequisites"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:23
+msgid ""
+"Before installing Munin on `server01`, {ref}`Apache2 will need to be "
+"installed <introduction-to-web-services>`. The default configuration is fine "
+"for running a `munin` server."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:25
+msgid "Install `munin` and `munin-node`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:27
+msgid ""
+"First, on `server01` install the `munin` package. In a terminal enter the "
+"following command:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:37
+msgid "Now on `server02`, install the `munin-node` package:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:47
+msgid "Configure `munin`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:49
+msgid ""
+"On `server01` edit the `/etc/munin/munin.conf` file, adding the IP address "
+"for `server02`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:51
+msgid ""
+"## First our \"normal\" host.\n"
+"[server02]\n"
+"       address 172.18.100.101\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:58
+msgid ""
+"Replace `server02` and `172.18.100.101` with the actual hostname and IP "
+"address for your server."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:61
+msgid ""
+"Then, if you wish to access the Munin reports from a host other than "
+"`server01`, you will also need to edit the `Directory` directives in `/etc/"
+"apache2/conf-enabled/munin.conf`. For instance, you may want to allow access "
+"to some specific IP address. To do so, add the following snippet below each "
+"`Require local` entry:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:63
+msgid "    Require ip 172.18.100.1\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:68
+msgid ""
+"Replace `172.18.100.1` with the actual IP address for the host you want to "
+"allow."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:71
+msgid "Configure `munin-node`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:73
+msgid ""
+"Next, configure `munin-node` on `server02`. Edit `/etc/munin/munin-"
+"node.conf` to allow access by `server01`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:75
+msgid "allow ^172\\.18\\.100\\.100$\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:80
+msgid ""
+"Replace `^172\\.18\\.100\\.100$` with the IP address for your `munin` server."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:83
+msgid "Now restart `munin-node` on `server02` for the changes to take effect:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:93
+msgid "Test the setup"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:95
+msgid ""
+"In a browser, go to `http://server01/munin`, and you should see links to "
+"nice graphs displaying information from the standard **munin-plugins** for "
+"disk, network, processes, and system. However, it should be noted that since "
+"this is a new installation, it may take some time for the graphs to display "
+"anything useful."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:98
+msgid "Additional Plugins"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:100
+msgid ""
+"The `munin-plugins-extra` package contains performance checks and additional "
+"services such as {term}`DNS`, {term}`DHCP`, and Samba, etc. To install the "
+"package, from a terminal enter:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:110
+msgid "Be sure to install the package on both the server and node machines."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:113
+msgid ""
+"The `munin` package recommends `munin-node`, which recommends `munin-plugins-"
+"extra`. This means that in the most common use cases, you will already have "
+"`munin-plugins-extra` installed after following the instructions in this "
+"page."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:116
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:118
+msgid ""
+"See the [Munin](https://munin-monitoring.org/) website for more details."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-munin.md:120
+msgid ""
+"Specifically the [Munin Documentation](https://munin.readthedocs.io/en/"
+"latest/) page includes information on additional plugins, writing plugins, "
+"etc."
+msgstr ""

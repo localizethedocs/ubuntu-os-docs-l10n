@@ -1,0 +1,333 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:0
+msgid "Installing the hardware enablement (HWE) virtualization stack."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:7
+msgid "Topics: How-to Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:13
+msgid "Virtualization Hardware Enablement Stack"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:15
+msgid ""
+"Starting from [Ubuntu Resolute 26.04](https://releases.ubuntu.com/"
+"resolute/), we introduce the hardware enablement (HWE) stack for "
+"virtualization components:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:17
+msgid ""
+"[**qemu-hwe**](https://launchpad.net/ubuntu/+source/qemu-hwe): Hypervisor "
+"and system emulation"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:18
+msgid ""
+"[**libvirt-hwe**](https://launchpad.net/ubuntu/+source/libvirt-hwe): "
+"Virtualization management library and tools"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:19
+msgid ""
+"[**edk2-hwe**](https://launchpad.net/ubuntu/+source/edk2-hwe): Firmware for "
+"UEFI support"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:20
+msgid ""
+"[**seabios-hwe**](https://launchpad.net/ubuntu/+source/seabios-hwe): {term}"
+"`BIOS` firmware for compatibility"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:22
+msgid ""
+"During the first 2 years of each Ubuntu LTS, this stack is upgraded every 6 "
+"months to have the latest upstream version supported in Ubuntu."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:24
+msgid "Helper package"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:26
+msgid ""
+"We provide the helper script **ubuntu_virt_helper** via the new package "
+"**ubuntu-helper-virt-hwe** as a management tool of the HWE stack"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:28
+msgid "root@enticed-cichlid:~# apt install ubuntu-helper-virt-hwe\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:32
+msgid ""
+"On a freshly installed system, running **ubuntu_virt_helper** gives the "
+"following output:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:34
+msgid ""
+"root@enticed-cichlid:~# ubuntu_virt_helper\n"
+"Installed variant: none\n"
+"\n"
+"1 packages:\n"
+"  - ubuntu-helper-virt-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe)\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:42
+msgid "Impact on current usage"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:44
+msgid ""
+"The HWE stack is opt-in, so existing systems continue to work as-is. The "
+"base stack remains the default, and selecting HWE is an explicit action. For "
+"example, installing **qemu-system-x86** pulls in the base virtualization "
+"packages:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:46
+msgid "root@enticed-cichlid:~# apt install qemu-system-x86\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:50
+msgid ""
+"These are the virtualization components installed as dependencies of **qemu-"
+"system-x86**:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:52
+msgid ""
+"root@enticed-cichlid:~# ubuntu_virt_helper --verbose\n"
+"Installed variant: base\n"
+"\n"
+"\n"
+"15 packages:\n"
+"  - ovmf (2025.11-3ubuntu7, src:edk2, auto)\n"
+"  - ovmf-amdsev (2025.11-3ubuntu7, src:edk2, auto)\n"
+"  - ovmf-generic (2025.11-3ubuntu7, src:edk2, auto)\n"
+"  - ovmf-inteltdx (2025.11-3ubuntu7, src:edk2, auto)\n"
+"  - qemu-block-extra (1:10.2.1+ds-1ubuntu3, src:qemu, auto)\n"
+"  - qemu-system-common (1:10.2.1+ds-1ubuntu3, src:qemu, auto)\n"
+"  - qemu-system-data (1:10.2.1+ds-1ubuntu3, src:qemu, auto)\n"
+"  - qemu-system-gui (1:10.2.1+ds-1ubuntu3, src:qemu, auto)\n"
+"  - qemu-system-modules-opengl (1:10.2.1+ds-1ubuntu3, src:qemu, auto)\n"
+"  - qemu-system-modules-spice (1:10.2.1+ds-1ubuntu3, src:qemu, auto)\n"
+"  - qemu-system-x86 (1:10.2.1+ds-1ubuntu3, src:qemu, manual)\n"
+"  - qemu-utils (1:10.2.1+ds-1ubuntu3, src:qemu, auto)\n"
+"  - seabios (1.17.0-1ubuntu1, src:seabios, auto)\n"
+"  - ubuntu-helper-virt-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, manual)\n"
+"  - ubuntu-virt (1:10.2.1+ds-1ubuntu3, src:qemu, auto)\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:75
+msgid ""
+"The output indicates the **apt mark** for each package: ubuntu-helper-virt-"
+"hwe and qemu-system-x86 are marked as **manual** because they were directly "
+"installed, while the other packages are marked as **auto** as they were "
+"pulled in as dependencies."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:77
+msgid "Uncontrolled variant switches and dependency management implications"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:79
+msgid ""
+"Since the 2 stacks are mutually exclusive and one package can be "
+"individually requested for installation, one variant can be selected by "
+"installing any package from this variant:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:81
+msgid ""
+"root@enticed-cichlid:~# apt install qemu-utils-hwe\n"
+"The following packages were automatically installed and are no longer "
+"required:\n"
+"  adwaita-icon-theme              libflac14\n"
+"  …\n"
+"  x11-common\n"
+"Use 'sudo apt autoremove' to remove them.\n"
+"\n"
+"\n"
+"Installing:\n"
+"  qemu-utils-hwe\n"
+"\n"
+"\n"
+"Installing dependencies:\n"
+"  qemu-block-extra-hwe  ubuntu-virt-hwe\n"
+"\n"
+"\n"
+"REMOVING:\n"
+"  ovmf          ovmf-inteltdx       qemu-system-data            qemu-system-"
+"modules-spice  seabios\n"
+"  ovmf-amdsev   qemu-block-extra    qemu-system-gui             qemu-system-"
+"x86            ubuntu-virt\n"
+"  ovmf-generic  qemu-system-common  qemu-system-modules-opengl  qemu-utils\n"
+"\n"
+"\n"
+"Summary:\n"
+"  Upgrading: 0, Installing: 3, Removing: 14, Not Upgrading: 9\n"
+"  Download size: 2496 kB\n"
+"  Freed space: 118 MB\n"
+"\n"
+"\n"
+"Continue? [Y/n]\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:113
+msgid ""
+"In this specific example, installing qemu-utils-hwe does not automatically "
+"install the HWE counterparts for several related packages, as they aren't "
+"part of qemu-utils-hwe’s dependencies. Consequently, APT issues a warning, "
+"noting that packages have been removed but have not been replaced with their "
+"respective HWE counterparts:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:115
+msgid ""
+"Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 ubuntu-virt-hwe "
+"all 1:10.2.1+ds-1ubuntu4 [11.6 kB]\n"
+"Get:2 http://archive.ubuntu.com/ubuntu resolute/main amd64 qemu-utils-hwe "
+"amd64 1:10.2.1+ds-1ubuntu4 [2389 kB]\n"
+"Get:3 http://archive.ubuntu.com/ubuntu resolute/main amd64 qemu-block-extra-"
+"hwe amd64 1:10.2.1+ds-1ubuntu4 [95.4 kB]\n"
+"Fetched 2496 kB in 1s (3358 kB/s)\n"
+"Virt: switch of the ubuntu-virt[-hwe] stack is detected and there are "
+"orphaned removals (no counterpart being installed):\n"
+"  - ovmf\n"
+"  - ovmf-amdsev\n"
+"  - ovmf-generic\n"
+"  - ovmf-inteltdx\n"
+"  - qemu-system-x86\n"
+"  - qemu-system-modules-spice\n"
+"  - qemu-system-common\n"
+"  - qemu-system-data\n"
+"  - qemu-system-gui\n"
+"  - qemu-system-modules-opengl\n"
+"  - seabios\n"
+"Virt: Please install them back and use the ubuntu-virt-helper script to "
+"switch between ubuntu-virt[-hwe] packages.\n"
+"(Reading database ... 96412 files and directories currently installed.)\n"
+"Removing ovmf (2025.11-3ubuntu7) ...\n"
+"Removing ovmf-amdsev (2025.11-3ubuntu7) ...\n"
+"Removing ovmf-generic (2025.11-3ubuntu7) ...\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:139
+msgid ""
+"The result can be an incomplete stack (in this case missing 11 packages when "
+"compared to before), as shown below:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:141
+msgid ""
+"root@enticed-cichlid:~# ubuntu_virt_helper --verbose\n"
+"Installed variant: hwe\n"
+"\n"
+"\n"
+"4 packages:\n"
+"  - qemu-block-extra-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, auto)\n"
+"  - qemu-utils-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, manual)\n"
+"  - ubuntu-helper-virt-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, manual)\n"
+"  - ubuntu-virt-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, auto)\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:153
+msgid "Proper variant switch using the helper script"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:155
+msgid ""
+"Manual un-managed switch can break existing workflows that make use of the "
+"virtualization features. To avoid such partial exchanges, instead use the "
+"helper for a complete and safe switch. The example starts from the same "
+"conditions as above:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:157
+msgid ""
+"root@enticed-cichlid:~# ubuntu_virt_helper switch\n"
+"Switching from base to hwe variant...\n"
+"Installing:\n"
+"  ovmf-amdsev-hwe   ovmf-inteltdx-hwe       qemu-system-data-hwe            "
+"qemu-system-modules-spice-hwe  seabios-hwe\n"
+"  ovmf-generic-hwe  qemu-block-extra-hwe    qemu-system-gui-hwe             "
+"qemu-system-x86-hwe            ubuntu-virt-hwe\n"
+"  ovmf-hwe          qemu-system-common-hwe  qemu-system-modules-opengl-hwe  "
+"qemu-utils-hwe\n"
+"\n"
+"\n"
+"Suggested packages:\n"
+"  samba  vde2  passt\n"
+"\n"
+"\n"
+"REMOVING:\n"
+"  ovmf         ovmf-generic   qemu-block-extra    qemu-system-data  qemu-"
+"system-modules-opengl  qemu-system-x86  seabios\n"
+"  ovmf-amdsev  ovmf-inteltdx  qemu-system-common  qemu-system-gui   qemu-"
+"system-modules-spice   qemu-utils       ubuntu-virt\n"
+"\n"
+"\n"
+"Summary:\n"
+"  Upgrading: 0, Installing: 14, Removing: 14, Not Upgrading: 9\n"
+"  Download size: 25.5 MB\n"
+"  Freed space: 7168 B\n"
+"\n"
+"\n"
+"Continue? [Y/n]\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:184
+msgid ""
+"The helper performs a one-to-one replacement, preserving dependencies and "
+"preventing partial transitions. It also preserves each package's auto/manual "
+"install mark, making the switch transparent to users:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virt-hwe.md:186
+msgid ""
+"root@enticed-cichlid:~# ubuntu_virt_helper --verbose\n"
+"Installed variant: hwe\n"
+"\n"
+"\n"
+"15 packages:\n"
+"  - ovmf-amdsev-hwe (2025.11-3ubuntu8, src:edk2-hwe, auto)\n"
+"  - ovmf-generic-hwe (2025.11-3ubuntu8, src:edk2-hwe, auto)\n"
+"  - ovmf-hwe (2025.11-3ubuntu8, src:edk2-hwe, auto)\n"
+"  - ovmf-inteltdx-hwe (2025.11-3ubuntu8, src:edk2-hwe, auto)\n"
+"  - qemu-block-extra-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, auto)\n"
+"  - qemu-system-common-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, auto)\n"
+"  - qemu-system-data-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, auto)\n"
+"  - qemu-system-gui-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, auto)\n"
+"  - qemu-system-modules-opengl-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, "
+"auto)\n"
+"  - qemu-system-modules-spice-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, "
+"auto)\n"
+"  - qemu-system-x86-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, manual)\n"
+"  - qemu-utils-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, auto)\n"
+"  - seabios-hwe (1.17.0-1ubuntu2, src:seabios-hwe, auto)\n"
+"  - ubuntu-helper-virt-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, manual)\n"
+"  - ubuntu-virt-hwe (1:10.2.1+ds-1ubuntu4, src:qemu-hwe, auto)\n"
+msgstr ""

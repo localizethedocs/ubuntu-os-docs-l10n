@@ -1,0 +1,220 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/storage/backups/index.md:40
+msgid "Install Bacula"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:40
+msgid "Install rsnapshot"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:56
+msgid "Backup with shell scripts"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:67
+msgid "etckeeper"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:67
+msgid "Install gitolite"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:0
+msgid ""
+"Backup solutions for Ubuntu Server including Bacula, rsnapshot, shell "
+"scripts, and etckeeper for version control."
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "Topics: Index Storage"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:13
+msgid "Backups and version control"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:15
+msgid ""
+"It's important to back up your Ubuntu installation so you can recover "
+"quickly if you experience data loss. You can create redundancy by using "
+"multiple back-up methods. Redundant data is useful if the primary back-up "
+"fails."
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:17
+msgid "It is important to develop a backup plan that consists of:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:19
+msgid "What should be backed up"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:20
+msgid "How often to back it up"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:21
+msgid "Where backups should be stored"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:22
+msgid "How to restore your backups"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:24
+msgid ""
+"It is good practice to store important backup media off-site in case of a "
+"disaster. Physical backup media like removable hard drives or tape can be "
+"moved off-site manually. When it is either impossible or impractical to move "
+"media, backups can be copied over a WAN link to a server in another location."
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:27
+msgid ""
+"On Ubuntu, two primary ways of backing up your system are **backup "
+"utilities** and **shell scripts**. For additional protection, you can "
+"combine backup methods."
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:29
+msgid "Backup utilities"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:31
+msgid ""
+"The easiest way to create backups is to use a dedicated tool like [Bacula]"
+"(https://www.bacula.org/) or [rsnapshot](https://rsnapshot.org/). These "
+"tools have easy-to-use interface or CLI to help simplify the backup "
+"management process. They have powerful features such as automation, "
+"compression, data recovery, encryption and incremental backups. Incremental "
+"backups only store changes made since the last backup which can "
+"significantly decrease storage space needs and backup time."
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:33
+msgid ""
+"Bacula's advanced features and support for additional customization make it "
+"a good choice for enterprise systems or users with complex needs. rsnapshot "
+"is ideal for individual users or small-scale organizations who want a simple "
+"and efficient solution."
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "**Tool**"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "**Back up**"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "**Backup Method**"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "**Install and configure**"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "**Bacula**"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "Multiple systems over a network"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "Incremental backups"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "{ref}`how to install and configure Bacula <install-bacula>`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "**rsnapshot**"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "Single system"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "Periodic \"snapshots\" of files locally or remotely with SSH"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:7
+msgid "{ref}`how to install and configure rsnapshot <install-rsnapshot>`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:47
+msgid "Shell scripts"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:49
+msgid ""
+"Usually laying out such base concepts as the *Backup utilities* above do, "
+"forces the implementation to follow some best practices and generally is "
+"recommended. But if you are looking for full flexibility and customization, "
+"another option is to use shell scripts around the most basic tools."
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:52
+msgid "Here are a few examples:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:53
+msgid ""
+"{ref}`how to use shell scripts for backups <back-up-using-shell-scripts>`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:54
+msgid ""
+"{ref}`An example of archive rotation with shell scripts <archive-rotation-"
+"shell-script>`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:62
+msgid "Version control"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:64
+msgid ""
+"{ref}`install-etckeeper` stores the contents of `/etc` in a Version Control "
+"System (VCS) repository"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:65
+msgid ""
+"{ref}`Install gitolite <install-gitolite>` for a traditional source control "
+"management server for git, including multiple users and access rights "
+"management"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:74
+msgid "See also"
+msgstr ""
+
+#: ../../../how-to/storage/backups/index.md:76
+msgid ""
+"Sometimes backup is quite application-specific, an example of that is "
+"described in {ref}`ldap-backup-and-restore`"
+msgstr ""

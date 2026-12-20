@@ -1,0 +1,387 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:0
+msgid ""
+"Run Ubuntu virtual machines on Windows Hyper-V hypervisor for development, "
+"testing, and Linux software access without dual-booting."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:7
+msgid "Topics: How-to Virtualization Windows"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:14
+msgid "How to set up Ubuntu on Hyper-V"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:16
+msgid ""
+"Hyper-V is a native [type 1 hypervisor](https://en.wikipedia.org/wiki/"
+"Hypervisor#Classification) developed by Microsoft for the Windows family of "
+"operating systems, similar to Xen or VMWare {term}`ESXi`. It was first "
+"released for Windows Server in 2008, and has been available without "
+"additional charge since Windows Server 2012 and Windows 8."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:18
+msgid ""
+"Hyper-V allows Ubuntu to be run in parallel or in isolation on Windows "
+"operating systems. There are several use-cases for running Ubuntu on Hyper-V:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:20
+msgid "To introduce Ubuntu in a Windows-centric IT environment."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:21
+msgid ""
+"To have access to a complete Ubuntu desktop environment without dual-booting "
+"a PC."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:22
+msgid ""
+"To use Linux software on Ubuntu that is not yet supported on the [Windows "
+"Subsystem for Linux](https://learn.microsoft.com/windows/wsl/about)."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:24
+msgid "Hyper-V system requirements"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:26
+msgid ""
+"The following are typical [system requirements for Hyper-V](https://"
+"learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/system-"
+"requirements-for-hyper-v-on-windows):"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:28
+msgid "A 64-bit processor with Second Level Address Translation (SLAT)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:29
+msgid ""
+"CPU support for virtualization extensions and virtualization enabled in the "
+"system {term}`BIOS`/EFI"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:30
+msgid "Minimum of 4 GB of memory, recommended 8 GB"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:31
+msgid "Minimum of 5 GB of disk space, recommended 15 GB"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:33
+msgid "Install Hyper-V"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:35
+msgid ""
+"Hyper-V can be used on Windows 10 and Windows 11 Pro, Enterprise, and "
+"Education editions, as well as Windows Server. The installation method "
+"differs between Windows client and Windows Server editions."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:37
+msgid ""
+"Hyper-V is not included in Windows 10 or Windows 11 Home, which [would need "
+"to be upgraded](https://support.microsoft.com/en-us/windows/upgrade-windows-"
+"home-to-windows-pro-ef34d520-e73f-3198-c525-d1a218cc2818) to the Pro edition."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:39
+msgid "Install Hyper-V on Windows client"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:41
+msgid "The following steps apply to Windows 10 and Windows 11 editions."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:43
+msgid "Install Hyper-V graphically"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:45
+msgid "Right-click on the Windows Start button and select 'Apps and Features'."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:47
+msgid "Select 'Programs and Features' under Related Settings."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:49
+msgid "Select 'Turn Windows Features on or off'."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:51
+msgid "Select 'Hyper-V' and click OK."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:53
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:65
+msgid "Restart when prompted."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:55
+msgid "Install Hyper-V using PowerShell"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:57
+msgid "Open a PowerShell console as Administrator."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:59
+msgid "Run the following command:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:61
+msgid ""
+"Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:67
+msgid "Install Hyper-V on Windows Server"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:69
+msgid ""
+"On Windows Server editions, Hyper-V is installed as a server role rather "
+"than an optional feature. In an elevated PowerShell session, run:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:71
+msgid "Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:75
+msgid ""
+"For the complete steps — including remote installation and role verification "
+"— see Microsoft's guide on [installing the Hyper-V role on Windows Server]"
+"(https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-"
+"started/install-the-hyper-v-role-on-windows-server)."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:77
+msgid "Install Ubuntu on Hyper-V"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:79
+msgid ""
+"There are two main methods for installing Ubuntu on Hyper-V depending on "
+"your use case. Read each of the descriptions of the following methods and "
+"then determine the best for your situation."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:81
+msgid "Using Quick Create"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:84
+msgid ""
+"Quick Create is only available on Windows 10 and Windows 11 **client** "
+"editions. It is not available on Windows Server. If you are running Windows "
+"Server, use the {ref}`New Virtual Machine Wizard <using-the-new-virtual-"
+"machine-wizard>` method instead."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:87
+msgid ""
+"The recommended method is to use the curated Ubuntu image from the Hyper-V "
+"Quick Create Gallery. This is ideal for desktop development on Ubuntu and "
+"for users interested in running a complete Ubuntu desktop environment. The "
+"Ubuntu image from the Quick Create Gallery includes pre-configured features, "
+"such as clipboard sharing, dynamic resolution display, and shared folders."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:89
+msgid "Enable Hyper-V as described above."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:91
+msgid "Open 'Hyper-V Manager' by either:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:93
+msgid ""
+"Selecting the Windows Start button, then  -> Expanding the 'Windows "
+"Administrative Tools' folder   -> Selecting 'Hyper-V Manager'"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:97
+msgid "or"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:99
+msgid ""
+"Selecting the Windows key, then  -> Typing 'Hyper-V'  -> Selecting 'Hyper-V "
+"Manager'"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:103
+msgid ""
+"In the future, the Quick Create tool can be accessed directly using the "
+"above methods, but it is useful to know where Hyper-V Manager is because it "
+"is what you will use to manage your Ubuntu VM."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:105
+msgid ""
+"On the 'Actions' pane select 'Quick Create' and the Quick Create tool will "
+"open."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:107
+msgid "Select a version of Ubuntu from the versions on the list."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:109
+msgid ""
+"The **LTS version** is recommended if you are developing for Ubuntu Server "
+"or an enterprise environment."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:110
+msgid ""
+"The **interim release** is recommended if you would like to use the latest "
+"versions of software in Ubuntu."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:112
+msgid ""
+"Select 'Create Virtual Machine' and wait for the VM image to be downloaded."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:114
+msgid "Select 'Connect' to open a connection to your VM."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:116
+msgid "Select 'Start' to run your VM."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:118
+msgid ""
+"Complete the final stages of the Ubuntu install, including username "
+"selection."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:121
+msgid "Using the New Virtual Machine Wizard"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:123
+msgid ""
+"You can install Ubuntu on Hyper-V using an ISO image and the New Virtual "
+"Machine Wizard, which is available on Windows Server. Note that the enhanced "
+"features included in Quick Create images (clipboard sharing, dynamic "
+"resolution, and shared folders) are not enabled by default with a manual ISO "
+"install."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:125
+msgid ""
+"Download an Ubuntu ISO from an [official Ubuntu source](https://ubuntu.com/"
+"download/server)."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:127
+msgid "Install Hyper-V as described above."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:129
+msgid "Open 'Hyper-V Manager'."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:131
+msgid ""
+"In the 'Actions' pane, select 'New', then 'Virtual Machine' to open the New "
+"Virtual Machine Wizard."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:133
+msgid "Work through the wizard pages:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:135
+msgid ""
+"**Name and Location**: Enter a descriptive name (e.g. 'Ubuntu Server 24.04 "
+"LTS') and choose a storage location."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:136
+msgid "**Generation**: Select 'Generation 2' for UEFI and Secure Boot support."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:137
+msgid "**Memory**: Assign at least 2048 MB; enable Dynamic Memory if desired."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:138
+msgid ""
+"**Networking**: Connect to a virtual switch, or configure networking later."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:139
+msgid ""
+"**Virtual Hard Disk**: Create a new virtual hard disk; 25 GB or more is "
+"recommended."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:140
+msgid ""
+"**Installation Options**: Select 'Install an operating system from a "
+"bootable image file' and browse to your ISO."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:142
+msgid "Select 'Finish' and wait for the virtual machine to be created."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:144
+msgid ""
+"Before starting the VM, configure Secure Boot: right-click the VM and select "
+"'Settings', then navigate to 'Security'. Under 'Secure Boot', change the "
+"template from 'Microsoft Windows' to 'Microsoft UEFI Certificate Authority', "
+"then select 'Apply' and 'OK'."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:146
+msgid ""
+"Right-click the VM and select 'Connect', then select 'Start' to run your VM."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:148
+msgid "Complete the manual installation of Ubuntu."
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:150
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/windows-integration/ubuntu-on-hyper-v.md:152
+msgid ""
+"For a complete guide on creating virtual machines on Windows Server Hyper-V, "
+"see Microsoft's documentation on [creating a virtual machine in Hyper-V]"
+"(https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-"
+"started/create-a-virtual-machine-in-hyper-v)."
+msgstr ""

@@ -1,0 +1,616 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:0
+msgid ""
+"Install and manage LXD system containers and virtual machines with command-"
+"line administration for development and production workloads."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:7
+msgid "Topics: How-to Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:13
+msgid "LXD containers and virtual machines"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:15
+msgid ""
+"[LXD](https://canonical.com/lxd) (pronounced lex-dee) is a modern, secure, "
+"and powerful system container and virtual machine manager."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:17
+msgid ""
+"It provides a unified experience for running and managing full Linux systems "
+"inside containers or virtual machines. You can access it via the command "
+"line, its [built-in graphical user interface](https://canonical.com/lxd/docs/"
+"latest/howto/access_ui/), or a set of powerful [REST APIs](https://"
+"canonical.com/lxd/docs/latest/restapi_landing/)."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:19
+msgid ""
+"LXD scales from one instance on a single machine [to a cluster](https://"
+"canonical.com/lxd/docs/latest/explanation/clusters/) in a full data center "
+"rack, making it suitable for both development and production workloads. You "
+"can even use LXD to set up a small, scalable private cloud, [such as a "
+"MicroCloud](https://canonical.com/microcloud)."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:21
+msgid ""
+"This document will focus on how to configure and administer LXD on Ubuntu "
+"systems using the command line. On Ubuntu Server Cloud images, LXD comes pre-"
+"installed."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:23
+msgid "Online resources"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:25
+msgid ""
+"You can visit [the official LXD documentation](https://canonical.com/lxd/"
+"docs/default/), or get in touch with the LXD team in their [Ubuntu Discourse "
+"forum](https://discourse.ubuntu.com/c/lxd/126). The team also maintains a "
+"[YouTube channel](https://www.youtube.com/c/LXDvideos) with helpful videos."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:27
+msgid "Installation"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:29
+msgid ""
+"LXD is pre-installed on Ubuntu Server cloud images. On other systems, the "
+"`lxd` package can be installed using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:39
+msgid "This will install the self-contained LXD snap package."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:41
+msgid "Configuration"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:43
+msgid ""
+"In order to use LXD, some basic settings need to be configured first. This "
+"is done by running:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:53
+msgid "This will allow you to choose:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:55
+msgid ""
+"Directory, [Btrfs](https://btrfs.readthedocs.io/), or [ZFS](https://"
+"openzfs.org/wiki/Main_Page) container backend. If you choose ZFS, you can "
+"choose which block devices to use, or the size of a file to use as backing "
+"store."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:57
+msgid "Availability over the network."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:59
+msgid ""
+"A 'trust password' used by remote clients to vouch for their client "
+"certificate."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:61
+msgid ""
+"You must run `lxd init` as root. `lxc` commands can be run as any user who "
+"is a member of group `lxd`. If user `joe` is not a member of group `lxd`, "
+"you may run:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:71
+msgid ""
+"as root to change it. The new membership will take effect on the next login, "
+"or after running `newgrp lxd` from an existing login."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:73
+msgid ""
+"See [How to initialize LXD](https://canonical.com/lxd/docs/latest/howto/"
+"initialize/) in the LXD documentation for more information on the "
+"configuration settings. Also, refer to the definitive configuration provided "
+"with the source code for the server, container, profile, and device "
+"configuration."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:75
+msgid "Creating your first container"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:77
+msgid "This section will describe the simplest container tasks."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:79
+msgid "Creating a container"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:81
+msgid ""
+"Every new container is created based on either an image, an existing "
+"container, or a container snapshot. At install time, LXD is configured with "
+"the following image servers:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:83
+msgid "`ubuntu`: this serves official Ubuntu cloud image releases."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:85
+msgid ""
+"`ubuntu-daily`: this serves official Ubuntu cloud images of the daily "
+"development releases."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:87
+msgid ""
+"`ubuntu-minimal`: this serves official Ubuntu Minimal cloud image releases."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:89
+msgid ""
+"`images`: this server provides unofficial images for a variety of Linux "
+"distributions. This is not the recommended server for Ubuntu images."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:91
+msgid "The command to create and start a container is:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:101
+msgid "To create a virtual machine instead of a container, use:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:111
+msgid "Alternatively, you can create a container without starting it using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:121
+msgid ""
+"Images are identified by their hash, but are also aliased. A list of all "
+"images available from the Ubuntu Server can be seen using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:131
+msgid ""
+"To see more information about a particular image, including all the aliases "
+"it is known by, you can use:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:141
+msgid ""
+"You can generally refer to an Ubuntu image using the release name (`noble`) "
+"or the release number (`24.04`). The `ubuntu` remote knows many aliases such "
+"as `24.04`, `noble`, and `lts` which is an alias for the latest supported "
+"LTS release. To choose a different architecture, you can specify the desired "
+"architecture:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:151
+msgid "Now, let's start our first container:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:161
+msgid ""
+"This will download the official current Noble cloud image for your current "
+"architecture, then create a container named `n1` using that image, and "
+"finally start it. Once the command returns, you can see it using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:178
+msgid "and open a shell in it using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:188
+msgid ""
+"This command provides a proper login shell with full session initialization, "
+"including PTY ownership and systemd user session setup."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:190
+msgid ""
+"A convenient alias that opens a shell without the full login process is:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:200
+msgid ""
+"The try-it page mentioned above gives a full synopsis of the commands you "
+"can use to administer containers."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:202
+msgid ""
+"Now that the `noble` image has been downloaded, it will be kept in sync "
+"until no new containers have been created based on it for (by default) 10 "
+"days. After that, it will be deleted."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:204
+msgid "LXD server configuration"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:206
+msgid ""
+"By default, LXD is socket activated and configured to listen only on a local "
+"UNIX socket. While LXD may not be running when you first look at the process "
+"listing, any LXC command will start it up. For instance:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:216
+msgid ""
+"This will create your client certificate and contact the LXD server for a "
+"list of containers. To make the server accessible over the network you can "
+"set the http port using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:226
+msgid "This will tell LXD to listen to port 8443 on all addresses."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:228
+msgid "Authentication"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:230
+msgid ""
+"By default, LXD will allow all members of group `lxd` to talk to it over the "
+"UNIX socket. Communication over the network is authorized using server and "
+"client certificates."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:232
+msgid ""
+"Before client `c1` wishes to use remote `r1`, `r1` must be registered using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:242
+msgid ""
+"The fingerprint of r1's certificate will be shown, to allow the user at c1 "
+"to reject a false certificate. The server in turn will verify that c1 may be "
+"trusted in one of two ways. The first is to register it in advance from any "
+"already-registered client, using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:252
+msgid ""
+"Now when the client adds r1 as a known remote, it will not need to provide a "
+"password as it is already trusted by the server."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:254
+msgid "Backing store"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:256
+msgid ""
+"LXD supports several backing stores. The recommended and the default backing "
+"store is `zfs`. If you already have a ZFS pool configured, you can tell LXD "
+"to use it during the `lxd init` procedure, otherwise a file-backed `zpool` "
+"will be created automatically. With ZFS, launching a new container is fast "
+"because the {term}`filesystem` starts as a copy on write clone of the "
+"images' filesystem. Note that unless the container is privileged (see below) "
+"LXD will need to change ownership of all files before the container can "
+"start, however this is fast and change very little of the actual filesystem "
+"data."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:258
+msgid ""
+"The other supported backing stores are described in detail in the [Storage "
+"configuration](https://canonical.com/lxd/docs/latest/explanation/storage/) "
+"section of the LXD documentation."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:260
+msgid "Container configuration"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:262
+msgid ""
+"Containers are configured according to a set of profiles, described in the "
+"next section, and a set of container-specific configuration. Profiles are "
+"applied first, so that container specific configuration can override profile "
+"configuration."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:264
+msgid ""
+"Container configuration includes properties like the architecture, limits on "
+"resources such as CPU and RAM, security details including AppArmor "
+"restriction overrides, and devices to apply to the container."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:266
+msgid ""
+"Devices can be of several types, including UNIX character, UNIX block, "
+"network interface, or disk. In order to insert a host mount into a "
+"container, a 'disk' device type would be used. For instance, to mount `/opt` "
+"in container `c1` at `/opt`, you could use:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:276
+msgid "See:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:286
+msgid ""
+"for more information about editing container configurations. You may also "
+"use:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:296
+msgid ""
+"to edit the whole of `c1`'s configuration. Comments at the top of the "
+"configuration will show examples of correct syntax to help administrators "
+"hit the ground running. If the edited configuration is not valid when the "
+"editor is exited, then the editor will be restarted."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:298
+msgid "Profiles"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:300
+msgid ""
+"Profiles are named collections of configurations which may be applied to "
+"more than one container. For instance, all containers created with `lxc "
+"launch`, by default, include the `default` profile, which provides a network "
+"interface `eth0`."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:302
+msgid ""
+"To mask a device which would be inherited from a profile but which should "
+"not be in the final container, define a device by the same name but of type "
+"'none':"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:312
+msgid "Nesting"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:314
+msgid ""
+"Containers all share the same host kernel. This means that there is always "
+"an inherent trade-off between features exposed to the container and host "
+"security from malicious containers. Containers by default are therefore "
+"restricted from features needed to nest child containers. In order to run "
+"LXC or LXD containers under a LXD container, the `security.nesting` feature "
+"must be set to true:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:324
+msgid "Once this is done, `container1` will be able to start sub-containers."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:326
+msgid ""
+"In order to run unprivileged (the default in LXD) containers nested under an "
+"unprivileged container, you will need to ensure a wide enough UID mapping. "
+"Please see the 'UID mapping' section below."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:328
+msgid "Limits"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:330
+msgid ""
+"LXD supports flexible constraints on the resources which containers can "
+"consume. The limits come in the following categories:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:332
+msgid "CPU: limit CPU available to the container in several ways"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:334
+msgid "Disk: configure the priority of I/O requests under load"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:336
+msgid "RAM: configure memory and swap availability"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:338
+msgid "Network: configure the network priority under load"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:340
+msgid "Processes: limit the number of concurrent processes in the container"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:342
+msgid ""
+"For a full list of limits known to LXD, see [the configuration documentation]"
+"(https://canonical.com/lxd/docs/latest/reference/instance_options/)."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:344
+msgid "UID mappings and privileged containers"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:346
+msgid ""
+"By default, LXD creates unprivileged containers. This means that root in the "
+"container is a non-root UID on the host. It is privileged against the "
+"resources owned by the container, but unprivileged with respect to the host, "
+"making root in a container roughly equivalent to an unprivileged user on the "
+"host. (The main exception is the increased attack surface exposed through "
+"the system call interface)"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:348
+msgid ""
+"Briefly, in an unprivileged container, 65536 UIDs are 'shifted' into the "
+"container. For instance, UID 0 in the container may be 100000 on the host, "
+"UID 1 in the container is 100001, etc, up to 165535. The starting value for "
+"UIDs and {term}`GIDs <GID>`, respectively, is determined by the 'root' entry "
+"the `/etc/subuid` and `/etc/subgid` files. (See the {manpage}`subuid(5)`) "
+"manual page.)"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:350
+msgid ""
+"It is possible to request a container to run without a UID mapping by "
+"setting the `security.privileged` flag to true:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:360
+msgid ""
+"Note however that in this case the root user in the container is the root "
+"user on the host."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:362
+msgid "AppArmor"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:364
+msgid ""
+"LXD confines containers by default with an AppArmor profile which protects "
+"containers from each other and the host from containers. For instance this "
+"will prevent root in one container from signaling root in another container, "
+"even though they have the same UID mapping. It also prevents writing to "
+"dangerous, un-namespaced files such as many sysctls and ` /proc/sysrq-"
+"trigger`."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:366
+msgid ""
+"If the AppArmor policy for a container needs to be modified for a container "
+"`c1`, specific AppArmor policy lines can be added in the `raw.apparmor` "
+"configuration key."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:368
+msgid "Seccomp"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:370
+msgid ""
+"All containers are confined by a default seccomp policy. This policy "
+"prevents some dangerous actions such as forced unmounts, kernel module "
+"loading and unloading, kexec, and the `open_by_handle_at` system call. The "
+"seccomp configuration cannot be modified, however a completely different "
+"seccomp policy -- or none -- can be requested using `raw.lxc` (see below)."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:372
+msgid "Raw LXC configuration"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:374
+msgid ""
+"LXD configures containers for the best balance of host safety and container "
+"usability. Whenever possible it is highly recommended to use the defaults, "
+"and use the LXD configuration keys to request LXD to modify as needed. "
+"Sometimes, however, it may be necessary to talk to the underlying lxc driver "
+"itself. This can be done by specifying LXC configuration items in the "
+"'raw.lxc' LXD configuration key. These must be valid items as documented in "
+"the {manpage}`lxc.container.conf(5)` manual page."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:376
+msgid "Snapshots"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:378
+msgid ""
+"Containers can be renamed and live-migrated using the `lxc move` command:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:388
+msgid "They can also be snapshotted:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:398
+msgid "Later changes to c1 can then be reverted by restoring the snapshot:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:408
+msgid "New containers can also be created by copying a container or snapshot:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:418
+msgid "Publishing images"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:420
+msgid ""
+"When a container or container snapshot is ready for consumption by others, "
+"it can be published as a new image using;"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:430
+msgid ""
+"The published image will be private by default, meaning that LXD will not "
+"allow clients without a trusted certificate to see them. If the image is "
+"safe for public viewing (i.e. contains no private information), then the "
+"'public' flag can be set, either at publish time using"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:440
+msgid "or after the fact using"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:450
+msgid "and changing the value of the public field."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:452
+msgid "Image export and import"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:454
+msgid "Images can be exported as, and imported from, tarballs:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:471
+msgid "Troubleshooting"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:473
+msgid "To view debug information about LXD itself, on a systemd based host use"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:483
+msgid "Container log files for container `c1` may be seen using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/lxd.md:493
+msgid ""
+"The configuration file which was used may be found under ` /var/log/lxd/c1/"
+"lxc.conf` while AppArmor profiles can be found in ` /var/lib/lxd/security/"
+"apparmor/profiles/c1` and seccomp profiles in ` /var/lib/lxd/security/"
+"seccomp/c1`."
+msgstr ""

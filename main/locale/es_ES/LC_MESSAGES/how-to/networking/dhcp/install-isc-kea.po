@@ -1,0 +1,238 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:0
+msgid ""
+"Install and configure ISC Kea DHCP server on Ubuntu 23.04+, the modern "
+"replacement for isc-dhcp designed for contemporary networks."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:7
+msgid "Topics: How-to Networking"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:13
+msgid "How to install and configure isc-kea"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:15
+msgid ""
+"In this guide we show how to install and configure `isc-kea` in Ubuntu 23.04 "
+"or greater. [Kea](https://www.isc.org/kea/) is the {term}`DHCP` server "
+"developed by ISC to replace `isc-dhcp`. It is newer and designed for more "
+"modern network environments."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:18
+msgid ""
+"For `isc-dhcp-server` instructions, {ref}`refer to this guide instead "
+"<install-isc-dhcp-server>`."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:20
+msgid "Install isc-kea"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:22
+msgid "At a terminal prompt, enter the following command to install `isc-kea`:"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:32
+msgid "This will also install a few binary packages, including"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:34
+msgid ""
+"`kea-dhcp4-server`: The IPv4 DHCP server (the one we will configure in this "
+"guide)."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:35
+msgid "`kea-dhcp6-server`: The IPv6 DHCP server."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:36
+msgid "`kea-ctrl-agent`: A REST API service for Kea."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:37
+msgid ""
+"`kea-dhcp-ddns-server`: A Dynamic {term}`DNS` service to update DNS based on "
+"DHCP lease events."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:39
+msgid ""
+"Since the `kea-ctrl-agent` service has some administrative rights to the Kea "
+"services, we need to ensure regular users are not allowed to use the API "
+"without permissions. Ubuntu does it by requiring user authentication to "
+"access the `kea-ctrl-agent` API service ({lpbug}`2007312` has more details "
+"on this)."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:44
+msgid ""
+"Therefore, the installation process described above will get a {term}"
+"`debconf` \"high\" priority prompt with 3 options:"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:46
+msgid "no action (default);"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:47
+msgid "configure with a random password; or"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:48
+msgid "configure with a given password."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:50
+msgid "If there is no password, the `kea-ctrl-agent` will **not** start."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:52
+msgid ""
+"The password is expected to be in `/etc/kea/kea-api-password`, with "
+"ownership `root:_kea` and permissions `0640`. To change it, run `dpkg-"
+"reconfigure kea-ctrl-agent` (which will present the same 3 options from "
+"above again), or just edit the file manually."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:57
+msgid "Configure kea-dhcp4"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:59
+msgid ""
+"The `kea-dhcp4` service can be configured by editing `/etc/kea/kea-"
+"dhcp4.conf`."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:61
+msgid ""
+"Most commonly, what you want to do is let Kea assign an IP address from a "
+"pre-configured IP address pool. This can be done with settings as follows:"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:64
+msgid ""
+"{\n"
+"    \"Dhcp4\": {\n"
+"        \"interfaces-config\": {\n"
+"            \"interfaces\": [\"eth4\"]\n"
+"        },\n"
+"        \"control-socket\": {\n"
+"            \"socket-type\": \"unix\",\n"
+"            \"socket-name\": \"/run/kea/kea4-ctrl-socket\"\n"
+"        },\n"
+"        \"lease-database\": {\n"
+"            \"type\": \"memfile\",\n"
+"            \"lfc-interval\": 3600\n"
+"        },\n"
+"        \"valid-lifetime\": 600,\n"
+"        \"max-valid-lifetime\": 7200,\n"
+"        \"subnet4\": [{\n"
+"            \"id\": 1,\n"
+"            \"subnet\": \"192.168.1.0/24\",\n"
+"            \"pools\": [{\n"
+"                \"pool\": \"192.168.1.150 - 192.168.1.200\"\n"
+"            }],\n"
+"            \"option-data\": [{\n"
+"                    \"name\": \"routers\",\n"
+"                    \"data\": \"192.168.1.254\"\n"
+"                },\n"
+"                {\n"
+"                    \"name\": \"domain-name-servers\",\n"
+"                    \"data\": \"192.168.1.1, 192.168.1.2\"\n"
+"                },\n"
+"                {\n"
+"                    \"name\": \"domain-name\",\n"
+"                    \"data\": \"mydomain.example\"\n"
+"                }\n"
+"            ]\n"
+"        }]\n"
+"    }\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:104
+msgid ""
+"This will result in the DHCP server listening on interface \"eth4\", giving "
+"clients an IP address from the range `192.168.1.150 - 192.168.1.200`. It "
+"will lease an IP address for 600 seconds if the client doesn't ask for a "
+"specific time frame. Otherwise the maximum (allowed) lease will be 7200 "
+"seconds. The server will also \"advise\" the client to use `192.168.1.254` "
+"as the default-gateway and `192.168.1.1` and `192.168.1.2` as its DNS "
+"servers."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:106
+msgid ""
+"After changing the config file you can reload the server configuration "
+"through `kea-shell` with the following command (considering you have the "
+"`kea-ctrl-agent` running as described above):"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:116
+msgid "Then, press {kbd}`Ctrl`-{kbd}`d`. The server should respond with:"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:118
+msgid "[ { \"result\": 0, \"text\": \"Configuration successful.\" } ]\n"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:122
+msgid "meaning your configuration was received by the server."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:124
+msgid "The `kea-dhcp4-server` service logs should contain an entry similar to:"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:126
+msgid ""
+"DHCP4_DYNAMIC_RECONFIGURATION_SUCCESS dynamic server reconfiguration "
+"succeeded with file: /etc/kea/kea-dhcp4.conf\n"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:130
+msgid "signaling that the server was successfully reconfigured."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:132
+msgid "You can read `kea-dhcp4-server` service logs with `journalctl`:"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:142
+msgid ""
+"Alternatively, instead of reloading the DHCP4 server configuration through "
+"`kea-shell`,  you can restart the `kea-dhcp4-service` with:"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:153
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/install-isc-kea.md:155
+msgid ""
+"[ISC Kea Documentation](https://kb.isc.org/docs/kea-administrator-reference-"
+"manual)"
+msgstr ""

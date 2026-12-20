@@ -1,0 +1,149 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:0
+msgid ""
+"Understand different methods for integrating Ubuntu Server with Active "
+"Directory, including SSSD, Samba, and Winbind options."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "Topics: Explanation Windows"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:13
+msgid "Choosing an integration method"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:15
+msgid ""
+"There are multiple mechanisms to join an Ubuntu system to an Active "
+"Directory tree (single domain) or a forest (multiple domains with trust "
+"relationships). It's important to understand the features, pros, and cons, "
+"of each method, and cross reference those with what is the objective of the "
+"integration."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:17
+msgid "Three main criteria need to be evaluated:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:19
+msgid ""
+"forest or single domain: Is the Active Directory deployment being joined "
+"composed of a single domain, or multiple domains (forest)?"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:20
+msgid ""
+"member server or workstation: Is the Ubuntu system that is being joined to "
+"Active Directory going to be a member server (it provides authentication and "
+"shares), or just a workstation/desktop which will not share files via the "
+"SMB protocol? If a workstation is also going to share files via SMB, then "
+"consider it a member server."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:21
+msgid ""
+"Deterministic Linux ID: is it important that the same Active Directory user "
+"obtains the same Linux ID on all joined systems? For example, if NFS exports "
+"will be used between the joined systems."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "Requirement/Method"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "SSSD"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "`idmap_rid`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "`idmap_autorid`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "Deterministic ID"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "Y"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "N"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "Undetermined  ID"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "Member server"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "Not a member server"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "AD multi-domain (forest)"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "N(\\*)"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:7
+msgid "AD single domain"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:32
+msgid ""
+"(\\*) The *`idmap_rid`* choice for multi-domain Active Directory is doable, "
+"but with important caveats that are better explained in {ref}`Joining a "
+"forest with the rid backend <join-a-forest-with-the-rid-backend>`."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:34
+msgid ""
+"Before going into the details of each integration method, it's a good idea "
+"to familiarise yourself with the other basic concepts of Active Directory "
+"integration. These are shown next:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:36
+msgid "{ref}`Security identifiers <security-identifiers-sids>`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:37
+msgid "{ref}`Identity mapping backends <identity-mapping-idmap-backends>`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:38
+msgid "{ref}`The rid idmap backend <the-rid-idmap-backend>`"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/choosing-an-integration-method.md:39
+msgid "{ref}`The autorid idmap backend <the-autorid-idmap-backend>`"
+msgstr ""

@@ -1,0 +1,596 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:0
+msgid ""
+"The four layers of security mechanisms in Ubuntu, from the network to the "
+"hardware, and which of them are enabled by default."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:8
+msgid "Layered defense-in-depth architecture"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:10
+msgid ""
+"Ubuntu protects the system with four layers of security mechanisms. Each "
+"layer assumes that the layer above it can fail or be compromised, so an "
+"attacker needs to defeat several independent mechanisms to compromise the "
+"system."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:14
+msgid ""
+"The diagram on this page follows the {ref}`diagram conventions <security-"
+"architecture-legend>`. To go to the description of a layer, select the layer "
+"in the diagram."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:18
+msgid "The four security layers of Ubuntu"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:74
+msgid ""
+"Many of these mechanisms are part of the upstream Linux kernel and "
+"userspace, and are available on any Linux distribution. Ubuntu adds its own "
+"defaults and integrations on top of them. Each mechanism below states its "
+"default state as one of the following:"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:79
+msgid ""
+"**Ubuntu default**: Ubuntu enables or configures the mechanism, beyond what "
+"upstream Linux does"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:81
+msgid ""
+"**Upstream, enabled by default**: an upstream Linux mechanism that is active "
+"on a new installation of Ubuntu"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:83
+msgid ""
+"**Opt-in**: Ubuntu provides the mechanism, but you need to choose and enable "
+"it"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:85
+msgid ""
+"**Platform-dependent**: Ubuntu can use the mechanism when the hardware or "
+"firmware supports and enables it."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:89
+msgid "Network and perimeter"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:91
+msgid ""
+"The network layer filters and authenticates traffic before it reaches a "
+"service, and authenticates the network services that the system itself "
+"relies on."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:96
+msgid "Netfilter and `nftables`"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:98
+msgid ""
+"**Default state:** Upstream, enabled by default, with no filtering rules"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:100
+msgid ""
+"Netfilter is the packet filtering framework of the Linux kernel. Every "
+"packet that the system receives, sends, or forwards passes its hooks, where "
+"rules can accept, drop, or rate-limit it. You manage the rules with {manpage}"
+"`nft(8)`. Without rules, Netfilter accepts all traffic, so the {ref}`no open "
+"ports policy <security-architecture-no-open-ports>` is what limits exposure "
+"on a new installation. See {ref}`security-architecture-packet-filtering`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:109
+msgid "TCP SYN cookies"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:111
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:193
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:309
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:319
+msgid "**Default state:** Upstream, enabled by default"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:113
+msgid ""
+"In a SYN flood attack, an attacker opens many half-completed TCP connections "
+"to exhaust the connection queue of a service. With SYN cookies, the kernel "
+"encodes the connection state in its reply instead of storing it, so "
+"legitimate clients can still connect while the queue is full. Ubuntu has set "
+"`net.ipv4.tcp_syncookies` to `1` since Ubuntu 9.04. See [SYN cookies]"
+"(https://documentation.ubuntu.com/security/security-features/network/syn-"
+"cookies/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:121
+msgid "No open ports policy"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:123
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:148
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:216
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:232
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:246
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:258
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:271
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:340
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:350
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:360
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:373
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:443
+msgid "**Default state:** Ubuntu default"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:125
+msgid ""
+"A new installation of Ubuntu has no listening network services, with a small "
+"number of documented exceptions that must follow strict guidelines, such as "
+"not exposing application data to the network. A service only listens on the "
+"network after you install it, which keeps the attack surface of a new system "
+"small. To list the services that listen on your system, use {manpage}"
+"`ss(8)`. See [no open ports](https://documentation.ubuntu.com/security/"
+"security-features/network/open-ports/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:134
+msgid "`ufw` host firewall"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:136
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:166
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:284
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:453
+msgid "**Default state:** Opt-in"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:138
+msgid ""
+"Ubuntu installs {manpage}`ufw(8)`, the Uncomplicated Firewall, as a front "
+"end that writes Netfilter rules from short commands, but does not enable it. "
+"To restrict which traffic reaches the services that you install, enable "
+"`ufw` and add rules for those services, or write `nftables` rules directly. "
+"See {ref}`firewalls` and [netfilter subsystem](https://"
+"documentation.ubuntu.com/security/security-features/network/firewall/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:146
+msgid "Authenticated time synchronization"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:150
+msgid ""
+"Correct time is a security property: certificate validity, Kerberos tickets, "
+"and log timestamps all depend on it. Ubuntu synchronizes time with `chrony`, "
+"configured to use Ubuntu's time servers with Network Time Security (NTS), "
+"which authenticates the time servers so that an attacker on the network "
+"cannot change the system time. See {ref}`about-time-synchronisation` and "
+"{ref}`security-architecture-infrastructure-services`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:158
+msgid ""
+"Ubuntu 24.04 LTS synchronizes time with `systemd-timesyncd`, which does not "
+"support NTS. New installations use `chrony` with NTS starting with Ubuntu "
+"25.10."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:164
+msgid "DNSSEC validation"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:168
+msgid ""
+"DNS Security Extensions (DNSSEC) let a resolver verify that DNS answers for "
+"a signed domain come from the domain owner and were not modified. Ubuntu's "
+"stub resolver, `systemd-resolved`, supports DNSSEC validation but ships with "
+"it disabled, because validation can affect name resolution in some "
+"environments, for example with DNS servers that do not fully follow the "
+"specification. For background, see [testing the waters with DNSSEC](https://"
+"discourse.ubuntu.com/t/ubuntu-server-gazette-issue-9-testing-the-waters-with-"
+"dnssec/72073). To reject forged answers for signed domains, enable "
+"validation in the resolver. See {ref}`dnssec` and {ref}`install-dnssec`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:178
+msgid ""
+"Connections that pass the network layer reach a service that listens in "
+"userspace. Only services that you install listen on the network, and each "
+"service authenticates its clients and validates their input itself, as "
+"OpenSSH does. See {ref}`security-architecture-network-boundary`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:184
+msgid "Userspace"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:186
+msgid ""
+"Userspace runs services and applications from `deb` packages and snaps. The "
+"mechanisms in this layer control which software is installed, how it was "
+"built, what it can access, and who can act with administrative privileges."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:191
+msgid "PAM and polkit"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:195
+msgid ""
+"Pluggable Authentication Modules (PAM) authenticate users for every login "
+"service, and polkit lets privileged daemons decide whether an unprivileged "
+"caller may perform an action. Both are upstream components that Ubuntu "
+"configures for its login services and desktop. See {ref}`security-"
+"architecture-pam` and {ref}`security-architecture-polkit`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:202
+msgid "`systemd` service sandboxing"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:204
+msgid ""
+"**Default state:** Upstream, enabled by default for services whose unit file "
+"configures it"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:207
+msgid ""
+"`systemd` can start each service with a dedicated user, without the ability "
+"to gain privileges, and with restricted access to the file system, devices, "
+"and kernel interfaces. Which restrictions apply depends on the unit file of "
+"each service. To check a service, run `systemd-analyze security <unit>`. See "
+"{ref}`security-architecture-service-sandboxing`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:214
+msgid "`sudo-rs` and the locked root account"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:218
+msgid ""
+"The root account of a new installation has no usable password, so nobody can "
+"log in as root directly. Administrators run commands as root through `sudo-"
+"rs`, a memory-safe implementation of `sudo`, using their own credentials, so "
+"that administrative actions are tied to a user account. Grant administrative "
+"rights only to users who need them. See and {ref}`user-management`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:225
+msgid ""
+"Ubuntu 24.04 LTS uses `sudo` instead of `sudo-rs` as the default `sudo` "
+"provider. See the sudo-rs {ref}`replacement <sudo-rs>` and [announcement]"
+"(https://discourse.ubuntu.com/t/sudo-rs-is-now-default-for-questing-quokka/"
+"66497) pages."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:230
+msgid "Package signature verification and automatic security updates"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:234
+msgid ""
+"APT verifies every package that it installs from a configured repository "
+"against signed repository metadata, and `snapd` verifies every snap against "
+"signed assertions. Ubuntu also installs and enables `unattended-upgrades`, "
+"which installs security updates automatically. Only add package sources that "
+"you trust, because packages run their installation scripts as root. Plan "
+"your scheduled reboots, because kernel updates take effect after a reboot. "
+"See {ref}`automatic-updates`, {ref}`third-party-repository-usage`, and {ref}"
+"`security-architecture-archive`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:244
+msgid "AppArmor profiles for packaged software"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:248
+msgid ""
+"Ubuntu enforces AppArmor, and ships AppArmor profiles for many services and "
+"applications in the archive, to confine them even when they run as root. "
+"Each release adds more profiles. Do not disable AppArmor, and write profiles "
+"for the services that you add yourself. See {ref}`apparmor`, [disabling "
+"AppArmor](https://documentation.ubuntu.com/security/common-mistakes/"
+"disabling-apparmor/), and {ref}`security-architecture-apparmor`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:256
+msgid "Snap strict confinement"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:260
+msgid ""
+"`snapd` runs each strictly confined snap with its own AppArmor profile, "
+"seccomp filter, device cgroup, and mount namespace, so that the snap can "
+"only access the resources that its connected interfaces allow. Review the "
+"interfaces that a snap requests, and avoid `classic` or `devmode` "
+"confinement for snaps that you do not trust, because they turn off this "
+"confinement. See [snap confinement](https://documentation.ubuntu.com/"
+"security/security-features/privilege-restriction/snap-confinement/) and {ref}"
+"`security-architecture-snap-store`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:269
+msgid "Hardened compiler and linker flags"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:273
+msgid ""
+"Ubuntu builds the packages in its archive as position-independent "
+"executables (PIE), which take full advantage of address space layout "
+"randomization, with stack protection, and with checks of buffer sizes in "
+"common C library functions (`_FORTIFY_SOURCE`). These make memory corruption "
+"bugs harder to exploit. Ubuntu configures its compiler to enable many of "
+"these flags by default, so they also apply to software that you build on "
+"Ubuntu. See [default compiler and linker flags](https://"
+"documentation.ubuntu.com/security/security-features/process-memory/compiler-"
+"flags/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:282
+msgid "Auditing and compliance hardening"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:286
+msgid ""
+"Ubuntu does not record security-relevant events, such as file access or "
+"privilege changes, unless you install the {manpage}`auditd(8)` audit daemon. "
+"To apply and audit a hardening profile, such as the CIS Benchmarks or DISA-"
+"STIG, use the [Ubuntu Security Guide (USG)](https://documentation.ubuntu.com/"
+"security/compliance/usg/), which is available with an Ubuntu Pro "
+"subscription."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:293
+msgid ""
+"Userspace processes cannot access files, devices, the network, or other "
+"processes directly. To do so, they make a system call: a request that "
+"switches the CPU from user mode to the kernel at a fixed entry point. The "
+"kernel then checks the request against the credentials of the process and "
+"the loaded security policies before it acts on it. See {ref}`security-"
+"architecture-syscall-boundary`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:301
+msgid "Linux kernel"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:303
+msgid ""
+"The kernel enforces access control and isolation for every process, and "
+"protects itself against exploitation."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:307
+msgid "Discretionary access control and capabilities"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:311
+msgid ""
+"The kernel checks every access attempt against the owner, group, and "
+"permissions of the file or device, and its access control lists. "
+"Capabilities split the privileges of root into separate units, so that a "
+"process can hold only the privileges that it needs. See {ref}`security-"
+"architecture-dac`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:317
+msgid "Namespaces and cgroups"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:321
+msgid ""
+"Namespaces limit which resources a process can see, such as other processes, "
+"mounts, and network interfaces, and cgroups limit how much CPU, memory, and "
+"I/O the process can use. Containers, snaps, and `systemd` services build on "
+"them. See {ref}`security-architecture-namespaces`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:327
+msgid "seccomp-bpf"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:329
+msgid ""
+"**Default state:** Upstream, enabled by default for processes that install a "
+"filter"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:332
+msgid ""
+"A seccomp filter limits which system calls a process can make, which reduces "
+"the kernel attack surface that a compromised process can reach. `snapd`, "
+"`systemd`, container runtimes, and many applications install filters. See "
+"{ref}`security-architecture-seccomp`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:338
+msgid "AppArmor"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:342
+msgid ""
+"Ubuntu enables AppArmor as its Linux Security Module (LSM). AppArmor "
+"enforces mandatory access control: it restricts each confined program to the "
+"files, network access, and capabilities listed in its profile, regardless of "
+"the permissions of the user that runs it. See {ref}`security-architecture-"
+"apparmor`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:348
+msgid "Yama `ptrace` scope"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:352
+msgid ""
+"Normally a process can inspect and modify the memory of any other process of "
+"the same user with `ptrace`, so one compromised application could read the "
+"secrets of all others. Ubuntu enables the Yama LSM and limits `ptrace` to a "
+"process's own descendants. See {ref}`security-architecture-yama`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:358
+msgid "Unprivileged user namespace restriction"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:362
+msgid ""
+"Unprivileged user namespaces let a process gain capabilities inside a "
+"namespace, which exposes kernel code that otherwise only root can reach. "
+"Starting with Ubuntu 24.04 LTS, the kernel and AppArmor restrict them: "
+"unconfined, unprivileged applications can still create user namespaces, but "
+"cannot use capabilities inside them. AppArmor profiles allow full use for "
+"applications that need it, such as browsers and container tools. See "
+"[AppArmor unprivileged user namespace restrictions](https://"
+"documentation.ubuntu.com/security/security-features/privilege-restriction/"
+"apparmor/#apparmor-unprivileged-user-namespace-restrictions)."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:371
+msgid "Kernel memory hardening"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:375
+msgid ""
+"Ubuntu configures its kernel to make kernel exploits harder. Kernel address "
+"space layout randomization (KASLR) places the kernel at a different address "
+"on every boot, `kernel.kptr_restrict` and `kernel.dmesg_restrict` hide "
+"kernel addresses and messages from unprivileged users, and kernel code and "
+"read-only data are write-protected. Avoid weakening these protections with "
+"sysctl settings. See [kernel protections](https://documentation.ubuntu.com/"
+"security/security-features/kernel-protections/) and [dangerous sysctls]"
+"(https://documentation.ubuntu.com/security/common-mistakes/dangerous-"
+"sysctls/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:386
+msgid "Kernel lockdown and module signatures"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:388
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:412
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:423
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:433
+msgid "**Default state:** Platform-dependent"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:390
+msgid ""
+"When UEFI Secure Boot is enabled, the kernel enables lockdown in integrity "
+"mode, which prevents even root from modifying the running kernel, and only "
+"loads signed kernel modules. This extends the verified boot chain into the "
+"running system. See [Kernel protections](https://documentation.ubuntu.com/"
+"security/security-features/kernel-protections/#kernel-protections), [kernel "
+"lockdown](https://documentation.ubuntu.com/security/security-features/kernel-"
+"protections/#kernel-lockdown) and {ref}`module-signature-check`)."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:396
+msgid ""
+"Only the kernel accesses the hardware: it drives devices, manages memory, "
+"and reads and writes storage on behalf of processes. In the other direction, "
+"devices signal the kernel through interrupts, and can read and write memory "
+"directly through direct memory access (DMA), which the IOMMU restricts. "
+"Which kernel runs at all is decided earlier, by the boot chain. See {ref}"
+"`kernel-hardware-boundary`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:404
+msgid "Hardware, firmware, and boot chain"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:406
+msgid ""
+"The lowest layer anchors trust in the hardware: it decides which code runs "
+"at boot, protects data at rest, and keeps firmware up to date."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:410
+msgid "UEFI Secure Boot"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:414
+msgid ""
+"When Secure Boot is enabled in the firmware, the firmware verifies the boot "
+"loader, and the boot loader verifies the kernel, so that only signed code "
+"runs at boot. Ubuntu ships a signed boot chain, so Secure Boot works without "
+"changes. Enable Secure Boot in the firmware of your system. See {ref}"
+"`security-architecture-boot`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:421
+msgid "TPM measured boot"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:425
+msgid ""
+"If the system has a Trusted Platform Module (TPM) 2.0, the firmware records "
+"a measurement of each boot stage in the TPM. The TPM can then release "
+"secrets, such as a disk encryption key, only to a system that booted the "
+"expected software. See {ref}`security-architecture-boot`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:431
+msgid "IOMMU DMA protection"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:435
+msgid ""
+"An Input-Output Memory Management Unit (IOMMU) restricts which memory a "
+"device can access through DMA, which protects against malicious peripherals. "
+"Use hardware that provides an IOMMU, and enable it in the firmware. See {ref}"
+"`security-architecture-dma`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:441
+msgid "Firmware updates"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:445
+msgid ""
+"Ubuntu ships `fwupd`, which downloads firmware updates from the Linux Vendor "
+"Firmware Service (LVFS), verifies their signatures, and installs them. "
+"Firmware vulnerabilities can undermine every layer above, so keep firmware "
+"up to date with {manpage}`fwupdmgr(1)`. See {ref}`security-architecture-"
+"firmware-updates`."
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:451
+msgid "Full disk encryption"
+msgstr ""
+
+#: ../../../reference/security-architecture/defense-in-depth-layers.md:455
+msgid ""
+"Full disk encryption with LUKS protects data at rest if a disk is lost or "
+"stolen. Select encryption during installation. To unlock the disk with the "
+"TPM instead of a passphrase, use TPM-backed full disk encryption on Ubuntu "
+"Desktop, or Clevis on Ubuntu Server. See {ref}`security-architecture-full-"
+"disk-encryption` and {ref}`security-architecture-tpm-unlock`."
+msgstr ""

@@ -1,0 +1,139 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/servers/mail-services/index.md:40
+msgid "Install Postfix"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:40
+msgid "Install Exim4"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:53
+msgid "Install Dovecot"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:0
+msgid ""
+"Configure mail services on Ubuntu Server with installation and configuration "
+"guides for Postfix, Exim4, and Dovecot."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:7
+msgid "Topics: Index Server"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:13
+msgid "Mail services"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:15
+msgid ""
+"Sending email from one person to another over a network or the Internet "
+"requires:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:17
+msgid "The sender's email client (**Mail User Agent**) sends the message."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:18
+msgid "One or more **Mail Transfer Agents** (MTA) to transfer the message."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:19
+msgid ""
+"The final MTA sends the message to a **Mail Delivery Agent** (MDA) for "
+"delivery to the recipient's inbox."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:20
+msgid ""
+"Finally, the recipient's email client retrieves the message, usually via a "
+"**POP3** or **IMAP** server."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:22
+msgid ""
+"These systems must all be configured correctly to successfully deliver a "
+"message."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:24
+msgid "Mail User Agent"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:26
+msgid ""
+"[Thunderbird](https://www.thunderbird.net/) is the default Mail User Agent "
+"(email client) used by Ubuntu. It comes pre-installed on all Ubuntu machines "
+"from Ubuntu 16.04 LTS (Xenial) onward."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:28
+msgid ""
+"If you need to install Thunderbird manually, [this short guide](https://"
+"snapcraft.io/install/thunderbird/ubuntu) will walk you through the steps."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:30
+msgid "Mail Transfer Agent"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:32
+msgid ""
+"On Ubuntu, [Postfix](https://www.postfix.org/) is the default supported MTA. "
+"It is compatible with the [sendmail](https://www.authsmtp.com/sendmail/"
+"index.html) MTA."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:34
+msgid ""
+"{ref}`Install Postfix <install-postfix>` explains how to install and "
+"configure Postfix, including how to configure SMTP for secure communications."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:36
+msgid ""
+"[Exim4](https://www.exim.org/) can be installed in place of sendmail, "
+"although its configuration is quite different."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:38
+msgid ""
+"{ref}`Install Exim4 <install-exim4>` explains how to install and configure "
+"Exim4 on Ubuntu."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:47
+msgid "Mail Delivery Agent"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:49
+msgid ""
+"[Dovecot](https://dovecot.org/) is an MDA written with security primarily in "
+"mind. It supports the [mbox](https://en.wikipedia.org/wiki/Mbox) and "
+"[Maildir](https://en.wikipedia.org/wiki/Maildir) mailbox formats."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/index.md:51
+msgid ""
+"{ref}`Install Dovecot <install-dovecot>` explains how to set up Dovecot as "
+"an IMAP or POP3 server"
+msgstr ""

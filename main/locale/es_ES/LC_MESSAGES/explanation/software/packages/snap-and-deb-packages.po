@@ -1,0 +1,413 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:0
+msgid ""
+"Compare snap and deb packages on Ubuntu Desktop, how each is built, "
+"installed and updated, and when you might prefer one over the other."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:8
+msgid "Topics: Explanation Desktop Server Software"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:16
+msgid "Snap and deb packages"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:18
+msgid ""
+"When installing apps on Ubuntu, you'll come across two official, recommended "
+"package formats: snap and deb packages."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:20
+msgid ""
+"<!--\n"
+"This page reuses some content originally written for the Community Help "
+"Wiki:\n"
+"https://help.ubuntu.com/community/InstallingSoftware\n"
+"-->\n"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:25
+msgid "What a package is"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:27
+msgid ""
+"Software is a very broad term, and is generally taken to mean a program that "
+"you can run on your computer. However, such programs often need other "
+"resources to work. When you install software, thousands of files may be "
+"required just to let the program start. When you think that they all have to "
+"be put in exactly the right location, and some of those files might need to "
+"be changed depending on what type of computer you have, it can all get very "
+"complicated."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:29
+msgid ""
+"Ubuntu uses packages to store everything that a particular program needs to "
+"run. A *package*, then, is essentially a collection of files bundled into a "
+"single file, which can be handled much more easily. In addition to the files "
+"required for the program to run, there are often special files called "
+"installation scripts, which copy the files to where they are needed and "
+"configure them."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:32
+msgid "Source and binary"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:34
+msgid ""
+"**Source code** is written by programmers and is essentially a list of "
+"instructions to a computer which humans are able to read and write. "
+"Computers can only understand this code if it is interpreted for them into a "
+"form that they can use directly. One such way of interpreting source code "
+"for a computer is by translating or *compiling* it into **binary**, which "
+"computers can understand. This binary is then compressed into a *binary "
+"package* together with other resources."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:36
+msgid ""
+"Different computers use different types of binary, so if you make a binary "
+"package for one type (like an Intel PC), it won't work on another (like an "
+"ARM system). This is why you can find the same package, or even the whole "
+"Ubuntu installation image, available in several versions for different "
+"computer architectures."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:38
+msgid ""
+"Ubuntu chooses the correct binary packages for your system automatically, so "
+"you don't have to worry about picking the right ones."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:41
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:139
+msgid "Dependencies"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:43
+msgid ""
+"Programs often use some of the same files as each other. Rather than putting "
+"these files into each package, a separate package can be installed to "
+"provide them for all of the programs that need them. So, to install a "
+"program that needs one of these files, the package containing those files "
+"must also be installed. When a package depends on another in this way, it is "
+"known as a package dependency. By specifying dependencies, packages can be "
+"made smaller and simpler, and duplicates of files and programs are mostly "
+"removed."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:45
+msgid "Snap and deb packages have different solutions to package dependencies."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:48
+msgid "Snap packages"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:50
+msgid ""
+"The App Center on Ubuntu Desktop shows snaps by default, both in the search "
+"and on the category pages. Snap apps are usually *sandboxed*, which means "
+"that you can limit which system resources they can access."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:52
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:89
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:123
+msgid "App versions"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:53
+msgid ""
+"Snaps are released independently of your Ubuntu version. You always get the "
+"latest version of the app that the authors have published."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:55
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:92
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:127
+msgid "Updates"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:56
+msgid ""
+"All snaps are updated daily by default. You can update immediately on the "
+"{guilabel}`Manage` page of the App Center."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:58
+msgid ""
+"For advanced settings, refer to {external:ref}`how-to-guides-work-with-snaps-"
+"manage-updates`."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:60
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:99
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:131
+msgid "App permissions"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:61
+msgid ""
+"You can manage the permissions for sandboxed apps in {menuselection}"
+"`Settings --> Apps`."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:63
+msgid ""
+"For more granular control for files, camera and microphone, you can also try "
+"the experimental app permissions in the Security Center."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:65
+msgid ""
+"Some snaps, such as developer tools, use {external:ref}`classic confinement "
+"<explanation-security-snap-confinement>` and are not sandboxed. They have "
+"full access to your resources. The Snap Store team {external:ref}`reviews "
+"these apps manually <interfaces-reviewing-classic-confinement-snaps>`."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:67
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:102
+msgid "Package dependencies"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:68
+msgid ""
+"When you install a snap package, it makes sure that a base snap such as "
+"`core26` is installed for certain underlying resources. A base is a special "
+"kind of snap that provides a run-time environment with a minimal set of "
+"libraries that are common to most applications. A base snap is usually "
+"shared between many applications that need it."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:70
+msgid ""
+"See [Bases](https://documentation.ubuntu.com/snapcraft/stable/reference/"
+"bases/) for more details."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:72
+msgid ""
+"Resources that can't be found in the base snap are often included directly "
+"(*bundled*) in the app's snap package. For this reason, snaps often use more "
+"disk space than debs."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:74
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:107
+msgid "Package managers"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:75
+msgid ""
+"On Ubuntu Desktop, you can manage snaps using the App Center. See {ref}"
+"`install-an-application`."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:77
+msgid ""
+"On the command line, you can use the `snap` tool. See [the tutorial](https://"
+"snapcraft.io/docs/tutorials/get-started/)."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:79
+msgid "Deb packages"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:81
+msgid ""
+"When you search for deb packages in the App Center, it lists applications "
+"from the {external:ref}`official Ubuntu repositories <package-archive>`."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:83
+msgid ""
+"You can also use the App Center to install debs that you've downloaded from "
+"third-party developers. These might add their own repositories and will have "
+"unrestricted access to your resources, so make sure that you trust the "
+"developer."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:86
+msgid ""
+"Using deb apps from third-party developers is discouraged. For details, "
+"refer to {external:ref}`third-party-repository-usage`."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:90
+msgid ""
+"Most debs are tied to your Ubuntu release. On an LTS version of Ubuntu, "
+"certain deb apps might be outdated."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:93
+msgid ""
+"Security updates for deb packages are installed automatically by default. "
+"You can apply other updates with the Software Updater."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:95
+msgid ""
+"For extended security updates, you can enable [Ubuntu Pro](https://"
+"ubuntu.com/pro) in the Security Center. Ubuntu Pro is free for personal use "
+"on up to 5 machines."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:97
+msgid "For advanced settings, refer to {external:ref}`automatic-updates`."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:100
+msgid ""
+"You can't change the permissions for apps installed from deb packages: they "
+"always have full access to your resources."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:103
+msgid ""
+"When you install a deb package, it often installs many other dependency "
+"packages. Applications packaged as debs tend to be broken up into many small "
+"packages that can be efficiently reused in different combinations. "
+"Sometimes, you'll notice that tens of packages are pulled in for your app, "
+"for example. However, many dependencies are already installed by default on "
+"Ubuntu."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:105
+msgid ""
+"Thanks to these granular dependencies, debs use up less disk space than "
+"snaps."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:108
+msgid ""
+"On Ubuntu Desktop, you can manage debs using the App Center. See {ref}"
+"`install-an-application`."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:110
+msgid ""
+"On the command line, you can use the `apt` tool. See the "
+"{external+server:ref}`managing-software` tutorial."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:113
+msgid "Quick comparison"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:120
+msgid "Snaps"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:121
+msgid "Debs"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:124
+msgid "Usually up-to-date"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:125
+msgid "Tied to your Ubuntu release"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:128
+msgid "Fully automatic"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:129
+msgid "Automatic security updates"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:132
+msgid "Configurable, sandboxed"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:133
+msgid "Full access to your resources"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:135
+msgid "Third-party apps"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:136
+msgid "Protection from third parties"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:137
+msgid "Discouraged"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:140
+msgid "A base snap and bundling"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:141
+msgid "Many small packages"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:143
+msgid "Disk usage"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:144
+msgid "Usually larger"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:145
+msgid "Usually smaller"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:149
+msgid "Which one to install"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:151
+msgid ""
+"If an app is available both as a snap and a deb, we generally recommend "
+"installing the snap version, especially if the app comes from a third-party "
+"developer."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:153
+msgid ""
+"The snap usually provides a more recent version of the app and ensures "
+"stronger security."
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:156
+msgid "Further reading"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:158
+msgid ""
+"[Get started with snaps](https://snapcraft.io/docs/tutorials/get-started/)"
+msgstr ""
+
+#: ../../../explanation/software/packages/snap-and-deb-packages.md:159
+msgid "{ref}`Install and manage deb packages <package-management>`"
+msgstr ""
