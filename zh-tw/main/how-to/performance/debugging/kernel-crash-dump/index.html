@@ -1,0 +1,1583 @@
+<!doctype html>
+<html class="no-js" lang="zh-TW" data-content_root="../../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Configure and analyze kernel crash dumps on Ubuntu Server using kdump and kexec to diagnose kernel panics and system failures." name="description" />
+<meta property="og:title" content="Kernel crash dump" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ubuntu.com/os/docs/local/how-to/performance/debugging/kernel-crash-dump/" />
+<meta property="og:site_name" content="Ubuntu OS" />
+<meta property="og:description" content="Topics: How-to Performance System management A 『kernel crash dump』 refers to a portion of the contents of volatile memory (RAM) that is copied to disk whenever the execution of the kernel is disrup..." />
+<meta property="og:image" content="https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg" />
+<meta property="og:image:alt" content="Ubuntu OS" />
+
+    <meta property="article:modified_time" content="2026-12-03T15:09:55+00:00" /><link rel="index" title="索引" href="../../../../genindex/"><link rel="search" title="搜尋" href="../../../../search/"><link rel="next" title="Introduction to eBPF" href="../ebpf/"><link rel="prev" title="Debug symbol packages" href="../debug-symbol-packages/">
+        <link rel="canonical" href="https://projects.localizethedocs.org/ubuntu-os-docs-l10nhow-to/performance/debugging/kernel-crash-dump/">
+
+    <link rel="shortcut icon" href="../../../../_static/favicon.png"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+   
+        <title>Kernel crash dump - Ubuntu OS documentation</title>
+      
+   
+   
+   <meta name="github-url" content="https://github.com/canonical/ubuntu-os-documentation">
+   
+<link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/config-options.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/contributors.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/related-links.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/terminal.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster.custom.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster.bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-shadow.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-punk.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-noir.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-light.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/tooltipster-sideTip-borderless.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/micromodal.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/domain-list.css?v=2424a58a" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/cookie-banner.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/github_issue_links.css?v=af88fb93" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/header.css?v=84f70f09" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=912f9c79" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/footer.css?v=bd05fc90" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/css/furo_colors.css?v=b6ad0433" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=022106c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/header.css?v=a8078839" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/github_issue_links.css?v=3d761185" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/furo_colors.css?v=4cd1adcf" />
+    
+
+
+<script type="text/javascript" src="../../../../ltd-provenance.js"></script>
+<script type="text/javascript" src="../../../../ltd-current.js"></script>
+<script type="text/javascript" src="../../../../../../ltd-config.js"></script>
+<script type="text/javascript" src="../../../../../../ltd-flyout.js"></script>
+</head>
+  <body>
+    <header id="header" class="p-navigation">
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+      });
+      var f = d.getElementsByTagName(s)[0];
+      var j = d.createElement(s);
+      var dl = '';
+      if (l != 'dataLayer') {
+          dl = '&l=' + l;
+      }
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KNX3CJC');
+  </script>
+
+  <div class="p-navigation__nav" role="menubar">
+
+    <ul class="p-navigation__links" role="menu">
+
+      <li>
+        
+        <a class="p-logo" href="https://ubuntu.com" aria-current="page">
+          <img src="../../../../_static/tag.png" alt="Logo" class="p-logo-image">
+          <div class="p-logo-text p-heading--4">Ubuntu OS
+          </div>
+        </a>
+        
+      </li>
+
+      <li class="nav-ubuntu-com">
+        
+        <a href="https://ubuntu.com" class="p-navigation__link">ubuntu.com</a>
+        
+      </li>
+
+      <li class="nav-dropdown">
+        <a href="#" class="p-navigation__link nav-more-links"
+           id="more-resources-toggle"
+           aria-haspopup="true"
+           aria-expanded="false">
+          Ubuntu documentation
+        </a>
+        <ul class="more-links-dropdown" aria-labelledby="more-resources-toggle">
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/release-notes/" class="p-navigation__sub-link p-dropdown__link">Ubuntu release notes</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/security/" class="p-navigation__sub-link p-dropdown__link">Ubuntu security</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/wsl/latest/" class="p-navigation__sub-link p-dropdown__link">Ubuntu on WSL</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/ubuntu-for-developers/" class="p-navigation__sub-link p-dropdown__link">Ubuntu for developers</a>
+          </li>
+          
+          <li>
+            <a href="https://ubuntu.com/project/docs" class="p-navigation__sub-link p-dropdown__link">Ubuntu project</a>
+          </li>
+          
+          <li>
+            <a href="https://documentation.ubuntu.com/pro/" class="p-navigation__sub-link p-dropdown__link">Ubuntu Pro</a>
+          </li>
+          
+        </ul>
+      </li>
+
+    </ul>
+  </div>
+</header>
+   
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../../"><div class="brand">Ubuntu OS documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../">
+  
+  <span class="sidebar-brand-text">Ubuntu OS documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../../search/" role="search">
+    <input class="sidebar-search" placeholder="搜尋" name="q" aria-label="搜尋">
+    <input type="submit" value="Go">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+  <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../tutorial/">教學課程</a><input aria-label="Toggle navigation of 教學課程" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/try-ubuntu-desktop/">Try Ubuntu</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../tutorial/install-ubuntu/">安裝 Ubuntu</a><input aria-label="Toggle navigation of 安裝 Ubuntu" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/install-ubuntu-desktop/">Install Ubuntu Desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/install-ubuntu-server/">Install Ubuntu Server</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription/">Attach your Ubuntu Pro subscription</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/">了解命令行</a><input aria-label="Toggle navigation of 了解命令行" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/the-linux-command-line-for-beginners/">The Linux command line for beginners</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/welcome-to-the-terminal/">Welcome to the terminal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/cli-in-depth/">The command line in depth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../tutorial/learn-the-command-line/managing-software/">Managing your software</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../tutorial/get-started-with-the-screen-reader/">Get started with the screen reader</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../../">操作指南</a><input aria-label="Toggle navigation of 操作指南" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../installation/">Installation</a><input aria-label="Toggle navigation of Installation" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation/create-a-bootable-usb-stick/">Create a bootable USB stick</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../installation/disk-encryption/">Disk encryption</a><input aria-label="Toggle navigation of Disk encryption" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/encrypt-your-disk-with-tpm/">Encrypt your disk with TPM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/configure-hardware-backed-disk-encryption/">Configure hardware-backed disk encryption</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/recover-data-from-hardware-backed-disk-encryption/">Recover data from hardware-backed disk encryption</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/disk-encryption/tpm-backed-luks-decryption-with-clevis/">TPM-based LUKS decryption with Clevis</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../installation/dual-boot/">Install Ubuntu in a dual-boot setup</a><input aria-label="Toggle navigation of Install Ubuntu in a dual-boot setup" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/dual-boot/turn-off-bitlocker-in-windows/">Turn off BitLocker in Windows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/dual-boot/reconfigure-windows-to-use-ahci/">Reconfigure Windows to use AHCI</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../installation/autoinstallation/">Automatic Ubuntu installation</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../installation/advanced-installation/">Advanced installation</a><input aria-label="Toggle navigation of Advanced installation" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/how-to-netboot-the-server-installer-on-amd64/">amd64 netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/netboot-the-server-installer-via-uefi-pxe-on-arm-aarch64-arm64-and-x86-64-amd64/">arm64 netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/choosing-between-the-arm64-and-arm64-largemem-installer-options/">Choose between the arm64 and arm64+largemem installer options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/netboot-the-live-server-installer-on-ibm-power-ppc64el-with-petitboot/">ppc64el netboot install</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot/">Virtual CD-ROM and Petitboot install on ppc64el</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/interactive-live-server-installation-on-ibm-z-vm-s390x/">s390x install via z/VM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/non-interactive-ibm-z-vm-autoinstall-s390x/">Non-interactive IBM z/VM autoinstall (s390x)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/interactive-live-server-installation-on-ibm-z-lpar-s390x/">s390x install via LPAR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../installation/advanced-installation/non-interactive-ibm-z-lpar-autoinstall-s390x/">Non-interactive IBM Z LPAR autoinstall (s390x)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/record-the-screen/">Record the screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/share-your-desktop-remotely/">Share your desktop remotely</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/access-a-remote-desktop/">Access a remote desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/start-an-application-at-login/">Start an application at login</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../graphical-interface/change-the-default-terminal/">Change the default terminal</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/">GPU drivers</a><input aria-label="Toggle navigation of GPU drivers" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/install-nvidia-drivers/">Install NVIDIA drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/build-your-own-nvidia-modules-using-the-dkms-package/">Build your own NVIDIA modules using the DKMS package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/gpu-drivers/troubleshoot-nvidia/">Troubleshoot your NVIDIA GPU and drivers</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../graphical-interface/troubleshoot/">Common problems</a><input aria-label="Toggle navigation of Common problems" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../graphical-interface/troubleshoot/bluetooth/">Troubleshoot Bluetooth</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../accessibility/">Accessibility</a><input aria-label="Toggle navigation of Accessibility" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../accessibility/visual-impairments/">Visual impairments</a><input aria-label="Toggle navigation of Visual impairments" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/read-screen-aloud/">Read the screen aloud</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/read-screen-in-braille/">Read the screen in Braille</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/navigate-the-screen-using-the-screen-reader/">Navigate the screen using the screen reader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/read-documents-and-web-pages-using-the-screen-reader/">Read documents and web pages using the screen reader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/add-dictionary-entries/">Add, edit, or remove dictionary entries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/improve-screen-reader-usability/">Improve screen reader usability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/adjust-the-contrast/">Adjust the contrast</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/change-text-size-on-the-screen/">Change text size on the screen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/magnify-a-screen-area/">Magnify a screen area</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/visual-impairments/make-the-keyboard-cursor-blink/">Make the keyboard cursor blink</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../accessibility/hearing-impairments/">Hearing impairments</a><input aria-label="Toggle navigation of Hearing impairments" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/hearing-impairments/flash-the-screen-for-alert-sounds/">Flash the screen for alert sounds</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../accessibility/mobility-impairments/">Mobility impairments</a><input aria-label="Toggle navigation of Mobility impairments" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/adjust-the-speed-of-the-mouse-and-touchpad/">Adjust the speed of the mouse and touchpad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/click-and-move-the-mouse-pointer-using-the-keypad/">Click and move the mouse pointer using the keypad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/adjust-the-double-click-speed/">調整雙擊速率</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/simulate-a-right-mouse-click/">Simulate a right mouse click</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/simulate-clicking-by-hovering/">Simulate clicking by hovering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/navigate-the-interface-using-the-keyboard/">Navigate the interface using the keyboard</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/manage-repeated-key-presses/">Manage repeated key presses</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/turn-on-bounce-keys/">Turn on bounce keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/turn-on-slow-keys/">Turn on slow keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/turn-on-sticky-keys/">Turn on sticky keys</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../accessibility/mobility-impairments/use-an-on-screen-keyboard/">Use an on-screen keyboard</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../authentication/">Authentication</a><input aria-label="Toggle navigation of Authentication" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/smart-card-authentication/">Smart card authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/smart-card-authentication-with-ssh/">Smart card authentication with SSH</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/log-in-using-a-smart-card/">Log in using a smart card</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../authentication/enable-smart-cards-in-snapped-browsers/">Enable smart cards in snapped browsers</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../software/">Software</a><input aria-label="Toggle navigation of Software" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/packages/">Software packages</a><input aria-label="Toggle navigation of Software packages" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/package-management/">Install and manage packages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/install-an-application/">Install an application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/remove-an-application/">Remove an application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/packages/report-a-bug/">How to report a bug in Ubuntu Server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/configuration-and-sources/">Configuring your software</a><input aria-label="Toggle navigation of Configuring your software" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/configuration-and-sources/add-a-software-repository/">Add a software repository</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../software/updates/">Software updates</a><input aria-label="Toggle navigation of Software updates" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/updates/automatic-updates/">Automatic updates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../software/updates/snapshot-service/">How to use the Ubuntu snapshot service</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../system-management/">系統管理</a><input aria-label="Toggle navigation of 系統管理" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/boot-process/">The boot process</a><input aria-label="Toggle navigation of The boot process" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/boot-process/grub-configuration/">GRUB2 configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../system-management/process-management/">Process management</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/system-services/">系統服務</a><input aria-label="Toggle navigation of 系統服務" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-services/manage-units-with-systemctl/">Manage systemd units with systemctl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-services/system-logging/">System logging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-services/auditd/">Audit system events with auditd</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/releases-and-support/">Ubuntu releases and support</a><input aria-label="Toggle navigation of Ubuntu releases and support" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/releases-and-support/upgrade-ubuntu-desktop/">Upgrade Ubuntu Desktop</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/releases-and-support/upgrade-ubuntu-server/">How to upgrade your Ubuntu Server release</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/releases-and-support/switch-between-an-lts-and-interim-release/">Switch between an LTS and interim release</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../system-management/system-utilities/">System utilities</a><input aria-label="Toggle navigation of System utilities" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../system-management/system-utilities/install-languages/">Install languages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../storage/manage-logical-volumes/">How to manage logical volumes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../storage/iscsi-initiator-or-client/">iSCSI initiator (or client)</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../storage/backups/">Backups and version control</a><input aria-label="Toggle navigation of Backups and version control" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-bacula/">Install Bacula</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-rsnapshot/">Install rsnapshot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/back-up-using-shell-scripts/">Backup with shell scripts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-etckeeper/">etckeeper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/backups/install-gitolite/">Install gitolite</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../storage/databases/">Databases</a><input aria-label="Toggle navigation of Databases" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/databases/install-mysql/">Install and configure a MySQL server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../storage/databases/install-postgresql/">Install and configure PostgreSQL</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../networking/">Networking</a><input aria-label="Toggle navigation of Networking" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/sharing/">Network sharing</a><input aria-label="Toggle navigation of Network sharing" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/sharing/install-nfs/">Network File System (NFS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/sharing/ftp/">Host files with an FTP server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/sharing/cups-print-server/">Install and configure a CUPS print server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/time/">Time</a><input aria-label="Toggle navigation of Time" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/time/chrony-client/">Time sync with chrony</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/time/timedatectl-and-timesyncd/">Time sync with timedatectl and timesyncd</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/time/serve-ntp-with-chrony/">Serving time with chrony</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/dhcp/">DHCP</a><input aria-label="Toggle navigation of DHCP" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/dhcp/install-isc-kea/">Install DHCP isc-kea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/dhcp/install-isc-dhcp-server/">Install DHCP isc-dhcp-server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../networking/network-tools/">Network tools</a><input aria-label="Toggle navigation of Network tools" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/install-dns/">Set up a name server (DNS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/dpdk-with-open-vswitch/">Use Open vSwitch with DPDK</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/install-doca-ofed/">Install DOCA-OFED</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../networking/network-tools/traffic-shaping-tc-cake/">Traffic shaping with tc and CAKE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../servers/">Servers</a><input aria-label="Toggle navigation of Servers" class="toctree-checkbox" id="toctree-checkbox-34" name="toctree-checkbox-34" role="switch" type="checkbox"/><label for="toctree-checkbox-34"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../servers/mail-services/">Mail services</a><input aria-label="Toggle navigation of Mail services" class="toctree-checkbox" id="toctree-checkbox-35" name="toctree-checkbox-35" role="switch" type="checkbox"/><label for="toctree-checkbox-35"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/mail-services/install-postfix/">Install Postfix</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/mail-services/install-exim4/">Install Exim4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/mail-services/install-dovecot/">Install Dovecot</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../servers/web-services/">Web services</a><input aria-label="Toggle navigation of Web services" class="toctree-checkbox" id="toctree-checkbox-36" name="toctree-checkbox-36" role="switch" type="checkbox"/><label for="toctree-checkbox-36"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-a-squid-server/">Install a Squid server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-apache2/">Install Apache2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/configure-apache2-settings/">Apache2 settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/use-apache2-modules/">Apache2 modules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-nginx/">Install nginx</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/configure-nginx/">nginx settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/use-nginx-modules/">nginx modules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-php/">Install PHP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../servers/web-services/install-ruby-on-rails/">Install Ruby on Rails</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../virtualization/">虛擬化</a><input aria-label="Toggle navigation of 虛擬化" class="toctree-checkbox" id="toctree-checkbox-37" name="toctree-checkbox-37" role="switch" type="checkbox"/><label for="toctree-checkbox-37"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../virtualization/virtual-machines/">Virtual machines</a><input aria-label="Toggle navigation of Virtual machines" class="toctree-checkbox" id="toctree-checkbox-38" name="toctree-checkbox-38" role="switch" type="checkbox"/><label for="toctree-checkbox-38"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/multipass/">How to create a VM with Multipass</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/cloud-image-vms-with-uvtool/">Create cloud image VMs with UVtool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/lxd/">LXD containers and virtual machines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/qemu/">QEMU</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/enable-nested-virtualization/">How to enable nested virtualization</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../virtualization/containers/">Containers</a><input aria-label="Toggle navigation of Containers" class="toctree-checkbox" id="toctree-checkbox-39" name="toctree-checkbox-39" role="switch" type="checkbox"/><label for="toctree-checkbox-39"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/virtual-machines/lxd/">LXD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/containers/docker-for-system-admins/">Docker for system admins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/containers/skopeo/">Skopeo for sysadmins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/containers/run-rocks-on-your-server/">How to run rocks on your server</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../virtualization/vm-tooling/">Virtual machine tooling</a><input aria-label="Toggle navigation of Virtual machine tooling" class="toctree-checkbox" id="toctree-checkbox-40" name="toctree-checkbox-40" role="switch" type="checkbox"/><label for="toctree-checkbox-40"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/vm-tooling/sev-snp/">AMD SEV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/vm-tooling/intel-tdx/">Intel TDX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/vm-tooling/virt-hwe/">Hardware enablement virtualization stack</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/vm-tooling/libvirt/">Libvirt and virsh</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../virtualization/vm-tooling/virtual-machine-manager/">virt-manager</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../virtualization/gpu-virtualization-with-qemu-kvm/">vGPU with QEMU/KVM</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../security/">Security</a><input aria-label="Toggle navigation of Security" class="toctree-checkbox" id="toctree-checkbox-41" name="toctree-checkbox-41" role="switch" type="checkbox"/><label for="toctree-checkbox-41"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/user-management/">User management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/firewalls/">Firewall</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/apparmor/">AppArmor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../security/console-security/">Console security</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/certificates/">Certificates</a><input aria-label="Toggle navigation of Certificates" class="toctree-checkbox" id="toctree-checkbox-42" name="toctree-checkbox-42" role="switch" type="checkbox"/><label for="toctree-checkbox-42"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/certificates/install-a-root-ca-certificate-in-the-trust-store/">Install a root CA certificate in the trust store</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/certificates/obtain-tls-certificates/">Obtain TLS certificates</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/ssh/">OpenSSH</a><input aria-label="Toggle navigation of OpenSSH" class="toctree-checkbox" id="toctree-checkbox-43" name="toctree-checkbox-43" role="switch" type="checkbox"/><label for="toctree-checkbox-43"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/openssh-server/">OpenSSH 伺服器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/openssh-gssapi/">OpenSSH with GSSAPI/Kerberos authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/two-factor-authentication-with-totp-or-hotp/">Two factor authentication with TOTP/HOTP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/ssh/two-factor-authentication-with-u2f-or-fido/">Two factor authentication with U2F/FIDO</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/dnssec/">DNSSEC</a><input aria-label="Toggle navigation of DNSSEC" class="toctree-checkbox" id="toctree-checkbox-44" name="toctree-checkbox-44" role="switch" type="checkbox"/><label for="toctree-checkbox-44"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/dnssec/install-dnssec/">Installing DNS Security Extensions (DNSSEC)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/dnssec/dnssec-troubleshooting/">Basic DNSSEC troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../security/vpns/">VPNs</a><input aria-label="Toggle navigation of VPNs" class="toctree-checkbox" id="toctree-checkbox-45" name="toctree-checkbox-45" role="switch" type="checkbox"/><label for="toctree-checkbox-45"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../security/vpns/install-openvpn/">How to install and use OpenVPN</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/">WireGuard VPN</a><input aria-label="Toggle navigation of WireGuard VPN" class="toctree-checkbox" id="toctree-checkbox-46" name="toctree-checkbox-46" role="switch" type="checkbox"/><label for="toctree-checkbox-46"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/peer-to-site/">WireGuard VPN peer-to-site</a><input aria-label="Toggle navigation of WireGuard VPN peer-to-site" class="toctree-checkbox" id="toctree-checkbox-47" name="toctree-checkbox-47" role="switch" type="checkbox"/><label for="toctree-checkbox-47"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/peer-to-site-on-router/">Peer-to-site (on router)</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/on-an-internal-system/">Peer-to-site (inside device)</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/site-to-site/">WireGuard VPN site-to-site</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/vpn-as-the-default-gateway/">Using the VPN as the default gateway</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/common-tasks/">Common tasks in WireGuard VPN</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/security-tips/">Security tips for WireGuard VPN</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../security/vpns/wireguard-vpn/troubleshooting/">Troubleshooting WireGuard VPN</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../../">Performance</a><input aria-label="Toggle navigation of Performance" checked="" class="toctree-checkbox" id="toctree-checkbox-48" name="toctree-checkbox-48" role="switch" type="checkbox"/><label for="toctree-checkbox-48"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../observability/">Observability</a><input aria-label="Toggle navigation of Observability" class="toctree-checkbox" id="toctree-checkbox-49" name="toctree-checkbox-49" role="switch" type="checkbox"/><label for="toctree-checkbox-49"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../observability/set-up-your-lma-stack/">Set up your LMA stack</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../observability/install-logwatch/">Install Logwatch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../observability/install-munin/">Install Munin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../observability/install-nagios/">Install Nagios Core 3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../observability/use-nagios-with-munin/">Use Nagios with Munin</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="../">Debugging</a><input aria-label="Toggle navigation of Debugging" checked="" class="toctree-checkbox" id="toctree-checkbox-50" name="toctree-checkbox-50" role="switch" type="checkbox"/><label for="toctree-checkbox-50"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../about-debuginfod/">About debuginfod</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../debug-symbol-packages/">Debug symbol packages</a></li>
+<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">Kernel crash dump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ebpf/">Introduction to eBPF</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../windows-integration/">Windows integration</a><input aria-label="Toggle navigation of Windows integration" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../windows-integration/ubuntu-on-hyper-v/">How to set up Ubuntu on Hyper-V</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../windows-integration/active-directory/">Active Directory integration</a><input aria-label="Toggle navigation of Active Directory integration" class="toctree-checkbox" id="toctree-checkbox-52" name="toctree-checkbox-52" role="switch" type="checkbox"/><label for="toctree-checkbox-52"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-domain-with-winbind-preparation/">Prepare to join a domain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-simple-domain-with-the-rid-backend/">Join a simple domain with the rid backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-forest-with-the-rid-backend/">Join a forest with the rid backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/active-directory/join-a-forest-with-the-autorid-backend/">Join a forest with the autorid backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../windows-integration/samba/">Samba</a><input aria-label="Toggle navigation of Samba" class="toctree-checkbox" id="toctree-checkbox-53" name="toctree-checkbox-53" role="switch" type="checkbox"/><label for="toctree-checkbox-53"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/provision-samba-ad-controller/">Set up a Samba AD Domain Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/member-server-in-an-ad-domain/">Join an Active Directory domain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/file-server/">Set up a file server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/print-server/">Set up a print server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/share-access-controls/">Share access controls</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/apparmor-profile/">Create AppArmor profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/mount-cifs-shares-permanently/">Mount CIFS shares permanently</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/nt4-domain-controller-legacy/">NT4 domain controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../windows-integration/samba/openldap-backend-legacy/">OpenLDAP backend</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../identity-management/">Identity management</a><input aria-label="Toggle navigation of Identity management" class="toctree-checkbox" id="toctree-checkbox-54" name="toctree-checkbox-54" role="switch" type="checkbox"/><label for="toctree-checkbox-54"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../identity-management/openldap/">OpenLDAP</a><input aria-label="Toggle navigation of OpenLDAP" class="toctree-checkbox" id="toctree-checkbox-55" name="toctree-checkbox-55" role="switch" type="checkbox"/><label for="toctree-checkbox-55"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/install-openldap/">Install and configure LDAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/access-control/">Set up access control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/replication/">OpenLDAP with replication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/users-and-groups/">User and group management</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/ldap-and-tls/">OpenLDAP and TLS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/backup-and-restore/">Backup and restore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/ldap-saslauthd-authentication-intro/">Introduction to passthrough authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/ldap-saslauthd-kerberos/">Passthrough authentication with Kerberos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/openldap/ldap-client/">Set up an LDAP client</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../identity-management/kerberos/">Kerberos</a><input aria-label="Toggle navigation of Kerberos" class="toctree-checkbox" id="toctree-checkbox-56" name="toctree-checkbox-56" role="switch" type="checkbox"/><label for="toctree-checkbox-56"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/install-a-kerberos-server/">Install a Kerberos server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/configure-service-principals/">Configure service principals</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/kerberos-encryption-types/">Kerberos encryption types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/set-up-secondary-kdc/">Set up secondary KDC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/basic-workstation-authentication/">Basic workstation authentication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/kerberos/kerberos-with-openldap-backend/">Kerberos with OpenLDAP backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../identity-management/sssd/">Network user authentication with SSSD</a><input aria-label="Toggle navigation of Network user authentication with SSSD" class="toctree-checkbox" id="toctree-checkbox-57" name="toctree-checkbox-57" role="switch" type="checkbox"/><label for="toctree-checkbox-57"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/sssd/with-active-directory/">SSSD with Active Directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/sssd/with-ldap/">SSSD with LDAP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/sssd/with-ldap-and-kerberos/">SSSD with LDAP and Kerberos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../identity-management/sssd/troubleshooting/">Troubleshooting SSSD</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-58" name="toctree-checkbox-58" role="switch" type="checkbox"/><label for="toctree-checkbox-58"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../high-availability/install-drbd/">Install a Distributed Replicated Block Device (DRBD)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../reference/">參考資料</a><input aria-label="Toggle navigation of 參考資料" class="toctree-checkbox" id="toctree-checkbox-59" name="toctree-checkbox-59" role="switch" type="checkbox"/><label for="toctree-checkbox-59"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/hardware/">Hardware</a><input aria-label="Toggle navigation of Hardware" class="toctree-checkbox" id="toctree-checkbox-60" name="toctree-checkbox-60" role="switch" type="checkbox"/><label for="toctree-checkbox-60"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/hardware/system-requirements/">System requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-61" name="toctree-checkbox-61" role="switch" type="checkbox"/><label for="toctree-checkbox-61"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/advanced-disk-setup-features/">Advanced disk setup features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/hardware-backed-disk-encryption-requirements/">Hardware-backed disk encryption requirements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/bitlocker-during-ubuntu-installation/">BitLocker during Ubuntu installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/storage/intel-rst-during-ubuntu-installation/">Intel RST during Ubuntu installation</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/command-line/">Command line</a><input aria-label="Toggle navigation of Command line" class="toctree-checkbox" id="toctree-checkbox-62" name="toctree-checkbox-62" role="switch" type="checkbox"/><label for="toctree-checkbox-62"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/command-line/cli-cheatsheet/">Command-line cheat sheet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/command-line/terminal-multiplexers/">Terminal multiplexers</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/system-utilities/">System utilities</a><input aria-label="Toggle navigation of System utilities" class="toctree-checkbox" id="toctree-checkbox-63" name="toctree-checkbox-63" role="switch" type="checkbox"/><label for="toctree-checkbox-63"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/system-utilities/pam-motd/">pam_motd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/system-utilities/sudo-rs/">System utility replacements</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/security-architecture/">Security architecture</a><input aria-label="Toggle navigation of Security architecture" class="toctree-checkbox" id="toctree-checkbox-64" name="toctree-checkbox-64" role="switch" type="checkbox"/><label for="toctree-checkbox-64"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/system-context/">System context and external trust boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/defense-in-depth-layers/">Layered defense-in-depth architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/network-userspace-kernel-boundaries/">Network, userspace, and kernel boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/security-architecture/kernel-hardware-boundary/">Kernel, hardware, boot, and storage boundary</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-65" name="toctree-checkbox-65" role="switch" type="checkbox"/><label for="toctree-checkbox-65"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/graphical-interface/keyboard-navigation-shortcuts/">Keyboard navigation shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/graphical-interface/orca-structural-navigation-commands/">Orca Structural Navigation commands</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/">Screen reader preferences</a><input aria-label="Toggle navigation of Screen reader preferences" class="toctree-checkbox" id="toctree-checkbox-66" name="toctree-checkbox-66" role="switch" type="checkbox"/><label for="toctree-checkbox-66"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-general/">General preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-profile/">Profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-key-binding/">Key bindings preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-voice/">Voice preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-speech/">Speech preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo/">Key echo preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-braille/">Braille preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes/">Text attributes preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-table-navigation/">Table navigation preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-spellcheck/">Spellcheck preferences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/orca-preferences/orca-preferences-chat/">Chat preferences</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/">AT-SPI DBus XML interfaces</a><input aria-label="Toggle navigation of AT-SPI DBus XML interfaces" class="toctree-checkbox" id="toctree-checkbox-67" name="toctree-checkbox-67" role="switch" type="checkbox"/><label for="toctree-checkbox-67"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Accessible/">org.a11y.atspi.Accessible</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Action/">org.a11y.atspi.Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application/">org.a11y.atspi.Application</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Cache/">org.a11y.atspi.Cache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection/">org.a11y.atspi.Collection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Component/">org.a11y.atspi.Component</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventController/">org.a11y.atspi.DeviceEventController</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener/">org.a11y.atspi.DeviceEventListener</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Document/">org.a11y.atspi.Document</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.EditableText/">org.a11y.atspi.EditableText</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Document/">org.a11y.atspi.Event.Document</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Focus/">org.a11y.atspi.Event.Focus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Keyboard/">org.a11y.atspi.Event.Keyboard</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Mouse/">org.a11y.atspi.Event.Mouse</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Object/">org.a11y.atspi.Event.Object</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Terminal/">org.a11y.atspi.Event.Terminal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Event.Window/">org.a11y.atspi.Event.Window</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Hyperlink/">org.a11y.atspi.Hyperlink</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Hypertext/">org.a11y.atspi.Hypertext</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Image/">org.a11y.atspi.Image</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Registry/">org.a11y.atspi.Registry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Selection/">org.a11y.atspi.Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Socket/">org.a11y.atspi.Socket</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table/">org.a11y.atspi.Table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.TableCell/">org.a11y.atspi.TableCell</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text/">org.a11y.atspi.Text</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Value/">org.a11y.atspi.Value</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../reference/high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-68" name="toctree-checkbox-68" role="switch" type="checkbox"/><label for="toctree-checkbox-68"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/pacemaker-resource-agents/">Pacemaker resource agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/pacemaker-fence-agents/">Pacemaker fence agents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../reference/high-availability/migration-from-crmsh-to-pcs/">Migration from crmsh to pcs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../explanation/">解釋說明</a><input aria-label="Toggle navigation of 解釋說明" class="toctree-checkbox" id="toctree-checkbox-69" name="toctree-checkbox-69" role="switch" type="checkbox"/><label for="toctree-checkbox-69"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/about-ubuntu/">關於 Ubuntu</a><input aria-label="Toggle navigation of 關於 Ubuntu" class="toctree-checkbox" id="toctree-checkbox-70" name="toctree-checkbox-70" role="switch" type="checkbox"/><label for="toctree-checkbox-70"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/about-ubuntu/about-ubuntu-desktop/">關於 Ubuntu Desktop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/about-ubuntu/why-we-use-the-terminal-on-linux/">Why we use the terminal on Linux</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/graphical-interface/">Graphical interface</a><input aria-label="Toggle navigation of Graphical interface" class="toctree-checkbox" id="toctree-checkbox-71" name="toctree-checkbox-71" role="switch" type="checkbox"/><label for="toctree-checkbox-71"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/graphical-interface/what-is-the-menu-key/">What is the Menu key?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/graphical-interface/accessibility-stack/">Accessibility stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/software/">Software</a><input aria-label="Toggle navigation of Software" class="toctree-checkbox" id="toctree-checkbox-72" name="toctree-checkbox-72" role="switch" type="checkbox"/><label for="toctree-checkbox-72"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/software/packages/">Software packages</a><input aria-label="Toggle navigation of Software packages" class="toctree-checkbox" id="toctree-checkbox-73" name="toctree-checkbox-73" role="switch" type="checkbox"/><label for="toctree-checkbox-73"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/packages/snap-and-deb-packages/">Snap and deb packages</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/">Configuring your software</a><input aria-label="Toggle navigation of Configuring your software" class="toctree-checkbox" id="toctree-checkbox-74" name="toctree-checkbox-74" role="switch" type="checkbox"/><label for="toctree-checkbox-74"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/config-managers/">Configuration managers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/changing-package-files/">Changing package files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/configuration-and-sources/third-party-repository-usage/">Third party repository usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/software/updates/">Software updates</a><input aria-label="Toggle navigation of Software updates" class="toctree-checkbox" id="toctree-checkbox-75" name="toctree-checkbox-75" role="switch" type="checkbox"/><label for="toctree-checkbox-75"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/updates/about-apt-upgrade-and-phased-updates/">About apt upgrade and phased updates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/software/updates/advance-testing-of-updates-in-best-practice-server-deployments/">Advance testing of updates in best-practice server deployments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/system-management/">系統管理</a><input aria-label="Toggle navigation of 系統管理" class="toctree-checkbox" id="toctree-checkbox-76" name="toctree-checkbox-76" role="switch" type="checkbox"/><label for="toctree-checkbox-76"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/system-management/boot-process/">The boot process</a><input aria-label="Toggle navigation of The boot process" class="toctree-checkbox" id="toctree-checkbox-77" name="toctree-checkbox-77" role="switch" type="checkbox"/><label for="toctree-checkbox-77"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/boot-process/boot-process-overview/">Boot process overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/boot-process/about-grub2/">About GRUB2</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/system-management/system-services/">系統服務</a><input aria-label="Toggle navigation of 系統服務" class="toctree-checkbox" id="toctree-checkbox-78" name="toctree-checkbox-78" role="switch" type="checkbox"/><label for="toctree-checkbox-78"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/system-services/systemd-overview/">Systemd 概覽</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/system-management/what-is-the-linux-kernel/">What is the Linux kernel?</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/system-management/hardware/">Hardware</a><input aria-label="Toggle navigation of Hardware" class="toctree-checkbox" id="toctree-checkbox-79" name="toctree-checkbox-79" role="switch" type="checkbox"/><label for="toctree-checkbox-79"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/system-management/hardware/hardware-stack/">Ubuntu Desktop hardware stack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/storage/">Storage</a><input aria-label="Toggle navigation of Storage" class="toctree-checkbox" id="toctree-checkbox-80" name="toctree-checkbox-80" role="switch" type="checkbox"/><label for="toctree-checkbox-80"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/storage/about-lvm/">About Logical Volume Management (LVM)</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/storage/multipath/">Multipath</a><input aria-label="Toggle navigation of Multipath" class="toctree-checkbox" id="toctree-checkbox-81" name="toctree-checkbox-81" role="switch" type="checkbox"/><label for="toctree-checkbox-81"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/intro-to-multipath/">Introduction to device mapper multipathing (「multipath」)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/configuring-multipath/">Multipath configuration options and overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/multipath-configuration-examples/">Multipath configuration examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/storage/multipath/common-multipath-tasks-and-procedures/">Common tasks and procedures</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/networking/">Networking</a><input aria-label="Toggle navigation of Networking" class="toctree-checkbox" id="toctree-checkbox-82" name="toctree-checkbox-82" role="switch" type="checkbox"/><label for="toctree-checkbox-82"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/intro-to-networking/">Introduction to networking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/networking-key-concepts/">Networking key concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-netplan/">關於 Netplan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/configuring-networks/">Configuring networks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-time-synchronization/">關於時間同步</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-dhcp/">About DHCP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/networking/about-dpdk/">About DPDK</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/servers/">Servers</a><input aria-label="Toggle navigation of Servers" class="toctree-checkbox" id="toctree-checkbox-83" name="toctree-checkbox-83" role="switch" type="checkbox"/><label for="toctree-checkbox-83"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/servers/web-services/">Web services</a><input aria-label="Toggle navigation of Web services" class="toctree-checkbox" id="toctree-checkbox-84" name="toctree-checkbox-84" role="switch" type="checkbox"/><label for="toctree-checkbox-84"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/servers/web-services/intro-to-web-services/">Introduction to web services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/servers/web-services/about-web-servers/">About web servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/servers/web-services/about-squid-proxy-servers/">About Squid proxy servers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/virtualization/">虛擬化與容器</a><input aria-label="Toggle navigation of 虛擬化與容器" class="toctree-checkbox" id="toctree-checkbox-85" name="toctree-checkbox-85" role="switch" type="checkbox"/><label for="toctree-checkbox-85"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/virtualization/intro-to-virtualization/">Introduction to virtualization</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/">Virtual machines</a><input aria-label="Toggle navigation of Virtual machines" class="toctree-checkbox" id="toctree-checkbox-86" name="toctree-checkbox-86" role="switch" type="checkbox"/><label for="toctree-checkbox-86"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/vm-tools-in-the-ubuntu-space/">VM tools in the Ubuntu space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/qemu-microvm/">QEMU microvm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/qemu-machine-types/">QEMU Machine types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/virtual-machines/live-migration/">Live migration with libvirt/QEMU</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/virtualization/containers/">Containers</a><input aria-label="Toggle navigation of Containers" class="toctree-checkbox" id="toctree-checkbox-87" name="toctree-checkbox-87" role="switch" type="checkbox"/><label for="toctree-checkbox-87"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/containers/container-tools-in-the-ubuntu-space/">Container tools in the Ubuntu space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/containers/docker-storage-networking-and-logging/">Docker storage, networking, and logging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/virtualization/containers/about-rock-images/">About rock images</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/security/">Security</a><input aria-label="Toggle navigation of Security" class="toctree-checkbox" id="toctree-checkbox-88" name="toctree-checkbox-88" role="switch" type="checkbox"/><label for="toctree-checkbox-88"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/security/intro-to-security/">Introduction to security</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/security/security-suggestions/">Security suggestions</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/cryptography/">Cryptography</a><input aria-label="Toggle navigation of Cryptography" class="toctree-checkbox" id="toctree-checkbox-89" name="toctree-checkbox-89" role="switch" type="checkbox"/><label for="toctree-checkbox-89"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/intro-to-crypto-libraries/">Introduction to cryptographic libraries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/openssl/">OpenSSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/gnutls/">GnuTLS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/network-security-services-nss/">Network Security Services (NSS)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/java-cryptography-configuration/">Java cryptography configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/cryptography/troubleshooting-tls-ssl/">Troubleshooting TLS/SSL</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/certificates/">Certificates</a><input aria-label="Toggle navigation of Certificates" class="toctree-checkbox" id="toctree-checkbox-90" name="toctree-checkbox-90" role="switch" type="checkbox"/><label for="toctree-checkbox-90"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/certificates/about-certificates/">About certificates</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/security/hardware-backed-disk-encryption/">Hardware-backed disk encryption</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/ssh/">OpenSSH</a><input aria-label="Toggle navigation of OpenSSH" class="toctree-checkbox" id="toctree-checkbox-91" name="toctree-checkbox-91" role="switch" type="checkbox"/><label for="toctree-checkbox-91"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/ssh/openssh-crypto-configuration/">OpenSSH crypto configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/dnssec/">DNSSEC</a><input aria-label="Toggle navigation of DNSSEC" class="toctree-checkbox" id="toctree-checkbox-92" name="toctree-checkbox-92" role="switch" type="checkbox"/><label for="toctree-checkbox-92"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/dnssec/about-dnssec/">DNS Security Extensions (DNSSEC)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/dnssec/bind-9-dnssec-cryptography-selection/">BIND 9 DNSSEC cryptography selection</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/security/vpns/">VPNs</a><input aria-label="Toggle navigation of VPNs" class="toctree-checkbox" id="toctree-checkbox-93" name="toctree-checkbox-93" role="switch" type="checkbox"/><label for="toctree-checkbox-93"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/security/vpns/openvpn-client-implementations/">OpenVPN client implementations</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../../explanation/security/vpns/wireguard-vpn/">WireGuard VPN</a><input aria-label="Toggle navigation of WireGuard VPN" class="toctree-checkbox" id="toctree-checkbox-94" name="toctree-checkbox-94" role="switch" type="checkbox"/><label for="toctree-checkbox-94"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn/">Introduction to WireGuard VPN</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/performance/">Performance</a><input aria-label="Toggle navigation of Performance" class="toctree-checkbox" id="toctree-checkbox-95" name="toctree-checkbox-95" role="switch" type="checkbox"/><label for="toctree-checkbox-95"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/performance/optimization/">Optimization</a><input aria-label="Toggle navigation of Optimization" class="toctree-checkbox" id="toctree-checkbox-96" name="toctree-checkbox-96" role="switch" type="checkbox"/><label for="toctree-checkbox-96"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/profile-guided-optimization/">Profile-guided optimization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/hardware-locality-hwloc/">Hardware Locality (hwloc)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/cpu-power-states/">CPU Power states</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/the-cpupower-tool/">The cpupower tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/tuned-profiles/">TuneD profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/performance/optimization/cpu-affinity-numa-placement/">CPU affinity, NUMA placement, and isolation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/windows-integration/">Ubuntu integration with Windows</a><input aria-label="Toggle navigation of Ubuntu integration with Windows" class="toctree-checkbox" id="toctree-checkbox-97" name="toctree-checkbox-97" role="switch" type="checkbox"/><label for="toctree-checkbox-97"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/">Active Directory integration</a><input aria-label="Toggle navigation of Active Directory integration" class="toctree-checkbox" id="toctree-checkbox-98" name="toctree-checkbox-98" role="switch" type="checkbox"/><label for="toctree-checkbox-98"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/intro-to-ad-integration/">Introduction to Active Directory integration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/choosing-an-integration-method/">Choosing an integration method</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/security-identifiers-sids/">Security identifiers (SIDs)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/identity-mapping-idmap-backends/">Identity Mapping (idmap) backends</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/the-rid-idmap-backend/">The RID IDMap backend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/active-directory/the-autorid-idmap-backend/">The AutoRID IDMap backend</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../explanation/windows-integration/samba/">Samba</a><input aria-label="Toggle navigation of Samba" class="toctree-checkbox" id="toctree-checkbox-99" name="toctree-checkbox-99" role="switch" type="checkbox"/><label for="toctree-checkbox-99"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../explanation/windows-integration/samba/intro-to-samba/">Introduction to Samba</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/identity-management/">Enterprise identity management</a><input aria-label="Toggle navigation of Enterprise identity management" class="toctree-checkbox" id="toctree-checkbox-100" name="toctree-checkbox-100" role="switch" type="checkbox"/><label for="toctree-checkbox-100"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/identity-management/intro-to-openldap/">Introduction to OpenLDAP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/identity-management/intro-to-kerberos/">Introduction to Kerberos</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/identity-management/intro-to-sssd/">Introduction to network user authentication with SSSD</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/high-availability/">High Availability</a><input aria-label="Toggle navigation of High Availability" class="toctree-checkbox" id="toctree-checkbox-101" name="toctree-checkbox-101" role="switch" type="checkbox"/><label for="toctree-checkbox-101"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/high-availability/intro-to-high-availability/">Introduction to High Availability</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../explanation/clouds/">Cloud</a><input aria-label="Toggle navigation of Cloud" class="toctree-checkbox" id="toctree-checkbox-102" name="toctree-checkbox-102" role="switch" type="checkbox"/><label for="toctree-checkbox-102"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/clouds/cloud-init/">Introduction to cloud-init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/clouds/find-cloud-images/">Cloud images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../explanation/clouds/about-openstack/">關於 OpenStack</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../glossary/">Glossary</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../contributing/">Contributing</a><input aria-label="Toggle navigation of Contributing" class="toctree-checkbox" id="toctree-checkbox-103" name="toctree-checkbox-103" role="switch" type="checkbox"/><label for="toctree-checkbox-103"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/">Contribute to this documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/contrib-types/">Types of contributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/local-development/">Local development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/writing-guidance/">Guidance for writing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/ai-tools-in-this-project/">AI tools in this project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/get-help/">Getting help</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../contributing/contributors/">我們的貢獻者</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/edit/main/docs/how-to/performance/debugging/kernel-crash-dump.md" title="Contribute to this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Contribute to this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <p class="tags"><span>Topics: </span><a class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary reference internal" href="../../../../_tags/how-to/"><span class="doc">How-to</span></a><span> </span><a class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary reference internal" href="../../../../_tags/performance/"><span class="doc">Performance</span></a><span> </span><a class="sd-sphinx-override sd-badge sd-bg-primary sd-bg-text-primary reference internal" href="../../../../_tags/system-management/"><span class="doc">System management</span></a></p>
+<section class="tex2jax_ignore mathjax_ignore" id="kernel-crash-dump">
+<span id="id1"></span><h1>Kernel crash dump<a class="headerlink" href="#kernel-crash-dump" title="連結到這個標頭">¶</a></h1>
+<p>A 『kernel crash dump』 refers to a portion of the contents of volatile memory (RAM) that is copied to disk whenever the execution of the kernel is disrupted. The following events can cause a kernel disruption:</p>
+<ul class="simple">
+<li><p>Kernel panic</p></li>
+<li><p>Non-maskable interrupts (NMI)</p></li>
+<li><p>Machine check exceptions (MCE)</p></li>
+<li><p>Hardware failure</p></li>
+<li><p>Manual intervention</p></li>
+</ul>
+<p>For some of these events (kernel panic, NMI) the kernel will react automatically and trigger the crash dump mechanism through <em><code class="docutils literal notranslate"><span class="pre">kexec</span></code></em>. In other situations a manual intervention is required in order to capture the memory. Whenever one of the above events occurs, it is important to find out the root cause in order to prevent it from happening again. The cause can be determined by inspecting the copied memory contents.</p>
+<section id="kernel-crash-dump-mechanism">
+<h2>Kernel crash dump mechanism<a class="headerlink" href="#kernel-crash-dump-mechanism" title="連結到這個標頭">¶</a></h2>
+<p>When a kernel panic occurs, the kernel relies on the <em><code class="docutils literal notranslate"><span class="pre">kexec</span></code></em> mechanism to quickly reboot a new instance of the kernel in a pre-reserved section of memory that had been allocated when the system booted (see below). This permits the existing memory area to remain untouched in order to safely copy its contents to storage.</p>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="連結到這個標頭">¶</a></h2>
+<p>The kernel crash dump utility is installed by default in most Ubuntu environments, especially those designated for execution on bare metal.
+In other cases it can be installed with following command:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">kdump-tools</span></code></span></div>
+</div>
+<p>During the installation, you will be prompted with the following dialog:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> |------------------------| Configuring kdump-tools |------------------------|
+ |                                                                           |
+ |                                                                           |
+ | If you choose this option, the kdump-tools mechanism will be enabled.  A  |
+ | reboot is still required in order to enable the crashkernel kernel        |
+ | parameter.                                                                |
+ |                                                                           |
+ | Should kdump-tools be enabled be default?                                 |
+ |                                                                           |
+ |                    &lt;Yes&gt;                       &lt;No&gt;                       |
+ |                                                                           |
+ |---------------------------------------------------------------------------|
+</pre></div>
+</div>
+<p>『Yes』 should be selected to enable <code class="docutils literal notranslate"><span class="pre">kdump-tools</span></code>.  If you want to revisit your choice, you can use the <code class="docutils literal notranslate"><span class="pre">dpkg-reconfigure</span> <span class="pre">kdump-tools</span></code> command and answer 『Yes』 or 『No』.</p>
+</section>
+<section id="kdump-is-enabled-by-default-where-applicable">
+<h2><code class="docutils literal notranslate"><span class="pre">kdump</span></code> is enabled by default where applicable<a class="headerlink" href="#kdump-is-enabled-by-default-where-applicable" title="連結到這個標頭">¶</a></h2>
+<p>On manual installations, the interactive question will define if it is enabled or not
+and therefore depends on the users choice. In cases where it is automatically
+preinstalled there is a balance to strike.
+The tool wants to be helpful by default, because when the crash happens it is
+too late to enable crash dump functionality.
+At the same time, it needs to reserve memory for the crash kernel to operate,
+and that might have too much impact on very small systems as well as consume
+a lot of memory on systems with many devices.
+Therefore starting in Oracular Oriole (24.10), the kernel crash dump facility
+will be enabled by default during standard Ubuntu Desktop or Ubuntu Server
+installations on systems that meet the following requirements:</p>
+<ul class="simple">
+<li><p>the system has at least 4 CPU threads</p></li>
+<li><p>the system has at least 6GB of RAM, and less than 2TB of RAM</p></li>
+<li><p>the free space available in <code class="docutils literal notranslate"><span class="pre">/var</span></code> is more than 5 times the amount of RAM and swap space</p></li>
+<li><p>and the CPU architecture is</p>
+<ul>
+<li><p>amd64 or s390x, or</p></li>
+<li><p>arm64 and UEFI is used</p></li>
+</ul>
+</li>
+</ul>
+<p>These conditions are evaluated at installation time by the tool <code class="docutils literal notranslate"><span class="pre">/usr/share/kdump-tools/kdump_set_default</span></code>.</p>
+<p>On machines that do not meet these requirements and on pre-24.10 releases,
+the kernel crash dump facility can be enabled manually by following the
+installation instructions that follow.</p>
+</section>
+<section id="disabling-kdump">
+<h2>Disabling <code class="docutils literal notranslate"><span class="pre">kdump</span></code><a class="headerlink" href="#disabling-kdump" title="連結到這個標頭">¶</a></h2>
+<p>No matter which way it got enabled, to disable the function it can be either entirely removed via the command:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">remove</span> <span class="pre">kdump-tools</span></code></span></div>
+</div>
+<p>or by changing the config at <code class="docutils literal notranslate"><span class="pre">/etc/default/kdump-tools</span></code> to contain:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">USE_KDUMP</span><span class="o">=</span><span class="mi">0</span>
+</pre></div>
+</div>
+</section>
+<section id="activating-config-changes">
+<h2>Activating config changes<a class="headerlink" href="#activating-config-changes" title="連結到這個標頭">¶</a></h2>
+<p>If a reboot has not been done since installation/removal of the <code class="docutils literal notranslate"><span class="pre">kdump-tools</span></code> package,
+a reboot will be required in order to reconsider the <code class="docutils literal notranslate"><span class="pre">crashkernel=</span> <span class="pre">boot</span></code> parameter.</p>
+</section>
+<section id="verify-if-kdump-is-ready">
+<h2>Verify if kdump is ready<a class="headerlink" href="#verify-if-kdump-is-ready" title="連結到這個標頭">¶</a></h2>
+<p>Upon reboot, the <code class="docutils literal notranslate"><span class="pre">crashkernel</span></code> memory will be reserved and the <code class="docutils literal notranslate"><span class="pre">kdump-tools</span></code> service will be enabled and active.</p>
+<p>If you enable <code class="docutils literal notranslate"><span class="pre">kdump-tools</span></code> after a reboot, you will only need to issue the <code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">load</span></code> command to activate the <code class="docutils literal notranslate"><span class="pre">kdump</span></code> mechanism.</p>
+<p>You can view the current status of <code class="docutils literal notranslate"><span class="pre">kdump</span></code> via the command <code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">show</span></code>.  This will display something like this:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">show</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>DUMP_MODE:                kdump
+USE_KDUMP:                1
+KDUMP_COREDIR:                /var/crash
+crashkernel addr: 0x60000000
+   /var/lib/kdump/vmlinuz: symbolic link to /boot/vmlinuz-6.18.0-8-generic
+kdump initrd:
+   /var/lib/kdump/initrd.img: symbolic link to /var/lib/kdump/initrd.img-6.18.0-8-generic
+current state:    ready to kdump
+
+crashkernel suggested size: 417M
+
+kexec command:
+  /sbin/kexec -p -s --command-line="BOOT_IMAGE=/vmlinuz-6.18.0-8-generic root=UUID=0a86b691-f733-4cb0-9c5c-b88e0ef9e212 ro console=tty1 console=ttyS0 reset_devices systemd.unit=kdump-tools-dump.service nr_cpus=1 irqpoll usbcore.nousb" --initrd=/var/lib/kdump/initrd.img /var/lib/kdump/vmlinuz
+</pre></div>
+</div>
+</div>
+<p>This tells us that we will find core dumps in <code class="docutils literal notranslate"><span class="pre">/var/crash</span></code>.</p>
+</section>
+<section id="reserving-memory">
+<h2>Reserving Memory<a class="headerlink" href="#reserving-memory" title="連結到這個標頭">¶</a></h2>
+<p>To operate, <code class="docutils literal notranslate"><span class="pre">kdump</span></code> needs to pre-allocate a dedicated, isolated region of physical
+memory that remains untouched by the main operating system, ensuring a safe
+haven for the crash recovery process. When a kernel panic occurs, the running
+system is considered unstable and its memory potentially corrupted, making it
+unsafe to trust for saving diagnostic data. By reserving this memory at boot
+time, <code class="docutils literal notranslate"><span class="pre">kdump</span></code> guarantees that a second, small 「capture kernel」 can load into this
+pristine space without relying on the broken kernel’s resources. This isolation
+allows the capture kernel to reliably access the frozen, crashed memory and
+write it to disk for analysis, functioning essentially like a fresh operating
+system inside the crashed one.</p>
+<p>To confirm that this allocation worked there are a few things to verify.
+First, confirm that the <code class="docutils literal notranslate"><span class="pre">crashkernel</span></code> boot parameter is present.</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/cmdline</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>BOOT_IMAGE=/vmlinuz-6.18.0-8-generic
+ root=UUID=0a86b691-f733-4cb0-9c5c-b88e0ef9e212 ro console=tty1 console=ttyS0
+ crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M
+</pre></div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">crashkernel</span></code> parameter has the following syntax:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">crashkernel</span><span class="o">=&lt;</span><span class="n">range1</span><span class="o">&gt;</span><span class="p">:</span><span class="o">&lt;</span><span class="n">size1</span><span class="o">&gt;</span><span class="p">[,</span><span class="o">&lt;</span><span class="n">range2</span><span class="o">&gt;</span><span class="p">:</span><span class="o">&lt;</span><span class="n">size2</span><span class="o">&gt;</span><span class="p">,</span><span class="o">...</span><span class="p">][</span><span class="nd">@offset</span><span class="p">]</span>
+    <span class="nb">range</span><span class="o">=</span><span class="n">start</span><span class="o">-</span><span class="p">[</span><span class="n">end</span><span class="p">]</span> <span class="s1">'start'</span> <span class="ow">is</span> <span class="n">inclusive</span> <span class="ow">and</span> <span class="s1">'end'</span> <span class="ow">is</span> <span class="n">exclusive</span><span class="o">.</span>
+</pre></div>
+</div>
+<p>So for the <code class="docutils literal notranslate"><span class="pre">crashkernel</span></code> parameter found in the <code class="docutils literal notranslate"><span class="pre">/proc/cmdline</span></code> example above we would have:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M
+</pre></div>
+</div>
+<p>The above values mean:</p>
+<ul class="simple">
+<li><p>if the RAM is smaller than 2G, then don’t reserve anything (this is to not impact small systems where it would take quite a share)</p></li>
+<li><p>if the RAM size is between 2G and 4G (exclusive), then reserve 320M</p></li>
+<li><p>…</p></li>
+<li><p>if the RAM size is larger than 128G, then reserve 4096M</p></li>
+</ul>
+<p>Second, verify that the kernel has reserved the requested memory area for the <code class="docutils literal notranslate"><span class="pre">kdump</span></code> kernel by running <code class="docutils literal notranslate"><span class="pre">dmesg</span></code>:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">dmesg</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">-i</span> <span class="pre">crash</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>[    0.004623] crashkernel reserved: 0x0000000060000000 - 0x0000000074000000 (320 MB)
+</pre></div>
+</div>
+</div>
+<p>This example output is for a system with 3 GB memory which correctly maps to 320 MB.</p>
+<p>The defaults provided by the packaging try to be conservative to not waste too much.
+But in some rare cases that might break when the dump process fails to initialize.
+Only when a system is live can an estimation of the required memory be provided.
+<code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">show</span></code> includes a line like <code class="docutils literal notranslate"><span class="pre">crashkernel</span> <span class="pre">suggested</span> <span class="pre">size:</span> <span class="pre">417M</span></code>
+based on what the current kernel consumed at boot time.</p>
+<p>You might consider and configure for such a suggested size if it is larger than
+the defaults. That would help to avoid the dump to fail due to an 『out of memory』
+(OOM) error. To increasing the amount of reserved memory edit
+<code class="docutils literal notranslate"><span class="pre">/etc/default/grub.d/kdump-tools.cfg</span></code> changing the <code class="docutils literal notranslate"><span class="pre">crashkernel=</span></code> parameter.
+You can then run <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">update-grub</span></code>, reboot afterwards, and then test again.</p>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="連結到這個標頭">¶</a></h2>
+<p>In addition to local dump, it is now possible to use the remote dump functionality to send the kernel crash dump to a remote server, using either the SSH or NFS protocols.</p>
+<section id="local-kernel-crash-dumps">
+<h3>Local kernel crash dumps<a class="headerlink" href="#local-kernel-crash-dumps" title="連結到這個標頭">¶</a></h3>
+<p>Local dumps are configured automatically and will remain in use unless a remote protocol is chosen. Many configuration options exist and are thoroughly documented in the <code class="docutils literal notranslate"><span class="pre">/etc/default/kdump-tools</span></code> file.</p>
+</section>
+<section id="remote-kernel-crash-dumps-using-the-ssh-protocol">
+<h3>Remote kernel crash dumps using the SSH protocol<a class="headerlink" href="#remote-kernel-crash-dumps-using-the-ssh-protocol" title="連結到這個標頭">¶</a></h3>
+<p>To enable remote dumps using the SSH protocol, the <code class="docutils literal notranslate"><span class="pre">/etc/default/kdump-tools</span></code> must be modified in the following manner:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Remote dump facilities:</span>
+<span class="c1"># SSH - username and hostname of the remote server that will receive the dump</span>
+<span class="c1">#       and dmesg files.</span>
+<span class="c1"># SSH_KEY - Full path of the ssh private key to be used to login to the remote</span>
+<span class="c1">#           server. use kdump-config propagate to send the public key to the</span>
+<span class="c1">#           remote server</span>
+<span class="c1"># HOSTTAG - Select if hostname of IP address will be used as a prefix to the</span>
+<span class="c1">#           timestamped directory when sending files to the remote server.</span>
+<span class="c1">#           'ip' is the default.</span>
+<span class="n">SSH</span><span class="o">=</span><span class="s2">"ubuntu@kdump-netcrash"</span>
+</pre></div>
+</div>
+<p>The only mandatory variable to define is SSH. It must contain the username and <a class="hxr-hoverxref hxr-tooltip reference internal" href="../../../../glossary/#term-hostname"><span class="xref std std-term">hostname</span></a> of the remote server using the format <code class="docutils literal notranslate"><span class="pre">{username}&#64;{remote</span> <span class="pre">server}</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SSH_KEY</span></code> may be used to provide an existing private key to be used. Otherwise, the <code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">propagate</span></code> command will create a new keypair. The <code class="docutils literal notranslate"><span class="pre">HOSTTAG</span></code> variable may be used to use the hostname of the system as a prefix to the remote directory to be created instead of the IP address.</p>
+<p>The following example shows how <code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">propagate</span></code> is used to create and propagate a new keypair to the remote server:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">kdump-config</span> <span class="pre">propagate</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>Need to generate a new ssh key...
+The authenticity of host 'kdump-netcrash (192.168.1.74)' can't be established.
+ECDSA key fingerprint is SHA256:iMp+5Y28qhbd+tevFCWrEXykDd4dI3yN4OVlu3CBBQ4.
+Are you sure you want to continue connecting (yes/no)? yes
+ubuntu@kdump-netcrash's password:
+propagated ssh key /root/.ssh/kdump_id_rsa to server ubuntu@kdump-netcrash
+</pre></div>
+</div>
+</div>
+<p>The password of the account used on the remote server will be required in order to successfully send the public key to the server.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">show</span></code> command can be used to confirm that <code class="docutils literal notranslate"><span class="pre">kdump</span></code> is correctly configured to use the SSH protocol:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">show</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>DUMP_MODE:        kdump
+USE_KDUMP:        1
+KDUMP_SYSCTL:     kernel.panic_on_oops=1
+KDUMP_COREDIR:    /var/crash
+crashkernel addr: 0x2c000000
+   /var/lib/kdump/vmlinuz: symbolic link to /boot/vmlinuz-4.4.0-10-generic
+kdump initrd:
+   /var/lib/kdump/initrd.img: symbolic link to /var/lib/kdump/initrd.img-4.4.0-10-generic
+SSH:              ubuntu@kdump-netcrash
+SSH_KEY:          /root/.ssh/kdump_id_rsa
+HOSTTAG:          ip
+current state:    ready to kdump
+</pre></div>
+</div>
+</div>
+</section>
+<section id="remote-kernel-crash-dumps-using-the-nfs-protocol">
+<h3>Remote kernel crash dumps using the NFS protocol<a class="headerlink" href="#remote-kernel-crash-dumps-using-the-nfs-protocol" title="連結到這個標頭">¶</a></h3>
+<p>To enable remote dumps using the NFS protocol, the <code class="docutils literal notranslate"><span class="pre">/etc/default/kdump-tools</span></code> must be modified in the following manner:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># NFS -     Hostname and mount point of the NFS server configured to receive</span>
+<span class="c1">#           the crash dump. The syntax must be {HOSTNAME}:{MOUNTPOINT} </span>
+<span class="c1">#           (e.g. remote:/var/crash)</span>
+<span class="c1">#</span>
+<span class="n">NFS</span><span class="o">=</span><span class="s2">"kdump-netcrash:/var/crash"</span>
+</pre></div>
+</div>
+<p>As with the SSH protocol, the <code class="docutils literal notranslate"><span class="pre">HOSTTAG</span></code> variable can be used to replace the IP address by the hostname as the prefix of the remote directory.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">show</span></code> command can be used to confirm that <code class="docutils literal notranslate"><span class="pre">kdump</span></code> is correctly configured to use the NFS protocol :</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">show</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>DUMP_MODE:        kdump
+USE_KDUMP:        1
+KDUMP_SYSCTL:     kernel.panic_on_oops=1
+KDUMP_COREDIR:    /var/crash
+crashkernel addr: 0x2c000000
+   /var/lib/kdump/vmlinuz: symbolic link to /boot/vmlinuz-4.4.0-10-generic
+kdump initrd:
+   /var/lib/kdump/initrd.img: symbolic link to /var/lib/kdump/initrd.img-4.4.0-10-generic
+NFS:              kdump-netcrash:/var/crash
+HOSTTAG:          hostname
+current state:    ready to kdump
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="連結到這個標頭">¶</a></h2>
+<p>As seen previously, the <code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">show</span></code> command displays the current status of the <code class="docutils literal notranslate"><span class="pre">kdump-tools</span></code> configuration:
+But in a system without sufficient memory (here 1 GB) it would not reserve memory,
+due to that initialization would fail.</p>
+<p>Such conditions can be seen in <code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">show</span></code> as well, the primary
+value to check is <code class="docutils literal notranslate"><span class="pre">current</span> <span class="pre">state</span></code>, which in this bad case would report the following.</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">kdump-config</span> <span class="pre">show</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>DUMP_MODE:                kdump
+USE_KDUMP:                1
+KDUMP_COREDIR:                /var/crash
+crashkernel addr:
+   /var/lib/kdump/vmlinuz: symbolic link to /boot/vmlinuz-6.18.0-8-generic
+kdump initrd:
+   /var/lib/kdump/initrd.img: symbolic link to /var/lib/kdump/initrd.img-6.18.0-8-generic
+current state:    Not ready to kdump
+
+crashkernel suggested size: 329M
+
+kexec command:
+  no kexec command recorded
+</pre></div>
+</div>
+</div>
+<p>Such allocation errors can also be seen in the journal output as well as the
+service status of <code class="docutils literal notranslate"><span class="pre">kdump-tools</span></code>:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">status</span> <span class="pre">kdump-tools</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>...
+... kdump-tools[5348]: Memory for crashkernel is not reserved
+... kdump-tools[5348]: Please reserve memory by passing"crashkernel=Y@X" parameter to kernel
+... kdump-tools[5348]: Then try to loading kdump kernel
+</pre></div>
+</div>
+</div>
+</section>
+<section id="testing-the-crash-dump-mechanism">
+<h2>Testing the crash dump mechanism<a class="headerlink" href="#testing-the-crash-dump-mechanism" title="連結到這個標頭">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>Testing the crash dump mechanism <strong>will cause a system reboot</strong>. In certain situations, this can cause data loss if the system is under heavy load. If you want to test the mechanism, make sure that the system is idle or under very light load.</p>
+</div>
+<p>Verify that the <em>SysRQ</em> mechanism is enabled by looking at the value of the <code class="docutils literal notranslate"><span class="pre">/proc/sys/kernel/sysrq</span></code> kernel parameter:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/sys/kernel/sysrq</span></code></span></div>
+</div>
+<p>If a value of <em>0</em> is returned, the dump and then reboot feature is likely disabled.
+A value greater than <em>1</em> indicates that a sub-set of <code class="docutils literal notranslate"><span class="pre">sysrq</span></code> features is enabled.
+See <code class="docutils literal notranslate"><span class="pre">/usr/lib/sysctl.d/55-magic-sysrq.conf</span></code> for a detailed description of the options
+and their default values.</p>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>On 24.10 and earlier the location of this file was at <code class="docutils literal notranslate"><span class="pre">/etc/sysctl.d/10-magic-sysrq.conf</span></code></p>
+</div>
+<p>If disabled on your system, enable <code class="docutils literal notranslate"><span class="pre">sysrq</span></code> dump:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">sysctl</span> <span class="pre">-w</span> <span class="pre">kernel.sysrq=1</span></code></span></div>
+</div>
+<p>Once this is done, you must become root, as just using <code class="docutils literal notranslate"><span class="pre">sudo</span></code> will not be sufficient.
+As the <em>root</em> user, you will have to issue the command <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">c</span> <span class="pre">&gt;</span> <span class="pre">/proc/sysrq-trigger</span></code>.
+If you are using a network connection, you will lose contact with the system.
+This is why it is better to do the test while being connected to the system console.
+This has the advantage of making the kernel dump process visible.</p>
+<p>A typical test output should look like the following on e.g. a serial console:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>  <span class="mf">977.208267</span><span class="p">]</span> <span class="n">sysrq</span><span class="p">:</span> <span class="n">Trigger</span> <span class="n">a</span> <span class="n">crash</span>
+<span class="p">[</span>  <span class="mf">977.209313</span><span class="p">]</span> <span class="n">Kernel</span> <span class="n">panic</span> <span class="o">-</span> <span class="ow">not</span> <span class="n">syncing</span><span class="p">:</span> <span class="n">sysrq</span> <span class="n">triggered</span> <span class="n">crash</span>
+<span class="p">[</span>  <span class="mf">977.210684</span><span class="p">]</span> <span class="n">CPU</span><span class="p">:</span> <span class="mi">0</span> <span class="n">UID</span><span class="p">:</span> <span class="mi">0</span> <span class="n">PID</span><span class="p">:</span> <span class="mi">1567</span> <span class="n">Comm</span><span class="p">:</span> <span class="n">bash</span> <span class="n">Kdump</span><span class="p">:</span> <span class="n">loaded</span> <span class="n">Not</span> <span class="n">tainted</span> <span class="mf">6.18.0</span><span class="o">-</span><span class="mi">8</span><span class="o">-</span><span class="n">generic</span> <span class="c1">#8-Ubuntu PREEMPT(voluntary) </span>
+<span class="p">[</span>  <span class="mf">977.215248</span><span class="p">]</span> <span class="n">Hardware</span> <span class="n">name</span><span class="p">:</span> <span class="n">QEMU</span> <span class="n">Standard</span> <span class="n">PC</span> <span class="p">(</span><span class="n">Q35</span> <span class="o">+</span> <span class="n">ICH9</span><span class="p">,</span> <span class="mi">2009</span><span class="p">)</span><span class="o">/</span><span class="n">LXD</span><span class="p">,</span> <span class="n">BIOS</span> <span class="n">unknown</span> <span class="mi">2</span><span class="o">/</span><span class="mi">2</span><span class="o">/</span><span class="mi">2022</span>
+<span class="p">[</span>  <span class="mf">977.216319</span><span class="p">]</span> <span class="n">Call</span> <span class="n">Trace</span><span class="p">:</span>
+<span class="o">...</span>
+</pre></div>
+</div>
+<p>The rest of the output might be truncated, but you should see the system rebooting and somewhere in the log, you will see the following line :</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>    <span class="mf">5.171504</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">740</span><span class="p">]:</span> <span class="n">Starting</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">:</span>
+<span class="p">[</span>    <span class="mf">5.174084</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">747</span><span class="p">]:</span>  <span class="o">*</span> <span class="n">running</span> <span class="n">makedumpfile</span> <span class="o">--</span><span class="n">dump</span><span class="o">-</span><span class="n">dmesg</span> <span class="o">/</span><span class="n">proc</span><span class="o">/</span><span class="n">vmcore</span> <span class="o">/</span><span class="n">var</span><span class="o">/</span><span class="n">crash</span><span class="o">/</span><span class="mi">202601210724</span><span class="o">/</span><span class="n">dmesg</span><span class="mf">.202601210724</span>
+<span class="p">[</span>    <span class="mf">5.185243</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">765</span><span class="p">]:</span> <span class="n">The</span> <span class="n">kernel</span> <span class="n">version</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">supported</span><span class="o">.</span>
+<span class="p">[</span>    <span class="mf">5.188411</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">765</span><span class="p">]:</span> <span class="n">The</span> <span class="n">makedumpfile</span> <span class="n">operation</span> <span class="n">may</span> <span class="n">be</span> <span class="n">incomplete</span><span class="o">.</span>
+<span class="p">[</span>    <span class="mf">5.191528</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">765</span><span class="p">]:</span> <span class="n">The</span> <span class="n">dmesg</span> <span class="n">log</span> <span class="ow">is</span> <span class="n">saved</span> <span class="n">to</span> <span class="o">/</span><span class="n">var</span><span class="o">/</span><span class="n">crash</span><span class="o">/</span><span class="mi">202601210724</span><span class="o">/</span><span class="n">dmesg</span><span class="mf">.202601210724</span><span class="o">.</span>
+<span class="p">[</span>    <span class="mf">5.196300</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">765</span><span class="p">]:</span> <span class="n">makedumpfile</span> <span class="n">Completed</span><span class="o">.</span>
+<span class="p">[</span>    <span class="mf">5.199056</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">747</span><span class="p">]:</span>  <span class="o">*</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">:</span> <span class="n">saved</span> <span class="n">dmesg</span> <span class="n">content</span> <span class="ow">in</span> <span class="o">/</span><span class="n">var</span><span class="o">/</span><span class="n">crash</span><span class="o">/</span><span class="mi">202601210724</span>
+<span class="p">[</span>    <span class="mf">5.204580</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">747</span><span class="p">]:</span>  <span class="o">*</span> <span class="n">running</span> <span class="n">makedumpfile</span> <span class="o">-</span><span class="n">F</span> <span class="o">-</span><span class="n">c</span> <span class="o">-</span><span class="n">d</span> <span class="mi">31</span> <span class="o">/</span><span class="n">proc</span><span class="o">/</span><span class="n">vmcore</span> <span class="o">|</span> <span class="n">compress</span> <span class="o">&gt;</span> <span class="o">/</span><span class="n">var</span><span class="o">/</span><span class="n">crash</span><span class="o">/</span><span class="mi">202601210724</span><span class="o">/</span><span class="n">dump</span><span class="o">-</span><span class="n">incomplete</span>
+<span class="p">[</span>    <span class="mf">5.210935</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">769</span><span class="p">]:</span> <span class="n">The</span> <span class="n">kernel</span> <span class="n">version</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">supported</span><span class="o">.</span>
+<span class="p">[</span>    <span class="mf">5.214499</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">769</span><span class="p">]:</span> <span class="n">The</span> <span class="n">makedumpfile</span> <span class="n">operation</span> <span class="n">may</span> <span class="n">be</span> <span class="n">incomplete</span><span class="o">.</span>
+<span class="n">Copying</span> <span class="n">data</span>                                      <span class="p">:</span> <span class="p">[</span><span class="mf">100.0</span> <span class="o">%</span><span class="p">]</span> \           <span class="n">eta</span><span class="p">:</span> <span class="mi">0</span><span class="n">s</span>
+<span class="p">[</span>    <span class="mf">7.000839</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">769</span><span class="p">]:</span> <span class="n">The</span> <span class="n">dumpfile</span> <span class="ow">is</span> <span class="n">saved</span> <span class="n">to</span> <span class="n">STDOUT</span><span class="o">.</span>
+<span class="p">[</span>    <span class="mf">7.003347</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">769</span><span class="p">]:</span> <span class="n">makedumpfile</span> <span class="n">Completed</span><span class="o">.</span>
+<span class="p">[</span>    <span class="mf">7.006824</span><span class="p">]</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">[</span><span class="mi">747</span><span class="p">]:</span>  <span class="o">*</span> <span class="n">kdump</span><span class="o">-</span><span class="n">tools</span><span class="p">:</span> <span class="n">saved</span> <span class="n">vmcore</span> <span class="ow">in</span> <span class="o">/</span><span class="n">var</span><span class="o">/</span><span class="n">crash</span><span class="o">/</span><span class="mi">202601210724</span>
+</pre></div>
+</div>
+<p>Once completed, the system will reboot to its normal operational mode. You will then find the kernel crash dump file, and related subdirectories, in the <code class="docutils literal notranslate"><span class="pre">/var/crash</span></code> directory by running, e.g. <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">/var/crash</span></code>, which produces the following:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ll</span> <span class="pre">/var/crash</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>drwxr-xr-x  2 root root  4096 Jan 21 07:31 202601210724/
+-rw-r--r--  1 root root 28838 Jan 21 07:24 linux-image-6.18.0-8-generic-202601210724.crash
+</pre></div>
+</div>
+</div>
+<p>And in this example:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">ll</span> <span class="pre">/var/crash/202601210724</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>-rw------- 1 root root    82264 Jan 21 07:24 dmesg.202601210724
+-rw-r--r-- 1 root root 51753823 Jan 21 07:24 dump.202601210724
+</pre></div>
+</div>
+</div>
+</section>
+<section id="analyzing-a-crash-dump">
+<h2>Analyzing a crash dump<a class="headerlink" href="#analyzing-a-crash-dump" title="連結到這個標頭">¶</a></h2>
+<p>To use a crash dump for debugging, the un-compressed and un-stripped kernel
+information with debug symbols are needed. To get access to those please
+follow <a class="reference internal" href="../debug-symbol-packages/#get-debug-symbol-packages"><span class="std std-ref">Getting -dbgsym.ddeb packages</span></a> to make the repository and associated
+keys known to your system.</p>
+<div class="admonition note">
+<p class="admonition-title">備註</p>
+<p>This does not strictly need to happen on the system that had the crash, it can
+be copied away for analysis. But the examples are simplified to use e.g.
+<code class="docutils literal notranslate"><span class="pre">uname</span> <span class="pre">-r</span></code> to automatically select the right kernel - when running on a
+different system these might need to be adapted.</p>
+</div>
+<p>Then install the debug symbols for your kernel; assuming it is the same that
+runs currently, that can be done with:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">apt-get</span> <span class="pre">install</span> <span class="pre">linux-image-$(uname</span> <span class="pre">-r)-dbgsym</span></code></span></div>
+</div>
+<p>Be warned, a kernel is a large binary and the debug symbols are much larger.
+This will take a while to load and quite some space on disk. In the example
+case that will fetch <code class="docutils literal notranslate"><span class="pre">linux-image-unsigned-6.18.0-8-generic-dbgsym</span></code> which
+will make all the debug info available in <code class="docutils literal notranslate"><span class="pre">/usr/lib/debug/lib/modules/6.18.0-8-generic</span></code>.</p>
+<p>With all that ready the crash dump can be opened:</p>
+<div class="terminal docutils container">
+<div class="input docutils container">
+<div class="prompt docutils container">
+<code class="docutils literal notranslate"><span class="pre">$</span> </code></div>
+<span class="command copybutton"><code class="docutils literal notranslate"><span class="pre">crash</span> <span class="pre">/usr/lib/debug/boot/vmlinux-6.18.0-8-generic</span> <span class="pre">/var/crash/202601210724/dump.202601210724</span></code></span></div>
+<div class="terminal-code highlight-text notranslate"><div class="highlight"><pre><span></span>...
+      KERNEL: /usr/lib/debug/boot/vmlinux-6.18.0-8-generic
+    DUMPFILE: /var/crash/202601210724/dump.202601210724  [PARTIAL DUMP]
+        CPUS: 1
+        DATE: Thu Jan  1 00:00:00 UTC 1970
+      UPTIME: 00:16:16
+LOAD AVERAGE: 0.00, 0.00, 0.00
+       TASKS: 157
+    NODENAME: r-vm
+     RELEASE: 6.18.0-8-generic
+     VERSION: #8-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec 17 16:14:24 UTC 2025
+     MACHINE: x86_64  (3792 Mhz)
+      MEMORY: 3 GB
+       PANIC: "Kernel panic - not syncing: sysrq triggered crash"
+         PID: 1567
+     COMMAND: "bash"
+        TASK: ffff89cd07908000  [THREAD_INFO: ffff89cd07908000]
+         CPU: 0
+       STATE: TASK_RUNNING (PANIC)
+
+crash&gt;
+</pre></div>
+</div>
+</div>
+<p>For example we see here the crash reason being us following the above example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PANIC</span><span class="p">:</span> <span class="s2">"Kernel panic - not syncing: sysrq triggered crash"</span>
+</pre></div>
+</div>
+<p>And from there on it depends on what exactly you are looking for.</p>
+</section>
+<section id="further-reading">
+<h2>延伸閱讀<a class="headerlink" href="#further-reading" title="連結到這個標頭">¶</a></h2>
+<p>Kernel crash dump is a vast topic that requires good knowledge of the Linux kernel. You can find more information on the topic here:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.kernel.org/doc/Documentation/kdump/kdump.txt"><code class="docutils literal notranslate"><span class="pre">kdump</span></code> kernel documentation</a>.</p></li>
+<li><p><a class="reference external" href="https://www.dedoimedo.com/computers/crash-analyze.html">Analyzing Linux Kernel Crash</a> (Based on Fedora, it still gives a good walk-through of kernel dump analysis)</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+   
+
+<div class="related-pages">
+  
+  
+      
+  
+  
+  
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div class="copyright">
+        Copyright &#169; 2026
+    </div>
+
+    <div class="last-updated">
+      Last updated on 2026 年 12 月 03 日</div>
+  </div>
+  <div>
+    
+  </div>
+  <div class="right-details">
+
+    
+
+    
+    <div class="ask-discourse">
+      <a class="muted-link" href="https://discourse.ubuntu.com">Ask a question on Discourse</a>
+    </div>
+    
+
+    
+    <div class="ask-matrix">
+      <a class="muted-link" href="https://matrix.to/#/#community:ubuntu.com">Ask a question on Matrix</a>
+    </div>
+    
+
+    
+
+    
+    <div class="issue-github">
+      <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/issues/new?template=feedback.yml">Open a GitHub issue for this page</a>
+    </div>
+    
+
+    <div class="edit-github">
+      <a class="muted-link" href="https://github.com/canonical/ubuntu-os-documentation/edit/main//docs/how-to/performance/debugging/kernel-crash-dump.md">Edit this page on GitHub</a>
+    </div>
+    
+    <div class="view-page-source">
+      <a class="muted-link" href="../../../../_sources/how-to/performance/debugging/kernel-crash-dump.md.txt" rel="nofollow">View page source</a>
+    </div>
+    
+
+
+    </div>
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+<div class="toc-sticky toc-scroll">
+   
+    <div class="toc-title-container">
+      <span class="toc-title">
+       內容
+      </span>
+    </div>
+    <div class="toc-tree-container">
+      <div class="toc-tree">
+        <ul>
+<li><a class="reference internal" href="#">Kernel crash dump</a><ul>
+<li><a class="reference internal" href="#kernel-crash-dump-mechanism">Kernel crash dump mechanism</a></li>
+<li><a class="reference internal" href="#installation">Installation</a></li>
+<li><a class="reference internal" href="#kdump-is-enabled-by-default-where-applicable"><code class="docutils literal notranslate"><span class="pre">kdump</span></code> is enabled by default where applicable</a></li>
+<li><a class="reference internal" href="#disabling-kdump">Disabling <code class="docutils literal notranslate"><span class="pre">kdump</span></code></a></li>
+<li><a class="reference internal" href="#activating-config-changes">Activating config changes</a></li>
+<li><a class="reference internal" href="#verify-if-kdump-is-ready">Verify if kdump is ready</a></li>
+<li><a class="reference internal" href="#reserving-memory">Reserving Memory</a></li>
+<li><a class="reference internal" href="#configuration">Configuration</a><ul>
+<li><a class="reference internal" href="#local-kernel-crash-dumps">Local kernel crash dumps</a></li>
+<li><a class="reference internal" href="#remote-kernel-crash-dumps-using-the-ssh-protocol">Remote kernel crash dumps using the SSH protocol</a></li>
+<li><a class="reference internal" href="#remote-kernel-crash-dumps-using-the-nfs-protocol">Remote kernel crash dumps using the NFS protocol</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li><a class="reference internal" href="#testing-the-crash-dump-mechanism">Testing the crash dump mechanism</a></li>
+<li><a class="reference internal" href="#analyzing-a-crash-dump">Analyzing a crash dump</a></li>
+<li><a class="reference internal" href="#further-reading">延伸閱讀</a></li>
+</ul>
+</li>
+</ul>
+
+      </div>
+    </div>
+   
+    
+  </div>
+
+    </aside>
+  </div>
+</div><script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../../_static/documentation_options.js?v=7b2a2764"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=c2bb150d"></script>
+    <script src="../../../../_static/config-options.js"></script>
+    <script src="../../../../_static/contributors.js"></script>
+    <script src="../../../../_static/js/hoverxref.js"></script>
+    <script src="../../../../_static/js/tooltipster.bundle.min.js"></script>
+    <script src="../../../../_static/js/micromodal.min.js"></script>
+    <script src="../../../../_static/translations.js?v=f1e884e3"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../../../_static/js/bundle.js?v=4baf66b4"></script>
+    <script src="../../../../_static/js/github_issue_links.js?v=3193f347"></script>
+    <script src="../../../../_static/js/overwrite_links.js?v=4c8a5801"></script>
+    <script src="../../../../_static/js/footer.js?v=5acea47a"></script>
+    <script src="../../../../_static/header-nav.js?v=e117ad08"></script>
+    
+<script>
+  const github_url = "https://github.com/canonical/ubuntu-os-documentation";
+  const feedback_link = "";
+</script>
+</body>
+</html>

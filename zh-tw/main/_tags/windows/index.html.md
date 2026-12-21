@@ -1,0 +1,36 @@
+<a id="sphx-tag-windows"></a>
+
+# Topic: Windows
+
+# With this topic
+
+* [Choosing an integration method](../explanation/windows-integration/active-directory/choosing-an-integration-method.md)
+* [Identity Mapping (idmap) backends](../explanation/windows-integration/active-directory/identity-mapping-idmap-backends.md)
+* [Introduction to Active Directory integration](../explanation/windows-integration/active-directory/intro-to-ad-integration.md)
+* [Security identifiers (SIDs)](../explanation/windows-integration/active-directory/security-identifiers-sids.md)
+* [The AutoRID IDMap backend](../explanation/windows-integration/active-directory/the-autorid-idmap-backend.md)
+* [The RID IDMap backend](../explanation/windows-integration/active-directory/the-rid-idmap-backend.md)
+* [Introduction to Samba](../explanation/windows-integration/samba/intro-to-samba.md)
+* [How to set up SSSD with Active Directory](../how-to/identity-management/sssd/with-active-directory.md)
+* [Install Ubuntu in a dual-boot setup](../how-to/installation/dual-boot/index.md)
+* [Reconfigure Windows to use AHCI](../how-to/installation/dual-boot/reconfigure-windows-to-use-ahci.md)
+* [Turn off BitLocker in Windows](../how-to/installation/dual-boot/turn-off-bitlocker-in-windows.md)
+* [How to create a VM with Multipass](../how-to/virtualization/virtual-machines/multipass.md)
+* [Active Directory integration](../how-to/windows-integration/active-directory/index.md)
+* [Join a domain with winbind: preparation](../how-to/windows-integration/active-directory/join-a-domain-with-winbind-preparation.md)
+* [Join a forest with the autorid backend](../how-to/windows-integration/active-directory/join-a-forest-with-the-autorid-backend.md)
+* [Join a forest with the rid backend](../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md)
+* [Join a simple domain with the rid backend](../how-to/windows-integration/active-directory/join-a-simple-domain-with-the-rid-backend.md)
+* [Ubuntu integration with Windows](../how-to/windows-integration/index.md)
+* [Create a Samba AppArmor profile](../how-to/windows-integration/samba/apparmor-profile.md)
+* [Set up Samba as a file server](../how-to/windows-integration/samba/file-server.md)
+* [Samba](../how-to/windows-integration/samba/index.md)
+* [Member server in an Active Directory domain](../how-to/windows-integration/samba/member-server-in-an-ad-domain.md)
+* [How to mount CIFS shares permanently](../how-to/windows-integration/samba/mount-cifs-shares-permanently.md)
+* [NT4 domain controller (legacy)](../how-to/windows-integration/samba/nt4-domain-controller-legacy.md)
+* [OpenLDAP backend (legacy)](../how-to/windows-integration/samba/openldap-backend-legacy.md)
+* [Set up Samba as a print server](../how-to/windows-integration/samba/print-server.md)
+* [Provisioning a Samba Active Directory Domain Controller](../how-to/windows-integration/samba/provision-samba-ad-controller.md)
+* [Share access controls](../how-to/windows-integration/samba/share-access-controls.md)
+* [How to set up Ubuntu on Hyper-V](../how-to/windows-integration/ubuntu-on-hyper-v.md)
+* [BitLocker during Ubuntu installation](../reference/storage/bitlocker-during-ubuntu-installation.md)
