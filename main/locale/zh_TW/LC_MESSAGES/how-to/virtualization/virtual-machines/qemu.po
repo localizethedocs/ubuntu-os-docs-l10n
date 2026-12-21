@@ -410,7 +410,7 @@ msgstr ""
 
 #: ../../../how-to/virtualization/virtual-machines/qemu.md:285
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/virtualization/virtual-machines/qemu.md:287
 msgid ""

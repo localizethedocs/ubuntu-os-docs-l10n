@@ -131,7 +131,7 @@ msgstr ""
 
 #: ../../../explanation/identity-management/intro-to-kerberos.md:42
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/identity-management/intro-to-kerberos.md:44
 msgid ""

@@ -116,7 +116,7 @@ msgstr ""
 
 #: ../../../explanation/servers/web-services/about-squid-proxy-servers.md:37
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/servers/web-services/about-squid-proxy-servers.md:39
 msgid "[The Squid website](http://www.squid-cache.org/)"

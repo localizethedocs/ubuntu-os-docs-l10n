@@ -229,7 +229,7 @@ msgstr ""
 
 #: ../../../how-to/networking/dhcp/install-isc-kea.md:153
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/networking/dhcp/install-isc-kea.md:155
 msgid ""

@@ -23,7 +23,7 @@ msgstr ""
 
 #: ../../../how-to/system-management/system-services/index.md:7
 msgid "System services"
-msgstr ""
+msgstr "系統服務"
 
 #: ../../../how-to/system-management/system-services/index.md:9
 msgid ""

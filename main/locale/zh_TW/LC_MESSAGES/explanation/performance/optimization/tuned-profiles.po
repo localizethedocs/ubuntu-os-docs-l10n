@@ -615,7 +615,7 @@ msgstr ""
 
 #: ../../../explanation/performance/optimization/tuned-profiles.md:288
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/performance/optimization/tuned-profiles.md:290
 msgid "[TuneD website](https://tuned-project.org/)"

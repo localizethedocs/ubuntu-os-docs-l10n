@@ -279,7 +279,7 @@ msgstr ""
 
 #: ../../../explanation/software/updates/about-apt-upgrade-and-phased-updates.md:116
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/software/updates/about-apt-upgrade-and-phased-updates.md:118
 msgid ""

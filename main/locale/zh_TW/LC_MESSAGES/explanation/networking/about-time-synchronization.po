@@ -29,7 +29,7 @@ msgstr ""
 
 #: ../../../explanation/networking/about-time-synchronization.md:13
 msgid "About time synchronization"
-msgstr ""
+msgstr "關於時間同步"
 
 #: ../../../explanation/networking/about-time-synchronization.md:15
 msgid ""
@@ -102,7 +102,7 @@ msgstr ""
 
 #: ../../../explanation/networking/about-time-synchronization.md:37
 msgid "About `timedatectl`"
-msgstr ""
+msgstr "關於 `timedatectl`"
 
 #: ../../../explanation/networking/about-time-synchronization.md:39
 msgid ""
@@ -131,7 +131,7 @@ msgstr ""
 
 #: ../../../explanation/networking/about-time-synchronization.md:46
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/networking/about-time-synchronization.md:48
 msgid ""
@@ -146,11 +146,11 @@ msgstr ""
 
 #: ../../../explanation/networking/about-time-synchronization.md:50
 msgid "{manpage}`timedatectl(1)`"
-msgstr ""
+msgstr "{manpage}`timedatectl(1)`"
 
 #: ../../../explanation/networking/about-time-synchronization.md:51
 msgid "{manpage}`systemd-timesyncd.service(8)`"
-msgstr ""
+msgstr "{manpage}`systemd-timesyncd.service(8)`"
 
 #: ../../../explanation/networking/about-time-synchronization.md:52
 msgid "[`chrony` FAQ](https://chrony-project.org/faq.html)"

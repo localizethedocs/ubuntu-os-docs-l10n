@@ -169,7 +169,7 @@ msgstr ""
 
 #: ../../../index.md:89
 msgid "Advanced installation"
-msgstr ""
+msgstr "進階安裝"
 
 #: ../../../index.md:91
 msgid ""
@@ -279,7 +279,7 @@ msgstr ""
 
 #: ../../../index.md:158
 msgid "Graphical interface"
-msgstr ""
+msgstr "圖形化介面"
 
 #: ../../../index.md:160
 msgid "**Introduction:** {ref}`about-ubuntu-desktop`"
@@ -354,7 +354,7 @@ msgstr ""
 
 #: ../../../index.md:206
 msgid "System management"
-msgstr ""
+msgstr "系統管理"
 
 #: ../../../index.md:208
 msgid ""
@@ -740,7 +740,7 @@ msgstr ""
 
 #: ../../../index.md:532
 msgid "**OpenStack:** {ref}`about-openstack`"
-msgstr ""
+msgstr "**OpenStack：**{ref}`about-openstack`"
 
 #: ../../../index.md:535
 msgid "Clusters"
@@ -768,25 +768,27 @@ msgstr ""
 msgid ""
 "**Tutorials** take you step-by-step through installing Ubuntu and exploring "
 "the user interface."
-msgstr ""
+msgstr "**教學課程**將逐步引導您安裝 Ubuntu 並探索其使用者介面。"
 
 #: ../../../index.md:550
 msgid ""
 "**How-to guides** assume you have basic familiarity with Ubuntu. They cover "
 "various common tasks and specialized use cases."
 msgstr ""
+"**操作指南**假設您已具備 Ubuntu 的基本使用知識。這些指南涵蓋各種常見任務與特"
+"殊用途。"
 
 #: ../../../index.md:551
 msgid ""
 "**References** provide cheat sheets, specifications and details on the "
 "Ubuntu architecture."
-msgstr ""
+msgstr "**參考資料**提供 Ubuntu 架構的速查表、規格和詳細資訊。"
 
 #: ../../../index.md:552
 msgid ""
 "**Explanations** include topic overviews, background and context and "
 "detailed discussion."
-msgstr ""
+msgstr "**解釋說明**包含話題概覽、背景與情境，以及詳細討論。"
 
 #: ../../../index.md:556
 msgid "Project and community"
@@ -834,6 +836,8 @@ msgid ""
 "[Contribute to this documentation](https://github.com/ubuntu/ubuntu-os-"
 "documentation/blob/main/CONTRIBUTING.md)"
 msgstr ""
+"[貢獻本文件](https://github.com/ubuntu/ubuntu-os-documentation/blob/main/"
+"CONTRIBUTING.md)"
 
 #: ../../../index.md:569
 msgid "Releases"
@@ -842,19 +846,21 @@ msgstr ""
 #: ../../../index.md:571
 msgid ""
 "{external:ref}`Release notes for Ubuntu 26.10 <ubuntu-26.10-release-notes>`"
-msgstr ""
+msgstr "{external:ref}`Ubuntu 26.10 的發行備註 <ubuntu-26.10-release-notes>`"
 
 #: ../../../index.md:572
 msgid ""
 "{external:ref}`Release notes for Ubuntu 26.04 LTS <ubuntu-26.04-lts-release-"
 "notes>`"
 msgstr ""
+"{external:ref}`Ubuntu 26.04 LTS 的發行備註 <ubuntu-26.04-lts-release-notes>`"
 
 #: ../../../index.md:573
 msgid ""
 "{external:ref}`Release notes for Ubuntu 24.04 LTS <ubuntu-24.04-lts-release-"
 "notes>`"
 msgstr ""
+"{external:ref}`Ubuntu 24.04 LTS 的發行備註 <ubuntu-24.04-lts-release-notes>`"
 
 #: ../../../index.md:575
 msgid "Governance and policies"
@@ -862,7 +868,7 @@ msgstr "治理與方針"
 
 #: ../../../index.md:577
 msgid "[Code of conduct](https://ubuntu.com/community/code-of-conduct)"
-msgstr ""
+msgstr "[行為守則](https://ubuntu.com/community/code-of-conduct)"
 
 #: ../../../index.md:579
 msgid "Commercial support"

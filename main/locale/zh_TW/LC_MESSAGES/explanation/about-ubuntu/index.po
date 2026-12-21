@@ -23,7 +23,7 @@ msgstr ""
 
 #: ../../../explanation/about-ubuntu/index.md:5
 msgid "About Ubuntu"
-msgstr ""
+msgstr "關於 Ubuntu"
 
 #: ../../../explanation/about-ubuntu/index.md:7
 msgid ""

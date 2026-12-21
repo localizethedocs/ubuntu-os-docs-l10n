@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../../../_tags/s390x.md:4
 msgid "With this topic"
-msgstr ""
+msgstr "本話題包含"
 
 #: ../../../_tags/s390x.md:2
 msgid "Topic: s390x"

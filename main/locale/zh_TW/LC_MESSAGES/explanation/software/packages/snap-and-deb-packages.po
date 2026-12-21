@@ -401,7 +401,7 @@ msgstr ""
 
 #: ../../../explanation/software/packages/snap-and-deb-packages.md:156
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/software/packages/snap-and-deb-packages.md:158
 msgid ""

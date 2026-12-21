@@ -347,7 +347,7 @@ msgstr ""
 
 #: ../../../explanation/security/dnssec/bind-9-dnssec-cryptography-selection.md:248
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/security/dnssec/bind-9-dnssec-cryptography-selection.md:250
 msgid ""

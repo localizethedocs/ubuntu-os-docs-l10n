@@ -207,11 +207,11 @@ msgstr ""
 
 #: ../../../how-to/security/ssh/two-factor-authentication-with-u2f-or-fido.md:147
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/security/ssh/two-factor-authentication-with-u2f-or-fido.md:149
 msgid "[OpenSSH 8.2 release notes](https://www.openssh.org/txt/release-8.2)"
-msgstr ""
+msgstr "[OpenSSH 8.2 發行備註](https://www.openssh.org/txt/release-8.2)"
 
 #: ../../../how-to/security/ssh/two-factor-authentication-with-u2f-or-fido.md:150
 msgid ""

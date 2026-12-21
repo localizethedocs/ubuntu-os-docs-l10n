@@ -226,7 +226,7 @@ msgstr ""
 
 #: ../../../how-to/windows-integration/samba/file-server.md:129
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/windows-integration/samba/file-server.md:131
 msgid "[Samba wiki](https://wiki.samba.org/index.php/Main_Page)"

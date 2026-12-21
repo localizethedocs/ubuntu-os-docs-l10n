@@ -288,7 +288,7 @@ msgstr ""
 
 #: ../../../explanation/networking/networking-key-concepts.md:75
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/networking/networking-key-concepts.md:77
 msgid ""

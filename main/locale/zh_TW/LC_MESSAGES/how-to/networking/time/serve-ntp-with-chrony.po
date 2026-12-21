@@ -664,7 +664,7 @@ msgstr ""
 
 #: ../../../how-to/networking/time/serve-ntp-with-chrony.md:389
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/networking/time/serve-ntp-with-chrony.md:391
 msgid "[`chrony` FAQ](https://chrony-project.org/faq.html)"

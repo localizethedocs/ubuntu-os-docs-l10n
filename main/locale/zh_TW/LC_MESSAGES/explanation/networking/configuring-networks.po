@@ -614,15 +614,15 @@ msgstr ""
 
 #: ../../../explanation/networking/configuring-networks.md:500
 msgid "`server1.example.com`"
-msgstr ""
+msgstr "`server1.example.com`"
 
 #: ../../../explanation/networking/configuring-networks.md:502
 msgid "`server1.sales.example.com`"
-msgstr ""
+msgstr "`server1.sales.example.com`"
 
 #: ../../../explanation/networking/configuring-networks.md:504
 msgid "`server1.dev.example.com`"
-msgstr ""
+msgstr "`server1.dev.example.com`"
 
 #: ../../../explanation/networking/configuring-networks.md:506
 msgid ""
@@ -818,7 +818,7 @@ msgstr ""
 
 #: ../../../explanation/networking/configuring-networks.md:599
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/networking/configuring-networks.md:601
 msgid ""

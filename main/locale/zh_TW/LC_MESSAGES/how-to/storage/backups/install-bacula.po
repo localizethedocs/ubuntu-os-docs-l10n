@@ -1778,7 +1778,7 @@ msgstr ""
 
 #: ../../../how-to/storage/backups/install-bacula.md:1020
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/storage/backups/install-bacula.md:1022
 msgid ""

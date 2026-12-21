@@ -1019,7 +1019,7 @@ msgstr ""
 
 #: ../../../reference/security-architecture/index.md:165
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../reference/security-architecture/index.md:167
 msgid ""

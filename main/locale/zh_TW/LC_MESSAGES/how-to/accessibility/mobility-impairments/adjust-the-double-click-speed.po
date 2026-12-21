@@ -29,7 +29,7 @@ msgstr ""
 
 #: ../../../how-to/accessibility/mobility-impairments/adjust-the-double-click-speed.md:14
 msgid "Adjust the double-click speed"
-msgstr ""
+msgstr "調整雙擊速率"
 
 #: ../../../how-to/accessibility/mobility-impairments/adjust-the-double-click-speed.md:16
 msgid ""

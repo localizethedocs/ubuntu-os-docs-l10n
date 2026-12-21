@@ -155,7 +155,7 @@ msgstr ""
 
 #: ../../../explanation/security/vpns/openvpn-client-implementations.md:54
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/security/vpns/openvpn-client-implementations.md:56
 msgid ""

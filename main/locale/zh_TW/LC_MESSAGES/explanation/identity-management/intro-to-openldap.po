@@ -196,7 +196,7 @@ msgstr ""
 
 #: ../../../explanation/identity-management/intro-to-openldap.md:84
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/identity-management/intro-to-openldap.md:86
 msgid "The [OpenLDAP administrators guide](https://openldap.org/doc/admin25/)"

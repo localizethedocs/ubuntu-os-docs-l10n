@@ -153,15 +153,15 @@ msgstr ""
 
 #: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:92
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:94
 msgid "{manpage}`timedatectl(1)`"
-msgstr ""
+msgstr "{manpage}`timedatectl(1)`"
 
 #: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:96
 msgid "{manpage}`systemd-timesyncd.service(8)`"
-msgstr ""
+msgstr "{manpage}`systemd-timesyncd.service(8)`"
 
 #: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:98
 msgid ""

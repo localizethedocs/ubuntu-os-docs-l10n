@@ -425,7 +425,7 @@ msgstr ""
 
 #: ../../../how-to/servers/web-services/configure-apache2-settings.md:199
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/servers/web-services/configure-apache2-settings.md:201
 msgid ""

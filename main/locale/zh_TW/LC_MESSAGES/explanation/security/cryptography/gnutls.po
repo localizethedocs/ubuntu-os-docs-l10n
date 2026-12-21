@@ -477,7 +477,7 @@ msgstr ""
 
 #: ../../../explanation/security/cryptography/gnutls.md:335
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/security/cryptography/gnutls.md:337
 msgid ""

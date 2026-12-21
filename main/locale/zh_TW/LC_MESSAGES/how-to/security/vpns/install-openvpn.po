@@ -935,7 +935,7 @@ msgstr ""
 
 #: ../../../how-to/security/vpns/install-openvpn.md:693
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/security/vpns/install-openvpn.md:695
 msgid ""

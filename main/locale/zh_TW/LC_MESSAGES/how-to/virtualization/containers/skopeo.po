@@ -418,7 +418,7 @@ msgstr ""
 
 #: ../../../how-to/virtualization/containers/skopeo.md:288
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/virtualization/containers/skopeo.md:290
 msgid "[Skopeo upstream documentation](https://github.com/containers/skopeo)"

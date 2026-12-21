@@ -29,7 +29,7 @@ msgstr ""
 
 #: ../../../explanation/networking/about-netplan.md:13
 msgid "About Netplan"
-msgstr ""
+msgstr "關於 Netplan"
 
 #: ../../../explanation/networking/about-netplan.md:15
 msgid ""

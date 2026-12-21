@@ -416,7 +416,7 @@ msgstr ""
 
 #: ../../../explanation/security/cryptography/java-cryptography-configuration.md:344
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/security/cryptography/java-cryptography-configuration.md:346
 msgid ""

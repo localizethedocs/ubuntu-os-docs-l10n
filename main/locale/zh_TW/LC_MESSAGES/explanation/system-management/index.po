@@ -23,7 +23,7 @@ msgstr ""
 
 #: ../../../explanation/system-management/index.md:5
 msgid "System management"
-msgstr ""
+msgstr "系統管理"
 
 #: ../../../explanation/system-management/index.md:7
 msgid ""

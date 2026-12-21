@@ -358,7 +358,7 @@ msgstr ""
 
 #: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:197
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/identity-management/kerberos/kerberos-encryption-types.md:199
 msgid ""

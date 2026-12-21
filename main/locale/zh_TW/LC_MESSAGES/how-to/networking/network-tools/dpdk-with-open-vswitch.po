@@ -442,7 +442,7 @@ msgstr ""
 
 #: ../../../how-to/networking/network-tools/dpdk-with-open-vswitch.md:345
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/networking/network-tools/dpdk-with-open-vswitch.md:347
 msgid "[DPDK documentation](http://dpdk.org/doc)"

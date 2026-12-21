@@ -301,7 +301,7 @@ msgstr ""
 
 #: ../../../how-to/accessibility/mobility-impairments/navigate-the-interface-using-the-keyboard.md:121
 msgid "Additional resources"
-msgstr ""
+msgstr "其他資源"
 
 #: ../../../how-to/accessibility/mobility-impairments/navigate-the-interface-using-the-keyboard.md:123
 msgid ""

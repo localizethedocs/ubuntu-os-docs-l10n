@@ -869,7 +869,7 @@ msgstr ""
 
 #: ../../../explanation/security/dnssec/about-dnssec.md:408
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/security/dnssec/about-dnssec.md:410
 msgid ""

@@ -638,7 +638,7 @@ msgstr ""
 
 #: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:453
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:455
 msgid ""

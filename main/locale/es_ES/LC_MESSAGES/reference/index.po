@@ -31,7 +31,7 @@ msgstr ""
 
 #: ../../../reference/index.md:2
 msgid "Reference"
-msgstr ""
+msgstr "Referencia"
 
 #: ../../../reference/index.md:4
 msgid ""

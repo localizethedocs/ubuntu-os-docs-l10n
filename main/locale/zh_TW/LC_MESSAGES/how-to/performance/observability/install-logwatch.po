@@ -204,7 +204,7 @@ msgstr ""
 
 #: ../../../how-to/performance/observability/install-logwatch.md:158
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/performance/observability/install-logwatch.md:160
 msgid ""

@@ -236,7 +236,7 @@ msgstr ""
 
 #: ../../../how-to/windows-integration/samba/share-access-controls.md:140
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/windows-integration/samba/share-access-controls.md:142
 msgid "The samba configuration file {manpage}`smb.conf(5)` manual page."

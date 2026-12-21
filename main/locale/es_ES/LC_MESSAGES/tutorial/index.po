@@ -19,11 +19,11 @@ msgstr ""
 
 #: ../../../tutorial/index.md:6
 msgid "Try Ubuntu"
-msgstr ""
+msgstr "Probar Ubuntu"
 
 #: ../../../tutorial/index.md:2
 msgid "Tutorials"
-msgstr ""
+msgstr "Tutoriales"
 
 #: ../../../tutorial/index.md:4
 msgid "A hands-on introduction to Ubuntu Desktop and Server for new users."

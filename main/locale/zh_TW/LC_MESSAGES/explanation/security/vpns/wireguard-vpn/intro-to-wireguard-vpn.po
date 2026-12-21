@@ -497,7 +497,7 @@ msgstr ""
 
 #: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:211
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/security/vpns/wireguard-vpn/intro-to-wireguard-vpn.md:213
 msgid ""

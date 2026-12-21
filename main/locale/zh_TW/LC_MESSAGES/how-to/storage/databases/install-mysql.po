@@ -625,7 +625,7 @@ msgstr ""
 
 #: ../../../how-to/storage/databases/install-mysql.md:440
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/storage/databases/install-mysql.md:442
 msgid ""

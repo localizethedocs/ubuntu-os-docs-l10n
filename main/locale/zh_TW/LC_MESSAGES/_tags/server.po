@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../../../_tags/server.md:4
 msgid "With this topic"
-msgstr ""
+msgstr "本話題包含"
 
 #: ../../../_tags/server.md:2
 msgid "Topic: Server"

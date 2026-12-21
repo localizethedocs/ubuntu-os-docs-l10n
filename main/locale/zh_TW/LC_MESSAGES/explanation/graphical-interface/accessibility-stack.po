@@ -135,7 +135,7 @@ msgstr ""
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:48
 msgid "GTK3 and ATK"
-msgstr ""
+msgstr "GTK3 與 ATK"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:50
 msgid ""
@@ -195,15 +195,15 @@ msgstr ""
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid "GTK3"
-msgstr ""
+msgstr "GTK3"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid "[ATK](https://docs.gtk.org/atk/)"
-msgstr ""
+msgstr "[ATK](https://docs.gtk.org/atk/)"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid "System Settings app"
-msgstr ""
+msgstr "系統設定應用"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid "App Center"
@@ -214,10 +214,12 @@ msgid ""
 "[Flutter API](https://docs.flutter.dev/ui/accessibility-and-"
 "internationalization/accessibility)"
 msgstr ""
+"[Flutter API](https://docs.flutter.dev/ui/accessibility-and-"
+"internationalization/accessibility)"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid "Software and Updates"
-msgstr ""
+msgstr "軟體與更新"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:68
 msgid "Screen reader and speech synthesis"
@@ -420,8 +422,8 @@ msgstr ""
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:144
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:146
 msgid "[BlueZ](https://bluez.github.io/)"
-msgstr ""
+msgstr "[BlueZ](https://bluez.github.io/)"

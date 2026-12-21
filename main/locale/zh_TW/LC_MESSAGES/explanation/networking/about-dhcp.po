@@ -192,7 +192,7 @@ msgstr ""
 
 #: ../../../explanation/networking/about-dhcp.md:74
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/networking/about-dhcp.md:76
 msgid ""

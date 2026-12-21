@@ -99,7 +99,7 @@ msgstr ""
 
 #: ../../../explanation/clouds/cloud-init.md:51
 msgid "MAAS and OpenStack"
-msgstr ""
+msgstr "MAAS 與 OpenStack"
 
 #: ../../../explanation/clouds/cloud-init.md:52
 msgid "Common virtualization and VM software such as LXD, libvirt, and QEMU"

@@ -162,7 +162,7 @@ msgstr ""
 
 #: ../../../how-to/storage/backups/install-etckeeper.md:147
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/storage/backups/install-etckeeper.md:149
 msgid ""

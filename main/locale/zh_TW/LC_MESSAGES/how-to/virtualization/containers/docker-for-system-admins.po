@@ -958,7 +958,7 @@ msgstr ""
 
 #: ../../../how-to/virtualization/containers/docker-for-system-admins.md:999
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/virtualization/containers/docker-for-system-admins.md:1001
 msgid ""

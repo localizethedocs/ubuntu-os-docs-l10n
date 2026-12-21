@@ -185,8 +185,8 @@ msgstr ""
 
 #: ../../../explanation/system-management/hardware/hardware-stack.md:62
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/system-management/hardware/hardware-stack.md:64
 msgid "[BlueZ](https://bluez.github.io/)"
-msgstr ""
+msgstr "[BlueZ](https://bluez.github.io/)"

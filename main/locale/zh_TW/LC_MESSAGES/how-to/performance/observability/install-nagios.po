@@ -732,7 +732,7 @@ msgstr ""
 
 #: ../../../how-to/performance/observability/install-nagios.md:566
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/performance/observability/install-nagios.md:568
 msgid "This guide is meant to serve as a stepping stone into Nagios Core 4."

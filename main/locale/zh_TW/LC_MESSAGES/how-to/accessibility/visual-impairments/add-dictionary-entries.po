@@ -86,11 +86,11 @@ msgstr ""
 
 #: ../../../how-to/accessibility/visual-impairments/add-dictionary-entries.md:32
 msgid "Delete an entry"
-msgstr ""
+msgstr "刪除條目"
 
 #: ../../../how-to/accessibility/visual-impairments/add-dictionary-entries.md:34
 msgid "Select the entry"
-msgstr ""
+msgstr "選擇條目"
 
 #: ../../../how-to/accessibility/visual-impairments/add-dictionary-entries.md:35
 msgid "Press the {guilabel}`Delete` button or {kbd}`Alt+D`"

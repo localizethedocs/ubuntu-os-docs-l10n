@@ -258,7 +258,7 @@ msgstr ""
 
 #: ../../../explanation/system-management/what-is-the-linux-kernel.md:105
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/system-management/what-is-the-linux-kernel.md:107
 msgid "Find more information about:"

@@ -33,7 +33,7 @@ msgstr ""
 
 #: ../../../how-to/accessibility/mobility-impairments/index.md:12
 msgid "Mouse movement"
-msgstr ""
+msgstr "滑鼠移動"
 
 #: ../../../how-to/accessibility/mobility-impairments/index.md:14
 msgid ""

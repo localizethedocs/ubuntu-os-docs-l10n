@@ -702,7 +702,7 @@ msgstr ""
 
 #: ../../../how-to/servers/mail-services/install-exim4.md:519
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/servers/mail-services/install-exim4.md:521
 msgid "See [exim.org](https://www.exim.org/) for more information."

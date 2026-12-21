@@ -255,7 +255,7 @@ msgstr ""
 
 #: ../../../explanation/virtualization/virtual-machines/live-migration.md:109
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/virtualization/virtual-machines/live-migration.md:111
 msgid ""

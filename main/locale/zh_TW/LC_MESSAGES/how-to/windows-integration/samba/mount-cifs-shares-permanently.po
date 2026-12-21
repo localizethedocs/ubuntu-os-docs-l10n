@@ -345,7 +345,7 @@ msgstr ""
 
 #: ../../../how-to/windows-integration/samba/mount-cifs-shares-permanently.md:216
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/windows-integration/samba/mount-cifs-shares-permanently.md:218
 msgid "The {manpage}`mount.cifs(8)` manual page"

@@ -570,7 +570,7 @@ msgstr ""
 
 #: ../../../how-to/identity-management/openldap/ldap-saslauthd-kerberos.md:402
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/identity-management/openldap/ldap-saslauthd-kerberos.md:404
 msgid ""

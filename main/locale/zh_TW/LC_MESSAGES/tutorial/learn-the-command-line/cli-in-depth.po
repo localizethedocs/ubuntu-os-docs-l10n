@@ -72,7 +72,7 @@ msgstr ""
 
 #: ../../../reuse/common-multipass.txt:12
 msgid "Install Multipass"
-msgstr ""
+msgstr "安裝 Multipass"
 
 #: ../../../reuse/common-multipass.txt:0
 msgid "On Ubuntu"
@@ -206,7 +206,7 @@ msgstr ""
 
 #: ../../../reuse/common-multipass.txt:92
 msgid "ubuntu@tutorial:~ $\n"
-msgstr ""
+msgstr "ubuntu@tutorial:~ $\n"
 
 #: ../../../reuse/common-multipass.txt:96
 msgid ""
@@ -624,7 +624,7 @@ msgstr ""
 
 #: ../../../tutorial/learn-the-command-line/cli-in-depth.md:-1
 msgid "snap-private-tmp  systemd-private-[...]"
-msgstr ""
+msgstr "snap-private-tmp  systemd-private-[...]"
 
 #: ../../../tutorial/learn-the-command-line/cli-in-depth.md:335
 msgid ""
@@ -755,7 +755,7 @@ msgstr ""
 
 #: ../../../tutorial/learn-the-command-line/cli-in-depth.md:421
 msgid "Built-in variables"
-msgstr ""
+msgstr "內建變數"
 
 #: ../../../tutorial/learn-the-command-line/cli-in-depth.md:423
 msgid ""
@@ -771,15 +771,15 @@ msgstr ""
 
 #: ../../../tutorial/learn-the-command-line/cli-in-depth.md:-1
 msgid "/bin/bash"
-msgstr ""
+msgstr "/bin/bash"
 
 #: ../../../tutorial/learn-the-command-line/cli-in-depth.md:-1
 msgid "ubuntu"
-msgstr ""
+msgstr "ubuntu"
 
 #: ../../../tutorial/learn-the-command-line/cli-in-depth.md:-1
 msgid "/home/ubuntu"
-msgstr ""
+msgstr "/home/ubuntu"
 
 #: ../../../tutorial/learn-the-command-line/cli-in-depth.md:465
 msgid ""
@@ -792,6 +792,8 @@ msgid ""
 "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/"
 "local/games:/snap/bin"
 msgstr ""
+"/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/"
+"local/games:/snap/bin"
 
 #: ../../../tutorial/learn-the-command-line/cli-in-depth.md:477
 msgid ""
@@ -804,7 +806,7 @@ msgstr ""
 
 #: ../../../tutorial/learn-the-command-line/cli-in-depth.md:479
 msgid "Setting and unsetting variables"
-msgstr ""
+msgstr "設定與取消設定變數"
 
 #: ../../../tutorial/learn-the-command-line/cli-in-depth.md:481
 msgid ""

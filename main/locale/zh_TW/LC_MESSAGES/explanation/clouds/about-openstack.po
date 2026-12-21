@@ -29,7 +29,7 @@ msgstr ""
 
 #: ../../../explanation/clouds/about-openstack.md:14
 msgid "About OpenStack"
-msgstr ""
+msgstr "關於 OpenStack"
 
 #: ../../../explanation/clouds/about-openstack.md:16
 msgid ""

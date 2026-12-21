@@ -434,7 +434,7 @@ msgstr ""
 
 #: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:284
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/windows-integration/samba/member-server-in-an-ad-domain.md:286
 msgid "[The Samba Wiki](https://wiki.samba.org)"

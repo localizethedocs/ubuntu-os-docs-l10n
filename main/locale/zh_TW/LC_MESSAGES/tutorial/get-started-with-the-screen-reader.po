@@ -46,7 +46,7 @@ msgstr ""
 
 #: ../../../tutorial/get-started-with-the-screen-reader.md:22
 msgid "Enable the screen reader"
-msgstr ""
+msgstr "啟用螢幕讀取器"
 
 #: ../../../tutorial/get-started-with-the-screen-reader.md:24
 msgid ""
@@ -181,7 +181,7 @@ msgstr ""
 
 #: ../../../tutorial/get-started-with-the-screen-reader.md:77
 msgid "Let's try an Orca command now."
-msgstr ""
+msgstr "現在來試用 Orca 命令。"
 
 #: ../../../tutorial/get-started-with-the-screen-reader.md:79
 msgid ""
@@ -209,7 +209,7 @@ msgstr ""
 
 #: ../../../tutorial/get-started-with-the-screen-reader.md:88
 msgid "Check your internet connection"
-msgstr ""
+msgstr "檢查您的網際網路連線"
 
 #: ../../../tutorial/get-started-with-the-screen-reader.md:90
 msgid ""
@@ -521,7 +521,7 @@ msgstr ""
 
 #: ../../../tutorial/get-started-with-the-screen-reader.md:206
 msgid "Other applications"
-msgstr ""
+msgstr "其他應用程式"
 
 #: ../../../tutorial/get-started-with-the-screen-reader.md:208
 msgid ""
@@ -561,7 +561,7 @@ msgstr ""
 
 #: ../../../tutorial/get-started-with-the-screen-reader.md:221
 msgid "Learn more"
-msgstr ""
+msgstr "了解更多"
 
 #: ../../../tutorial/get-started-with-the-screen-reader.md:223
 msgid ""

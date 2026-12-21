@@ -768,7 +768,7 @@ msgstr ""
 
 #: ../../../how-to/networking/network-tools/install-dns.md:552
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/networking/network-tools/install-dns.md:554
 msgid "{ref}`install-dnssec`"

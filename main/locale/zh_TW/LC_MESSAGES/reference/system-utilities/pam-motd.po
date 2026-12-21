@@ -265,7 +265,7 @@ msgstr ""
 
 #: ../../../reference/system-utilities/pam-motd.md:153
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../reference/system-utilities/pam-motd.md:155
 msgid ""

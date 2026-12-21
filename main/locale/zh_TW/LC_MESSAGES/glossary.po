@@ -144,7 +144,7 @@ msgstr ""
 #: ../../../glossary.md:2036 ../../../glossary.md:2144
 #: ../../../glossary.md:2223 ../../../glossary.md:2258
 msgid "Related topic(s):"
-msgstr ""
+msgstr "相關話題："
 
 #: ../../../glossary.md:55
 msgid "Security, {term}`OpenLDAP`, and {term}`Kerberos`"
@@ -266,12 +266,12 @@ msgstr ""
 #: ../../../glossary.md:111
 msgid ""
 "The (AMD) company: semiconductor company that designs computer components"
-msgstr ""
+msgstr "AMD 公司：設計電腦組件的半導體公司"
 
 #: ../../../glossary.md:112
 msgid ""
 "An AMD processor: a microprocessor designed and produced by the AMD company"
-msgstr ""
+msgstr "AMD 處理器：由 AMD 公司設計及製造的微處理器"
 
 #: ../../../glossary.md:113
 msgid ""
@@ -297,7 +297,7 @@ msgstr ""
 
 #: ../../../glossary.md:85
 msgid "AMD Secure Memory Encryption"
-msgstr ""
+msgstr "AMD 安全記憶體加密"
 
 #: ../../../glossary.md:122
 msgid ""
@@ -317,7 +317,7 @@ msgstr ""
 
 #: ../../../glossary.md:94
 msgid "AMD Secure Encrypted Virtualization"
-msgstr ""
+msgstr "AMD 安全加密虛擬化"
 
 #: ../../../glossary.md:131
 msgid ""
@@ -4425,7 +4425,7 @@ msgstr ""
 
 #: ../../../glossary.md:2224
 msgid "Virtualization and containers"
-msgstr ""
+msgstr "虛擬化與容器"
 
 #: ../../../glossary.md:28
 msgid "SANLOCK"
@@ -5592,7 +5592,7 @@ msgstr ""
 
 #: ../../../glossary.md:37
 msgid "Virtualization I/O"
-msgstr ""
+msgstr "虛擬化 I/O"
 
 #: ../../../glossary.md:2670
 msgid ""

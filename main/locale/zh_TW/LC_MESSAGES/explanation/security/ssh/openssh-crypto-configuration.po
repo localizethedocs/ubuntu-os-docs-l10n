@@ -354,7 +354,7 @@ msgstr ""
 
 #: ../../../explanation/security/ssh/openssh-crypto-configuration.md:210
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/security/ssh/openssh-crypto-configuration.md:212
 msgid ""

@@ -524,7 +524,7 @@ msgstr ""
 
 #: ../../../how-to/performance/debugging/ebpf.md:399
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/performance/debugging/ebpf.md:401
 msgid ""

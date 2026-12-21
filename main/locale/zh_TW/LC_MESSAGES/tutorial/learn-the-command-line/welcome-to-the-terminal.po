@@ -68,7 +68,7 @@ msgstr ""
 
 #: ../../../reuse/common-multipass.txt:12
 msgid "Install Multipass"
-msgstr ""
+msgstr "安裝 Multipass"
 
 #: ../../../reuse/common-multipass.txt:0
 msgid "On Ubuntu"
@@ -202,7 +202,7 @@ msgstr ""
 
 #: ../../../reuse/common-multipass.txt:92
 msgid "ubuntu@tutorial:~ $\n"
-msgstr ""
+msgstr "ubuntu@tutorial:~ $\n"
 
 #: ../../../reuse/common-multipass.txt:96
 msgid ""
@@ -633,7 +633,7 @@ msgstr ""
 
 #: ../../../tutorial/learn-the-command-line/welcome-to-the-terminal.md:-1
 msgid "/home/ubuntu"
-msgstr ""
+msgstr "/home/ubuntu"
 
 #: ../../../tutorial/learn-the-command-line/welcome-to-the-terminal.md:353
 msgid "And now we're back home again!"

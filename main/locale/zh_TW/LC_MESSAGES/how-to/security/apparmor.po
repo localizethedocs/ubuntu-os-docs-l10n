@@ -585,7 +585,7 @@ msgstr ""
 
 #: ../../../how-to/security/apparmor.md:353
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/security/apparmor.md:355
 msgid ""

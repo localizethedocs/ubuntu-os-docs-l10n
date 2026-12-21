@@ -287,7 +287,7 @@ msgstr ""
 
 #: ../../../how-to/identity-management/openldap/access-control.md:181
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/identity-management/openldap/access-control.md:183
 msgid "See the manual page for {manpage}`slapd.access(5)`"

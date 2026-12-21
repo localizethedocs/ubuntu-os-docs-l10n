@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../../../tutorial/learn-the-command-line/index.md:2
 msgid "Learn the command line"
-msgstr ""
+msgstr "了解命令行"
 
 #: ../../../tutorial/learn-the-command-line/index.md:4
 msgid ""

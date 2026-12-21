@@ -302,7 +302,7 @@ msgstr ""
 
 #: ../../../explanation/security/certificates/about-certificates.md:148
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/security/certificates/about-certificates.md:150
 msgid ""

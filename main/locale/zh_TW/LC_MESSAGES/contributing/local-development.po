@@ -40,7 +40,7 @@ msgstr ""
 
 #: ../../../contributing/local-development.md:14
 msgid "**Code of Conduct**"
-msgstr ""
+msgstr "**行為守則**"
 
 #: ../../../contributing/local-development.md:15
 msgid ""

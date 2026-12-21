@@ -195,7 +195,7 @@ msgstr ""
 
 #: ../../../how-to/high-availability/install-drbd.md:210
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/high-availability/install-drbd.md:212
 msgid ""

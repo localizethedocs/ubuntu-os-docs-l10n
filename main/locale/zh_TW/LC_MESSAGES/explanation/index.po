@@ -35,7 +35,7 @@ msgstr ""
 
 #: ../../../explanation/index.md:6 ../../../explanation/index.md:87
 msgid "Virtualization and containers"
-msgstr ""
+msgstr "虛擬化與容器"
 
 #: ../../../explanation/index.md:6 ../../../explanation/index.md:95
 msgid "Security"
@@ -65,7 +65,7 @@ msgstr ""
 
 #: ../../../explanation/index.md:31
 msgid "About Ubuntu"
-msgstr ""
+msgstr "關於 Ubuntu"
 
 #: ../../../explanation/index.md:33
 msgid ""
@@ -115,7 +115,7 @@ msgstr ""
 
 #: ../../../explanation/index.md:53
 msgid "System management"
-msgstr ""
+msgstr "系統管理"
 
 #: ../../../explanation/index.md:55
 msgid ""

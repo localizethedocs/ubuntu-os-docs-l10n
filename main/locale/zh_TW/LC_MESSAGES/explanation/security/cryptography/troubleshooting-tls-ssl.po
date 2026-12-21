@@ -168,7 +168,7 @@ msgstr ""
 
 #: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:117
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:119
 msgid "{manpage}`OpenSSL s_server <openssl-s_server(1)>`"

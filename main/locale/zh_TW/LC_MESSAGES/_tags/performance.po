@@ -19,8 +19,8 @@ msgstr ""
 
 #: ../../../_tags/performance.md:4
 msgid "With this topic"
-msgstr ""
+msgstr "本話題包含"
 
 #: ../../../_tags/performance.md:2
 msgid "Topic: Performance"
-msgstr ""
+msgstr "話題：效能"

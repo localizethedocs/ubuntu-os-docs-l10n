@@ -231,7 +231,7 @@ msgstr ""
 
 #: ../../../how-to/storage/backups/install-rsnapshot.md:135
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/storage/backups/install-rsnapshot.md:137
 msgid "[rsnapshot official web page](https://rsnapshot.org/)"

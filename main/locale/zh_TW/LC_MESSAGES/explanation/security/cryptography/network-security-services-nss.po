@@ -567,7 +567,7 @@ msgstr ""
 
 #: ../../../explanation/security/cryptography/network-security-services-nss.md:342
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/security/cryptography/network-security-services-nss.md:344
 msgid ""

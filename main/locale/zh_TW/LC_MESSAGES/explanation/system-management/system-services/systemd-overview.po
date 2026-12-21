@@ -29,7 +29,7 @@ msgstr ""
 
 #: ../../../explanation/system-management/system-services/systemd-overview.md:13
 msgid "Systemd overview"
-msgstr ""
+msgstr "Systemd 概覽"
 
 #: ../../../explanation/system-management/system-services/systemd-overview.md:15
 msgid ""

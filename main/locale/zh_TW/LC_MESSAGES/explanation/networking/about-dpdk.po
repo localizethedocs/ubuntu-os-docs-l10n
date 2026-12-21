@@ -113,7 +113,7 @@ msgstr ""
 
 #: ../../../explanation/networking/about-dpdk.md:40
 msgid "iommu=pt intel_iommu=on          \n"
-msgstr ""
+msgstr "iommu=pt intel_iommu=on          \n"
 
 #: ../../../explanation/networking/about-dpdk.md:44
 msgid "Alternatively, on {term}`AMD`:"
@@ -121,7 +121,7 @@ msgstr ""
 
 #: ../../../explanation/networking/about-dpdk.md:46
 msgid "amd_iommu=pt\n"
-msgstr ""
+msgstr "amd_iommu=pt\n"
 
 #: ../../../explanation/networking/about-dpdk.md:50
 msgid ""
@@ -147,7 +147,7 @@ msgstr ""
 
 #: ../../../explanation/networking/about-dpdk.md:58
 msgid "dpdk_nic_bind.py --help\n"
-msgstr ""
+msgstr "dpdk_nic_bind.py --help\n"
 
 #: ../../../explanation/networking/about-dpdk.md:62
 msgid "Usage"
@@ -421,7 +421,7 @@ msgstr ""
 
 #: ../../../explanation/networking/about-dpdk.md:239
 msgid "Use DPDK"
-msgstr ""
+msgstr "使用 DPDK"
 
 #: ../../../explanation/networking/about-dpdk.md:241
 msgid ""
@@ -432,7 +432,7 @@ msgstr ""
 
 #: ../../../explanation/networking/about-dpdk.md:243
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/networking/about-dpdk.md:245
 msgid "[DPDK documentation](http://core.dpdk.org/doc/)"

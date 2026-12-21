@@ -123,7 +123,7 @@ msgstr ""
 
 #: ../../../how-to/windows-integration/samba/apparmor-profile.md:65
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/windows-integration/samba/apparmor-profile.md:67
 msgid ""

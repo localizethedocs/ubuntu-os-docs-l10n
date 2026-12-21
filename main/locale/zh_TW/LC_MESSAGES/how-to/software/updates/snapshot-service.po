@@ -466,7 +466,7 @@ msgstr ""
 
 #: ../../../how-to/software/updates/snapshot-service.md:416
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/software/updates/snapshot-service.md:418
 msgid ""

@@ -89,7 +89,7 @@ msgstr ""
 
 #: ../../../explanation/software/configuration-and-sources/config-managers.md:47
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/software/configuration-and-sources/config-managers.md:49
 msgid ""

@@ -410,7 +410,7 @@ msgstr ""
 
 #: ../../../how-to/servers/web-services/install-a-squid-server.md:254
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/servers/web-services/install-a-squid-server.md:256
 msgid "[The Squid Website](http://www.squid-cache.org/)"

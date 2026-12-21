@@ -55,7 +55,7 @@ msgstr ""
 
 #: ../../../how-to/system-management/boot-process/grub-configuration.md:32
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/system-management/boot-process/grub-configuration.md:34
 msgid ""

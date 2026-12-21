@@ -285,7 +285,7 @@ msgstr ""
 
 #: ../../../reference/high-availability/pacemaker-resource-agents.md:238
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../reference/high-availability/pacemaker-resource-agents.md:240
 msgid "[ClusterLabs website](https://clusterlabs.org/)"

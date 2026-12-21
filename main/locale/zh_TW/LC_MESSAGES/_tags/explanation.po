@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../../../_tags/explanation.md:4
 msgid "With this topic"
-msgstr ""
+msgstr "本話題包含"
 
 #: ../../../_tags/explanation.md:2
 msgid "Topic: Explanation"

@@ -313,7 +313,7 @@ msgstr ""
 
 #: ../../../how-to/security/ssh/two-factor-authentication-with-totp-or-hotp.md:155
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/security/ssh/two-factor-authentication-with-totp-or-hotp.md:157
 msgid ""

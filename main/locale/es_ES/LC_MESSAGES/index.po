@@ -19,33 +19,35 @@ msgstr ""
 
 #: ../../../index.md:11
 msgid "Tutorials"
-msgstr ""
+msgstr "Tutoriales"
 
 #: ../../../index.md:11
 msgid "How-to"
-msgstr ""
+msgstr "Guías básicas"
 
 #: ../../../index.md:11
 msgid "Reference"
-msgstr ""
+msgstr "Referencia"
 
 #: ../../../index.md:11
 msgid "Explanation"
-msgstr ""
+msgstr "Explicación"
 
 #: ../../../index.md:21
 msgid "Contributing"
-msgstr ""
+msgstr "Contribuir"
 
 #: ../../../index.md:1
 msgid "Ubuntu operating system documentation"
-msgstr ""
+msgstr "Documentación del sistema operativo Ubuntu"
 
 #: ../../../index.md:3
 msgid ""
 "Ubuntu is an open-source operating system powering millions of PCs, laptops "
 "and servers around the world."
 msgstr ""
+"Ubuntu es un sistema operativo de código abierto que potencia millones de "
+"PC, ordenadores portátiles y servidores en todo el mundo."
 
 #: ../../../index.md:6
 msgid ""
@@ -55,6 +57,12 @@ msgid ""
 "latest/) and [Ubuntu Server](https://ubuntu.com/server/docs/) docs between "
 "9th and 11th December 2026 and the contents are now up-to-date and accurate."
 msgstr ""
+"Agradecemos su paciencia mientras reunimos la documentación del Sistema "
+"Operativo Ubuntu, que todavía está en construcción. La documentación ha sido "
+"sincronizada recientemente con [Ubuntu Desktop](https://ubuntu.com/desktop/"
+"docs/en/latest/) y la documentación de [Ubuntu Server](https://ubuntu.com/"
+"server/docs/) entre el 9 y el 11 de diciembre de 2026 y los contenidos ahora "
+"están actualizados y son precisos."
 
 #: ../../../index.md:8
 msgid ""
@@ -62,6 +70,10 @@ msgid ""
 "this documentation, please use the \"Give feedback\" button above to file an "
 "issue and bring it to our attention. We look forward to hearing from you!"
 msgstr ""
+"Sus comentarios son valiosos para nosotros. Si encuentra algún problema "
+"mientras lee esta documentación, por favor utilice el botón «Enviar "
+"comentarios» de arriba para presentar un problema y hacérnoslo saber. "
+"¡Estaremos encantados de escucharle!"
 
 #: ../../../index.md:29
 msgid ""
@@ -78,7 +90,7 @@ msgstr ""
 
 #: ../../../index.md:39
 msgid "In this documentation"
-msgstr ""
+msgstr "En esta documentación"
 
 #: ../../../index.md:41
 msgid ""
@@ -86,10 +98,13 @@ msgid ""
 "Point of entry\n"
 "---------------->\n"
 msgstr ""
+"<!--\n"
+"Punto de entrada\n"
+"---------------->\n"
 
 #: ../../../index.md:45
 msgid "Try Ubuntu"
-msgstr ""
+msgstr "Probar Ubuntu"
 
 #: ../../../index.md:47
 msgid ""
@@ -99,7 +114,7 @@ msgstr ""
 
 #: ../../../index.md:49
 msgid "Installation"
-msgstr ""
+msgstr "Instalación"
 
 #: ../../../index.md:51
 msgid ""
@@ -142,7 +157,7 @@ msgstr ""
 
 #: ../../../index.md:78
 msgid "Automatic installation options"
-msgstr ""
+msgstr "Opciones de instalación automática"
 
 #: ../../../index.md:80
 msgid ""
@@ -169,7 +184,7 @@ msgstr ""
 
 #: ../../../index.md:89
 msgid "Advanced installation"
-msgstr ""
+msgstr "Instalación avanzada"
 
 #: ../../../index.md:91
 msgid ""
@@ -248,7 +263,7 @@ msgstr ""
 
 #: ../../../index.md:139
 msgid "Learn the command line"
-msgstr ""
+msgstr "Aprenda la línea de comandos"
 
 #: ../../../index.md:141
 msgid ""
@@ -276,10 +291,13 @@ msgid ""
 "Essential layers\n"
 "------------------>\n"
 msgstr ""
+"<!--\n"
+"Capas esenciales\n"
+"------------------>\n"
 
 #: ../../../index.md:158
 msgid "Graphical interface"
-msgstr ""
+msgstr "Interfaz gráfica"
 
 #: ../../../index.md:160
 msgid "**Introduction:** {ref}`about-ubuntu-desktop`"
@@ -309,7 +327,7 @@ msgstr ""
 
 #: ../../../index.md:175
 msgid "Software management"
-msgstr ""
+msgstr "Gestión de software"
 
 #: ../../../index.md:177
 msgid "**Introduction:** {ref}`Managing software tutorial <managing-software>`"

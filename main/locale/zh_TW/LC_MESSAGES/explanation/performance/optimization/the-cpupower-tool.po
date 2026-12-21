@@ -427,7 +427,7 @@ msgstr ""
 
 #: ../../../explanation/performance/optimization/the-cpupower-tool.md:309
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/performance/optimization/the-cpupower-tool.md:311
 msgid ""

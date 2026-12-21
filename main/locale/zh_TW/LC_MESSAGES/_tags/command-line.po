@@ -19,8 +19,8 @@ msgstr ""
 
 #: ../../../_tags/command-line.md:4
 msgid "With this topic"
-msgstr ""
+msgstr "本話題包含"
 
 #: ../../../_tags/command-line.md:2
 msgid "Topic: Command line"
-msgstr ""
+msgstr "話題：命令行"

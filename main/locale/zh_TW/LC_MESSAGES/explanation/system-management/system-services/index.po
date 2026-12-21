@@ -23,4 +23,4 @@ msgstr ""
 
 #: ../../../explanation/system-management/system-services/index.md:6
 msgid "System services"
-msgstr ""
+msgstr "系統服務"

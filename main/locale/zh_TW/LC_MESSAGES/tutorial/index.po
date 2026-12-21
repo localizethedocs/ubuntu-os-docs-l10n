@@ -31,7 +31,7 @@ msgstr ""
 
 #: ../../../tutorial/index.md:15
 msgid "Exploring Ubuntu"
-msgstr ""
+msgstr "探索 Ubuntu"
 
 #: ../../../tutorial/index.md:17
 msgid ""
@@ -45,7 +45,7 @@ msgstr ""
 
 #: ../../../tutorial/index.md:21
 msgid "Installing Ubuntu"
-msgstr ""
+msgstr "安裝 Ubuntu"
 
 #: ../../../tutorial/index.md:23
 msgid ""
@@ -67,7 +67,7 @@ msgstr ""
 
 #: ../../../tutorial/index.md:29
 msgid "Controlling Ubuntu"
-msgstr ""
+msgstr "控制 Ubuntu"
 
 #: ../../../tutorial/index.md:31
 msgid ""

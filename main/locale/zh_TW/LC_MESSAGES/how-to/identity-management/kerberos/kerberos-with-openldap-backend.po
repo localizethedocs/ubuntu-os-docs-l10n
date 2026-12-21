@@ -630,7 +630,7 @@ msgstr ""
 
 #: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:425
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/identity-management/kerberos/kerberos-with-openldap-backend.md:427
 msgid ""

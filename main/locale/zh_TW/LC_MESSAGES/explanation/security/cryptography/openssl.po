@@ -590,7 +590,7 @@ msgstr ""
 
 #: ../../../explanation/security/cryptography/openssl.md:395
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/security/cryptography/openssl.md:397
 msgid "[OpenSSL home page](https://www.openssl.org)"

@@ -110,7 +110,7 @@ msgstr ""
 
 #: ../../../how-to/windows-integration/samba/print-server.md:65
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/windows-integration/samba/print-server.md:67
 msgid "The `[printers]` section of the {manpage}`smb.conf(5)` manual page"

@@ -271,7 +271,7 @@ msgstr ""
 
 #: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:227
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:229
 msgid "{manpage}`lstopo(1)` manual page"

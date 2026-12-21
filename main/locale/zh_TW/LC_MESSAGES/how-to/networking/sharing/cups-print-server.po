@@ -289,7 +289,7 @@ msgstr ""
 
 #: ../../../how-to/networking/sharing/cups-print-server.md:179
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/networking/sharing/cups-print-server.md:181
 msgid "[CUPS Website](http://www.cups.org/)"

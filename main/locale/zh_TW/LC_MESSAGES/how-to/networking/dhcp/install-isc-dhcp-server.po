@@ -125,7 +125,7 @@ msgstr ""
 
 #: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:76
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/networking/dhcp/install-isc-dhcp-server.md:78
 msgid ""

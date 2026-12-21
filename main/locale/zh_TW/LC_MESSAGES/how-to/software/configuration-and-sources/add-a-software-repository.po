@@ -205,7 +205,7 @@ msgstr ""
 
 #: ../../../how-to/software/configuration-and-sources/add-a-software-repository.md:122
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/software/configuration-and-sources/add-a-software-repository.md:124
 msgid "{ref}`Extra software <package-management>`"

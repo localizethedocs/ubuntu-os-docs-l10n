@@ -480,7 +480,7 @@ msgstr ""
 
 #: ../../../how-to/security/certificates/obtain-tls-certificates.md:351
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/security/certificates/obtain-tls-certificates.md:353
 msgid "[Let's Encrypt documentation](https://letsencrypt.org/docs/)"

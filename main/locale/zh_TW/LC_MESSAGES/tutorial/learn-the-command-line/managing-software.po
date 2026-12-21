@@ -78,7 +78,7 @@ msgstr ""
 
 #: ../../../reuse/common-multipass.txt:12
 msgid "Install Multipass"
-msgstr ""
+msgstr "安裝 Multipass"
 
 #: ../../../reuse/common-multipass.txt:0
 msgid "On Ubuntu"
@@ -212,7 +212,7 @@ msgstr ""
 
 #: ../../../reuse/common-multipass.txt:92
 msgid "ubuntu@tutorial:~ $\n"
-msgstr ""
+msgstr "ubuntu@tutorial:~ $\n"
 
 #: ../../../reuse/common-multipass.txt:96
 msgid ""

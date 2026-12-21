@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../../../tutorial/install-ubuntu/index.md:2
 msgid "Install Ubuntu"
-msgstr ""
+msgstr "安裝 Ubuntu"
 
 #: ../../../tutorial/install-ubuntu/index.md:4
 msgid ""

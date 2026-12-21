@@ -445,7 +445,7 @@ msgstr ""
 
 #: ../../../how-to/security/dnssec/install-dnssec.md:274
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/security/dnssec/install-dnssec.md:276
 msgid ""

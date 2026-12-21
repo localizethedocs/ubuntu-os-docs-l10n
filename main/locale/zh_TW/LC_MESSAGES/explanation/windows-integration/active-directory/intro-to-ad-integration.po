@@ -120,7 +120,7 @@ msgstr ""
 
 #: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:47
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../explanation/windows-integration/active-directory/intro-to-ad-integration.md:49
 msgid "About Active Directory:"

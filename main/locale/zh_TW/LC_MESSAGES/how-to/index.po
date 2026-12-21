@@ -39,7 +39,7 @@ msgstr ""
 
 #: ../../../how-to/index.md:6 ../../../how-to/index.md:87
 msgid "System management"
-msgstr ""
+msgstr "系統管理"
 
 #: ../../../how-to/index.md:6 ../../../how-to/index.md:97
 msgid "Storage"
@@ -55,7 +55,7 @@ msgstr ""
 
 #: ../../../how-to/index.md:6
 msgid "Virtualization"
-msgstr ""
+msgstr "虛擬化"
 
 #: ../../../how-to/index.md:6 ../../../how-to/index.md:131
 msgid "Security"
@@ -298,7 +298,7 @@ msgstr ""
 
 #: ../../../how-to/index.md:122
 msgid "Virtualization and containers"
-msgstr ""
+msgstr "虛擬化與容器"
 
 #: ../../../how-to/index.md:124
 msgid ""

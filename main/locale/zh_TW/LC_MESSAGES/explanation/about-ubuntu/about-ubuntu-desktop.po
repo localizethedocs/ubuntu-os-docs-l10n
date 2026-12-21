@@ -29,17 +29,19 @@ msgstr ""
 
 #: ../../../explanation/about-ubuntu/about-ubuntu-desktop.md:13
 msgid "About Ubuntu Desktop"
-msgstr ""
+msgstr "關於 Ubuntu Desktop"
 
 #: ../../../explanation/about-ubuntu/about-ubuntu-desktop.md:15
 msgid ""
 "Ubuntu Desktop is the most popular open-source operating system powering "
 "millions of PCs and laptops around the world."
 msgstr ""
+"Ubuntu Desktop 是全球最受歡迎的開源作業系統，為數百萬台個人電腦與筆記型電腦提"
+"供動力。"
 
 #: ../../../explanation/about-ubuntu/about-ubuntu-desktop.md:17
 msgid "What can it do?"
-msgstr ""
+msgstr "它能做什麼？"
 
 #: ../../../explanation/about-ubuntu/about-ubuntu-desktop.md:19
 msgid ""
@@ -51,7 +53,7 @@ msgstr ""
 
 #: ../../../explanation/about-ubuntu/about-ubuntu-desktop.md:21
 msgid "How is it different?"
-msgstr ""
+msgstr "它有什麼不同？"
 
 #: ../../../explanation/about-ubuntu/about-ubuntu-desktop.md:23
 msgid ""
@@ -64,7 +66,7 @@ msgstr ""
 
 #: ../../../explanation/about-ubuntu/about-ubuntu-desktop.md:25
 msgid "Is it for me?"
-msgstr ""
+msgstr "它適合我嗎？"
 
 #: ../../../explanation/about-ubuntu/about-ubuntu-desktop.md:27
 msgid ""

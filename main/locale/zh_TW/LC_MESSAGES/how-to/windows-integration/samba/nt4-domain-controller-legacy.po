@@ -340,7 +340,7 @@ msgstr ""
 
 #: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:250
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:252
 msgid ""

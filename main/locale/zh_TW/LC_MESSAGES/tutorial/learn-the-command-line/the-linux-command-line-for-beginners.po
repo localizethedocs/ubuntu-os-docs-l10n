@@ -1914,7 +1914,7 @@ msgstr ""
 
 #: ../../../tutorial/learn-the-command-line/the-linux-command-line-for-beginners.md:1817
 msgid "Further reading"
-msgstr ""
+msgstr "延伸閱讀"
 
 #: ../../../tutorial/learn-the-command-line/the-linux-command-line-for-beginners.md:1819
 msgid ""

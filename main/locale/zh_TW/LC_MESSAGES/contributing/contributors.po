@@ -25,7 +25,7 @@ msgstr ""
 
 #: ../../../contributing/contributors.md:8
 msgid "Our contributors"
-msgstr ""
+msgstr "我們的貢獻者"
 
 #: ../../../contributing/contributors.md:10
 msgid ""
@@ -53,7 +53,7 @@ msgstr ""
 #: ../../../contributing/contributors.md:202
 #: ../../../contributing/contributors.md:272
 msgid "PR number"
-msgstr ""
+msgstr "PR 編號"
 
 #: ../../../contributing/contributors.md:25
 #: ../../../contributing/contributors.md:75
@@ -103,6 +103,7 @@ msgstr ""
 msgid ""
 "[PR #200](https://github.com/canonical/ubuntu-server-documentation/pull/200)"
 msgstr ""
+"[PR #200](https://github.com/canonical/ubuntu-server-documentation/pull/200)"
 
 #: ../../../contributing/contributors.md:33
 msgid "`Zetway-Technologies`"
@@ -158,6 +159,7 @@ msgstr ""
 msgid ""
 "[PR #130](https://github.com/canonical/ubuntu-server-documentation/pull/130)"
 msgstr ""
+"[PR #130](https://github.com/canonical/ubuntu-server-documentation/pull/130)"
 
 #: ../../../contributing/contributors.md:49
 #: ../../../contributing/contributors.md:53
@@ -172,6 +174,7 @@ msgstr ""
 msgid ""
 "[PR #119](https://github.com/canonical/ubuntu-server-documentation/pull/119)"
 msgstr ""
+"[PR #119](https://github.com/canonical/ubuntu-server-documentation/pull/119)"
 
 #: ../../../contributing/contributors.md:54
 msgid "Added introduction to `install-openldap.md` page"
@@ -220,6 +223,7 @@ msgstr ""
 msgid ""
 "[PR #184](https://github.com/canonical/ubuntu-server-documentation/pull/184)"
 msgstr ""
+"[PR #184](https://github.com/canonical/ubuntu-server-documentation/pull/184)"
 
 #: ../../../contributing/contributors.md:79
 #: ../../../contributing/contributors.md:83
