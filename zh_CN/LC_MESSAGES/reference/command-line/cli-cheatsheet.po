@@ -1,0 +1,826 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/command-line/cli-cheatsheet.md:0
+msgid "Quick reference sheet for common Ubuntu command-line commands."
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Topics: Reference Desktop Server Command line"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:15
+msgid "Command-line cheat sheet"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:17
+msgid ""
+"This page lists the most common commands in the Ubuntu command line. For "
+"full details on any command, run `man <command>` in your terminal."
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:21
+msgid "CLI basics"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:23
+msgid ""
+"More detailed explanation of the commands in this section can be found in "
+"our {ref}`welcome-to-the-terminal` tutorial."
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:25
+msgid "Navigation"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Command"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Description"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Online manual page"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`pwd`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Print the current working directory"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`pwd(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`ls`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "List all files and directories in the current directory"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`ls(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`ls -l`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Long list, with permissions, owner, size, and date"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`ls -a`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "List all, including hidden files (file names starting with `.`)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`ls -la` or `ll`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Long listing including hidden files"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`ls -ld <dir>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid ""
+"Show the directory entry itself, not its contents, for directory `<dir>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`ls -l <file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Show file type, permissions, owner, and size for `<file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cd <path>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Change to the specified directory"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid ""
+"_[cd(1posix)](https://manpages.ubuntu.com/manpages/resolute/man1/"
+"cd.1posix.html)_"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cd ..`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Move up to the parent directory"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cd ~`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Return to the home directory"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cd -`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Return to the previous directory"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cd /`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Move to the root directory"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cd ../../`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Move up two levels at once"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:44
+msgid "Working with the filesystem"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`mkdir <name>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Create a new directory"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`mkdir(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`rmdir <name>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Remove an empty directory"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`rmdir(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`tree`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Display directory structure as a tree"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`tree(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`tree -L <n> <path>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Display tree to depth `n`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:54
+msgid "Working with files"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`touch <file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Create a new (empty) file, or update the timestamp of an existing file"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`touch(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cp <src> <dest>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Copy a file from a source (`src`) to a new destination (`dest`)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`cp(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cp -a <src> <dest>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Copy a directory recursively, preserving permissions"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`mv <src> <dest>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Rename a file or directory"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`mv(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`mv <src>/file <dest>/file`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Move a file without renaming it"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`rm <file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Remove a file"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`rm(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`rm -r <dir>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Remove a non-empty directory and all its contents"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cat <file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Print the contents of `<file>` to the screen"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`cat(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`less <file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "View file contents one page at a time"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`less(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`head -n 20 <file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Print the first 20 lines of a file (default with no flag is 10)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`head(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`tail -n 20 <file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Print the last 20 lines of a file (default with no flag is 10)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`tail(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`wc -l <file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Count the number of lines in a file"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`wc(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:72
+msgid "Users, groups, and permissions"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`chmod <mode> <file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Change file permissions (symbolic or numeric notation)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`chmod(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`chown <user>:<group> <file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Change file owner and group"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`chown(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`umask`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Show or set the default permissions mask"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`umask(2)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`sudo <command>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Run a command with administrator privileges"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`sudo(8) <sudo-rs(8)>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:82
+msgid "Searching"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`grep <pattern> <file>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Search for lines matching a pattern in a file"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`grep(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`grep <name> /etc/passwd`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Look up a user account"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`grep <name> /etc/group`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Look up group membership"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`find <path> -name <pattern>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Search for files matching a name pattern"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`find(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`which <command>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Show the full path to an executable command"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`which(1) <which.debianutils(1)>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`file <name>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Determine the type of a file"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`file(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:94
+msgid "CLI in depth"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:96
+msgid ""
+"More detailed explanation of the commands and operators in this section can "
+"be found in our {ref}`cli-in-depth` tutorial."
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:98
+msgid "Redirecting input and output"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd > file`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Redirect stdout (1) to a file (overwrites existing content)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd >> file`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid ""
+"Append stdout (1) to the end of `<file>` (does not overwrite existing "
+"contents)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd < file`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Pass a file's contents as stdin (0) to a command (`cmd`)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd > /dev/null`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Discard stdout (1) entirely"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd 2> file`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Redirect stderr (2) to a file"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd > file 2>&1`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Redirect both stdout (1) and stderr (2) to a file"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd << EOF`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid ""
+"Here-document: feed multi-line text as stdin, ended by a line containing "
+"`EOF`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:111
+msgid "Pipes and command chaining"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd1 | cmd2`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Pipe stdout (1) of `cmd1` to stdin (0) of `cmd2`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd1; cmd2`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Run commands in sequence regardless of exit status"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd1 && cmd2`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Run `cmd2` only if `cmd1` succeeds (exit code 0)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd1 || cmd2`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Run `cmd2` only if `cmd1` fails (non-zero exit code)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd &`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Run a command in the background"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`{ cmd1; cmd2; } > file`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Group commands and redirect their combined output"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`(cmd1; cmd2)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid ""
+"Run commands in a subshell (side effects don't affect the current shell)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`cmd1 \\`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Continue a long command on the next line"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:125
+msgid "Variables and environment"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`env`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "List all environment variables"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "{manpage}`env(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`echo $VAR`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Print the value of variable `VAR`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "See note below this table"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`VAR=value`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Set a shell variable (available in current shell only)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`export VAR=value`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Set a variable and export it to child processes"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`unset VAR`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Remove a variable"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`echo $?`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Print the exit status of the last command (`0` = success)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "`echo $$`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:7
+msgid "Print the PID of the current shell"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:138
+msgid ""
+"If you are using the bash, dash or zsh shell, `echo` is a builtin command "
+"documented under the shell manual page. For example, the [bash builtin shell "
+"section](https://manpages.ubuntu.com/manpages/resolute/man1/"
+"bash.1.html#shell-builtin-commands). If your shell doesn't have an `echo` "
+"builtin command, use the {manpage}`echo(1)` manual page instead."
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:141
+msgid "Shell expansion"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`~`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Expands to the home directory (`$HOME`)"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`$VAR`, `${VAR}`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Variable expansion: replaced by the value of `VAR`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`$(command)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Command substitution: replaced by the output of `command`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`$((expr))`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid ""
+"Arithmetic expansion: evaluates integer arithmetic, e.g. `$((5 + 3))` "
+"evaluates to `8`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`{a,b,c}`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Brace expansion: generates separate words, e.g. `{a,b,c}` → `a b c`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`{1..10}`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Range expansion: generates a sequence, e.g. `{1..5}` → `1 2 3 4 5`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`*`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Glob: matches any sequence of characters in a filename"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`?`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Glob: matches any single character in a filename"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`[abc]`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Glob: matches any one of the listed characters in a filename"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:156
+msgid "Getting help"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`man <command>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Open the manual page for a command"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`man man`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Open the manual page for `man` itself"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "{manpage}`man(1)`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`man -k <keyword>`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Search man page descriptions for a keyword"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "`<command> --help`"
+msgstr ""
+
+#: ../../../reference/command-line/cli-cheatsheet.md:137
+msgid "Print a brief help summary for a command"
+msgstr ""

@@ -1,0 +1,56 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/software/index.md:32
+msgid "Software updates"
+msgstr ""
+
+#: ../../../how-to/software/index.md:1
+msgid "Topics: Index Software"
+msgstr ""
+
+#: ../../../how-to/software/index.md:7
+msgid "Software in Ubuntu"
+msgstr ""
+
+#: ../../../how-to/software/index.md:9
+msgid ""
+"Ubuntu provides various tools for finding, installing, configuring, and "
+"updating software. Start with the tutorial for to learn the essentials."
+msgstr ""
+
+#: ../../../how-to/software/index.md:18
+msgid "Configuration and sources"
+msgstr ""
+
+#: ../../../how-to/software/index.md:20
+msgid ""
+"Manage where your system gets software from, including repositories and "
+"package sources."
+msgstr ""
+
+#: ../../../how-to/software/index.md:28
+msgid "Software and system updates"
+msgstr ""
+
+#: ../../../how-to/software/index.md:30
+msgid ""
+"Keep your system current with automatic updates, and learn about phased "
+"updates and snapshots."
+msgstr ""

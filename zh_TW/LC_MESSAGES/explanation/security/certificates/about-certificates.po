@@ -1,0 +1,323 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/security/certificates/about-certificates.md:0
+msgid ""
+"Learn about digital certificates, certificate authorities, and how they "
+"secure communication in Ubuntu Server environments."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:7
+msgid "Topics: Explanation Server Security Cryptography"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:15
+msgid "About certificates"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:17
+msgid ""
+"One of the most common forms of cryptography today is **public-key** "
+"cryptography. Public-key cryptography uses a **public key** and a **private "
+"key**. The system works by encrypting information using the public key. The "
+"information can then only be decrypted using the private key."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:19
+msgid ""
+"A common use for public-key cryptography is encrypting application traffic "
+"using a Secure Socket Layer (SSL) or Transport Layer Security (TLS) "
+"connection. One example: configuring Apache to provide {term}`HTTPS`, the "
+"{term}`HTTP` protocol over SSL/TLS. This allows a way to encrypt traffic "
+"using a protocol that does not itself provide encryption."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:21
+msgid ""
+"A **certificate** is a way to distribute a public key and other information "
+"about a server and the organization responsible for it. Certificates can be "
+"digitally signed by a **Certification Authority** (CA), which is a trusted "
+"third party that has confirmed the information contained in the certificate "
+"is accurate."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:23
+msgid "Types of certificates"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:25
+msgid ""
+"To set up a secure server using public-key cryptography, in most cases, you "
+"send your certificate request (including your public key), proof of your "
+"company's identity, and payment to a CA. The CA verifies the certificate "
+"request and your identity, and then sends back a certificate for your secure "
+"server. Alternatively, you can create your own **self-signed** certificate."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:28
+msgid ""
+"Self-signed certificates should not be used in most production environments."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:31
+msgid ""
+"Continuing the {term}`HTTPS` example, a CA-signed certificate provides two "
+"important capabilities that a self-signed certificate does not:"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:33
+msgid ""
+"Browsers will (usually) automatically recognize the CA signature and allow a "
+"secure connection to be made without prompting the user."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:35
+msgid ""
+"When a CA issues a signed certificate, it is guaranteeing the identity of "
+"the organization providing the web pages to the browser."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:37
+msgid ""
+"Most software supporting SSL/TLS has a list of CAs whose certificates they "
+"automatically accept. If a browser encounters a certificate whose "
+"authorising CA is not in the list, the browser asks the user to either "
+"accept or decline the connection. Also, other applications may generate an "
+"error message when using a self-signed certificate."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:39
+msgid ""
+"The process of getting a certificate from a CA is fairly straightforward. A "
+"quick overview is as follows:"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:41
+msgid "Create a private and public encryption key pair."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:42
+msgid ""
+"Create a certificate signing request based on the public key. The "
+"certificate request contains information about your server and the company "
+"hosting it."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:43
+msgid ""
+"Send the certificate request, along with documents proving your identity, to "
+"a CA. We cannot tell you which certificate authority to choose. Your "
+"decision may be based on your past experiences, or on the experiences of "
+"your friends or colleagues, or purely on monetary factors."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:45
+msgid ""
+"Once you have decided upon a CA, you need to follow the instructions they "
+"provide on how to obtain a certificate from them."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:46
+msgid ""
+"When the CA is satisfied that you are indeed who you claim to be, they send "
+"you a digital certificate."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:47
+msgid ""
+"Install this certificate on your secure server, and configure the "
+"appropriate applications to use the certificate."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:49
+msgid "Generate a Certificate Signing Request (CSR)"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:51
+msgid ""
+"Whether you are getting a certificate from a CA or generating your own self-"
+"signed certificate, the first step is to generate a key."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:53
+msgid ""
+"If the certificate will be used by service daemons, such as Apache, Postfix, "
+"Dovecot, etc., a key without a passphrase is often appropriate. Not having a "
+"passphrase allows the services to start without manual intervention, usually "
+"the preferred way to start a daemon."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:55
+msgid ""
+"This section will cover generating a key both with or without a passphrase. "
+"The non-passphrase key will then be used to generate a certificate that can "
+"be used with various service daemons."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:58
+msgid ""
+"Running your secure service without a passphrase is convenient because you "
+"will not need to enter the passphrase every time you start your secure "
+"service. But it is insecure -- a compromise of the key means a compromise of "
+"the server as well."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:61
+msgid ""
+"To generate the keys for the Certificate Signing Request (CSR) run the "
+"following command from a terminal prompt:"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:-1
+msgid ""
+"Generating RSA private key, 2048 bit long modulus\n"
+"..........................++++++\n"
+".......++++++\n"
+"e is 65537 (0x10001)\n"
+"Enter pass phrase for server.key:"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:77
+msgid ""
+"You can now enter your passphrase. For best security, it should contain **at "
+"least** eight characters. The minimum length when specifying `-des3` is four "
+"characters. As a best practice it should also include numbers and/or "
+"punctuation and not be a word in a dictionary. Also remember that your "
+"passphrase is case-sensitive."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:79
+msgid ""
+"Re-type the passphrase to verify. Once you have re-typed it correctly, the "
+"server key is generated and stored in the `server.key` file."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:81
+msgid ""
+"Now create the insecure key, the one without a passphrase, and shuffle the "
+"key names:"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:93
+msgid ""
+"The insecure key is now named `server.key`, and you can use this file to "
+"generate the CSR without a passphrase."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:95
+msgid "To create the CSR, run the following command at a terminal prompt:"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:105
+msgid ""
+"It will prompt you to enter the passphrase. If you enter the correct "
+"passphrase, it will prompt you to enter 'Company Name', 'Site Name', 'Email "
+"ID', etc. Once you enter all these details, your CSR will be created and it "
+"will be stored in the `server.csr` file."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:107
+msgid ""
+"You can now submit this CSR file to a CA for processing. The CA will use "
+"this CSR file and issue the certificate. Alternatively, you can create self-"
+"signed certificate using this CSR."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:109
+msgid "Creating a self-signed certificate"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:111
+msgid ""
+"To create the self-signed certificate, run the following command at a "
+"terminal prompt:"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:121
+msgid ""
+"The above command will prompt you to enter the passphrase. Once you enter "
+"the correct passphrase, your certificate will be created and it will be "
+"stored in the `server.crt` file."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:124
+msgid ""
+"If your secure server is to be used in a production environment, you "
+"probably need a CA-signed certificate. It is not recommended to use self-"
+"signed certificates in production environments."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:127
+msgid "Install the certificate"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:129
+msgid ""
+"You can install the key file `server.key` and certificate file `server.crt`, "
+"or the certificate file issued by your CA, by running following commands at "
+"a terminal prompt:"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:140
+msgid ""
+"Now configure any applications that have the ability to use public-key "
+"cryptography so that they use the certificate and key files. For example, "
+"Apache can provide {term}`HTTPS`, Dovecot can provide IMAPS and POP3S, etc."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:142
+msgid "Certification Authority"
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:144
+msgid ""
+"If the services on your network require more than a few self-signed "
+"certificates it may be worth the additional effort to set up your own "
+"internal Certification Authority (CA). Using certificates signed by your own "
+"CA allows the various services using the certificates to easily trust other "
+"services using certificates issued from the same CA."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:146
+msgid ""
+"Creating and running your own CA is covered step by step in {ref}`obtain-tls-"
+"certificates`."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:148
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../explanation/security/certificates/about-certificates.md:150
+msgid ""
+"The Wikipedia [HTTPS page](https://en.wikipedia.org/wiki/HTTPS) has more "
+"information regarding HTTPS."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:152
+msgid ""
+"For more information on OpenSSL see the [OpenSSL Home Page](https://"
+"www.openssl.org/)."
+msgstr ""
+
+#: ../../../explanation/security/certificates/about-certificates.md:154
+msgid ""
+"Also, O'Reilly's \"Network Security with OpenSSL\" is a good in-depth "
+"reference."
+msgstr ""

@@ -1,0 +1,286 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:0
+msgid ""
+"Understand hwloc (Hardware Locality) for discovering hardware topology on "
+"Ubuntu Server for performance optimization."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:7
+msgid "Topics: Explanation Performance"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:13
+msgid "Hardware Locality (hwloc)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:16
+msgid ""
+"System tuning tools are either about better understanding the system's "
+"performance, or applying such knowledge to improve it. See our common {ref}"
+"`system tuning thoughts<explanation-system-tuning-disclaimer>` for some "
+"generally applicable considerations about that."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:22
+msgid ""
+"The package `hwloc-nox` provides various tools to discover the hardware "
+"topology, including the chip's internal structures and any associated "
+"devices like PCI cards, NVMe devices, and memory."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:26
+msgid ""
+"By default the tools provide command line interfaces, but it can also render "
+"those complex relations in a {term}`GUI` environment. Depending on which one "
+"you want to use you can install them with `apt install hwloc-nox` or `apt "
+"install hwloc` respectively."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:31
+msgid ""
+"It can be important with a sensitive workload to align the CPU cores it runs "
+"on, to be close to the nodes where the related devices are attached to the "
+"system. That will help to avoid crossing topology boundaries that add "
+"additional latencies. But for that, one needs tools to inspect the CPU and "
+"device topology on the system."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:37
+msgid "hwloc-info - hierarchy and details"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:39
+msgid ""
+"By default, `hwloc-info` provides a summary of the topology levels that are "
+"present on this system. In these examples we use a consumer-grade laptop."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:42
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:68
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:110
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:188
+msgid "Command:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:-1
+msgid ""
+"depth 0:           1 Machine (type #0)\n"
+" depth 1:          1 Package (type #1)\n"
+"  depth 2:         1 L3Cache (type #6)\n"
+"   depth 3:        4 L2Cache (type #5)\n"
+"    depth 4:       4 L1dCache (type #4)\n"
+"     depth 5:      4 L1iCache (type #9)\n"
+"      depth 6:     4 Core (type #2)\n"
+"       depth 7:    4 PU (type #3)\n"
+"Special depth -3:  1 NUMANode (type #13)\n"
+"Special depth -4:  3 Bridge (type #14)\n"
+"Special depth -5:  4 PCIDev (type #15)\n"
+"Special depth -6:  3 OSDev (type #16)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:65
+msgid ""
+"But the tool also allows us to get detailed information on any of these "
+"elements. Here is an example to get details on the first core."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:-1
+msgid ""
+"Core L#0\n"
+" type = Core\n"
+" full type = Core\n"
+" logical index = 0\n"
+" os index = 0\n"
+" gp index = 2\n"
+" depth = 6\n"
+" sibling rank = 0\n"
+" children = 1\n"
+" memory children = 0\n"
+" i/o children = 0\n"
+" misc children = 0\n"
+" cpuset = 0x00000001\n"
+" complete cpuset = 0x00000001\n"
+" allowed cpuset = 0x00000001\n"
+" nodeset = 0x00000001\n"
+" complete nodeset = 0x00000001\n"
+" allowed nodeset = 0x00000001\n"
+" symmetric subtree = 1\n"
+" cpukind = 0\n"
+" cpukind efficiency = 0\n"
+" cpukind info FrequencyMaxMHz = 4000\n"
+" cpukind info FrequencyBaseMHz = 1800"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:102
+msgid ""
+"See the {manpage}`hwloc-info(1)` manual page for a list of all the potential "
+"objects that can be queried."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:104
+msgid "hwloc-ls - system topology in CLI"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:106
+msgid ""
+"If executed without graphical capabilities `hwloc-ls` will provide a text "
+"representation of the CPU, its caches and how they relate to each other "
+"between cores, sockets and hardware in the system."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:-1
+msgid ""
+"Machine (31GB total)\n"
+"  Package L#0\n"
+"    NUMANode L#0 (P#0 31GB)\n"
+"    L3 L#0 (8192KB)\n"
+"      L2 L#0 (256KB) + L1d L#0 (32KB) + L1i L#0 (32KB) + Core L#0 + PU L#0 "
+"(P#0)\n"
+"      L2 L#1 (256KB) + L1d L#1 (32KB) + L1i L#1 (32KB) + Core L#1 + PU L#1 "
+"(P#1)\n"
+"      L2 L#2 (256KB) + L1d L#2 (32KB) + L1i L#2 (32KB) + Core L#2 + PU L#2 "
+"(P#2)\n"
+"      L2 L#3 (256KB) + L1d L#3 (32KB) + L1i L#3 (32KB) + Core L#3 + PU L#3 "
+"(P#3)\n"
+"  HostBridge\n"
+"    PCI 00:02.0 (VGA)\n"
+"    PCIBridge\n"
+"      PCI 04:00.0 (Network)\n"
+"        Net \"wlp4s0\"\n"
+"    PCIBridge\n"
+"      PCI 40:00.0 (NVMExp)\n"
+"        Block(Disk) \"nvme0n1\"\n"
+"    PCI 00:1f.6 (Ethernet)\n"
+"      Net \"enp0s31f6\""
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:139
+msgid "Output (example on a server -- shortened for readability):"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:-1
+msgid ""
+"Package L#0\n"
+"    NUMANode L#0 (P#0 378GB)\n"
+"    L3 L#0 (32MB)\n"
+"      L2 L#0 (1024KB) + L1d L#0 (48KB) + L1i L#0 (32KB) + Core L#0\n"
+"        PU L#0 (P#0)\n"
+"        PU L#1 (P#128)\n"
+"...\n"
+"      L2 L#63 (1024KB) + L1d L#63 (48KB) + L1i L#63 (32KB) + Core L#63\n"
+"        PU L#126 (P#63)\n"
+"        PU L#127 (P#191)\n"
+"    HostBridge\n"
+"      PCIBridge\n"
+"        PCI 12:00.0 (NVMExp)\n"
+"          Block(Disk) \"nvme1n1\"\n"
+"    HostBridge\n"
+"      PCIBridge\n"
+"        PCI 51:00.0 (NVMExp)\n"
+"          Block(Disk) \"nvme0n1\"\n"
+"      PCIBridge\n"
+"        PCI 52:00.0 (Ethernet)\n"
+"          Net \"enp82s0\"\n"
+"      PCIBridge\n"
+"        PCIBridge\n"
+"          PCI 54:00.0 (VGA)\n"
+"  Package L#1\n"
+"    NUMANode L#1 (P#1 378GB)\n"
+"    L3 L#8 (32MB)\n"
+"      L2 L#64 (1024KB) + L1d L#64 (48KB) + L1i L#64 (32KB) + Core L#64\n"
+"        PU L#128 (P#64)\n"
+"        PU L#129 (P#192)\n"
+"...\n"
+"      L2 L#127 (1024KB) + L1d L#127 (48KB) + L1i L#127 (32KB) + Core L#127\n"
+"        PU L#254 (P#127)\n"
+"        PU L#255 (P#255)\n"
+"    HostBridge\n"
+"      PCIBridge\n"
+"        2 x { PCI f2:00.0-1 (SATA) }\n"
+"  Misc(MemoryModule)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:183
+msgid "hwloc-ls - system topology in GUI"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:185
+msgid ""
+"Instead of `hwloc-nox` there also is `hwloc` with graphical capabilities "
+"which would render the same in a graphical representation. CLI output shows "
+"navigation info, the real content is in the GUI."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:-1
+msgid ""
+"Keyboard shortcuts:\n"
+" Zooming, scrolling and closing:\n"
+"  Zoom-in or out ...................... + -\n"
+"  Reset scale to default .............. 1\n"
+"  Try to fit scale to window .......... F\n"
+"  Resize window to the drawing ........ r\n"
+"  Toggle auto-resizing of the window .. R\n"
+"  Scroll vertically ................... Up Down PageUp PageDown\n"
+"  Scroll horizontally ................. Left Right Ctrl+PageUp/Down\n"
+"  Scroll to the top-left corner ....... Home\n"
+"  Scroll to the bottom-right corner ... End\n"
+"  Refresh the topology ................ F5\n"
+"  Show this help ...................... h H ?\n"
+"  Exit ................................ q Q Esc\n"
+" Configuration tweaks:\n"
+"  Toggle factorizing or collapsing .... f\n"
+"  Switch display mode for indexes ..... i\n"
+"  Toggle displaying of object text .... t\n"
+"  Toggle displaying of obj attributes . a\n"
+"  Toggle displaying of CPU kinds ...... k\n"
+"  Toggle color for disallowed objects . d\n"
+"  Toggle color for binding objects .... b\n"
+"  Toggle displaying of legend lines ... l\n"
+"  Export to file with current config .. E"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:223
+msgid "Output (GUI):"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:225
+msgid "![hwlowc-ls UI](/images/hwloc-example.png)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:225
+msgid "hwlowc-ls UI"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:227
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:229
+msgid "{manpage}`lstopo(1)` manual page"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:230
+msgid "{manpage}`hwloc(7)` manual page"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:231
+msgid "{manpage}`hwloc-diff(1)` manual page"
+msgstr ""

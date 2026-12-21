@@ -1,0 +1,191 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:0
+msgid ""
+"Step-by-step guide to attaching Ubuntu Pro subscription for enterprise "
+"lifecycle support, livepatch, FIPS packages, and security compliance."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:7
+msgid "Topics: Tutorial Desktop Server Security Installation"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:16
+msgid "Attach your Ubuntu Pro subscription"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:18
+msgid ""
+"Attaching the [Ubuntu Pro](https://ubuntu.com/pro) subscription to Ubuntu "
+"brings you the [enterprise lifecycle](https://ubuntu.com/about/release-"
+"cycle), including [Linux kernel livepatching](https://ubuntu.com/security/"
+"livepatch), access to [FIPS-validated packages](https://"
+"documentation.ubuntu.com/security/compliance/fips/), and [compliance with "
+"security profiles](https://ubuntu.com/security/security-standards) such as "
+"CIS or DISA-STIG. This is not required for Ubuntu Pro instances [through "
+"public clouds](https://ubuntu.com/cloud/public-cloud) such as [AWS](https://"
+"ubuntu.com/aws/pro), [Azure](https://ubuntu.com/azure/pro) or [GCP](https://"
+"ubuntu.com/gcp/pro), since these are automatically attached from launch."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:21
+msgid ""
+"Subscriptions are not just for enterprise customers. Anyone can get [a "
+"personal subscription](https://ubuntu.com/pro) for free on up to 5 machines, "
+"or 50 if you are an [official Ubuntu Community member](https://"
+"wiki.ubuntu.com/Membership)."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:24
+msgid ""
+"The following instructions explain how to attach your subscription to your "
+"Ubuntu systems."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:26
+msgid "Step 1: Install the Ubuntu Pro Client"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:28
+msgid ""
+"This step is necessary for Ubuntu Pro users or holders of personal "
+"subscriptions. If you are an Ubuntu Pro user through a public cloud "
+"offering, your subscription is already attached and you can skip these "
+"instructions."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:30
+msgid ""
+"First, make sure that you have the latest version of the Ubuntu Pro Client "
+"running. The package used to access the Pro Client (`pro`) is `ubuntu-pro-"
+"client`:"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:40
+msgid ""
+"Most systems will have `ubuntu-pro-client` installed by default. If that is "
+"the case, this install command will upgrade the package to the latest "
+"version."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:42
+msgid "Step 2: Attach your subscription"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:44
+msgid ""
+"To attach your machine to a subscription, run the following command in your "
+"terminal:"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:55
+msgid ""
+"For users who need to attach many systems or automate the process, as in "
+"many enterprise scenarios, there are parameters to the attach command to "
+"help you. Please check the Ubuntu Pro documentation for [attaching your "
+"system with a configuration file](https://documentation.ubuntu.com/pro-"
+"client/en/latest/howtoguides/how_to_attach_with_config_file/)"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:58
+msgid ""
+"After running the command, you should see output like this, giving you a "
+"link and a code:"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:-1
+msgid ""
+"Initiating attach operation...\n"
+"\n"
+"Please sign in to your Ubuntu Pro account at this link:\n"
+"https://ubuntu.com/pro/attach\n"
+"And provide the following code: H31JIV"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:74
+msgid "Open the link without closing your terminal window."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:76
+msgid ""
+"In the field that asks you to enter your code, copy and paste the code shown "
+"in the terminal. Then, choose which subscription you want to attach to. By "
+"default, the Free Personal Token will be selected."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:78
+msgid ""
+"If you have a paid subscription and want to attach to a different token, you "
+"may want to log in first so that your additional tokens will appear."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:80
+msgid ""
+"Once you have pasted your code and chosen the subscription you want to "
+"attach your machine to, click on the “Submit” button."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:82
+msgid ""
+"The attach process will then continue in the terminal window, and you should "
+"eventually be presented with the following message:"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:-1
+msgid ""
+"Attaching the machine...\n"
+"Enabling Ubuntu Pro: ESM Apps\n"
+"Ubuntu Pro: ESM Apps enabled\n"
+"Enabling Ubuntu Pro: ESM Infra\n"
+"Ubuntu Pro: ESM Infra enabled\n"
+"Enabling Livepatch\n"
+"Livepatch enabled\n"
+"This machine is now attached to 'Ubuntu Pro - free personal subscription'"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:96
+msgid ""
+"When the machine has successfully been attached, you will also see a summary "
+"of which services are enabled and information about your subscription."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:98
+msgid ""
+"Available services can be enabled or disabled on the command line with `pro "
+"enable <service name>` and `pro disable <service name>` after you have "
+"attached."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:100
+msgid "Next steps"
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:102
+msgid ""
+"For more information about the Ubuntu Pro Client, you can [read our "
+"documentation](https://documentation.ubuntu.com/pro-client/en/latest/)."
+msgstr ""
+
+#: ../../../tutorial/install-ubuntu/attach-your-ubuntu-pro-subscription.md:104
+msgid ""
+"For a guided tour through the most commonly-used commands available through "
+"the Ubuntu Pro Client, [check out this tutorial](https://"
+"documentation.ubuntu.com/pro-client/en/latest/tutorials/basic_commands/)."
+msgstr ""

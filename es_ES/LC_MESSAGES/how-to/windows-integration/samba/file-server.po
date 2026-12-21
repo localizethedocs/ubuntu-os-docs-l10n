@@ -1,0 +1,244 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/samba/file-server.md:0
+msgid ""
+"Set up Samba as a file server to share files between Ubuntu and Windows "
+"clients with or without authentication requirements."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:7
+msgid "Topics: How-to Windows"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:13
+msgid "Set up Samba as a file server"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:15
+msgid ""
+"One of the most common ways to network Ubuntu and Windows computers is to "
+"configure Samba as a *file server*. It can be set up to share files with "
+"Windows clients, as we'll see in this section."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:17
+msgid ""
+"The server will be configured to share files with any client on the network "
+"without prompting for a password. If your environment requires stricter "
+"Access Controls see {ref}`Share Access Control <share-access-controls>`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:20
+msgid ""
+"If you use **Samba and authd** at the same time, you must specify user and "
+"group mapping. Otherwise, you will encounter permission issues due to "
+"mismatched user and group identifiers."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:22
+msgid ""
+"If you *are* using Samba with authd, you should follow the instructions in "
+"the [steps for the server](https://documentation.ubuntu.com/authd/edge-docs/"
+"howto/use-with-samba/#steps-for-the-server) guide in the authd documentation "
+"instead."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:25
+msgid "Install Samba"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:27
+msgid ""
+"The first step is to install the `samba` package. From a terminal prompt "
+"enter:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:37
+msgid ""
+"That's all there is to it; you are now ready to configure Samba to share "
+"files."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:39
+msgid "Configure Samba as a file server"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:41
+msgid ""
+"The main Samba configuration file is located in `/etc/samba/smb.conf`. The "
+"default configuration file contains a significant number of comments, which "
+"document various configuration directives."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:44
+msgid ""
+"Not all available options are included in the default configuration file. "
+"See the [`smb.conf` man page](https://www.samba.org/samba/docs/current/man-"
+"html/smb.conf.5.html) or the [Samba HOWTO Collection](https://www.samba.org/"
+"samba/docs/old/Samba3-HOWTO/) for more details."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:47
+msgid ""
+"First, edit the `workgroup` parameter in the *`[global]`* section of `/etc/"
+"samba/smb.conf` and change it to better match your environment:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:49
+msgid "workgroup = EXAMPLE\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:53
+msgid ""
+"Create a new section at the bottom of the file, or uncomment one of the "
+"examples, for the directory you want to share:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:55
+msgid ""
+"[share]\n"
+"    comment = Ubuntu File Server Share\n"
+"    path = /srv/samba/share\n"
+"    browsable = yes\n"
+"    guest ok = yes\n"
+"    read only = no\n"
+"    create mask = 0755\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:65
+msgid ""
+"**`comment`** A short description of the share. Adjust to fit your needs."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:68
+msgid "**`path`** The path to the directory you want to share."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:72
+msgid ""
+"This example uses `/srv/samba/sharename` because, according to the {term}"
+"`Filesystem Hierarchy Standard (FHS) <FHS>`, [`/srv`](https://"
+"www.pathname.com/fhs/pub/fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM) is "
+"where site-specific data should be served. Technically, Samba shares can be "
+"placed anywhere on the {term}`filesystem` as long as the permissions are "
+"correct, but adhering to standards is recommended."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:75
+msgid ""
+"**`browsable`** Enables Windows clients to browse the shared directory using "
+"Windows Explorer."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:78
+msgid ""
+"**`guest ok`** Allows clients to connect to the share without supplying a "
+"password."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:81
+msgid ""
+"**`read only`** determines if the share is read only or if write privileges "
+"are granted. Write privileges are allowed only when the value is *no*, as is "
+"seen in this example. If the value is *yes*, then access to the share is "
+"read only."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:83
+msgid ""
+"**`create mask`** Determines the permissions that new files will have when "
+"created."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:86
+msgid "Create the directory"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:88
+msgid ""
+"Now that Samba is configured, the directory needs to be created and the "
+"permissions changed. From a terminal, run the following commands:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:105
+msgid ""
+"The `-p` switch tells `mkdir` to create the entire directory tree if it "
+"doesn't already exist."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:107
+msgid "Enable the new configuration"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:109
+msgid ""
+"Finally, restart the Samba services to enable the new configuration by "
+"running the following command:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:120
+msgid ""
+"Once again, the above configuration gives full access to any client on the "
+"local network. For a more secure configuration see {ref}`Share Access "
+"Control <share-access-controls>`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:123
+msgid ""
+"From a Windows client you should now be able to browse to the Ubuntu file "
+"server and see the shared directory. If your client doesn't show your share "
+"automatically, try to access your server by its IP address, e.g. `\\"
+"\\192.168.1.1`, in a Windows Explorer window. To check that everything is "
+"working try creating a directory from Windows."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:125
+msgid ""
+"To create additional shares simply create new `[sharename]` sections in `/"
+"etc/samba/smb.conf`, and restart Samba. Just make sure that the directory "
+"you want to share actually exists and the permissions are correct."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:127
+msgid ""
+"The file share named `[share]` and the path `/srv/samba/share` used in this "
+"example can be adjusted to fit your environment. It is a good idea to name a "
+"share after a directory on the file system. Another example would be a share "
+"name of `[qa]` with a path of `/srv/samba/qa`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:129
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:131
+msgid "[Samba wiki](https://wiki.samba.org/index.php/Main_Page)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:133
+msgid ""
+"[Docs and books recommended by upstream](https://www.samba.org/samba/docs/)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/file-server.md:135
+msgid ""
+"[Samba Experience conference](https://sambaxp.org/), in particular the "
+"[Archives](https://sambaxp.org/archive) of past events"
+msgstr ""

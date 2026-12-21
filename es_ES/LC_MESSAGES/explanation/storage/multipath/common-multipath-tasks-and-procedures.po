@@ -1,0 +1,384 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:0
+msgid ""
+"Learn about common multipath storage tasks and procedures for managing "
+"redundant storage paths on Ubuntu Server."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:7
+msgid "Topics: Explanation Storage"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:13
+msgid "Common tasks and procedures"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:15
+msgid ""
+"This section shows examples of common configuration procedures and tasks. "
+"Before moving on with this section it's a good idea to read or be familiar "
+"with the topics in these pages:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:17
+msgid ""
+"{ref}`Introduction to device mapper multipathing <introduction-to-multipath>`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:18
+msgid "{ref}`Configuration options and overview <configuring-multipath>`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:19
+msgid "{ref}`Configuration examples <multipath-configuration-examples>`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:21
+msgid ""
+"For consistency, we will refer to device mapper multipathing as "
+"**multipath**."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:23
+msgid "Resizing online multipath devices"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:25
+msgid ""
+"To resize online multipath devices, first find all the paths to the logical "
+"unit number (LUN) that is to be resized by running the following command:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:-1
+msgid ""
+"mpathb (360014056eee8ec6e1164fcb959086482) dm-0 LIO-ORG,lun01\n"
+"size=1.0G features='0' hwhandler='1 alua' wp=rw\n"
+"|-+- policy='service-time 0' prio=50 status=active\n"
+"| `- 7:0:0:1 sde 8:64 active ready running\n"
+"`-+- policy='service-time 0' prio=50 status=enabled\n"
+"  `- 8:0:0:1 sdf 8:80 active ready running\n"
+"mpatha (36001405e3c2841430ee4bf3871b1998b) dm-1 LIO-ORG,lun02\n"
+"size=1.0G features='0' hwhandler='1 alua' wp=rw\n"
+"|-+- policy='service-time 0' prio=50 status=active\n"
+"| `- 7:0:0:2 sdc 8:32 active ready running\n"
+"`-+- policy='service-time 0' prio=50 status=enabled\n"
+"  `- 8:0:0:2 sdd 8:48 active ready running"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:48
+msgid ""
+"Now, reconfigure `mpathb` (with `wwid = 360014056eee8ec6e1164fcb959086482`) "
+"to have 2 GB instead of just 1 GB and check if it has changed:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:-1
+msgid "1"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:89
+msgid "Not yet! We still need to re-scan the multipath map:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:-1
+msgid "ok"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:101
+msgid "And then we are good:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:-1
+msgid ""
+"mpathb (360014056eee8ec6e1164fcb959086482) dm-0 LIO-ORG,lun01\n"
+"size=2.0G features='0' hwhandler='1 alua' wp=rw\n"
+"|-+- policy='service-time 0' prio=50 status=active\n"
+"| `- 7:0:0:1 sde 8:64 active ready running\n"
+".`-+- policy='service-time 0' prio=50 status=enabled\n"
+"  `- 8:0:0:1 sdf 8:80 active ready running\n"
+"mpatha (36001405e3c2841430ee4bf3871b1998b) dm-1 LIO-ORG,lun02\n"
+"size=1.0G features='0' hwhandler='1 alua' wp=rw\n"
+"|-+- policy='service-time 0' prio=50 status=active\n"
+"| `- 7:0:0:2 sdc 8:32 active ready running\n"
+"`-+- policy='service-time 0' prio=50 status=enabled\n"
+"  `- 8:0:0:2 sdd 8:48 active ready running"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:124
+msgid ""
+"Make sure to run `resize2fs /dev/mapper/mpathb` to resize the {term}"
+"`filesystem`."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:126
+msgid "Move root file system from a single path device to a multipath device"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:128
+msgid ""
+"This is greatly simplified by the use of UUIDs to identify devices with an "
+"intrinsic label. To do this, install `multipath-tools-boot` and reboot your "
+"system. This will rebuild the initial RAM disk and afford multipath the "
+"opportunity to build its paths before the root filesystem is mounted by UUID."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:131
+msgid ""
+"Whenever `multipath.conf` is updated, initrd should be updated as well by "
+"running: `update-initramfs -u -k all` The reason for this is that "
+"`multipath.conf` is copied to the RAM disk, and is integral to determining "
+"the available devices to map via its `denylist`and `devices` sections."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:136
+msgid "The multipathd daemon"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:138
+msgid ""
+"If you have trouble implementing a multipath configuration, you should "
+"ensure the multipath daemon is running as described in {ref}`the example "
+"configuration page <multipath-configuration-examples>`. The `multipathd` "
+"daemon must be running in order to use multipath devices."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:140
+msgid "Multipath command output"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:142
+msgid ""
+"When you create, modify, or list a multipath device, you get a printout of "
+"the current device setup. The format is as follows for each multipath device:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:144
+msgid ""
+"action_if_any: alias (wwid_if_different_from_alias) dm_device_name_if_known "
+"vendor,product\n"
+"   size=size features='features' hwhandler='hardware_handler' "
+"wp=write_permission_if_known\n"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:149
+msgid "For each path group:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:150
+msgid ""
+"  -+- policy='scheduling_policy' prio=prio_if_known\n"
+"  status=path_group_status_if_known\n"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:155
+msgid "For each path:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:156
+msgid ""
+"   `- host:channel:id:lun devnode major:minor dm_status_if_known "
+"path_status\n"
+"  online_status\n"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:161
+msgid "For example, the output of a multipath command might appear as follows:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:-1
+msgid ""
+"mpathb (360014056eee8ec6e1164fcb959086482) dm-0 LIO-ORG,lun01\n"
+"size=2.0G features='0' hwhandler='1 alua' wp=rw\n"
+"|-+- policy='service-time 0' prio=50 status=active\n"
+"| `- 7:0:0:1 sde 8:64 active ready running\n"
+"`-+- policy='service-time 0' prio=50 status=enabled\n"
+"  `- 8:0:0:1 sdf 8:80 active ready running"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:173
+msgid ""
+"If the path is up and ready for I/O, the status of the path is `ready` or "
+"`ghost`. If the path is down, the status is `faulty` or `shaky`. The path "
+"status is updated periodically by the `multipathd` daemon based on the "
+"**polling interval** defined in the `/etc/multipath.conf`  file."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:175
+msgid ""
+"The `dm_status` is similar to the `path` status, but from the kernel’s point "
+"of view. The `dm_status` has two states: **`failed`**, which is analogous to "
+"`faulty`, and **`active`**, which covers all other path states. "
+"Occasionally, the `path` state and the `dm` state of a device will temporary "
+"not agree."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:177
+msgid ""
+"The possible values for `online_status` are **`running`** and **`offline`**. "
+"A status of `offline` means that the SCSI device has been disabled."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:179
+msgid "Multipath queries with the multipath command"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:181
+msgid ""
+"You can use the `-l` and `-ll` options of the `multipath` command to display "
+"the current multipath configuration."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:183
+msgid ""
+"**`-l`** : Displays multipath topology gathered from information in `sysfs` "
+"and the device mapper"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:184
+msgid ""
+"**`-ll`** : Displays the information the `-l` displays in addition to all "
+"other available components of the system"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:186
+msgid ""
+"When displaying the multipath configuration, there are three verbosity "
+"levels you can specify with the `-v` option of the `multipath` command:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:187
+msgid "**`-v0`** : Yields no output"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:188
+msgid ""
+"**`-v1`** : Outputs only the created or updated multipath names, which you "
+"can then feed to other tools such as `kpartx`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:189
+msgid "**`-v2`** : Prints all detected paths, multipaths, and device maps"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:192
+msgid ""
+"The default verbosity level of multipath is 2 and can be globally modified "
+"by defining the verbosity attribute in the `defaults` section of "
+"`multipath.conf`"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:195
+msgid ""
+"The following example shows the output of a `sudo multipath -l` command:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:-1
+msgid ""
+"mpathb (360014056eee8ec6e1164fcb959086482) dm-0 LIO-ORG,lun01\n"
+"size=2.0G features='0' hwhandler='1 alua' wp=rw\n"
+"|-+- policy='service-time 0' prio=0 status=active\n"
+"| `- 7:0:0:1 sde 8:64 active undef running\n"
+"`-+- policy='service-time 0' prio=0 status=enabled\n"
+"  `- 8:0:0:1 sdf 8:80 active undef running\n"
+"mpatha (36001405e3c2841430ee4bf3871b1998b) dm-1 LIO-ORG,lun02\n"
+"size=1.0G features='0' hwhandler='1 alua' wp=rw\n"
+"|-+- policy='service-time 0' prio=0 status=active\n"
+"| `- 7:0:0:2 sdc 8:32 active undef running\n"
+"`-+- policy='service-time 0' prio=0 status=enabled\n"
+"  `- 8:0:0:2 sdd 8:48 active undef running"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:213
+msgid "Determining device mapper entries with dmsetup"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:215
+msgid ""
+"You can use the `dmsetup` command to find out which device mapper entries "
+"match the multipathed devices. The following command displays all the device "
+"mapper devices and their major and minor numbers. The minor numbers "
+"determine the name of the **dm** device. For example, a minor number of 1 "
+"corresponds to the `multipathd` device `/dev/dm-1`."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:-1
+msgid ""
+"mpathb  (253:0)\n"
+"mpatha  (253:1)"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:-1
+msgid ""
+"brw-rw---- 1 root disk 253, 0 Apr 27 14:49 /dev/dm-0\n"
+"brw-rw---- 1 root disk 253, 1 Apr 27 14:47 /dev/dm-1"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:238
+msgid "Troubleshooting with the multipathd interactive console"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:240
+msgid ""
+"The `multipathd -k` command is an interactive interface to the `multipathd` "
+"daemon. Running this command brings up an interactive multipath console "
+"where you can enter `help` to get a list of available commands, you can "
+"enter an interactive command, or you can enter {kbd}`Ctrl`+{kbd}`D` to quit."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:242
+msgid ""
+"The `multipathd` interactive console can be used to troubleshoot problems "
+"with your system. For example, the following command sequence displays the "
+"multipath configuration, including the defaults, before exiting the console."
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:-1
+msgid ""
+"  > show config\n"
+"  > CTRL-D"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:255
+msgid ""
+"The following command sequence ensures that multipath has picked up any "
+"changes to the `multipath.conf`:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:-1
+msgid ""
+"> reconfigure\n"
+"> CTRL-D"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:268
+msgid ""
+"Use the following command sequence to ensure that the path checker is "
+"working properly:"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:-1
+msgid ""
+"> show paths\n"
+"> CTRL-D"
+msgstr ""
+
+#: ../../../explanation/storage/multipath/common-multipath-tasks-and-procedures.md:281
+msgid "Commands can also be streamed into `multipathd` using STDIN like so:"
+msgstr ""

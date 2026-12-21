@@ -1,0 +1,1793 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/storage/backups/install-bacula.md:0
+msgid ""
+"Install and configure Bacula cross-platform backup management system for "
+"network-wide backup, restore, and verification operations."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:7
+msgid "Topics: How-to Storage"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:13
+msgid "How to install and configure Bacula"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:15
+msgid ""
+"[Bacula](https://www.bacula.org/) is a backup management tool that enables "
+"you to backup, restore, and verify data across your network. There are "
+"Bacula clients for Linux, Windows, and Mac OS X -- making it a cross-"
+"platform and network-wide solution."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:17
+msgid "Bacula components"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:19
+msgid ""
+"Bacula is made up of several components and services that are used to manage "
+"backup files and locations:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:21
+msgid ""
+"**Bacula Director**: A service that controls all backup, restore, verify, "
+"and archive operations."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:23
+msgid ""
+"**Bacula Console**: An application that allows communication with the "
+"Director."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:25
+msgid ""
+"**Bacula File**: This application is installed on machines to be backed up, "
+"and is responsible for handling data requested by the Director."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:27
+msgid ""
+"**Bacula Storage**: The program that performs the storage of data onto, and "
+"recovery of data from, the physical media."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:29
+msgid ""
+"**Bacula Catalog**: Responsible for maintaining the file indices and volume "
+"databases for all backed-up files. This enables rapid location and "
+"restoration of archived files. The Catalog supports three different "
+"databases: MySQL, PostgreSQL, and SQLite."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:31
+msgid ""
+"**Bacula Monitor**: This is a graphical tray monitor for the Bacula backup "
+"system."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:33
+msgid ""
+"These services and applications can be run on multiple servers and clients, "
+"or they can be installed on one machine if backing up a single disk or "
+"volume."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:35
+msgid ""
+"In this documentation, we will deploy a Bacula Director, with a backup job "
+"for the Director itself, and also install the Bacula File service on a "
+"workstation, to remotely backup its data."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:37
+msgid "Installing the Server Components"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:39
+msgid ""
+"The Bacula components can be installed on multiple systems, or they can be "
+"grouped together where it makes sense. A fully distributed installation "
+"might be appealing and is more scalable, but is also harder to configure. "
+"Here we will pick something in between:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:41
+msgid ""
+"A Bacula \"server\", where we will install the following Bacula components: "
+"Director, Catalog with an SQL database, Storage, File, Console. The server "
+"itself should also be backed up, hence why components typically installed on "
+"clients are also installed here."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:42
+msgid ""
+"A Bacula \"client\", which is just a system to be backed up. It will have "
+"only the File component installed. Any system that needs to be backed up "
+"will have to have the File component installed."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:44
+msgid ""
+"To begin with, we have to start with installing the database that will be "
+"used by the Catalog. The choices are:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:46
+msgid ""
+"SQLite: Should only be used for test or development deployments of Bacula."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:47
+msgid "PostgreSQL"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:48
+msgid "MySQL"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:50
+msgid ""
+"Either SQL database is suitable. For this document, we will use PostgreSQL:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:61
+msgid ""
+"Refer to {ref}`MySQL databases <install-mysql>` and {ref}`PostgreSQL "
+"databases <install-postgresql>` for more details on these powerful databases."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:64
+msgid ""
+"Next we can install Bacula. The `bacula` package has the necessary "
+"dependencies and will pull in what is needed for our deployment scenario:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:74
+msgid ""
+"During the install process you will be asked to supply a password for the "
+"*database owner* of the *Bacula database*. If left blank, a random password "
+"will be used."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:76
+msgid "Configuring the Server"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:78
+msgid ""
+"Several components were installed on this system by the `bacula` package. "
+"Each one has its own configuration file:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:80
+msgid "Director: `/etc/bacula/bacula-dir.conf`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:81
+msgid "Storage: `/etc/bacula/bacula-sd.conf`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:82
+msgid "File: `/etc/bacula/bacula-fd.conf`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:83
+msgid "Console: `/etc/bacula/bconsole.conf`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:85
+msgid ""
+"All these components need to eventually talk to each other, and the "
+"authentication is performed via passwords that were automatically generated "
+"at install time. These passwords are stored in the `/etc/bacula/"
+"common_default_passwords` file. If a new component is installed on this "
+"system, it can benefit from this file to automatically be ready to "
+"authenticate itself, but in general, after everything is installed and "
+"configured, this file isn't needed anymore."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:87
+msgid "Director"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:89
+msgid ""
+"The Bacula Director is the central component of the system. This is where we:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:91
+msgid "Register the clients;"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:92
+msgid "Define the schedules;"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:93
+msgid "Define the file sets to be backed up;"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:94
+msgid "Define storage pools;"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:95
+msgid "Define the backup jobs;"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:97
+msgid ""
+"Bacula configuration files are formatted based on **resources** composed of "
+"**directives** surrounded by curly \"{}\" braces. Each Bacula component has "
+"an individual file in the `/etc/bacula` directory."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:99
+msgid ""
+"The default installation of the several bacula components will create "
+"configuration files in `/etc/bacula/` with some choices and examples. That "
+"is a good reference, but it does not apply to all cases."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:101
+msgid ""
+"All the following sections involve the `/etc/bacula/bacula-dir.conf` "
+"Director configuration file, unless stated otherwise."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:103
+msgid "The `Director` resource"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:105
+msgid "This block defines the attributes of the Director service:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:107
+msgid ""
+"Director {\n"
+"  Name = bacula-server-dir\n"
+"  DIRport = 9101\n"
+"  QueryFile = \"/etc/bacula/scripts/query.sql\"\n"
+"  WorkingDirectory = \"/var/lib/bacula\"\n"
+"  PidDirectory = \"/run/bacula\"\n"
+"  Maximum Concurrent Jobs = 20\n"
+"  Password = \"<randomly generated>\"\n"
+"  Messages = Daemon\n"
+"  #DirAddress = 127.0.0.1\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:121
+msgid "What you should inspect and change:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:123
+msgid ""
+"`Name`: it's common to use the format `$hostname-dir` for the director. For "
+"example, if the hostname is \"`bacula-server`\", the name here would be "
+"`bacula-server-dir`. By sticking to this pattern, less changes will have to "
+"be made to the config, as this is what the default installation already "
+"assumes."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:125
+msgid ""
+"`DirAddress`: by default this is set to the localhost address. In order to "
+"be able to perform remote backups, though, the director needs to be "
+"accessible on the network. To do that, simply remove or comment this "
+"parameter: in that case, the service will listen on all network interfaces "
+"available on the system."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:127
+msgid ""
+"`Password`: a random password will have been created for this installation, "
+"so it doesn't need to be changed, unless you would rather pick a different "
+"one."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:130
+msgid ""
+"For more details about all the options of the `Director` resource, please "
+"check the upstream [Director Resource](https://www.bacula.org/15.0.x-manuals/"
+"en/main/Configuring_Director.html#SECTION0023200000000000000000) "
+"documentation."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:133
+msgid "The `FileSet` resource"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:135
+msgid ""
+"Let's define what we want to backup. There will likely be multiple file sets "
+"defined in a production server, but as an example, here we will define a set "
+"for backing up the home directory:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:137
+msgid ""
+"FileSet {\n"
+"  Name = \"Home Set\"\n"
+"  Include {\n"
+"    Options {\n"
+"      signature = SHA256\n"
+"      aclsupport = yes\n"
+"      xattrsupport = yes\n"
+"    }\n"
+"    Options {\n"
+"        wilddir = \"/home/*/Downloads\"\n"
+"        wildfile = \"*.iso\"\n"
+"        exclude = yes\n"
+"    }\n"
+"    File = /home\n"
+"  }\n"
+"} \n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:156
+msgid ""
+"This example illustrates some interesting points, and shows the type of "
+"flexibility he have in defining File Sets:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:158
+msgid ""
+"`Name`: This defines the name of this file set, and will be referenced by "
+"other configuration blocks."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:160
+msgid ""
+"*Include Options*: the `Options` block can be used several times inside the "
+"`Include` block. Here we define that we want to include POSIX ACLs support, "
+"and extended attributes, and use the SHA256 hash algorithm, but perhaps more "
+"interesting is how we select which files to exclude from the set:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:162
+msgid ""
+"`wilddir`, `wildfile`: these parameters specify globbing expressions of "
+"directories and files to exclude from the set (because we also set `exclude "
+"= yes`). In this example, we are excluding potentially large files. "
+"Unfortunately there is no direct way to exclude files from a set based on "
+"their size, so we have to make some educated guesses using standard file "
+"extensions and directory locations."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:164
+msgid ""
+"`File`: This parameter can be specified multiple times, and it's additive. "
+"In this example we have it only used once, to select the `/home` directory "
+"and its subdirectories, subject to the exclusions defined in the `Options` "
+"block."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:167
+msgid ""
+"For more details about all the options of the `FileSet` resource, please "
+"check the upstream [FileSet Resource](https://www.bacula.org/15.0.x-manuals/"
+"en/main/Configuring_Director.html#SECTION0023700000000000000000) "
+"documentation."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:170
+msgid "The `Client` resource"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:172
+msgid ""
+"The `Client` resource is used to define a system to be backed up. That "
+"system will have at least the File Daemon installed, and will be contacted "
+"by the Director whenever there is a backup job for it."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:174
+msgid ""
+"The default installation will have defined this resource already, and it "
+"should be similar to the following:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:176
+msgid ""
+"# Client (File Services) to backup\n"
+"Client {\n"
+"  Name = bacula-server-fd\n"
+"  Address = bacula-server.lxd  # use the real hostname instead of "
+"\"localhost\"\n"
+"  FDPort = 9102\n"
+"  Catalog = MyCatalog\n"
+"  Password = \"<randomly generated>\"\n"
+"  File Retention = 60 days\n"
+"  Job Retention = 6 months\n"
+"  AutoPrune = yes\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:190
+msgid "Of note in this definition we have:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:192
+msgid ""
+"`Name`: As with other similar resources, the default name uses the format "
+"`$hostname-fd` (where `fd` stands for *File Daemon*)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:194
+msgid ""
+"`Address`: The default will be `localhost`, but we should be in the habit of "
+"using a real hostname, because in a more distributed installation, these "
+"hostnames will be sent to other services in other machines, and "
+"\"localhost\" will then be incorrect."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:196
+msgid ""
+"`Password`: The password was automatically generated, and should be kept as "
+"is unless you want to use another one."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:198
+msgid ""
+"`File Retention`, `Job Retention`: these should be adjusted according to "
+"your particular needs for each client. By default, the backup job named "
+"`BackupClient1` is configured to archive the Bacula Catalog. If you plan on "
+"using the server to back up more than one client you should change the name "
+"of this job to something more descriptive. To change the name, edit `/etc/"
+"bacula/bacula-dir.conf`:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:201
+msgid ""
+"`AutoPrune`: This setting makes Bacula automatically apply the retention "
+"parameters at the end of a backup job. It is enabled by default."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:204
+msgid ""
+"For more details about all the options of the `Client` resource, please "
+"check the upstream [Client Resource](https://www.bacula.org/15.0.x-manuals/"
+"en/main/Configuring_Director.html#SECTION00231300000000000000000) "
+"documentation."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:207
+msgid "The `Pool` resource"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:209
+msgid ""
+"A *Pool* in Bacula represents a collection of volumes. A *Volume* is a "
+"single physical tape, or a file on disk, and is where Bacula will write the "
+"backup data."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:211
+msgid ""
+"The default configuration file will have defined several *Pools* already. "
+"For this documentation, we are interested in the `File` pool:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:213
+msgid ""
+"Pool {\n"
+"  Name = File\n"
+"  Pool Type = Backup\n"
+"  Recycle = yes                  # Bacula can automatically recycle Volumes\n"
+"  AutoPrune = yes                # Prune expired volumes\n"
+"  Volume Retention = 365 days    # one year\n"
+"  Maximum Volume Bytes = 50G     # Limit Volume size\n"
+"  Maximum Volumes = 100          # Limit number of Volumes in Pool\n"
+"  Label Format = \"Vol-\"          # Auto label\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:226
+msgid ""
+"We will use this pool to backup to a directory on the server (which will "
+"usually be the mount point for a big storage device). The pool resource has "
+"some definitions that affect how large the backups can become, so these have "
+"to be checked:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:228
+msgid ""
+"`Name`: The name of the pool, which will be referenced in other resources."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:229
+msgid "`Volume Retention`: For how long volumes are kept."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:230
+msgid "`Maximum Volume Bytes`: What is the maximum size of each volume file."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:231
+msgid "`Maximum Volumes`: How many volume files are we going to keep at most."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:232
+msgid ""
+"`Label Format`: The prefix that each volume file will get. In this example, "
+"the files will be automatically named `Vol-0001`, `Vol-0002`, and so on."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:234
+msgid ""
+"With the values in the example above, we will be storing at most 50G * 100 = "
+"5000GB in this pool."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:237
+msgid ""
+"For more details about all the options of the `Pool` resource, please check "
+"the upstream [Pool Resource](https://www.bacula.org/15.0.x-manuals/en/main/"
+"Configuring_Director.html#SECTION00231600000000000000000) documentation."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:240
+msgid "The `Storage` resource"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:242
+msgid ""
+"The *Storage* resource in the bacula Director configuration file points at "
+"the system where the Storage component is running."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:244
+msgid ""
+"In our current setup, that's the same system where the Director is running, "
+"but we **MUST NOT** use `localhost` in the definition, because this "
+"configuration is also sent to the File component on other systems. In "
+"another system, `localhost` will mean itself, but the Storage daemon is not "
+"running over there."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:246
+msgid ""
+"This time we will have to change two configuration files: the Director one, "
+"and the Storage one. Let's begin by defining a `Storage` resource on `/etc/"
+"bacula/bacula-dir.conf`, the Director configuration file:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:248
+msgid ""
+"Storage {\n"
+"  Name = FileBackup\n"
+"  Address = bacula-server.lxd\n"
+"  SDPort = 9103\n"
+"  # For this password, use:\n"
+"  # sudo grep ^SDPASSWD /etc/bacula/common_default_passwords\n"
+"  Password = \"<SDPASSWD value>\"\n"
+"  Device = FileBackup\n"
+"  Media Type = File\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:261
+msgid "Here is what we have defined with the block above:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:263
+msgid ""
+"`Name`: The name of this Storage resource, which will be referenced in other "
+"places."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:265
+msgid ""
+"`Address`: The name of the system where the Storage daemon is running. "
+"Again, never use `localhost` here, even if it's the same system where the "
+"Director is running."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:267
+msgid ""
+"`Password`: The password that should be used when connecting to the Storage "
+"daemon. The installation of the packages will have generated a random "
+"password. It can be found either in the existing `Autochanger` definitions "
+"in `/etc/bacula/bacula-dir.conf`, or in `/etc/bacula/"
+"common_default_passwords` in the line for `SDPASSWD`, or in the Storage "
+"daemon configuration file `/etc/bacula/bacula-sd.conf`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:269
+msgid ""
+"`Device`: This must match an existing `Device` definition in the Storage "
+"daemon's configuration file (which will be covered next)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:271
+msgid ""
+"`Media Type`: Likewise, this must also match the same `Media Type` defined "
+"in the Storage daemon's configuration file."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:274
+msgid ""
+"For more details about all the options of the `Pool` resource, please check "
+"the upstream [Storage Resource](https://www.bacula.org/15.0.x-manuals/en/"
+"main/Configuring_Director.html#blb:StorageResource) documentation."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:277
+msgid ""
+"Next we need to edit the corresponding Storage daemon configuration in `/etc/"
+"bacula/bacula-sd.conf`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:279
+msgid ""
+"First, remove or comment out the `SDAddress` configuration, so that the "
+"daemon will listen on all network interfaces it finds:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:281
+msgid ""
+"Storage {\n"
+"  Name = bacula-server-sd\n"
+"  SDPort = 9103\n"
+"  WorkingDirectory = \"/var/lib/bacula\"\n"
+"  Pid Directory = \"/run/bacula\"\n"
+"  Plugin Directory = \"/usr/lib/bacula\"\n"
+"  Maximum Concurrent Jobs = 20\n"
+"  Encryption Command = \"/etc/bacula/scripts/key-manager.py getkey\"\n"
+"  #SDAddress = 127.0.0.1\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:294
+msgid "Important points for the config above:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:296
+msgid ""
+"`Name`: It's standard for Bacula systems to suffix the name of the system "
+"where a component is running with the abbreviation of that component. In "
+"this case, the name of the system is `bacula-server`, and the component we "
+"are defining is the Storage Daemon, hence the `-sd` suffix."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:298
+msgid ""
+"`SDAddress`: We need this daemon to listen on all interfaces so it's "
+"reachable from other systems, so we comment this line out and rely on the "
+"default which it to listen on all interfaces."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:300
+msgid "Next, let's define a `Device`, also in `/etc/bacula/bacula-sd.conf`:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:302
+msgid ""
+"Device {\n"
+"    Name = FileBackup\n"
+"    Media Type = File\n"
+"    Archive Device = /storage/backups\n"
+"    Random Access = yes\n"
+"    Automatic Mount = yes\n"
+"    Removable Media = no\n"
+"    Always Open = no\n"
+"    Label Media = yes\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:315
+msgid "What we need to pay close attention to here is:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:317
+msgid ""
+"`Name`: This has to match the name this device will be referred to in other "
+"services. In our case, it matches the name we are using in the `Device` "
+"entry of the `Storage` definition we added to the Director configuration "
+"file `/etc/bacula/bacula-dir.conf` earlier."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:319
+msgid ""
+"`Media Type`: Likewise, this has to match the entry we used in the `Storage` "
+"definition in the Director."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:321
+msgid ""
+"`Archive Device`: Since we are going to store backups as files, and not as "
+"tapes, the `Archive Device` configuration points to a directory. Here we are "
+"using `/storage/backups`, which can be the mount point of an external "
+"storage for example. This is the target directory of all backup jobs what "
+"will refer to this device of this storage server."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:323
+msgid ""
+"`Label Media`: Since we are using files and not real tapes, we want the "
+"Storage daemon to actually name the files for us. This configuration option "
+"allows it to do so."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:325
+msgid ""
+"Lastly, the Storage component needs to be told about the Director. This is "
+"done with a `Director` resource in `/etc/bacula/bacula-sd.conf`. No changes "
+"should be needed here because we installed the Storage component on the same "
+"host as the Director, but it's best to check:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:327
+msgid ""
+"Director {\n"
+"    Name = bacula-server-dir\n"
+"    Password = \"<randomly generated>\"\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:334
+msgid "These two options need to match the following:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:336
+msgid ""
+"`Name`: This names which Director is allowed to use this Storage component, "
+"and therefore needs to match the `Name` defined in the `Director` resource "
+"in `/etc/bacula/bacula-dir.conf` on the Director system."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:338
+msgid ""
+"`Password`: The password that the Director needs to use to authenticate "
+"against this Storage component. This needs to match the `Password` set in "
+"the `Storage` resource in `/etc/bacula/bacula-dir.conf` on the Directory "
+"system."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:340
+msgid ""
+"After making all changes to the `bacula-sd.conf` configuration file, restart "
+"the Storage Daemon:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:350
+msgid "The `Job` resource"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:352
+msgid ""
+"The `Job` resource is the basic unit in Bacula, and ties everything together:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:354
+msgid "Who is being backed up (`Client`)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:355
+msgid "What should be backed up (`FileSet`)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:356
+msgid ""
+"Where should the data be stored (`Storage`, `Pool`), and where to record the "
+"job (`Catalog`)"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:357
+msgid "When should the job run (`Schedule`)"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:359
+msgid ""
+"The default Director configuration file includes a default Job resource, and "
+"more Jobs can inherit from that."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:361
+msgid ""
+"Let's go over the Default Job resource first in `/etc/bacula/bacula-"
+"dir.conf` and change it a little bit:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:363
+msgid ""
+"JobDefs {\n"
+"  Name = \"DefaultJob\"\n"
+"  Type = Backup\n"
+"  Level = Incremental\n"
+"  Client = bacula-server-fd\n"
+"  FileSet = \"Home Set\"\n"
+"  Schedule = \"WeeklyCycle\"\n"
+"  Storage = FileBackup\n"
+"  Messages = Standard\n"
+"  Pool = File\n"
+"  SpoolAttributes = yes\n"
+"  Priority = 10\n"
+"  Write Bootstrap = \"/var/lib/bacula/%c.bsr\"\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:380
+msgid "This configuration is selecting some defaults:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:382
+msgid "`Name`: The name of this Job."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:383
+msgid ""
+"`Client`: To which client it applies. This must match an existing `Client {}"
+"` resource definition."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:384
+msgid ""
+"`FileSet`: The name of the `FileSet` resource that defines the data to be "
+"backed up. We changed it to `Home Set` in this example."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:385
+msgid ""
+"`Schedule`: The name of the `Schedule` resource that defines when this job "
+"should run."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:386
+msgid ""
+"`Storage`: Which `Storage` resource this job should use. We changed it to "
+"`FileBackup` in this example."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:387
+msgid "`Pool`: Which `Pool` resource this job should use."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:389
+msgid ""
+"We can now take advantage of this set of defaults, and define a new Job "
+"resource with minimal config:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:391
+msgid ""
+"Job {\n"
+"    Name = \"DirectorHomeBackup\"\n"
+"    JobDefs = \"DefaultJob\"\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:399
+msgid ""
+"A job has many attributes that can only be specified once. This means that "
+"jobs are pretty much specific to what is being backed up, and from where, "
+"among other things. It therefore helps to come up with a naming convention."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:401
+msgid ""
+"The upstream documentation has a section about [Naming Resources](https://"
+"docs.baculasystems.com/BEPlanningAndPreparation/BackupPolicy/NamingResources/"
+"index.html) with some suggestions."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:404
+msgid ""
+"We also need a Job definition for the restore task. The default "
+"configuration file will have a definition for this already, but it needs to "
+"be changed:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:406
+msgid ""
+"Job {\n"
+"    Name = \"RestoreFiles\"\n"
+"    Type = Restore\n"
+"    Client = bacula-server-fd\n"
+"    Storage = FileBackup\n"
+"    # The FileSet and Pool directives are not used by Restore Jobs\n"
+"    # but must not be removed\n"
+"    FileSet = \"Home Set\"\n"
+"    Pool = File\n"
+"    Messages = Standard\n"
+"    Where = /storage/restore\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:421
+msgid "Important parameters defined above:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:423
+msgid "`Name`: The name of this job."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:424
+msgid "`Type`: This is a job that restores backups (`Restore`)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:425
+msgid ""
+"`Client`: Where the files should be restored to. This can be overridden when "
+"the job is invoked."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:426
+msgid ""
+"`Storage`: The storage from where the backup should be restored. We changed "
+"it to `FileBackup` in this example."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:427
+msgid ""
+"`FileSet` and `Pool`: These are not used, but must be present and point to "
+"valid resources. We changed `FileSet` to `Home Set` in this example."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:428
+msgid ""
+"`Where`: The path where the restored files should be placed. This can also "
+"be overridden when the job is invoked. We changed it to `/storage/restore` "
+"in this example."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:431
+msgid ""
+"For more details about all the options of the `Job` resource, please check "
+"the upstream [Job Resource](https://www.bacula.org/15.0.x-manuals/en/main/"
+"Configuring_Director.html#blb:JobResource) documentation."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:434
+msgid "Storage daemon"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:436
+msgid ""
+"There isn't much more to configure for the Storage daemon after the Director "
+"configuration steps done earlier, but we still need to create the "
+"directories for the backup and restore jobs:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:453
+msgid ""
+"This will allow bacula, and only bacula, to read and write to the storage "
+"path. You can, of course, adjust the permissions and ownership to something "
+"that suits your deployment. Just be mindful that the bacula user needs to be "
+"able to create and remove files from the `/storage/backups` and `/storage/"
+"restore` paths, and that regular users should not be allowed to read those."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:456
+msgid ""
+"For more details about the Storage daemon configuration options, please "
+"check the upstream [Storage Daemon](https://www.bacula.org/15.0.x-manuals/en/"
+"main/Storage_Daemon_Configuratio.html) documentation."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:459
+msgid "File daemon"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:461
+msgid ""
+"The File daemon configuration is located in the `/etc/bacula/bacula-fd.conf` "
+"file, and the only remaining task is to make sure it listens on the network. "
+"To be fair, in this particular deployment layout, this is not strictly "
+"needed, as both the Director and Storage daemons are located on the same "
+"system, but making this change allows for those components to be split off "
+"to different systems should that need arise."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:463
+msgid ""
+"To make this change, we are going to remove or comment out the `FDAddress` "
+"option in the `FileDaemon` resource in `/etc/bacula/bacula-fd.conf` file:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:465
+msgid ""
+"FileDaemon {\n"
+"  Name = bacula-server-fd\n"
+"  FDport = 9102\n"
+"  WorkingDirectory = /var/lib/bacula\n"
+"  Pid Directory = /run/bacula\n"
+"  Maximum Concurrent Jobs = 20\n"
+"  Plugin Directory = /usr/lib/bacula\n"
+"  #FDAddress = 127.0.0.1\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:477
+msgid ""
+"After making the change and saving the file, restart the File daemon service:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:488
+msgid ""
+"For more details about the File daemon configuration, please check the "
+"upstream [File Daemon](https://www.bacula.org/15.0.x-manuals/en/main/"
+"Client_File_daemon_Configur.html) documentation."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:492
+msgid "Console"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:494
+msgid ""
+"There is no further configuration to be done for the Console at this time. "
+"The defaults selected and adjusted by the package install are sufficient. "
+"The configuration file is `/etc/bacula/bconsole.conf`, and more details are "
+"available in the upstream [Console Configuration](https://www.bacula.org/"
+"15.0.x-manuals/en/main/Console_Configuration.html) documentation."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:496
+msgid ""
+"The Console can be used to query the Director about jobs, but to use the "
+"Console with a *non-root* user, the user needs to be in the **Bacula "
+"group**. To add a user to the Bacula group, run the following command from a "
+"terminal:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:506
+msgid ""
+"Replace `<username>` with the actual username. Also, if you are adding the "
+"current user to the group you should log out and back in for the new "
+"permissions to take effect."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:509
+msgid ""
+"Be mindful of who is added to the `bacula` group: members of this group are "
+"able to read all the data that is being backed up!"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:512
+msgid "Cleaning up"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:514
+msgid ""
+"We have added new resources to some Bacula components, and changed some "
+"existing ones. There are also resources we didn't touch, but they will show "
+"up in the console or logs. Optionally, we can remove them to cleanup our "
+"config files."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:516
+msgid "In `/etc/bacula/bacula-dir.conf`:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:518
+msgid ""
+"All the `Autochanger` resources can be removed, since they are not referred "
+"to by any other resource."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:520
+msgid "In `/etc/bacula/bacula-sd.conf`:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:522
+msgid "The `Autochanger` resources can be removed, as it's not being used."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:523
+msgid ""
+"The `FileChgr1-Dev1`, `FileChgr1-Dev2`, `FileChgr2-Dev1`, and `FileChgr2-"
+"Dev2` Devices, referred to by the Autochangers above, should then also be "
+"removed."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:525
+msgid ""
+"We made many changes to a few configuration files, so let's restart all the "
+"related services:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:535
+msgid "Running a backup job"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:537
+msgid "We now have everything in place to run our first backup job."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:539
+msgid ""
+"On the Bacula Director system, run the `bconsole` command as root to enter "
+"the Bacula Console:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:549
+msgid ""
+"The command will connect to the the local Director, and open up an "
+"interactive prompt:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"Connecting to Director localhost:9101\n"
+"1000 OK: 10002 bacula-server-dir Version: 15.0.3 (25 March 2025)\n"
+"Enter a period to cancel a command.\n"
+"*"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:559
+msgid ""
+"You can type `help` for a full list of all the available commands, and `help "
+"<command>` for more detailed information about the specific `<command>`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:561
+msgid ""
+"For example, to obtain help text about the `run` command, type `help run` to "
+"obtain the following output:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"  Command       Description\n"
+"  =======       ===========\n"
+"  run           Run a job\n"
+"\n"
+"Arguments:\n"
+"  job=<job-name> client=<client-name>\n"
+"  fileset=<FileSet-name> level=<level-keyword>\n"
+"  storage=<storage-name> where=<directory-prefix>\n"
+"  when=<universal-time-specification> pool=<pool-name>\n"
+"  nextpool=<next-pool-name> comment=<text> accurate=<bool> spooldata=<bool> "
+"yes\n"
+"\n"
+"When at a prompt, entering a period cancels the command."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:579
+msgid ""
+"Let's interactively run a backup job. The output below will show the `run` "
+"command and all the replies that were typed in response to the console "
+"prompts:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"*run\n"
+"Using Catalog \"MyCatalog\"\n"
+"A job name must be specified.\n"
+"The defined Job resources are:\n"
+"     1: HomeBackup\n"
+"     2: BackupCatalog\n"
+"     3: RestoreFiles\n"
+"Select Job resource (1-3): 1\n"
+"Run Backup job\n"
+"JobName:  HomeBackup\n"
+"Level:    Incremental\n"
+"Client:   bacula-server-fd\n"
+"FileSet:  Home Set\n"
+"Pool:     File (From Job resource)\n"
+"Storage:  FileBackup (From Job resource)\n"
+"When:     2025-10-20 20:21:03\n"
+"Priority: 10\n"
+"OK to run? (Yes/mod/no): yes\n"
+"Job queued. JobId=7"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:604
+msgid "Let's unpack this:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:606
+msgid ""
+"`run`: This is the command. Since no parameters were given, Bacula will ask "
+"for what's missing."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:607
+msgid ""
+"Which job should be run: `HomeBackup` is the job we defined in this how-to, "
+"and we select it by its index number."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:608
+msgid ""
+"Summary: at the end, we are given a summary of the job. Here we can still "
+"change values via the `mod` reply, but for now let's just accept those "
+"values and reply `yes`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:609
+msgid ""
+"JobId: the job is accepted, and we are given an ID. In this case, it was "
+"\"`7`\"."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:611
+msgid "To check the result of a job, there are several methods:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:613
+msgid ""
+"Messages: right after scheduling the job, it's likely something will be "
+"logged. You can run the `messages` command, and it will show the latest "
+"unread messages (and also mark them as read, so you can only benefit from "
+"this once)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:614
+msgid ""
+"The `list jobs` command, to list all jobs, or, more specifically, `list "
+"jobid=7` to list a particular job."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:615
+msgid ""
+"Inspect the full log of that particular job, via the `list joblog jobid=<N>` "
+"command."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:616
+msgid ""
+"Server log: you can inspect the server log at `/var/log/bacula/bacula.log`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:618
+msgid "For example, if we run `list jobid=7`, this is the output:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"+-------+------------+---------------------+------+-------+----------"
+"+----------+-----------+\n"
+"| jobid | name       | starttime           | type | level | jobfiles | "
+"jobbytes | jobstatus |\n"
+"+-------+------------+---------------------+------+-------+----------"
+"+----------+-----------+\n"
+"|     7 | HomeBackup | 2025-10-20 20:21:11 | B    | I     |        0 "
+"|        0 | T         |\n"
+"+-------+------------+---------------------+------+-------+----------"
+"+----------+-----------+"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:629
+msgid ""
+"That tells us some details about this job, in particular that it finished "
+"correctly (the `T` code)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:632
+msgid ""
+"For a list of status and error codes, check the upstream [Job status and "
+"Error codes tables](https://www.bacula.org/15.0.x-manuals/en/main/"
+"Job_status_Error_codes.html#blb:director:job:status)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:635
+msgid ""
+"To see the full log of this specific job, we can use the `list joblog "
+"jobid=7` command. This is quite detailed, and the output below is truncated "
+"for brevity:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"+----------------------------------------------------------------------------------------------------"
+"+\n"
+"| "
+"logtext                                                                                              "
+"|\n"
+"+----------------------------------------------------------------------------------------------------"
+"+\n"
+"| bacula-server-dir JobId 7: Start Backup JobId 7, "
+"Job=HomeBackup.2025-10-20_20.21.08_03               |\n"
+"| bacula-server-dir JobId 7: Connected to Storage \"FileBackup\" at bacula-"
+"server.lxd:9103 with TLS      |\n"
+"| bacula-server-dir JobId 7: Using Device \"FileBackup\" to "
+"write.                                       |\n"
+"...\n"
+"  Build OS:               x86_64-pc-linux-gnu ubuntu 25.10\n"
+"  JobId:                  7\n"
+"  Job:                    HomeBackup.2025-10-20_20.21.08_03\n"
+"  Backup Level:           Incremental, since=2025-10-20 18:11:00\n"
+"  Client:                 \"bacula-server-fd\" 15.0.3 (25Mar25) x86_64-pc-"
+"linux-gnu,ubuntu,25.10\n"
+"  FileSet:                \"Home Set\" 2025-10-20 16:27:31\n"
+"  Pool:                   \"File\" (From Job resource)\n"
+"  Catalog:                \"MyCatalog\" (From Client resource)\n"
+"  Storage:                \"FileBackup\" (From Job resource)\n"
+"...\n"
+"  Non-fatal FD errors:    0\n"
+"  SD Errors:              0\n"
+"  FD termination status:  OK\n"
+"  SD termination status:  OK\n"
+"  Termination:            Backup "
+"OK                                                                    |\n"
+"..."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:664
+msgid ""
+"If we inspect the backup target location on the Storage server (which in "
+"this deployment is the same as the Director), we can see that a volume file "
+"was created:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid "-rw-r----- 1 bacula tape 345K Oct 20 20:21 /storage/backups/Vol-0001"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:671
+msgid "Restoring a backup"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:673
+msgid ""
+"So what is it that was backed up? This job used the `Home Set`, so we expect "
+"to see files from the `/home` directory. To see what are the contents of "
+"that backup job, we can use the `restore` command (the `RestoreFiles` job "
+"should never be executed directly). Below is the output of an interactive "
+"`restore` session where we selected the option \"Select the most recent "
+"backup for a client\":"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"First you select one or more JobIds that contain files\n"
+"to be restored. You will be presented several methods\n"
+"of specifying the JobIds. Then you will be allowed to\n"
+"select which files from those JobIds are to be restored.\n"
+"\n"
+"To select the JobIds, you have the following choices:\n"
+"     1: List last 20 Jobs run\n"
+"...\n"
+"     5: Select the most recent backup for a client\n"
+"...\n"
+"Select item:  (1-14): 5\n"
+"Automatically selected Client: bacula-server-fd\n"
+"Automatically selected FileSet: Home Set\n"
+"+-------+-------+----------+----------+---------------------+------------+\n"
+"| jobid | level | jobfiles | jobbytes | starttime           | volumename |\n"
+"+-------+-------+----------+----------+---------------------+------------+\n"
+"|     4 | F     |      266 |  312,756 | 2025-10-20 17:34:43 | Vol-0001   |\n"
+"|     5 | I     |        3 |       32 | 2025-10-20 18:11:00 | Vol-0001   |\n"
+"+-------+-------+----------+----------+---------------------+------------+\n"
+"You have selected the following JobIds: 4,5\n"
+"...\n"
+"You are now entering file selection mode where you add (mark) and\n"
+"remove (unmark) files to be restored. No files are initially added, unless\n"
+"you used the \"all\" keyword on the command line.\n"
+"Enter \"done\" to leave this mode.\n"
+"\n"
+"cwd is: /\n"
+"$"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:707
+msgid ""
+"Here we can navigate the filesystem and inspect which files are part of the "
+"backup:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"drwxr-xr-x   1 root     root              12  2025-10-20 14:03:44  /home/"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid "cwd is: /home/ubuntu/"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"-rw-------   1 ubuntu   ubuntu            32  2025-10-20 18:10:51  /home/"
+"ubuntu/.bash_history\n"
+"-rw-r--r--   1 ubuntu   ubuntu           220  2025-10-20 14:03:50  /home/"
+"ubuntu/.bash_logout\n"
+"-rw-r--r--   1 ubuntu   ubuntu          3830  2025-10-20 14:03:50  /home/"
+"ubuntu/.bashrc\n"
+"-rw-r--r--   1 ubuntu   ubuntu           807  2025-10-20 14:03:44  /home/"
+"ubuntu/.profile\n"
+"drwx------   1 ubuntu   ubuntu            30  2025-10-20 14:03:45  /home/"
+"ubuntu/.ssh/\n"
+"-rw-rw-r--   1 ubuntu   ubuntu             0  2025-10-20 18:10:50  /home/"
+"ubuntu/this-is-on-the-server.txt"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:744
+msgid ""
+"To restore a file, we use the `mark` command on it. For example, let's "
+"restore `/home/ubuntu/.tmux.conf`:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid "1 file marked."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"Bootstrap records written to /var/lib/bacula/bacula-server-"
+"dir.restore.1.bsr\n"
+"\n"
+"The Job will require the following (*=>InChanger):\n"
+"   Volume(s)                 Storage(s)                SD Device(s)\n"
+"===========================================================================\n"
+"\n"
+"    Vol-0001                  FileBackup                FileBackup\n"
+"\n"
+"Volumes marked with \"*\" are in the Autochanger.\n"
+"\n"
+"\n"
+"1 file selected to be restored.\n"
+"\n"
+"Run Restore job\n"
+"JobName:         RestoreFiles\n"
+"Bootstrap:       /var/lib/bacula/bacula-server-dir.restore.1.bsr\n"
+"Where:           /storage/restore\n"
+"Replace:         Always\n"
+"FileSet:         Home Set\n"
+"Backup Client:   bacula-server-fd\n"
+"Restore Client:  bacula-server-fd\n"
+"Storage:         FileBackup\n"
+"When:            2025-10-20 21:02:37\n"
+"Catalog:         MyCatalog\n"
+"Priority:        10\n"
+"Plugin Options:  *None*\n"
+"OK to run? (Yes/mod/no):"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:791
+msgid ""
+"Now we have some choices. Notice how the `RestoreFiles` job was "
+"automatically selected. That's the only job of the type `Restore` that we "
+"defined in the Director configuration earlier. It has certain default "
+"values, and we can either accept those (by replying `yes`), or modify them "
+"(by replying `mod`)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:793
+msgid ""
+"If we accept these default, the marked files will be restored to the `/"
+"storage/restore` path on the `bacula-server-fd` system:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"OK to run? (Yes/mod/no): yes\n"
+"Job queued. JobId=8\n"
+"*"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:802
+msgid ""
+"And indeed, if we inspect that location, we see the file that we marked for "
+"restoration:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"-rw-r--r-- 1 ubuntu ubuntu 2.4K Oct 20 14:03 /storage/restore/home/"
+"ubuntu/.tmux.conf"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:809
+msgid ""
+"If we wanted to restore it to its original place, for example, if the user "
+"mistakenly deleted it and wanted it back, we would select the `mod` option "
+"to change where the file should be placed:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"OK to run? (Yes/mod/no): mod\n"
+"Parameters to modify:\n"
+"     1: Level\n"
+"     2: Storage\n"
+"     3: Job\n"
+"     4: FileSet\n"
+"     5: Restore Client\n"
+"     6: When\n"
+"     7: Priority\n"
+"     8: Bootstrap\n"
+"     9: Where\n"
+"    10: File Relocation\n"
+"    11: Replace\n"
+"    12: JobId\n"
+"    13: Plugin Options\n"
+"Select parameter to modify (1-13): 9\n"
+"Please enter the full path prefix for restore (/ for none): /\n"
+"Run Restore job\n"
+"JobName:         RestoreFiles\n"
+"Bootstrap:       /var/lib/bacula/bacula-server-dir.restore.2.bsr\n"
+"Where:\n"
+"Replace:         Always\n"
+"FileSet:         Home Set\n"
+"Backup Client:   bacula-server-fd\n"
+"Restore Client:  bacula-server-fd\n"
+"Storage:         FileBackup\n"
+"When:            2025-10-20 21:11:55\n"
+"Catalog:         MyCatalog\n"
+"Priority:        10\n"
+"Plugin Options:  *None*\n"
+"OK to run? (Yes/mod/no): yes\n"
+"Job queued. JobId=9"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:847
+msgid ""
+"By giving a restoration prefix of `/`, we are essentially asking to restore "
+"the file at its original full path."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:850
+msgid "Adding a client"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:852
+msgid ""
+"If we want to start backing up a new system, we need to install the File "
+"Daemon on that system and include it in the Bacula Director. In this "
+"example, the new system we are adding is called `workstation1`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:854
+msgid ""
+"First, on the system that we want to add, let's install the client portion "
+"of Bacula, which is the File Daemon component:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:864
+msgid ""
+"Next, update the Director resource in `/etc/bacula/bacula-fd.conf` to point "
+"at the existing Director we have already deployed:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:866
+msgid ""
+"Director {\n"
+"  Name = bacula-server-dir # same as Director's Name on the Director server\n"
+"  Password = \"<randomly generated>\"\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:873
+#: ../../../how-to/storage/backups/install-bacula.md:928
+msgid "Notes:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:875
+msgid ""
+"`Name`: This has to be the same name set on the Director's `/etc/bacula/"
+"bacula-dir.conf` file, in the `Director` resource over there. It's not the "
+"hostname."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:876
+msgid ""
+"`Password`: The password was randomly generated when the `bacula-fd` package "
+"was installed. This password has to match the password in the new `Client` "
+"resource that we will add to the Director next, so keep note of it."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:878
+msgid ""
+"Also in `/etc/bacula/bacula-fd.conf`, we have to remove or comment out the "
+"`FDAddress` parameter in the `FileDaemon` resource, so that this service "
+"will listen on all available network interfaces, and not just localhost:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:880
+msgid ""
+"FileDaemon {\n"
+"  Name = workstation1-fd\n"
+"  FDport = 9102           # where we listen for the director\n"
+"  WorkingDirectory = /var/lib/bacula\n"
+"  Pid Directory = /run/bacula\n"
+"  Maximum Concurrent Jobs = 20\n"
+"  Plugin Directory = /usr/lib/bacula\n"
+"  #FDAddress = 127.0.0.1  # default is to listen on all interfaces\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:892
+msgid ""
+"And finally, in the same file, update the `Messages` resource and update the "
+"Director name in there as well:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:894
+msgid ""
+"Messages {\n"
+"    Name = Standard\n"
+"    director = bacula-server-dir = all, !skipped, !restored, !verified, !"
+"saved\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:901
+msgid "With these changes done, restart the File Daemon:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:911
+msgid ""
+"Now we switch to the Director system, where we have to let it know about "
+"this new Client that we just provisioned."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:913
+msgid "In `/etc/bacula/bacula-dir.conf`, add a new `Client` resource:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:915
+msgid ""
+"Client {\n"
+"    Name = workstation1-fd\n"
+"    Address = workstation1.lxd\n"
+"    FDPort = 9102\n"
+"    Catalog = MyCatalog\n"
+"    Password = \"<to be filled in>\" # password from bacula-fd.conf on "
+"workstation1-fd\n"
+"    File Retention = 60 days\n"
+"    Job Retention = 6 months\n"
+"    AutoPrune = yes\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:930
+msgid ""
+"`Name`: The name has to match the name defined in the `FileDaemon` resource "
+"from `/etc/bacula/bacula-fd.conf` of the system we just added."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:931
+msgid ""
+"`Password`: The password has to be the same as the one defined in the "
+"`Director` resource from `/etc/bacula/bacula-fd.conf` of that system."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:932
+msgid "`Address`: The hostname or IP of the system we added."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:934
+msgid "This makes the Director know how to reach the new client."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:936
+msgid ""
+"Now we have to define a new job to backup files from this new client. Again "
+"on `/etc/bacula/bacula-dir.conf` on the Director, let's add a new `Job` "
+"resource:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:938
+msgid ""
+"Job {\n"
+"    Name = \"BackupWorkstation\"\n"
+"    JobDefs = \"DefaultJob\"\n"
+"    Client = workstation1-fd\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:946
+msgid ""
+"This job inherits all parameters from the `DefaultJob`, and just overrides "
+"the client."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:948
+msgid "With this done, we can restart the Director:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:958
+msgid ""
+"If we now enter the Bacula console, we should be able to list the new "
+"client, and run its new backup job:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"*list clients\n"
+"Automatically selected Catalog: MyCatalog\n"
+"Using Catalog \"MyCatalog\"\n"
+"+----------+------------------+---------------+--------------+\n"
+"| clientid | name             | fileretention | jobretention |\n"
+"+----------+------------------+---------------+--------------+\n"
+"|        1 | bacula-server-fd |     5,184,000 |   15,552,000 |\n"
+"|        2 | workstation1-fd  |     5,184,000 |   15,552,000 |\n"
+"+----------+------------------+---------------+--------------+"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:973
+msgid "Let's run the new `BackupWorkstation` job:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"*run\n"
+"Using Catalog \"MyCatalog\"\n"
+"A job name must be specified.\n"
+"The defined Job resources are:\n"
+"     1: HomeBackup\n"
+"     2: BackupWorkstation\n"
+"     3: BackupCatalog\n"
+"     4: RestoreFiles\n"
+"Select Job resource (1-4): 2\n"
+"Run Backup job\n"
+"JobName:  BackupWorkstation\n"
+"Level:    Incremental\n"
+"Client:   workstation1-fd\n"
+"FileSet:  Home Set\n"
+"Pool:     File (From Job resource)\n"
+"Storage:  FileBackup (From Job resource)\n"
+"When:     2025-10-21 21:02:48\n"
+"Priority: 10\n"
+"OK to run? (Yes/mod/no): yes\n"
+"Job queued. JobId=14\n"
+"You have messages."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:1000
+msgid ""
+"And for a quick check of the contents (for testing, there was a file called "
+"`this-is-workstation1.txt` in `/home/ubuntu` on that system):"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:-1
+msgid ""
+"*restore\n"
+"...\n"
+"     5: Select the most recent backup for a client\n"
+"...\n"
+"Select item:  (1-14): 5\n"
+"Defined Clients:\n"
+"     1: bacula-server-fd\n"
+"     2: workstation1-fd\n"
+"Select the Client (1-2): 2\n"
+"...\n"
+"$ cd home/ubuntu\n"
+"cwd is: /home/ubuntu/\n"
+"$ dir this*\n"
+"-rw-rw-r--   1 ubuntu   ubuntu             0  2025-10-21 21:02:08  /home/"
+"ubuntu/this-is-workstation1.txt"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:1020
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../how-to/storage/backups/install-bacula.md:1022
+msgid ""
+"For more Bacula configuration options, refer to the [Bacula documentation]"
+"(https://www.bacula.org/documentation/documentation/)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-bacula.md:1024
+msgid ""
+"The [Bacula home page](https://www.bacula.org/) contains the latest Bacula "
+"news and developments."
+msgstr ""

@@ -1,0 +1,787 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/network-tools/install-dns.md:0
+msgid ""
+"Install and configure BIND9 DNS server on Ubuntu to map IP addresses and "
+"FQDNs, with tools for testing and troubleshooting DNS issues."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:7
+msgid "Topics: How-to Networking"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:13
+msgid "Domain Name Service (DNS)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:16
+msgid ""
+"Domain Name Service (DNS) is an Internet service that maps IP addresses and "
+"{term}`fully qualified domain names (FQDN) <FQDN>` to one another. In this "
+"way, DNS alleviates the need to remember IP addresses. Computers that run "
+"DNS are called **name servers**. Ubuntu ships with the Berkeley Internet "
+"Naming Daemon (BIND), the most common program used for maintaining a name "
+"server on Linux."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:18
+msgid "Install DNS"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:20
+msgid ""
+"At a terminal prompt, run the following command to install the `bind9` "
+"package:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:30
+msgid ""
+"A useful package for testing and troubleshooting DNS issues is the "
+"`dnsutils` package. Very often these tools will be installed already, but to "
+"check and/or install `dnsutils` enter the following:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:40
+msgid "DNS configuration overview"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:42
+msgid ""
+"There are many ways to configure BIND9. Some of the most common "
+"configurations include a caching nameserver, primary server, and secondary "
+"server."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:44
+msgid ""
+"When configured as a **caching nameserver**, BIND9 will find the answer to "
+"name queries and remember the answer when the domain is queried again."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:46
+msgid ""
+"As a **primary server**, BIND9 reads the data for a zone from a file on its "
+"host, and is authoritative for that zone."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:48
+msgid ""
+"As a **secondary server**, BIND9 gets the zone data from another nameserver "
+"that is authoritative for the zone."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:50
+msgid "Configuration files"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:52
+msgid ""
+"The DNS configuration files are stored in the `/etc/bind` directory. The "
+"primary configuration file is `/etc/bind/named.conf`, which in the layout "
+"provided by the package just includes these files:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:54
+msgid "**`/etc/bind/named.conf.options`**: Global DNS options"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:55
+msgid "**`/etc/bind/named.conf.local`**: For your zones"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:56
+msgid ""
+"**`/etc/bind/named.conf.default-zones`**: Default zones such as localhost, "
+"its reverse, and the root hints"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:58
+msgid ""
+"The root nameservers are provided by the `/usr/share/dns/root.hints` file "
+"shipped with the `dns-root-data` package, and is referenced in the "
+"`named.conf.default-zones` configuration file above. Up until Ubuntu 18.04 "
+"LTS it used to be described in the file `/etc/bind/db.root`."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:60
+msgid ""
+"It is possible to configure the same server to be a caching name server, "
+"primary, and secondary: it all depends on the zones it is serving. A server "
+"can be the Start of Authority (SOA) for one zone, while providing secondary "
+"service for another zone. All the while providing caching services for hosts "
+"on the local LAN."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:62
+msgid "Set up a caching nameserver"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:64
+msgid ""
+"The default configuration acts as a caching server. Edit `/etc/bind/"
+"named.conf.options` to set the IP addresses of your ISP's DNS servers. Add "
+"or modify the `options` block so that it includes a `forwarders` section as "
+"follows:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:66
+msgid ""
+"options {\n"
+"    forwarders {\n"
+"        1.2.3.4;\n"
+"        5.6.7.8;\n"
+"    };\n"
+"};\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:76
+msgid ""
+"Replace `1.2.3.4` and `5.6.7.8` with the IP addresses of actual nameservers."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:79
+msgid ""
+"To enable the new configuration, restart the DNS server. From a terminal "
+"prompt, run:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:89
+msgid ""
+"{ref}`See the dig section <dns-dig>` for information on testing a caching "
+"DNS server."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:91
+msgid "Set up a primary server"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:93
+msgid ""
+"In this section BIND9 will be configured as the primary server for the "
+"domain `example.com`. You can replace `example.com` with your FQDN (Fully "
+"Qualified Domain Name)."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:95
+msgid "Forward zone file"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:97
+msgid ""
+"To add a DNS zone to BIND9, turning BIND9 into a primary server, first edit "
+"`/etc/bind/named.conf.local`:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:99
+msgid ""
+"zone \"example.com\" {\n"
+"    type master;\n"
+"    file \"/etc/bind/db.example.com\";\n"
+"};\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:107
+msgid ""
+"If BIND will be receiving automatic updates to the file as with {term}"
+"`DDNS`, then use `/var/lib/bind/db.example.com` rather than `/etc/bind/"
+"db.example.com` both here and in the copy command below."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:110
+msgid ""
+"Now, create a zone file in `/etc/bind/db.example.com`. Up until Ubuntu 25.04 "
+"this could be copied from a template, e.g. in `/etc/bind/db.local`."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:112
+msgid ""
+"Edit the new zone file `/etc/bind/db.example.com` adding the {term}`FQDN` of "
+"your server, including the additional `.` at the end, the nameserver's IP "
+"address and a valid email address (`root@example.com`), but with a `.` "
+"instead of the usual `@` symbol, again including the `.` at the end. You can "
+"add a comment at the top (using semicolons), to indicate the domain that "
+"this file is for."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:114
+msgid ""
+"Create an **A record** for the base domain, `example.com`. Also, create an "
+"**A record** for `ns.example.com`, the name server in this example:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:116
+msgid ""
+";\n"
+"; BIND data file for example.com\n"
+";\n"
+"$TTL    604800\n"
+"@       IN      SOA     example.com. root.example.com. (\n"
+"                              2         ; Serial\n"
+"                         604800         ; Refresh\n"
+"                          86400         ; Retry\n"
+"                        2419200         ; Expire\n"
+"                         604800 )       ; Negative Cache TTL\n"
+"\n"
+"@       IN      NS      ns.example.com.\n"
+"@       IN      A       192.168.1.10\n"
+"@       IN      AAAA    2001:db8::10\n"
+"ns      IN      A       192.168.1.10\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:134
+msgid ""
+"You must increment the `Serial Number` every time you make changes to the "
+"zone file. If you make multiple changes before restarting BIND9, only "
+"increment `Serial` once."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:136
+msgid ""
+"Now, you can add DNS records to the bottom of the zone file. See {ref}"
+"`common-record-types` for details."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:139
+msgid ""
+"Many admins like to use the \"last edited\" date as the Serial of a zone, "
+"such as **`2020012100`** which is **`yyyymmddss`** (where **`ss`** is the "
+"Serial Number)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:142
+msgid ""
+"Once you have made changes to the zone file, BIND9 needs to be restarted for "
+"the changes to take effect:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:152
+msgid "Reverse zone file"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:154
+msgid ""
+"Now that the zone is set up and resolving names to IP Addresses, a **reverse "
+"zone** needs to be added to allow DNS to resolve an address to a name."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:156
+msgid "Edit `/etc/bind/named.conf.local` and add the following:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:158
+msgid ""
+"zone \"1.168.192.in-addr.arpa\" {\n"
+"    type master;\n"
+"    file \"/etc/bind/db.192\";\n"
+"};\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:166
+msgid ""
+"Replace `1.168.192` with the first three octets of whatever network you are "
+"using. Also, name the zone file `/etc/bind/db.192` appropriately. It should "
+"match the first octet of your network."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:169
+msgid ""
+"Now create the `/etc/bind/db.192` file, changing the same options as `/etc/"
+"bind/db.example.com`:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:171
+msgid ""
+";\n"
+"; BIND reverse data file for local 192.168.1.XXX net\n"
+";\n"
+"$TTL    604800\n"
+"@       IN      SOA     ns.example.com. root.example.com. (\n"
+"                              2         ; Serial\n"
+"                         604800         ; Refresh\n"
+"                          86400         ; Retry\n"
+"                        2419200         ; Expire\n"
+"                         604800 )       ; Negative Cache TTL\n"
+";\n"
+"@       IN      NS      ns.\n"
+"10      IN      PTR     ns.example.com.\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:187
+msgid ""
+"The `Serial Number` in the reverse zone needs to be incremented on each "
+"change as well. For each **A record** you configure in `/etc/bind/"
+"db.example.com` that is for a different address, you will need to create a "
+"**PTR record** in `/etc/bind/db.192`."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:189
+msgid "After creating the reverse zone file restart BIND9:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:199
+msgid "Set up a secondary server"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:201
+msgid ""
+"Once a primary server has been configured, a **secondary server** is highly "
+"recommended. This will maintain the availability of the domain if the "
+"primary becomes unavailable."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:203
+msgid ""
+"First, on the primary server, the zone transfer needs to be allowed. Add the "
+"`allow-transfer` option to the example **Forward** and **Reverse** zone "
+"definitions in `/etc/bind/named.conf.local`:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:205
+msgid ""
+"zone \"example.com\" {\n"
+"    type master;\n"
+"    file \"/etc/bind/db.example.com\";\n"
+"    allow-transfer { 192.168.1.11; };\n"
+"};\n"
+"    \n"
+"zone \"1.168.192.in-addr.arpa\" {\n"
+"    type master;\n"
+"    file \"/etc/bind/db.192\";\n"
+"    allow-transfer { 192.168.1.11; };\n"
+"};\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:220
+msgid ""
+"Replace `192.168.1.11` with the IP address of your secondary nameserver."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:223
+msgid "Restart BIND9 on the primary server:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:233
+msgid ""
+"Next, on the secondary server, install the `bind9` package the same way as "
+"on the primary. Then edit the `/etc/bind/named.conf.local` and add the "
+"following declarations for the Forward and Reverse zones:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:235
+msgid ""
+"zone \"example.com\" {\n"
+"    type secondary;\n"
+"    file \"db.example.com\";\n"
+"    masters { 192.168.1.10; };\n"
+"};        \n"
+"          \n"
+"zone \"1.168.192.in-addr.arpa\" {\n"
+"    type secondary;\n"
+"    file \"db.192\";\n"
+"    masters { 192.168.1.10; };\n"
+"};\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:249
+msgid ""
+"Once again, replace `192.168.1.10` with the IP address of your primary "
+"nameserver, then restart BIND9 on the secondary server:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:259
+msgid ""
+"In `/var/log/syslog` you should see something similar to the following (some "
+"lines have been split to fit the format of this document):"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:261
+msgid ""
+"client 192.168.1.10#39448: received notify for zone '1.168.192.in-"
+"addr.arpa'\n"
+"zone 1.168.192.in-addr.arpa/IN: Transfer started.\n"
+"transfer of '100.18.172.in-addr.arpa/IN' from 192.168.1.10#53:\n"
+" connected using 192.168.1.11#37531\n"
+"zone 1.168.192.in-addr.arpa/IN: transferred serial 5\n"
+"transfer of '100.18.172.in-addr.arpa/IN' from 192.168.1.10#53:\n"
+" Transfer completed: 1 messages, \n"
+"6 records, 212 bytes, 0.002 secs (106000 bytes/sec)\n"
+"zone 1.168.192.in-addr.arpa/IN: sending notifies (serial 5)\n"
+"    \n"
+"client 192.168.1.10#20329: received notify for zone 'example.com'\n"
+"zone example.com/IN: Transfer started.\n"
+"transfer of 'example.com/IN' from 192.168.1.10#53: connected using "
+"192.168.1.11#38577\n"
+"zone example.com/IN: transferred serial 5\n"
+"transfer of 'example.com/IN' from 192.168.1.10#53: Transfer completed: 1 "
+"messages, \n"
+"8 records, 225 bytes, 0.002 secs (112500 bytes/sec)\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:281
+msgid ""
+"A zone is only transferred if the `Serial Number` on the primary is larger "
+"than the one on the secondary. If you want to have your primary DNS notify "
+"other secondary DNS servers of zone changes, you can add `also-notify "
+"{ ipaddress; };` to `/etc/bind/named.conf.local` as shown in the example "
+"below:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:284
+msgid ""
+"zone \"example.com\" {\n"
+"    type master;\n"
+"    file \"/etc/bind/db.example.com\";\n"
+"    allow-transfer { 192.168.1.11; };\n"
+"    also-notify { 192.168.1.11; }; \n"
+"};\n"
+"\n"
+"zone \"1.168.192.in-addr.arpa\" {\n"
+"    type master;\n"
+"    file \"/etc/bind/db.192\";\n"
+"    allow-transfer { 192.168.1.11; };\n"
+"    also-notify { 192.168.1.11; }; \n"
+"};\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:301
+msgid ""
+"The default directory for non-authoritative zone files is `/var/cache/bind/"
+"`. This directory is also configured in AppArmor to allow the named daemon "
+"to write to it. See this page for {ref}`more information on AppArmor "
+"<apparmor>`."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:304
+msgid "Testing your setup"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:306
+msgid "resolv.conf"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:308
+msgid ""
+"The first step in testing BIND9 is to add the nameserver's IP address to a "
+"**hosts resolver**. The Primary nameserver should be configured as well as "
+"another host to double check things. Refer to {ref}`DNS client configuration "
+"<dns-client-configuration>` for details on adding nameserver addresses to "
+"your network clients. In the end your `nameserver` line in `/etc/"
+"resolv.conf` should be pointing at `127.0.0.53` and you should have a "
+"`search` parameter for your domain. Something like this:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:310
+msgid ""
+"nameserver  127.0.0.53\n"
+"search example.com\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:315
+msgid "To check which DNS server your local resolver is using, run:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:326
+msgid ""
+"You should also add the IP address of the secondary nameserver to your "
+"client configuration in case the primary becomes unavailable."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:330
+msgid "dig"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:332
+msgid ""
+"If you installed the `dnsutils` package you can test your setup using the "
+"DNS lookup utility `dig`:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:334
+msgid ""
+"After installing BIND9 use `dig` against the loopback interface to make sure "
+"it is listening on port 53. From a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:-1
+msgid ""
+";; Query time: 1 msec\n"
+";; SERVER: 192.168.1.10#53(192.168.1.10)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:347
+msgid ""
+"If you have configured BIND9 as a caching nameserver, \"dig\" an outside "
+"domain to check the query time (note the query time toward the end of the "
+"command output):"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:-1
+msgid ";; Query time: 49 msec"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:359
+msgid "After a second `dig` there should be improvement:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:361
+msgid ";; Query time: 1 msec\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:365
+msgid "ping"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:367
+msgid ""
+"Now let's demonstrate how applications make use of DNS to resolve a host "
+"name, by using the `ping` utility to send an ICMP echo request:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:377
+msgid ""
+"This tests if the nameserver can resolve the name `ns.example.com` to an IP "
+"address. The command output should resemble:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:379
+msgid ""
+"PING ns.example.com (192.168.1.10) 56(84) bytes of data.\n"
+"64 bytes from 192.168.1.10: icmp_seq=1 ttl=64 time=0.800 ms\n"
+"64 bytes from 192.168.1.10: icmp_seq=2 ttl=64 time=0.813 ms\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:385
+msgid "named-checkzone"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:387
+msgid ""
+"A great way to test your zone files is by using the `named-checkzone` "
+"utility installed with the `bind9` package. This utility allows you to make "
+"sure the configuration is correct before restarting BIND9 and making the "
+"changes live."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:389
+msgid ""
+"To test our example forward zone file, enter the following from a command "
+"prompt:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:-1
+msgid ""
+"zone example.com/IN: loaded serial 6\n"
+"OK"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:402
+msgid "Similarly, to test the reverse zone file enter the following:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:-1
+msgid ""
+"zone 1.168.192.in-addr.arpa/IN: loaded serial 3\n"
+"OK"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:416
+msgid "The Serial Number of your zone file will probably be different."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:419
+msgid "Quick temporary query logging"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:421
+msgid ""
+"With the `rndc` tool, you can quickly turn query logging on and off, without "
+"restarting the service or changing the configuration file."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:423
+msgid "To turn query logging on, run:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:433
+msgid "Likewise, to turn it off, run:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:443
+msgid ""
+"The logs will be sent to `syslog` and will show up in `/var/log/syslog` by "
+"default:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:445
+msgid ""
+"Jan 20 19:40:50 new-n1 named[816]: received control channel command "
+"'querylog on'\n"
+"Jan 20 19:40:50 new-n1 named[816]: query logging is now on\n"
+"Jan 20 19:40:57 new-n1 named[816]: client @0x7f48ec101480 192.168.1.10#36139 "
+"(ubuntu.com): query: ubuntu.com IN A +E(0)K (192.168.1.10)\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:452
+msgid "The amount of logs generated by enabling `querylog` could be huge!"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:455
+msgid "Logging"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:457
+msgid ""
+"BIND9 has a wide variety of logging configuration options available, but the "
+"two main ones are **channel** and **category**, which configure where logs "
+"go, and what information gets logged, respectively."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:459
+msgid "If no logging options are configured the default configuration is:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:461
+msgid ""
+"logging {\n"
+"     category default { default_syslog; default_debug; };\n"
+"     category unmatched { null; };\n"
+"};\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:468
+msgid ""
+"Let's instead configure BIND9 to send **debug** messages related to DNS "
+"queries to a separate file."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:470
+msgid ""
+"We need to configure a **channel** to specify which file to send the "
+"messages to, and a **category**. In this example, the category will log all "
+"queries. Edit `/etc/bind/named.conf.local` and add the following:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:472
+msgid ""
+"logging {\n"
+"    channel query.log {\n"
+"        file \"/var/log/named/query.log\";\n"
+"        severity debug 3;\n"
+"    };\n"
+"    category queries { query.log; };\n"
+"};\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:483
+msgid ""
+"The `debug` option can be set from 1 to 3. If a level isn't specified, level "
+"1 is the default."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:486
+msgid ""
+"Since the **named daemon** runs as the `bind` user, the `/var/log/named` "
+"directory must be created and the ownership changed:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:503
+msgid "Now restart BIND9 for the changes to take effect:"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:513
+msgid ""
+"You should see the file `/var/log/named/query.log` fill with query "
+"information. This is a simple example of the BIND9 logging options. For "
+"coverage of advanced options see the \"Further Reading\" section at the "
+"bottom of this page."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:516
+msgid "Common record types"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:518
+msgid "This section covers some of the most common DNS record types."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:520
+msgid "**`A` record** This record maps an IP address to a {term}`hostname`."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:523
+msgid "www      IN    A      192.168.1.12\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:527
+msgid ""
+"**`CNAME` record** Used to create an alias to an existing A record. You "
+"cannot create a `CNAME` record pointing to another `CNAME` record."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:530
+msgid "web     IN    CNAME  www\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:534
+msgid ""
+"**`MX` record** Used to define where emails should be sent to. Must point to "
+"an `A` record, not a `CNAME`."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:537
+msgid ""
+"@       IN    MX  1   mail.example.com.\n"
+"mail    IN    A       192.168.1.13\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:542
+msgid ""
+"**`NS` record** Used to define which servers serve copies of a zone. It must "
+"point to an `A` record, not a `CNAME`. This is where primary and secondary "
+"servers are defined."
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:545
+msgid ""
+"@       IN    NS     ns.example.com.\n"
+"@       IN    NS     ns2.example.com.\n"
+"ns      IN    A      192.168.1.10\n"
+"ns2     IN    A      192.168.1.11\n"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:552
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../how-to/networking/network-tools/install-dns.md:554
+msgid "{ref}`install-dnssec`"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:556
+msgid "[Upstream BIND9 Documentation](https://bind9.readthedocs.io/en/latest/)"
+msgstr ""
+
+#: ../../../how-to/networking/network-tools/install-dns.md:558
+msgid ""
+"[DNS and BIND](https://www.oreilly.com/library/view/dns-and-bind/"
+"0596100574/) is a popular book now in its fifth edition. There is now also a "
+"[DNS and BIND on IPv6](https://www.oreilly.com/library/view/dns-and-bind/"
+"9781449308025/) book."
+msgstr ""

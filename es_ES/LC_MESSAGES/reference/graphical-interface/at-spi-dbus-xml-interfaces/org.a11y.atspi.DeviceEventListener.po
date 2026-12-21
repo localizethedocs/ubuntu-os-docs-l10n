@@ -1,0 +1,85 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:1
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:7
+msgid "org.a11y.atspi.DeviceEventListener"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:9
+msgid "Description"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:11
+msgid "Methods"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:13
+msgid "org.a11y.atspi.DeviceEventListener.NotifyEvent"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:17
+msgid ""
+"NotifyEvent (\n"
+"  IN event (uiuuisb),\n"
+"  OUT unnamed_arg1 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:22
+msgid "event"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:24
+msgid "unnamed_arg1"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:26
+msgid "Signals"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:28
+msgid "org.a11y.atspi.DeviceEventListener::KeystrokeListenerRegistered"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:32
+msgid ""
+"KeystrokeListenerRegistered (\n"
+"  listener (souua(iisi)u(bbb))\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:36
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:46
+msgid "listener"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:38
+msgid "org.a11y.atspi.DeviceEventListener::KeystrokeListenerDeregistered"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.DeviceEventListener.md:42
+msgid ""
+"KeystrokeListenerDeregistered (\n"
+"  listener (souua(iisi)u(bbb))\n"
+")\n"
+msgstr ""

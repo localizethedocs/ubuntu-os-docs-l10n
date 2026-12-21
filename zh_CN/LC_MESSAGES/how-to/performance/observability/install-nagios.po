@@ -1,0 +1,766 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/performance/observability/install-nagios.md:0
+msgid ""
+"Install and configure Nagios Core 4 for availability monitoring of essential "
+"servers and services across multiple Ubuntu systems."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:7
+msgid "Topics: How-to Performance"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:13
+msgid "How to install and configure Nagios Core 4"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:15
+msgid ""
+"The monitoring of essential servers and services is an important part of "
+"system administration. This guide walks through how to install and configure "
+"Nagios Core 4 for availability monitoring."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:17
+msgid "Installation"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:19
+msgid ""
+"The example in this guide uses two servers, with {term}`hostnames "
+"<hostname>` `server01` and `server02`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:21
+msgid ""
+"`Server01` will be configured with Nagios to monitor services on itself and "
+"on `server02`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:22
+msgid "`server02` will be configured to send data to `server01`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:25
+msgid "Install Nagios Core 4 on `server01`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:27
+msgid "On `server01`, install the `nagios4` package and NRPE plugin:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:37
+msgid ""
+"You will be asked to enter a password for the **`nagiosadmin`** user. The "
+"user's credentials are stored in `/etc/nagios3/htpasswd.users`. To change "
+"the `nagiosadmin` password, or add more users to the Nagios CGI scripts, use "
+"the `htpasswd` that is part of the `apache2-utils` package."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:39
+msgid ""
+"The package installs Postfix by default. See {ref}`install-postfix` for "
+"details on setting this up."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:41
+msgid ""
+"It is also recommended that `server01` is set up with a Fully Qualified "
+"Domain Name (FQDN). If you don't have a FQDN mail server, or want to do the "
+"configuration at a later time, choose the \"No configuration\" option from "
+"the Postfix Configuration dialog. Refer to the {ref}`install-dns` "
+"documentation -- the NRPE plugin package will be used to collect data from "
+"`server02`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:44
+msgid "Create a user for accessing the Nagios web interface"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:46
+msgid "After installing Nagios 4 on `server01`, create the `nagiosadmin` user:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:56
+msgid "Use the `-c` argument only when creating the user for the first time."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:58
+msgid ""
+"The `htdigest` tool is installed by default by Nagios Core 4 package. "
+"\"`Nagios4`\" here is the realm argument provided in directive `AuthName` in "
+"the `/etc/nagios4/apache2.conf` file. More information on this will be "
+"provided later when we configure the Nagios server on `server01`. For more "
+"information on the `htdigest` tool see [Nagios CGI security documentation]"
+"(https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/4/en/"
+"cgisecurity.html)."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:60
+msgid "Moving on to `server02`..."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:63
+msgid "Install `nagios-nrpe-server` on `server02`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:65
+msgid "Next, on `server02`, install the `nagios-nrpe-server` package:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:76
+msgid ""
+"NRPE allows you to execute local checks on remote hosts. There are other "
+"ways of accomplishing this through other Nagios plugins, as well as other "
+"checks."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:80
+msgid "Configuring the Nagios server"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:82
+msgid "Back on `server01`..."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:84
+msgid ""
+"Before configuring the Nagios server it is important to understand the "
+"location of directories containing Nagios configuration and check files."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:86
+msgid "`/etc/nagios4`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:87
+msgid ""
+"Contains configuration files for the operation of the Nagios daemon. Most of "
+"the maintenance of the Nagios server will be performed at this location. "
+"This directory contains user authentication file `htdigest.users`, custom "
+"configuration directory `conf.d` and objects directory."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:89
+msgid "`/etc/nagios-plugins/config`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:90
+msgid "Contains configuration files for the service checks."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:92
+msgid "`/etc/nagios`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:93
+msgid ""
+"On the remote host, contains the `nagios-nrpe-server` configuration files."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:95
+msgid "Apache files are located in the `/etc/apache2` directory."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:98
+msgid "Enable authentication"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:100
+msgid ""
+"As a first step in the configuration, on `server01`, to use digest "
+"authentication, the `use_authentication` default setting must be changed. "
+"Edit the `/etc/nagios4/cgi.cfg` file and change the directive ` "
+"use_authentication=0` to ` use_authentication=1`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:102
+msgid "Save the file and close."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:105
+msgid "Apache configuration for Nagios"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:107
+msgid ""
+"The Apache configuration for Nagios involves editing the default "
+"configuration `apache2.conf` file provided in `/etc/nagios4`, and enabling "
+"the web interface in Apache2. It is a good idea to create a copy of this "
+"file before working on it, so you can have the original file saved for "
+"reference. You can achieve this on `server01` by running:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:117
+msgid ""
+"On the next step, edit `/etc/nagios4/apache2.conf` to complete the digest "
+"authentication configuration for the Nagios web interface. Edit the `/etc/"
+"nagios4/apache2.conf` file, and comment out the \"Require IP\" directive "
+"(add a `#` in front of it):"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:119
+msgid ""
+"#Require ip ::1/128 fc00::/7 fe80::/10 10.0.0.0/8 169.254.0.0/16 "
+"172.16.0.0/12 192.168.0.0/16\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:123
+msgid ""
+"This line was enabled by default, to only allow private IP addresses access. "
+"If that is what you need, then leave it un-commented."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:125
+msgid ""
+"Inside the `<Files \"cmd.cgi\">` block, change or add the \"Require all "
+"granted\" and \"Require valid-user\" directives. Comment out the \"Require "
+"all granted\" directive and un-comment \"Require valid-user\". This "
+"directive forces user authentication; which is necessary to issue commands, "
+"such as to silence notifications:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:127
+msgid ""
+"<Files \"cmd.cgi\">\n"
+"   Options  ExecCGI\n"
+"   AuthDigestDomain  \"Nagios4\"\n"
+"   AuthDigestProvider  file\n"
+"   AuthUserFile  \"/etc/nagios4/htdigest.users\"\n"
+"   AuthGroupFile \"/etc/group\"\n"
+"   AuthName  \"Nagios4\"\n"
+"   AuthType  Digest\n"
+"   #Require all  granted\n"
+"   Require  valid-user\n"
+"</Files>\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:141
+msgid "Force all users to authenticate"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:143
+msgid ""
+"The next step forces ALL users to authenticate. Comment out the following "
+"line:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:145
+msgid "#<Files \"cgi.cmd\">\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:149
+msgid "and its closing bracket:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:151
+msgid "#</Files>\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:155
+msgid ""
+"This has the effect of moving all directives that were inside the `<Files>` "
+"block, to the `<DirectoryMatch>` block and therefore, enforcing all users to "
+"authenticate against the matched directories paths expressed in the regex "
+"pattern."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:157
+msgid ""
+"The Apache configuration file for Nagios is now configured, so save close it."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:160
+msgid ""
+"The Alias `/nagios4` in directive `Alias /nagios4 /usr/share/nagios4/htdocs` "
+"can be changed to be anything you need. This is how you would reach the "
+"Nagios interface from the browser. In this setup, you would enter into the "
+"browser: `server01/nagios4`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:162
+msgid ""
+"For more information on the topic of authentication and authorization, see "
+"both [Apache's documentation](https://httpd.apache.org/docs/2.2/howto/"
+"auth.html) and [Nagios's documentation](https://assets.nagios.com/downloads/"
+"nagioscore/docs/nagioscore/4/en/cgisecurity.html). If you need granular "
+"access for users, use the `/etc/nagios4/cgi.cfg` file to define the access "
+"the user is authorized for."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:166
+msgid "Nagios web interface"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:168
+msgid "At this point, the web interface is not yet working as intended."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:170
+msgid ""
+"Still working on `server01`, copy the `/etc/nagios4/apache2.conf` file to "
+"the `/etc/apache2/sites-available` directory by running:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:180
+msgid "Then enable the configuration:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:190
+msgid ""
+"Nagios web interface Apache site is now enabled. It is time to reload both "
+"Apache2 and Nagios to apply configuration changes:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:207
+msgid ""
+"Check the status of Nagios and Apache2. Examine the output for any errors:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:224
+msgid ""
+"If both are active (running) and no errors are reported, then the web "
+"interface can be tested. For information on how to configure Apache2, refer "
+"to the {ref}`how-to configure Apache2 <install-apache2>` page."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:227
+msgid "Modifying the Nagios Apache site"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:229
+msgid ""
+"At this point, the Nagios site can be tested. From a browser, type `server01/"
+"nagios4` and press {kbd}`Enter`. Alternatively, if the hostname does not "
+"resolve to DNS, enter the IP address: `172.10.100.1/nagios4`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:231
+msgid ""
+"Replace the IP address with the IP address of your Nagios server. You will "
+"be asked to authenticate, so log in as the user `nagiosadmin` that was "
+"created earlier. You will notice that under \"hosts\", only the localhost is "
+"being monitored. More on working with objects later."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:233
+msgid ""
+"To illustrate making modifications to the Nagios site, landing `server01/"
+"nagios4` is going to be changed to `server01/nagios`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:235
+msgid ""
+"On `server01`, edit file `/etc/nagios4/apache2.conf`, changing the line:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:237
+msgid "Alias /nagios4 /usr/share/nagios4/htdocs\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:241
+#: ../../../how-to/performance/observability/install-nagios.md:312
+msgid "to:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:243
+msgid "Alias /nagios /usr/share/nagios4/htdocs\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:247
+msgid "Save the file and quit."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:249
+msgid "To activate this change, disable the `nagios4` site first:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:259
+msgid ""
+"Then copy the `/etc/nagios4/apache2.conf` file to the `/etc/apache2/sites-"
+"available` directory:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:269
+msgid "Enable the configuration:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:279
+msgid "And reload Apache2:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:289
+msgid "To test the change, enter `server01/nagios` into a browser."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:291
+msgid ""
+"You can directly edit the `/etc/apache2/sites-enabled/nagios4.conf` file and "
+"then reload Apache2, without disabling the site first, but this makes it "
+"harder to keep track of changes and restore to a working state if something "
+"goes wrong. It is a good idea to always back up the file before making any "
+"changes, so you can quickly restore from it."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:294
+msgid "Working with Nagios users"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:296
+msgid ""
+"So far, the only user with access to Nagios is `nagiosadmin`. In the next "
+"steps, a `nagiosuser` will be created and configured to have viewing access "
+"to Nagios. On `server01`, enter in the terminal:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:306
+msgid ""
+"At this point, `nagiosuser` is created but no access has been defined. To "
+"define access, edit file `/etc/nagios4/cgi.cfg` and change the following "
+"line:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:308
+msgid "authorized_for_system_information=nagiosadmin\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:314
+msgid "authorized_for_system_information=nagiosadmin, nagiosuser\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:318
+msgid ""
+"To allow the user to view global hosts and services, define access by "
+"changing these lines:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:321
+msgid ""
+"authorized_for_all_services=nagiosadmin\n"
+"authorized_for_hosts=nagiosadmin\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:326
+msgid "to"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:328
+msgid ""
+"authorized_for_all_services=nagiosadmin, nagiosuser\n"
+"authorized_for_all_hosts=nagiosadmin, nagiosuser\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:333
+msgid "Save the file and quit, then reload the Nagios configuration:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:343
+msgid ""
+"To test it, navigate in a browser to `server01/nagios` and login as "
+"`nagiosuser`. Click on Hosts, Services links. You should be able to view "
+"both. Then look for System, Configuration links. When trying to access the "
+"Configuration, a \"no permission to view information\" message should be "
+"displayed."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:346
+msgid ""
+"When using the `htdigest` utility, use the `-c` option only when first "
+"creating a user. Omit the `-c` to change password afterwards. The `/etc/"
+"nagios4/cgi.cfg` has many options. Review the file for usage."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:352
+msgid "Working with resource objects"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:354
+msgid ""
+"Objects are definitions files for each one of the resources available in "
+"Nagios. Files are located in the `/etc/nagios4/objects` directory."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:357
+msgid ""
+"The Nagios 4 package installs the standard Nagios monitoring plugins. These "
+"are located in directory `/usr/lib/nagios/plugins`. So far, the checks "
+"defined for the localhost in file `/etc/nagios4/objects/localhost.cfg` make "
+"use of these plugins. By default, Nagios is configured to check HTTP, disk "
+"space, SSH, current users, processes, and load on the localhost; as well as "
+"ping check the gateway."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:365
+msgid "Creating host config file for `server02`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:367
+msgid "To create host config file for `server02`, on `server01`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:377
+msgid ""
+"Then, edit file `/etc/nagios4/conf.d/server02.cfg`. Change the host "
+"definition. Replace `address` with the IP address of `server02`. On existing "
+"definitions, replace `host_name` with `server02`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:379
+msgid ""
+"define host {\n"
+"      use              generic-host     ;Name of host template to use\n"
+"      host_name        server02         ;This host definition will inherit "
+"all variables that are defined\n"
+"      alias            server 02        ;in (or inherited by) the linux-"
+"server host template definition.\n"
+"      address          172.10.100.2\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:388
+msgid "Also, add a DNS check service definition by adding these lines:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:390
+msgid ""
+"# Define a DNS check service on server02\n"
+"define service {\n"
+"      use                    local-service\n"
+"      host_name              server02\n"
+"      service_description    DNS\n"
+"      check_command          check_dns\n"
+"      notification_enabled   0\n"
+"}\n"
+"\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:402
+msgid "Save the file and exit."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:404
+msgid ""
+"When copying resource files to use as templates, be aware that this can "
+"create duplicate definitions. When you run a pre-flight check described in "
+"next section, errors and warnings will be reported. To avoid this, comment "
+"out the duplicate definitions."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:406
+msgid "Before restarting the Nagios server, test the configuration."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:409
+msgid "Testing the Nagios configuration and troubleshooting"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:411
+msgid ""
+"When you make changes to the Nagios configuration, you can test the "
+"configuration before it is enabled. In this way you can make the necessary "
+"changes, in case of errors, before restarting the Nagios server."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:413
+msgid "Still on `server01`, enter into the terminal:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:423
+msgid "If no errors are found, restart the Nagios server:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:434
+msgid "Hostgroup definitions"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:436
+msgid ""
+"Now create a hostgroup definition, which is used to group one or more hosts "
+"together for easier configuration. In this step you will create a service "
+"definition for the MySQL check and a MySQL hostgroup definition. To install "
+"the MySQL server, run:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:446
+msgid ""
+"For the purpose of this guide, MySQL server has been installed on `server02`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:449
+msgid "{ref}`install-mysql`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:450
+msgid ""
+"[MYSQL tutorial by tutorials24x7.com](https://www.tutorials24x7.com/mysql/"
+"how-to-install-mysql-8-on-ubuntu-2004-lts)"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:451
+msgid "[MySQL official documentation](https://www.mysql.com)"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:454
+msgid ""
+"Next, add a service definition for the MySQL check and the hostgroup `mysql-"
+"servers` definition. The service definition is added to the file `/etc/"
+"nagios4/conf.d/services_nagios2.cfg`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:456
+msgid ""
+"#check MySQL servers\n"
+"define service {\n"
+"             hostgroup_name            mysql-servers\n"
+"             service_description       MySQL\n"
+"             check_command             check_mysql_cmdlinecred!nagios!secret!"
+"$HOSTADRESS\n"
+"             use                       generic-service\n"
+"             notification_interval     0; set > 0 to be re-notified\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:467
+msgid ""
+"Add the `mysql-servers` definition by editing `/etc/nagios4/conf.d/"
+"hostgroups_nagios2.cfg`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:469
+msgid ""
+"#MySQL group definition\n"
+"define hostgroup {\n"
+"             hostgroup_name      mysql-servers\n"
+"             alias               MySQL  servers\n"
+"             members             localhost, server02\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:478
+msgid "Nagios user authentication to MySQL"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:480
+msgid ""
+"The Nagios check needs to authenticate to MySQL. Add a Nagios user to MySQL "
+"on `server02`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:491
+msgid ""
+"Alternatively, you can log into MySQL and create the Nagios user. Replace "
+"`'secret'` with a password."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:505
+msgid ""
+"The Nagios user will need to be added to all hosts in the `mysql-servers` "
+"hostgroup."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:508
+msgid "Restart Nagios to start checking the MySQL servers. On `server01` run:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:518
+msgid "NRPE configuration"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:520
+msgid "As a last step, configure NRPE to check disk space on `server02`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:522
+msgid ""
+"On `server01`, add the service check to `/etc/nagios4/conf.d/server02.cfg`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:524
+msgid ""
+"#NRPE disk check\n"
+"define service {\n"
+"             use                  generic-service\n"
+"             host_name            server02\n"
+"             server_description   nrpe-disk-check\n"
+"             check_command        check_nrpe_1arg!check_all_disks!"
+"172.10.100.2\n"
+"}\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:534
+msgid "On `server02`, edit `/etc/nagios/nrpe.cfg`, changing:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:536
+msgid "allowed_hosts=172.10.100.1\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:540
+msgid "Below, in the command definition area, add:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:542
+msgid ""
+"command[check_all_disks]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% "
+"-e\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:546
+msgid "While on `server02`, restart `nagios-nrpe-server`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:556
+msgid "Finally, on `server01` restart Nagios:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:566
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:568
+msgid "This guide is meant to serve as a stepping stone into Nagios Core 4."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:570
+msgid ""
+"There are many more Nagios features and uses not covered here. There are "
+"many resources and tutorials available online. Some are listed below. This "
+"guide made use of previous installation instructions for Nagios 3:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:574
+msgid ""
+"For more information about Nagios and its features, visit the [Nagios "
+"website](https://www.nagios.com)."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:575
+msgid ""
+"Also the [Nagios Core Documentation](https://assets.nagios.com/downloads/"
+"nagioscore/docs/nagioscore/4/en/whatsnew.html) and [Nagios Core 4 "
+"Documentation](https://assets.nagios.com/downloads/nagioscore/docs/"
+"nagioscore/4/en/)."
+msgstr ""
+
+#: ../../../how-to/performance/observability/install-nagios.md:576
+msgid ""
+"Nagios website also offers a [list of books](https://www.nagios.org/about/"
+"propaganda/books-2/) related to Nagios, its administration and monitoring."
+msgstr ""

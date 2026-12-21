@@ -1,0 +1,190 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:0
+msgid ""
+"Learn how to troubleshoot TLS/SSL issues on Ubuntu Server, including "
+"certificate problems and connection errors."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:7
+msgid "Topics: Explanation Security Cryptography"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:14
+msgid "Troubleshooting TLS/SSL"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:16
+msgid ""
+"Debugging TLS/SSL connections and protocols can be daunting due to their "
+"complexity. Here are some troubleshooting tips."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:18
+msgid "Separate the client and server"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:20
+msgid ""
+"Whenever testing TLS/SSL connections over the network, it's best to really "
+"separate the client and the server. Remember that the crypto library "
+"configuration file is read by the library, not just by a server or a client. "
+"It's read by both. Therefore having separate systems acting as clients and "
+"servers, with their own configuration files, makes things simpler to analyze."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:22
+msgid "Tools"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:24
+msgid "Here are some tools to help troubleshooting a TLS/SSL configuration."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:26
+msgid "OpenSSL server and client apps"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:28
+msgid ""
+"The OpenSSL server and client tools are very handy to quickly bring up a "
+"server with a selection of ciphers and protocols and test it with a client. "
+"Being part of OpenSSL, these tools will also initialize the library defaults "
+"directly from the OpenSSL config file, so they are very useful to test your "
+"configuration changes."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:30
+msgid ""
+"To bring up an OpenSSL server, a certificate with a private key is needed. "
+"There are many ways to generate a pair, and here is a quick one:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:40
+msgid ""
+"Answer the questions as you prefer, but the one that needs special attention "
+"is the `commonName` (`CN`) one, which should match the {term}`hostname` of "
+"this server. Then bring up the OpenSSL server with this command:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:50
+msgid ""
+"That will bring up a TLS/SSL server on port 4433. Extra options that can be "
+"useful:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:52
+msgid ""
+"`-port N`: Set a port number. Remember that ports below 1024 require root "
+"privileges, so use `sudo` if that's the case."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:53
+msgid ""
+"`-www`: Will send back a summary of the connection information, like ciphers "
+"used, protocols, etc."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:54
+msgid ""
+"`-tls1_2`, `-tls1_3`, `-no_tls1_3`, `-no_tls1_2`: Enable only the mentioned "
+"protocol version, or, with the `no_` prefix variant, disable it."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:55
+msgid ""
+"`-cipher <string>`: Use the specified cipher string for TLS1.2 and lower."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:56
+msgid "`-ciphersuite <string>`: Use the specified string for TLS1.3 ciphers."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:58
+msgid ""
+"The client connection tool can be used like this when connecting to `server`:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:68
+msgid "That will generally show the TLS version used, and the selected cipher:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:-1
+msgid "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:80
+msgid ""
+"The ciphers and protocols can also be selected with the same command line "
+"options as the server:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:-1
+msgid "New, TLSv1.2, Cipher is ECDHE-RSA-AES256-GCM-SHA384"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:-1
+msgid "New, TLSv1.2, Cipher is ECDHE-RSA-CHACHA20-POLY1305"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:101
+msgid "The `sslscan` tool"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:103
+msgid ""
+"The `sslscan` tool comes from a package with the same name, and it will scan "
+"a server and list the supported algorithms and protocols. It's super useful "
+"for determining if your configuration has really disabled or enabled a "
+"particular cipher or TLS version."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:105
+msgid "To use the tool, point it at the server you want to scan:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:115
+msgid ""
+"And you will get a report of the ciphers and algorithms supported by that "
+"server. Consult the {manpage}`sslscan(1)` manual page."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:117
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:119
+msgid "{manpage}`OpenSSL s_server <openssl-s_server(1)>`"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:120
+msgid "{manpage}`OpenSSL s_client <openssl-s_client(1)>`"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:121
+msgid "{manpage}`sslscan(1)`"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/troubleshooting-tls-ssl.md:122
+msgid ""
+"[`https://badssl.com`](https://badssl.com/): excellent website that can be "
+"used to test a client against a multitude of certificates, algorithms, key "
+"sizes, protocol versions, and more."
+msgstr ""

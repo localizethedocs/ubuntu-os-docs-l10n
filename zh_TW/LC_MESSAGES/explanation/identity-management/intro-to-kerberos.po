@@ -1,0 +1,153 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:0
+msgid ""
+"Introduction to Kerberos network authentication protocol including KDC, "
+"principals, realms, and ticket-based authentication concepts."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:7
+msgid "Topics: Explanation Authentication"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:13
+msgid "Introduction to Kerberos"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:16
+msgid ""
+"Kerberos is a network authentication system based on the principal of a "
+"trusted third party. The other two parties being the user and the service "
+"the user wishes to authenticate to. Not all services and applications can "
+"use Kerberos, but for those that can, it brings the network environment one "
+"step closer to being Single Sign On (SSO)."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:18
+msgid ""
+"This section covers installation and configuration of a Kerberos server, and "
+"some example client configurations."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:20
+msgid "Overview"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:22
+msgid ""
+"If you are new to Kerberos there are a few terms that are good to understand "
+"before setting up a Kerberos server. Most of the terms will relate to things "
+"you may be familiar with in other environments:"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:24
+msgid ""
+"*Principal:* any users, computers, and services provided by servers need to "
+"be defined as Kerberos Principals."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:26
+msgid ""
+"*Instances:* are a variation for service principals. For example, the "
+"principal for an NFS service will have an instance for the {term}`hostname` "
+"of the server, like `nfs/server.example.com@REALM`. Similarly admin "
+"privileges on a principal use an instance of `/admin`, like `john/"
+"admin@REALM`, differentiating it from `john@REALM`. These variations fit "
+"nicely with {term}`ACL`s."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:28
+msgid ""
+"*Realms:* the unique realm of control provided by the Kerberos installation. "
+"Think of it as the domain or group your hosts and users belong to. "
+"Convention dictates the realm should be in uppercase. By default, Ubuntu "
+"will use the {term}`DNS` domain converted to uppercase (`EXAMPLE.COM`) as "
+"the realm."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:30
+msgid ""
+"*Key Distribution Center:* (KDC) consist of three parts: a database of all "
+"principals, the authentication server, and the ticket granting server. For "
+"each realm there must be at least one KDC."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:32
+msgid ""
+"*Ticket Granting Ticket:* issued by the Authentication Server (AS), the "
+"Ticket Granting Ticket (TGT) is encrypted in the user's password which is "
+"known only to the user and the KDC. This is the starting point for a user to "
+"acquire additional tickets for the services being accessed."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:34
+msgid ""
+"*Ticket Granting Server:* (TGS) issues service tickets to clients upon "
+"request."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:36
+msgid ""
+"*Tickets:* confirm the identity of the two principals. One principal being a "
+"user and the other a service requested by the user. Tickets establish an "
+"encryption key used for secure communication during the authenticated "
+"session."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:38
+msgid ""
+"*Keytab Files:* contain encryption keys for a service or host extracted from "
+"the KDC principal database."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:40
+msgid ""
+"To put the pieces together, a Realm has at least one KDC, preferably more "
+"for redundancy, which contains a database of Principals. When a user "
+"principal logs into a workstation that is configured for Kerberos "
+"authentication, the KDC issues a Ticket Granting Ticket (TGT). If the user "
+"supplied credentials match, the user is authenticated and can then request "
+"tickets for Kerberized services from the Ticket Granting Server (TGS). The "
+"service tickets allow the user to authenticate to the service without "
+"entering another username and password."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:42
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:44
+msgid ""
+"For more information on MIT's version of Kerberos, see the [MIT Kerberos]"
+"(http://web.mit.edu/Kerberos/) site."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:46
+msgid ""
+"Also, feel free to stop by the {matrix}`Ubuntu Server <server>` Matrix "
+"channel and the *\\#kerberos* IRC channel on [Libera.Chat](https://"
+"libera.chat/) if you have Kerberos questions."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-kerberos.md:48
+msgid ""
+"[Another guide for installing Kerberos on Debian, includes PKINIT](http://"
+"techpubs.spinlocksolutions.com/dklar/kerberos.html)"
+msgstr ""

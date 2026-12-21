@@ -1,0 +1,62 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/accessibility/visual-impairments/make-the-keyboard-cursor-blink.md:0
+msgid ""
+"Make the keyboard cursor blink in text fields on Ubuntu Desktop so that it's "
+"easier to locate."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/make-the-keyboard-cursor-blink.md:7
+msgid "Topics: How-to Desktop Accessibility"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/make-the-keyboard-cursor-blink.md:14
+msgid "Make the keyboard cursor blink"
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/make-the-keyboard-cursor-blink.md:16
+msgid ""
+"If you find it difficult to see the keyboard cursor in a text field, you can "
+"make it blink to make it easier to locate."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/make-the-keyboard-cursor-blink.md:18
+msgid "Open the Activities overview and start typing **accessibility**."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/make-the-keyboard-cursor-blink.md:19
+msgid "Click {guilabel}`Accessibility` to open the panel."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/make-the-keyboard-cursor-blink.md:20
+msgid "Open the {guilabel}`Typing` section."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/make-the-keyboard-cursor-blink.md:21
+msgid ""
+"In the {guilabel}`Typing Assist` section, enable the {guilabel}`Cursor "
+"Blinking` option."
+msgstr ""
+
+#: ../../../how-to/accessibility/visual-impairments/make-the-keyboard-cursor-blink.md:22
+msgid ""
+"Use the {guilabel}`Blink Speed` slider to adjust how quickly the cursor "
+"blinks."
+msgstr ""

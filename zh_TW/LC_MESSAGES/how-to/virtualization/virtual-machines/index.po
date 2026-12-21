@@ -1,0 +1,65 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/virtual-machines/index.md:0
+msgid ""
+"Create and manage virtual machines on Ubuntu using Multipass, UVtool, QEMU, "
+"libvirt, and virt-manager with these comprehensive guides."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/index.md:7
+msgid "Topics: Index Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/index.md:13
+msgid "Virtual machines"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/index.md:15
+msgid ""
+"Virtual machines (VMs) emulate complete computers, letting you run other "
+"operating systems on your Ubuntu host. These guides cover the available "
+"tools and how to use them."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/index.md:17
+msgid "Overview"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/index.md:19
+msgid "A look at the VM tools available in the Ubuntu ecosystem."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/index.md:21
+msgid "VMs in Ubuntu"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/index.md:23
+msgid "Create and run VMs using Multipass, UVtool, LXD and QEMU."
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/index.md:34
+msgid "Using VMS"
+msgstr ""
+
+#: ../../../how-to/virtualization/virtual-machines/index.md:36
+msgid ""
+"Common tasks when working with VMs, including nested virtualization, "
+"microVMs, machine types and live migration."
+msgstr ""

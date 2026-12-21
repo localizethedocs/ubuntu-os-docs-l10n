@@ -1,0 +1,436 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:0
+msgid ""
+"Configure an Ubuntu system as an LDAP client using nslcd and NSS to make "
+"directory users and groups available for local authentication."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:7
+msgid "Topics: How-to Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:13
+msgid "Set up an LDAP client"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:15
+msgid ""
+"This guide explains how to configure an Ubuntu machine as a [Lightweight "
+"Directory Access Protocol (LDAP)](https://en.wikipedia.org/wiki/"
+"Lightweight_Directory_Access_Protocol) client, so that users and groups "
+"stored in an LDAP directory become available on the system for "
+"authentication. This enables users to log in via SSH or other services "
+"backed by [Pluggable Authentication Modules (PAM)](https://en.wikipedia.org/"
+"wiki/Pluggable_Authentication_Module) using their LDAP credentials."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:17
+msgid ""
+"The approach used here is `nslcd` with `libnss-ldapd` and `libpam-ldapd`. "
+"The Name Service Switch ({term}`NSS`) and PAM modules communicate with the "
+"`nslcd` daemon, which maintains a single shared LDAP connection rather than "
+"each process opening its own. This keeps the setup lightweight and easy to "
+"debug."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:20
+msgid ""
+"Ubuntu also supports [SSSD](https://sssd.io/) as an alternative LDAP client. "
+"SSSD provides credential caching and offline authentication. If you need "
+"those features, see {ref}`sssd-with-ldap` instead."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:23
+msgid "Prerequisites"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:25
+msgid "A reachable LDAP server. To set one up, see {ref}`install-openldap`."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:26
+msgid "The server's base Distinguished Name ({term}`DN`) and URI."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:27
+msgid ""
+"The system CA certificates must trust the LDAP server's TLS certificate. See "
+"{ref}`ldap-and-tls` for guidance on TLS setup."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:28
+msgid "And of course {ref}`users/groups in LDAP <ldap-users-and-groups>`."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:30
+msgid "Install the LDAP client daemon"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:32
+msgid "Install `nslcd` and its PAM integration library:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:42
+msgid ""
+"The installer prompts for your LDAP server URI and base DN. For example:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:44
+msgid "**LDAP server URI:** `ldaps://ldap.example.com`"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:45
+msgid "**Base DN:** `dc=example,dc=com`"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:47
+msgid ""
+"Installing `libnss-ldapd` updates `/etc/nsswitch.conf` to include `ldap` as "
+"a source for `passwd`, `group`, and `shadow` lookups."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:49
+msgid "Configure nslcd"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:51
+msgid ""
+"Review and adjust `/etc/nslcd.conf`. A minimal configuration looks like this:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:53
+msgid ""
+"# /etc/nslcd.conf\n"
+"uid nslcd\n"
+"gid nslcd\n"
+"\n"
+"uri ldaps://ldap.example.com\n"
+"\n"
+"base dc=example,dc=com\n"
+"\n"
+"tls_reqcert demand\n"
+"tls_cacertfile /etc/ssl/certs/ca-certificates.crt\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:66
+msgid ""
+"Adjust `uri` and `base` to match your directory. The `tls_reqcert demand` "
+"setting ensures the server certificate is verified. See {manpage}"
+"`nslcd.conf(5)` for all available options."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:68
+msgid "Set up PAM"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:70
+msgid ""
+"The installer updates `/etc/pam.d/common-*` automatically. To confirm that "
+"LDAP authentication and automatic home directory creation are enabled, run:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:80
+msgid ""
+"Select **LDAP Authentication** and **Create home directory on login** in the "
+"interactive menu."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:82
+msgid "Restart `nslcd` to apply the configuration:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:92
+msgid "Test the configuration"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:94
+msgid "Verify that a known LDAP user is visible to the system:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:104
+msgid "List all users known to {term}`NSS`, including those from LDAP:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:114
+msgid "List all groups:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:124
+msgid ""
+"If the output includes users and groups from the LDAP directory, {term}`NSS` "
+"integration is working correctly."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:126
+msgid ""
+"If this doesn't work, you can inspect live LDAP queries. Stop the `nslcd` "
+"service and run it in the foreground in \"debug\" mode:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:144
+msgid "Press {kbd}`Ctrl`+{kbd}`C` to stop this debug session."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:146
+msgid ""
+"You can iterate with configuration or setup adjustments until the log output "
+"and `getent` results are satisfying."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:149
+msgid "Finally, restart the service via `systemctl`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:160
+msgid "Configure home directories"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:162
+msgid ""
+"By default, `nslcd` uses the `homeDirectory` attribute from the LDAP "
+"directory. You can remap this — or any other {manpage}`passwd(5)` field — in "
+"`/etc/nslcd.conf` using `map` directives. For example, to construct home "
+"directory paths locally regardless of what the LDAP directory provides:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:164
+msgid "map passwd homeDirectory /home/$uid\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:168
+msgid "See {manpage}`nslcd.conf(5)` for the full list of mappable attributes."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:170
+msgid "Restrict login access"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:172
+msgid ""
+"By default, all users visible via LDAP can log in. To restrict which users "
+"are permitted, use `pam_access`."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:174
+msgid ""
+"Edit `/etc/security/access.conf` to define the allowed users and groups:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:176
+msgid ""
+"# Allow members of specific LDAP groups\n"
+"+:(some-admin-group) (some-user-group):ALL\n"
+"# Allow the local root user and members of the local \"login\" group (group "
+"name is customizable)\n"
+"+:root (login):ALL\n"
+"# Deny everyone else\n"
+"-:ALL:ALL\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:185
+msgid ""
+"Replace `some-admin-group` and `some-user-group` with your actual LDAP group "
+"names."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:187
+msgid ""
+"To process this config file, activate the `pam_access` module by creating a "
+"PAM configuration snippet at `/usr/share/pam-configs/ldap-access`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:189
+msgid ""
+"Name: LDAP group-based login access\n"
+"Default: yes\n"
+"Priority: 128\n"
+"Auth-Type: Additional\n"
+"Auth:\n"
+"        required    pam_access.so nodefgroup\n"
+"Account-Type: Primary\n"
+"Account:\n"
+"        required    pam_access.so nodefgroup\n"
+"Session-Type: Additional\n"
+"Session:\n"
+"        required    pam_access.so nodefgroup\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:204
+msgid "Apply the configuration to add these modules to `/etc/pam.d/common-*`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:215
+msgid ""
+"Local users not in any listed LDAP group can be permitted to log in by "
+"adding them to a local `login` group. The `login` group is allowed to log in "
+"through `/etc/security/access.conf`, see above. Create the group and add "
+"users as needed:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:235
+msgid "Grant sudo access to an LDAP group"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:237
+msgid ""
+"You can grant \"administration privileges\" via `sudo` through group "
+"memberships in your LDAP directory."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:239
+msgid ""
+"To allow members of an LDAP group to use `sudo` access, add an entry to `/"
+"etc/sudoers` using {manpage}`visudo(8)`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:241
+msgid "%your-admin-group   ALL=(ALL) ALL\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:245
+msgid ""
+"To allow `sudo` usage without entering a password, add this entry instead "
+"using {manpage}`visudo(8)`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:247
+msgid "%your-admin-group   ALL=(ALL) NOPASSWD: ALL\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:251
+msgid ""
+"Replace `your-admin-group` with the relevant LDAP group name. Granting "
+"`sudo` access with a remote group like this is no different from using local "
+"groups."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:254
+msgid "Retrieve SSH public keys from LDAP"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:256
+msgid ""
+"If your LDAP schema stores SSH public keys (for example in the "
+"`sshPublicKey` attribute), you can configure `sshd` to retrieve them "
+"automatically. Add the following to `/etc/ssh/sshd_config`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:258
+msgid ""
+"AuthorizedKeysCommand /usr/local/bin/ssh-ldap-key %u\n"
+"AuthorizedKeysCommandUser nobody\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:263
+msgid ""
+"The following Python script can serve as `/usr/local/bin/ssh-ldap-key`. It "
+"performs an anonymous LDAP search for the given username and prints any "
+"`sshPublicKey` values it finds. Install the `python3-ldap3` package before "
+"use:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:273
+msgid ""
+"#!/usr/bin/env python3\n"
+"\"\"\"Fetch SSH public keys for a user from an LDAP directory.\"\"\"\n"
+"\n"
+"import argparse\n"
+"import logging\n"
+"import ldap3\n"
+"\n"
+"\n"
+"def main():\n"
+"    cli = argparse.ArgumentParser(description=\"SSH key fetcher from "
+"LDAP\")\n"
+"    cli.add_argument(\"username\")\n"
+"    cli.add_argument(\"--ldap-server\", default=\"ldaps://"
+"ldap.example.com\")\n"
+"    cli.add_argument(\"--base-dn\", default=\"dc=example,dc=com\")\n"
+"    cli.add_argument(\"--verbose\", \"-v\", action=\"count\", default=0)\n"
+"    args = cli.parse_args()\n"
+"\n"
+"    log_level = (logging.WARNING, logging.INFO, logging.DEBUG)"
+"[min(args.verbose, 2)]\n"
+"    logging.basicConfig(level=log_level, format=\"[%(asctime)s] %"
+"(message)s\")\n"
+"\n"
+"    for key in fetch_keys(args.username, args.ldap_server, args.base_dn):\n"
+"        print(key)\n"
+"\n"
+"\n"
+"def fetch_keys(user, server, basedn):\n"
+"    conn = ldap3.Connection(server)\n"
+"    if not conn.bind():\n"
+"        raise RuntimeError(f\"anonymous bind to {server!r} failed\")\n"
+"\n"
+"    uid = ldap3.utils.conv.escape_filter_chars(user)\n"
+"    ok = conn.search(\n"
+"        basedn,\n"
+"        f\"(&(objectClass=inetOrgPerson)(uid={uid}))\",\n"
+"        attributes=[\"sshPublicKey\"],\n"
+"    )\n"
+"    if not ok:\n"
+"        raise RuntimeError(f\"LDAP search failed: {conn.result}\")\n"
+"    if not conn.entries:\n"
+"        return []\n"
+"    if len(conn.entries) > 1:\n"
+"        raise RuntimeError(f\"ambiguous username: {len(conn.entries)} "
+"entries returned\")\n"
+"\n"
+"    return [\n"
+"        ldap3.utils.conv.to_unicode(key)\n"
+"        for key in conn.entries[0].sshPublicKey\n"
+"    ]\n"
+"\n"
+"\n"
+"if __name__ == \"__main__\":\n"
+"    main()\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:325
+msgid "Make the script executable and owned by root:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:335
+msgid "After modifying `sshd_config`, restart the SSH service:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:345
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:347
+msgid "{ref}`install-openldap`"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:348
+msgid "{ref}`sssd-with-ldap`"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:349
+msgid "{ref}`ldap-and-tls`"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-client.md:350
+msgid ""
+"{manpage}`nslcd(8)`, {manpage}`nslcd.conf(5)`, {manpage}`pam_access(8)`, "
+"{manpage}`visudo(8)`"
+msgstr ""

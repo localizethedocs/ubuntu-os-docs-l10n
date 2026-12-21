@@ -1,0 +1,327 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/sharing/ftp.md:0
+msgid ""
+"How to set up and run an FTP server on Ubuntu with vsftp. Host files on a "
+"network over TCP with anonymous or authenticated access."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:7
+msgid "Topics: How-to Networking"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:13
+msgid "Host files with an FTP server"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:15
+msgid ""
+"File Transfer Protocol (FTP) is a TCP protocol for downloading files between "
+"computers. In the past, it has also been used for uploading but, as that "
+"method does not use encryption, user credentials as well as data transferred "
+"in the clear and are easily intercepted. So if you are here looking for a "
+"way to upload and download files securely, see the {ref}`OpenSSH "
+"documentation <openssh-server>` instead."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:17
+msgid ""
+"FTP works on a client/server model. The server component is called an *FTP "
+"daemon*. It continuously listens for FTP requests from remote clients. When "
+"a request is received, it manages the authentication and sets up the "
+"connection. For the duration of the session it executes any of commands sent "
+"by the FTP client."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:19
+msgid "Access to an FTP server can be managed in two ways:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:21
+msgid "Anonymous"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:23
+msgid "Authenticated"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:25
+msgid ""
+"In the Anonymous mode, remote clients can access the FTP server by using the "
+"default user account called \"anonymous\" or \"ftp\" and sending an email "
+"address as the password. In the Authenticated mode a user must have an "
+"account and a password. This latter choice is very insecure and should not "
+"be used except in special circumstances. If you are looking to transfer "
+"files securely see SFTP in the section on OpenSSH-Server. User access to the "
+"FTP server directories and files is dependent on the permissions defined for "
+"the account used at login. As a general rule, the FTP daemon will hide the "
+"root directory of the FTP server and change it to the FTP Home directory. "
+"This hides the rest of the file system from remote sessions."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:27
+msgid "`vsftpd` -- FTP server installation"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:29
+msgid ""
+"`vsftpd` is an FTP daemon available in Ubuntu. It is easy to install, set "
+"up, and maintain. To install `vsftpd`, run the following command:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:39
+msgid "Anonymous FTP configuration"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:41
+msgid ""
+"By default `vsftpd` is *not* configured to allow anonymous download. If you "
+"wish to enable anonymous download, edit `/etc/vsftpd.conf` by changing:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:43
+msgid "anonymous_enable=YES\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:47
+msgid "Restart the `vsftp` server:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:57
+msgid "FTP files location"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:59
+msgid ""
+"During installation an *`ftp`* user is created with a home directory of `/"
+"srv/ftp`. This is the default FTP directory."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:61
+msgid ""
+"If you wish to change this location, to `/srv/files/ftp` for example, simply "
+"create a directory in another location and change the *`ftp`* user's home "
+"directory:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:78
+msgid "After making the change restart `vsftpd`:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:88
+msgid ""
+"Now, when the client connects with `anonymous` username, it will see the "
+"files hosted in `/srv/files/ftp` instead of `/srv/ftp`."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:90
+msgid "User authenticated FTP configuration"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:92
+msgid ""
+"By default `vsftpd` is configured to authenticate system users and allow "
+"them to download files. If you want users to be able to upload files, edit `/"
+"etc/vsftpd.conf`:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:94
+msgid "write_enable=YES\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:98
+msgid "Now restart `vsftpd`:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:108
+msgid ""
+"Now when system users login to FTP they will start in their *home* "
+"directories where they can download, upload, create directories, etc."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:110
+msgid ""
+"Similarly, by default, anonymous users are not allowed to upload files to "
+"FTP server. To change this setting, uncomment the following line, and "
+"restart `vsftpd`:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:112
+msgid "anon_upload_enable=YES\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:117
+msgid ""
+"Enabling anonymous FTP upload can be an extreme security risk. It is best to "
+"not enable anonymous upload on servers accessed directly from the Internet."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:120
+msgid ""
+"The configuration file consists of many configuration parameters. The "
+"information about each parameter is available in the configuration file. "
+"Alternatively, you can refer to the man page, `man 5 vsftpd.conf` for "
+"details of each parameter."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:122
+msgid "Securing FTP"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:124
+msgid ""
+"There are options in `/etc/vsftpd.conf` to help make `vsftpd` more secure. "
+"For example users can be limited to their home directories by uncommenting:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:126
+msgid "chroot_local_user=YES\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:130
+msgid ""
+"You can also limit a specific list of users to just their home directories:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:132
+msgid ""
+"chroot_list_enable=YES\n"
+"chroot_list_file=/etc/vsftpd.chroot_list\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:138
+msgid ""
+"If chroot_local_user is set to YES (setting all users to be limited to just "
+"their home directory), `/etc/vsftpd.chroot_list` becomes a list of users "
+"which are NOT limited to just their home directory"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:141
+msgid ""
+"After uncommenting the above options, create a `/etc/vsftpd.chroot_list` "
+"containing a list of users one per line. Then restart `vsftpd`:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:151
+msgid ""
+"Also, the `/etc/ftpusers` file is a list of users that are *disallowed* FTP "
+"access. The default list includes root, daemon, nobody, etc. To disable FTP "
+"access for additional users simply add them to the list."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:153
+msgid ""
+"FTP can also be encrypted using *FTPS*. *FTPS* is different from *SFTP*, "
+"*FTPS* is FTP over Secure Socket Layer (SSL). *SFTP* is a FTP like session "
+"over an encrypted *SSH* connection. A major difference is that users of "
+"*SFTP* need to have a *shell* account on the system, instead of a "
+"*`nologin`* shell. Providing all users with a shell may not be ideal for "
+"some environments, such as a shared web host. However, it is possible to "
+"restrict such accounts to only *SFTP* and disable shell interaction."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:155
+msgid "To configure *FTPS*, edit `/etc/vsftpd.conf` and at the bottom add:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:157
+msgid "ssl_enable=YES\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:161
+msgid "Also, notice the certificate and key related options:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:163
+msgid ""
+"rsa_cert_file=/etc/ssl/certs/ssl-cert-snakeoil.pem\n"
+"rsa_private_key_file=/etc/ssl/private/ssl-cert-snakeoil.key\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:168
+msgid ""
+"By default these options are set to the certificate and key provided by the "
+"`ssl-cert` package. In a production environment these should be replaced "
+"with a certificate and key generated for the specific host. For more "
+"information on certificates see {ref}`Security - Certificates "
+"<certificates>`."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:170
+msgid ""
+"Now restart `vsftpd`, and non-anonymous users will be forced to use *FTPS*:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:180
+msgid ""
+"To allow users with a shell of `/usr/sbin/nologin` access to FTP, but have "
+"no shell access, edit `/etc/shells` adding the *`nologin`* shell:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:182
+msgid ""
+"# /etc/shells: valid login shells\n"
+"/bin/csh\n"
+"/bin/sh\n"
+"    /usr/bin/es\n"
+"    /usr/bin/ksh\n"
+"    /bin/ksh\n"
+"    /usr/bin/rc\n"
+"    /usr/bin/tcsh\n"
+"    /bin/tcsh\n"
+"    /usr/bin/esh\n"
+"    /bin/dash\n"
+"    /bin/bash\n"
+"/bin/rbash\n"
+"/usr/bin/screen\n"
+"/usr/sbin/nologin\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:200
+msgid ""
+"This is necessary because, by default `vsftpd` uses PAM for authentication, "
+"and the `/etc/pam.d/vsftpd` configuration file contains:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:202
+msgid "auth    required        pam_shells.so\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:206
+msgid ""
+"The *shells* PAM module restricts access to shells listed in the `/etc/"
+"shells` file."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:208
+msgid ""
+"Most popular FTP clients can be configured to connect using *FTPS*. The "
+"`lftp` command line FTP client has the ability to use *FTPS* as well."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/ftp.md:210
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../how-to/networking/sharing/ftp.md:212
+msgid ""
+"See the [`vsftpd` website](http://vsftpd.beasts.org/vsftpd_conf.html) for "
+"more information."
+msgstr ""

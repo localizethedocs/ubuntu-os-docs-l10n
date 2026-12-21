@@ -1,0 +1,158 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:1
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:7
+msgid "org.a11y.atspi.Application"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:9
+msgid "Description"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:11
+msgid ""
+"Interface that must be implemented by the root object of an application."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:13
+msgid "Properties"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:15
+msgid "org.a11y.atspi.Application:ToolkitName"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:19
+msgid "ToolkitName readable s\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:23
+msgid "Name of the GUI toolkit used by the application, for example GTK or Qt."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:25
+msgid "org.a11y.atspi.Application:Version"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:29
+msgid "Version readable s\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:33
+msgid "Version of the GUI toolkit used by the application."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:35
+msgid "org.a11y.atspi.Application:AtspiVersion"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:39
+msgid "AtspiVersion readable s\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:43
+msgid "Version of the AT-SPI that the application supports."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:45
+msgid ""
+"<!---\n"
+"Original description: \n"
+"You should return \\\"2.1\\\" here. This was intended to be the version of\n"
+"the atspi interfaces that the application supports, but atspi will\n"
+"probably move to using versioned interface names instead. Just return\n"
+"\\\"2.1\\\" here.\n"
+"-->\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:54
+msgid "org.a11y.atspi.Application:Id"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:58
+msgid "Id readwrite i\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:62
+msgid ""
+"A numerical ID of the application, generated when an application uses "
+"``org.a11y.atspi.Socket.Embed`` to register with the accessibility registry."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:64
+msgid ""
+"<!---\n"
+"Original description: \n"
+"Per <https://gitlab.gnome.org/GNOME/at-spi2-core/-/issues/82> it may\n"
+"turn out that this id is not actually used subsequently. This is a\n"
+"remnant of the time when registryd actually had to make up identifiers\n"
+"for each application. With DBus, however, it is the bus that assigns\n"
+"unique names to applications that connect to it.\n"
+"\n"
+"Your application or toolkit can remember the ID passed when the\n"
+"accessibility registry sets this property, and return it back when the\n"
+"property is read.\n"
+"\n"
+"TO-DO: Check if this ID is actually used for anything and if it needs to be "
+"documented.\n"
+"-->\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:80
+msgid "Methods"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:82
+msgid "org.a11y.atspi.Application.GetLocale"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:86
+msgid ""
+"GetLocale (\n"
+"  IN lctype u,\n"
+"  OUT unnamed_arg1 s\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:93
+msgid ""
+"Returns a locale of the application in a POSIX locale format. Use it to "
+"adjust behavior of the software such as speech output or formatting "
+"according to the application's language and regional settings."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:95
+msgid "org.a11y.atspi.Application.GetApplicationBusAddress"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:99
+msgid ""
+"GetApplicationBusAddress (\n"
+"  OUT unnamed_arg0 s\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Application.md:105
+msgid ""
+"Returns a D-Bus address for the main D-Bus connection of the application."
+msgstr ""

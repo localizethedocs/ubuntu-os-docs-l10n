@@ -1,0 +1,638 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:0
+msgid ""
+"Learn about TuneD for automatic system tuning and performance optimization "
+"using profiles on Ubuntu Server."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:7
+msgid "Topics: Explanation Performance"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:13
+msgid "TuneD profiles"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:16
+msgid ""
+"System tuning tools are either about better understanding the system's "
+"performance, or applying such knowledge to improve it. See our common {ref}"
+"`system tuning thoughts<explanation-system-tuning-disclaimer>` for some "
+"generally applicable considerations about that."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:22
+msgid ""
+"The same is true for the TuneD profiles - they are only suggestions and "
+"starting points for a few named workload categories that allow you to react "
+"dynamically."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:25
+msgid ""
+"[TuneD](https://tuned-project.org/)<sup>*1</sup> is a service used to tune "
+"your system and optimize the performance under certain workloads. At the "
+"core of TuneD are **profiles**, which tune your system for different use "
+"cases. TuneD is distributed with a number of predefined profiles for use "
+"cases such as:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:25
+msgid "<sup>"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:25
+msgid "</sup>"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:27
+msgid "High throughput"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:28
+msgid "Low latency"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:29
+msgid "Saving power"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:31
+msgid ""
+"It is possible to modify the rules defined for each profile and customize "
+"how to tune a particular device. When you switch to another profile or "
+"deactivate TuneD, all changes made to the system settings by the previous "
+"profile revert back to their original state."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:33
+msgid ""
+"You can also configure TuneD to dynamically react to changes in device usage "
+"and adjust settings to improve the performance of active devices and reduce "
+"the power consumption of inactive devices."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:35
+msgid "Static vs. dynamic tuning"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:37
+msgid "TuneD can perform two types of tuning: **static** and **dynamic**."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:39
+msgid ""
+"Static tuning mainly consists of applying predefined `sysctl` and `sysfs` "
+"settings and the one-shot activation of several configuration tools such as "
+"`ethtool`."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:41
+msgid ""
+"In dynamic tuning, it watches how various system components are used "
+"throughout the uptime of your system. TuneD then adjusts the system settings "
+"dynamically based on that monitoring information. For example, the hard "
+"drive is used heavily during startup and login, but is barely used later "
+"when the user is mainly working with applications (e.g. web browsers or "
+"email clients). Similarly, the CPU and network devices are used differently "
+"at different times. TuneD monitors the activity of these components and "
+"reacts to the changes in their use."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:43
+msgid ""
+"By default, dynamic tuning is disabled. To enable it, edit the `/etc/tuned/"
+"tuned-main.conf` file and change the `dynamic_tuning` option to `1`. TuneD "
+"then periodically analyzes system statistics and uses them to update your "
+"system tuning settings. To configure the time interval in seconds between "
+"these updates, use the `update_interval` option. After any change in this "
+"configuration file, the systemd service needs to be restarted."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:45
+msgid "Profiles"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:47
+msgid ""
+"TuneD works with profiles, which are configuration files grouping tuning "
+"plugins and their options. Upon installation of the `tuned` package, a "
+"profile will be applied by default depending on the detected environment. "
+"These are the default profiles for each type of environment:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:15
+msgid "Environment"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:15
+msgid "Default profile"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:15
+msgid "Compute nodes"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:15
+msgid "`throughput-performance`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:15
+msgid "Virtual Machines"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:15
+msgid "`virtual-guest`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:15
+msgid "Containers"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:15
+msgid "`default`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:15
+msgid "Other cases"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:15
+msgid "`balanced`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:56
+msgid "Anatomy of a profile"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:58
+msgid ""
+"Predefined tuned profiles provided by the package are located in the "
+"directory `/usr/lib/tuned/profiles/<profile-name>`, those added by the "
+"administrator should be placed in `/etc/tuned/profiles/<profile-name>`."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:62
+msgid ""
+"In TuneD version 2.23, available in Ubuntu 24.04 LTS and earlier releases, "
+"the location of the profiles was different. An upgrade would have migrated "
+"any custom profiles, however for reference the paths changes were:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:65
+msgid "Predefined profiles:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:67
+msgid ""
+"`/usr/lib/tuned/<profile-name>` -> `/usr/lib/tuned/profiles/<profile-name>`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:68
+msgid "User defined profiles:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:70
+msgid "`/etc/tuned/<profile-name>` -> `/etc/tuned/profiles/<profile-name>`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:73
+msgid ""
+"In each of these `<profile-name>` directories a file `tuned.conf` defines "
+"that profile. That file has an INI structure which looks like this:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:76
+msgid ""
+"[main]\n"
+"include=PROFILE # if inheriting from another profile\n"
+"summary=A short summary\n"
+"description=A short description\n"
+"\n"
+"[plugin instance]\n"
+"type=<TYPE like cpu, scheduler, ...>\n"
+"replace=<REPLACE = true | false>\n"
+"enabled=<ENABLED = true | false>\n"
+"devices=<DEVICES like /dev/sda, /dev/sdb>\n"
+"\n"
+"[another plugin instance]\n"
+"type=<TYPE like cpu, scheduler, ...>\n"
+"replace=<REPLACE = true | false>\n"
+"enabled=<ENABLED = true | false>\n"
+"devices=<DEVICES like /dev/sda, /dev/sdb>\n"
+"... other plugin-specific options ...\n"
+"\n"
+"...\n"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:98
+msgid "Here is a brief explanation of these configuration parameters:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:100
+msgid ""
+"`type`: This is the plugin type. A list of all types can be obtained with "
+"the command `tuned-adm list plugins`."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:101
+msgid ""
+"`replace`: This can take the values `true` or `false`, and is used to "
+"control what happens when two plugins of the same type are trying to "
+"configure the same devices. If `true`, then the plugin defined last replaces "
+"all options."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:102
+msgid ""
+"`enabled`: This also accepts the values `true` or `false`, and is used to "
+"control if a plugin should remain enabled or disabled when inheriting from "
+"another profile."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:103
+msgid ""
+"`devices`: A comma separated list of device names (without the `/dev/` "
+"prefix) which represents the devices this plugin should act on. If not "
+"specified, all compatible devices found, now or in the future, will be used. "
+"This parameter also accepts simple globbing and negation rules, so that you "
+"can specify `nvme*` for all `/dev/nvme*` devices, or `!sda` to not include `/"
+"dev/sda`."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:104
+msgid ""
+"plugin-specific options: These can be seen in the output of the `tuned-adm "
+"list plugins -v` command, for each listed plugin."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:106
+msgid ""
+"See the {manpage}`tuned.conf(5)` manual page for details on the syntax of "
+"this configuration file."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:108
+msgid ""
+"The plugin instance concept can be useful if you want to apply different "
+"tuning parameters to different devices. For example, you could have one "
+"plugin instance to take care of NVMe storage, and another one for spinning "
+"disks:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:110
+msgid ""
+"[fast_storage]\n"
+"type=disk\n"
+"devices=nvme0n*\n"
+"... options for these devices\n"
+"\n"
+"[slow_storage]\n"
+"type=disk\n"
+"devices=sda, sdb\n"
+"... options for these devices\n"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:122
+msgid "Available profiles and plugins"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:124
+msgid ""
+"The list of available profiles can be found using the following command "
+"(output truncated for brevity):"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:-1
+msgid ""
+"Available profiles:\n"
+"- accelerator-performance     - Throughput performance based tuning with "
+"disabled higher latency STOP states\n"
+"- atomic-guest                - Optimize virtual guests based on the Atomic "
+"variant\n"
+"- atomic-host                 - Optimize bare metal systems running the "
+"Atomic variant\n"
+"(...)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:140
+msgid "Here are some useful commands regarding profiles:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:142
+msgid "`tuned-adm active`: Shows which profile is currently enabled."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:143
+msgid "`tuned-adm recommend`: Shows the recommended profile for this system."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:144
+msgid ""
+"`tuned-adm profile <name>`: Switch to the named profile, applying its "
+"settings."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:146
+msgid ""
+"The list of plugin types can be obtained with the `tuned-adm list plugins`, "
+"and to see plugin-specific options, run `tuned-adm list plugins -v`. "
+"Unfortunately at the moment the documentation of those options is only "
+"present in the source code of each plugin."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:148
+msgid "For example, the `cpu` plugin options are:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:-1
+msgid ""
+"cpu\n"
+"\tload_threshold\n"
+"\tlatency_low\n"
+"\tlatency_high\n"
+"\tforce_latency\n"
+"\tgovernor\n"
+"\tsampling_down_factor\n"
+"\tenergy_perf_bias\n"
+"\tmin_perf_pct\n"
+"\tmax_perf_pct\n"
+"\tno_turbo\n"
+"\tpm_qos_resume_latency_us\n"
+"\tenergy_performance_preference\n"
+"\tboost"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:167
+msgid ""
+"And their description can be found in `/usr/lib/python3/dist-packages/tuned/"
+"plugins/plugin_<plugin-name>.py`."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:169
+msgid "Customizing a profile"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:171
+msgid ""
+"For some specific workloads, the predefined profiles might not be enough and "
+"you may want to customize your own profile. You may customize an existing "
+"profile, just overriding a few settings, or create an entirely new one."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:173
+msgid ""
+"Custom profiles live in `/etc/tuned/profiles/<profile-name>/tuned.conf`. "
+"There are 3 ways they can be created:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:175
+msgid ""
+"Copy an existing profile from `/usr/lib/tuned/profiles/<profile-name>` to `/"
+"etc/tuned/profiles/<profile-name>`, and make changes to it in that location. "
+"A profile defined in `/etc/tuned` takes precedence over one from `/usr/lib/"
+"tuned` with the same name."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:176
+msgid ""
+"Create an entirely new profile in `/etc/tuned/profiles/<new-profile-name>` "
+"from scratch."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:177
+msgid ""
+"Create a new profile in `/etc/tuned/profiles/<new-profile-name>`, with a "
+"name that doesn't match an existing profile, and inherit from another "
+"profile. In this way you only have to specify the changes you want, and "
+"inherit the rest from the existing profile in `/usr/lib/tuned/profiles/"
+"<profile-name>`."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:179
+msgid ""
+"After that, the new profile will be visible by TuneD via the `tuned-adm "
+"list` command."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:181
+msgid ""
+"Here is a simple example of a customized profile named `mypostgresql` that "
+"is inheriting from the existing `/usr/lib/tuned/profiles/postgresql` "
+"profile. The child profile is defined in `/etc/tuned/profiles/mypostgresql/"
+"tuned.conf`:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:183
+msgid ""
+"[main]\n"
+"include=postgresql\n"
+"\n"
+"[cpu]\n"
+"load_threshold=0.5\n"
+"latency_low=10\n"
+"latency_high=10000\n"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:193
+msgid ""
+"The inheritance is specified via the `include` option in the `[main]` "
+"section."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:195
+msgid ""
+"After the `[main]` section come the plugins that we want to override, and "
+"their new settings. Settings not specified here will take the value defined "
+"in the parent profile, `postgresql` in this case. If you want to completely "
+"ignore whatever the `cpu` plugin defined in the parent profile, use the "
+"`replace=true` setting."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:197
+msgid "Merging profiles"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:199
+msgid ""
+"There are some profiles that are neither a parent profile, nor a child "
+"profile. They only specify a few plugins and settings, and no inheritance "
+"relationship. By themselves, they are not useful, but they can be merged "
+"with an existing profile on-the-fly."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:201
+msgid ""
+"Here is an example which applies the base profile `cpu-partitioning` and "
+"then overlays `intel-sst` on top:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:211
+msgid ""
+"In a sense, it's like a dynamic inheritance: instead of having the `intel-"
+"sst` profile include `cpu-partitioning` in a hard-coded `include` statement, "
+"it can be used in this way and merge its settings to any other base profile "
+"on-the-fly, at runtime."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:213
+msgid ""
+"Another example of merging profiles is the combining of the `powersave` "
+"profile with another one:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:223
+msgid ""
+"This would optimise the system for a virtual guest, and then apply power "
+"saving parameters on top."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:226
+msgid ""
+"Just because `tuned-adm` accepted to merge two profiles doesn't mean it "
+"makes sense. There is no checking done on the resulting merged parameters, "
+"and the second profile could completely revert what the first profile "
+"adjusted."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:229
+msgid "An example profile: hpc-compute"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:231
+msgid ""
+"Let's take look at the predefined `hpc-compute` profile in more detail as an "
+"example. You can find the configuration of this profile in `/usr/lib/tuned/"
+"profiles/hpc-compute/tuned.conf`:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:233
+msgid ""
+"#\n"
+"# tuned configuration\n"
+"#\n"
+"\n"
+"[main]\n"
+"summary=Optimize for HPC compute workloads\n"
+"description=Configures virtual memory, CPU governors, and network settings "
+"for HPC compute workloads.\n"
+"include=latency-performance\n"
+"\n"
+"[vm]\n"
+"# Most HPC application can take advantage of hugepages. Force them to on.\n"
+"transparent_hugepages=always\n"
+"\n"
+"[disk]\n"
+"# Increase the readahead value to support large, contiguous, files.\n"
+"readahead=>4096\n"
+"\n"
+"[sysctl]\n"
+"# Keep a reasonable amount of memory free to support large mem requests\n"
+"vm.min_free_kbytes=135168\n"
+"\n"
+"# Most HPC applications are NUMA aware. Enabling zone reclaim ensures\n"
+"# memory is reclaimed and reallocated from local pages. Disabling\n"
+"# automatic NUMA balancing prevents unwanted memory unmapping.\n"
+"vm.zone_reclaim_mode=1\n"
+"kernel.numa_balancing=0\n"
+"\n"
+"# Busy polling helps reduce latency in the network receive path\n"
+"# by allowing socket layer code to poll the receive queue of a\n"
+"# network device, and disabling network interrupts.\n"
+"# busy_read value greater than 0 enables busy polling. Recommended\n"
+"# net.core.busy_read value is 50.\n"
+"# busy_poll value greater than 0 enables polling globally.\n"
+"# Recommended net.core.busy_poll value is 50\n"
+"net.core.busy_read=50\n"
+"net.core.busy_poll=50\n"
+"\n"
+"# TCP fast open reduces network latency by enabling data exchange\n"
+"# during the sender's initial TCP SYN. The value 3 enables fast open\n"
+"# on client and server connections.\n"
+"net.ipv4.tcp_fastopen=3\n"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:277
+msgid ""
+"The `[main]` section contains some metadata about this profile, a summary "
+"and description, and whether it includes other profiles. In this case, "
+"another profile *is* included; the `latency-performance` profile."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:279
+msgid ""
+"The sections that follow `[main]` represent the configuration of tuning "
+"plugins."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:281
+msgid ""
+"The first one is the `vm` plugin, which is used to always make use of huge "
+"pages (useful in this {term}`HPC` scenario)."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:282
+msgid ""
+"The second plugin used is `disk`, which is used to set the `readahead` value "
+"to at least `4096`."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:283
+msgid ""
+"Finally, the `sysctl` plugin is configured to set several variables in "
+"`sysfs` (the comments in the example explain the rationale behind each "
+"change)."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:285
+msgid ""
+"\\*1: This is a universe package Ubuntu ships this software as part of its "
+"[universe repository](https://documentation.ubuntu.com/pro-client/en/latest/"
+"explanations/about_esm/#what-are-main-and-universe), which is maintained by "
+"volunteers from the Ubuntu community. Canonical also offers [Ubuntu Pro]"
+"(https://ubuntu.com/pro) – a free-for-personal-use subscription that "
+"provides a 10 year [security maintenance commitment](https://ubuntu.com/"
+"security/esm)."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:288
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:290
+msgid "[TuneD website](https://tuned-project.org/)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:291
+msgid "{manpage}`tuned-adm(8)` manual page"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:292
+msgid "{manpage}`TuneD profiles <tuned-profiles(7)>` manual page"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:293
+msgid "{manpage}`TuneD daemon <tuned(8)>` manual page"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/tuned-profiles.md:294
+msgid "{manpage}`TuneD configuration <tuned.conf(5)>` manual page"
+msgstr ""

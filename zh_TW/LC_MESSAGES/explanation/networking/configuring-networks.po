@@ -1,0 +1,852 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/networking/configuring-networks.md:0
+msgid ""
+"Learn about network configuration options on Ubuntu Server, including "
+"Netplan, interfaces, and network management approaches."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:7
+msgid "Topics: Explanation Networking"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:13
+msgid "Configuring networks"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:15
+msgid ""
+"Network configuration on Ubuntu is handled through [Netplan](https://"
+"netplan.io/), which provides a high-level, distribution-agnostic way to "
+"define how the network on your system should be set up via a [YAML "
+"configuration file](https://netplan.readthedocs.io/en/stable/netplan-yaml/)."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:17
+msgid ""
+"While Netplan is a configuration abstraction renderer that covers all "
+"aspects of network configuration, here we will outline the underlying system "
+"elements like IP addresses, Ethernet devices, name resolution and so on. We "
+"will refer to the related Netplan settings where appropriate, but we do "
+"recommend studying [the Netplan documentation](https://"
+"netplan.readthedocs.io/en/stable/) in general."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:19
+msgid "Ethernet interfaces"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:21
+msgid ""
+"Ethernet interfaces are identified by the system using predictable network "
+"interface names. These names can appear as `eno1` or `enp0s25`. However, in "
+"some cases an interface may still use the kernel *eth\\#* style of naming."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:23
+msgid "Identify Ethernet interfaces"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:25
+msgid ""
+"To quickly identify all available Ethernet interfaces, you can use the `ip` "
+"command from *iproute2* as shown below."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:-1
+msgid ""
+"1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group "
+"default qlen 1000\n"
+"    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n"
+"    inet 127.0.0.1/8 scope host lo\n"
+"       valid_lft forever preferred_lft forever\n"
+"    inet6 ::1/128 scope host\n"
+"       valid_lft forever preferred_lft forever\n"
+"2: enp0s25: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state "
+"UP group default qlen 1000\n"
+"    link/ether 00:16:3e:e2:52:42 brd ff:ff:ff:ff:ff:ff link-netnsid 0\n"
+"    inet 10.102.66.200/24 brd 10.102.66.255 scope global dynamic eth0\n"
+"       valid_lft 3257sec preferred_lft 3257sec\n"
+"    inet6 fe80::216:3eff:fee2:5242/64 scope link\n"
+"       valid_lft forever preferred_lft forever"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:48
+msgid ""
+"Or call Netplan to get a higher level overview of your network interfaces "
+"and correlated information, such as nameserver or (default) routes."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:-1
+msgid ""
+"     Online state: online\n"
+"    DNS Addresses: 127.0.0.53 (stub)\n"
+"       DNS Search: internal\n"
+"\n"
+"●  1: lo ethernet UNKNOWN/UP (unmanaged)\n"
+"      MAC Address: 00:00:00:00:00:00\n"
+"        Addresses: 127.0.0.1/8\n"
+"                   ::1/128\n"
+"\n"
+"●  2: enp0s25 ethernet UP (networkd: enp0s25)\n"
+"      MAC Address: 00:16:3e:e2:52:42 (ASIX Electronics Corp.)\n"
+"        Addresses: 10.102.66.200/24 (dynamic, dhcp)\n"
+"                   fe80::216:3eff:fee2:5242/64 (link)\n"
+"    DNS Addresses: 10.102.66.1\n"
+"                   fd00::cece:1eff:fe3d:c737\n"
+"       DNS Search: internal\n"
+"           Routes: default via 10.102.66.1 from 10.102.66.200 metric 100 "
+"(dhcp)\n"
+"                   10.102.66.0/24 from 10.102.66.200 metric 100 (link)\n"
+"                   2001:16b8:bd99:3d00::/56 via fe80::cece:1eff:fe3d:c737 "
+"metric 100 (ra)\n"
+"                   default via fe80::cece:1eff:fe3d:c737 metric 100 (ra)"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:79
+msgid ""
+"Another application that can help identify all network interfaces available "
+"to your system is the `lshw` command. This command provides greater details "
+"around the hardware capabilities of specific adapters. In the example below, "
+"`lshw` shows a single Ethernet interface with the logical name of *eth4* "
+"along with bus information, driver details and all supported capabilities."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:-1
+msgid ""
+"  *-network\n"
+"       description: Ethernet interface\n"
+"       product: MT26448 [ConnectX EN 10GigE, PCIe 2.0 5GT/s]\n"
+"       vendor: Mellanox Technologies\n"
+"       physical id: 0\n"
+"       bus info: pci@0004:01:00.0\n"
+"       logical name: eth4\n"
+"       version: b0\n"
+"       serial: e4:1d:2d:67:83:56\n"
+"       slot: U78CB.001.WZS09KB-P1-C6-T1\n"
+"       size: 10Gbit/s\n"
+"       capacity: 10Gbit/s\n"
+"       width: 64 bits\n"
+"       clock: 33MHz\n"
+"       capabilities: pm vpd msix pciexpress bus_master cap_list ethernet "
+"physical fibre 10000bt-fd\n"
+"       configuration: autonegotiation=off broadcast=yes driver=mlx4_en "
+"driverversion=4.0-0 duplex=full firmware=2.9.1326 ip=192.168.1.1 latency=0 "
+"link=yes multicast=yes port=fibre speed=10Gbit/s\n"
+"       resources: iomemory:24000-23fff irq:481 "
+"memory:3fe200000000-3fe2000fffff memory:240000000000-240007ffffff"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:107
+msgid "Ethernet Interface logical names"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:109
+msgid ""
+"Interface logical names can also be configured via a Netplan configuration. "
+"If you would like control which interface receives a particular logical name "
+"use the `match` and `set-name` keys. The `match` key is used to find an "
+"adapter based on some criteria like MAC address, driver, etc. The `set-name` "
+"key can be used to change the device to the desired logical name."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:111
+msgid ""
+"network:\n"
+"  version: 2\n"
+"  renderer: networkd\n"
+"  ethernets:\n"
+"    eth_lan0:\n"
+"      dhcp4: true\n"
+"      match:\n"
+"        macaddress: 00:11:22:33:44:55\n"
+"      set-name: eth_lan0\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:123
+msgid "Ethernet Interface settings"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:125
+msgid ""
+"`ethtool` is a program that displays and changes Ethernet card settings such "
+"as auto-negotiation, port speed, duplex mode, and Wake-on-LAN. The following "
+"is an example of how to view the supported features and configured settings "
+"of an Ethernet interface."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:-1
+msgid ""
+"Settings for eth4:\n"
+"    Supported ports: [ FIBRE ]\n"
+"    Supported link modes:   10000baseT/Full\n"
+"    Supported pause frame use: No\n"
+"    Supports auto-negotiation: No\n"
+"    Supported FEC modes: Not reported\n"
+"    Advertised link modes:  10000baseT/Full\n"
+"    Advertised pause frame use: No\n"
+"    Advertised auto-negotiation: No\n"
+"    Advertised FEC modes: Not reported\n"
+"    Speed: 10000Mb/s\n"
+"    Duplex: Full\n"
+"    Port: FIBRE\n"
+"    PHYAD: 0\n"
+"    Transceiver: internal\n"
+"    Auto-negotiation: off\n"
+"    Supports Wake-on: d\n"
+"    Wake-on: d\n"
+"    Current message level: 0x00000014 (20)\n"
+"                   link ifdown\n"
+"    Link detected: yes"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:157
+msgid "IP addressing"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:159
+msgid ""
+"The following section describes the process of configuring your system's IP "
+"address and default gateway needed for communicating on a local area network "
+"and the Internet."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:161
+msgid "Temporary IP address assignment"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:163
+msgid ""
+"For temporary network configurations, you can use the `ip` command which is "
+"also found on most other {term}`GNU`/Linux operating systems. The `ip` "
+"command allows you to configure settings which take effect immediately -- "
+"however they are not persistent and will be lost after a reboot."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:165
+msgid ""
+"To temporarily configure an IP address, you can use the `ip` command in the "
+"following manner. Modify the IP address and subnet mask to match your "
+"network requirements."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:175
+msgid "The `ip` command can then be used to set the link up:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:185
+msgid "Or down:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:195
+msgid ""
+"To verify the IP address configuration of `enp0s25`, you can use the `ip` "
+"command in the following manner:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:-1
+msgid ""
+"10: enp0s25: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state "
+"UP group default qlen 1000\n"
+"    link/ether 00:16:3e:e2:52:42 brd ff:ff:ff:ff:ff:ff link-netnsid 0\n"
+"    inet 10.102.66.200/24 brd 10.102.66.255 scope global dynamic eth0\n"
+"       valid_lft 2857sec preferred_lft 2857sec\n"
+"    inet6 fe80::216:3eff:fee2:5242/64 scope link\n"
+"       valid_lft forever preferred_lft forever6"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:212
+msgid ""
+"To configure a default gateway, you can use the `ip` command in the "
+"following manner. Modify the default gateway address to match your network "
+"requirements."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:222
+msgid ""
+"You can also use the `ip` command to verify your default gateway "
+"configuration:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:-1
+msgid ""
+"default via 10.102.66.1 dev eth0 proto dhcp src 10.102.66.200 metric 100\n"
+"10.102.66.0/24 dev eth0 proto kernel scope link src 10.102.66.200\n"
+"10.102.66.1 dev eth0 proto dhcp scope link src 10.102.66.200 metric 100"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:236
+msgid ""
+"If you require {term}`DNS` for your temporary network configuration, you can "
+"use the `resolvectl` command to set DNS servers temporarily. The example "
+"below shows how to set two DNS servers for the interface `enp0s25`, which "
+"should be changed to servers appropriate for your network. A more lengthy "
+"description of the proper (persistent) way to do DNS client configuration is "
+"in a following section."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:246
+msgid ""
+"If you no longer need this configuration and wish to purge all IP "
+"configuration from an interface, you can use the `ip` command with the flush "
+"option:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:257
+msgid ""
+"Flushing the IP configuration using the `ip` command does not clear the "
+"contents of `systemd-resolved`. You must remove or modify those entries "
+"manually, e.g by calling `sudo resolvectl revert enp0s25`. Or re-boot, which "
+"should also cause the symlink `/etc/resolv.conf -> /run/systemd/resolve/stub-"
+"resolv.conf`, to be restored."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:260
+msgid "Dynamic IP address assignment (DHCP client)"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:262
+msgid ""
+"To configure your server to use DHCP for dynamic address assignment, create "
+"a Netplan configuration in the file `/etc/netplan/99_config.yaml`. The "
+"following example assumes you are configuring your first Ethernet interface "
+"identified as `enp3s0`."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:264
+msgid ""
+"network:\n"
+"  version: 2\n"
+"  renderer: networkd\n"
+"  ethernets:\n"
+"    enp3s0:\n"
+"      dhcp4: true\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:273
+msgid "The configuration can then be applied using the `netplan` command:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:283
+msgid "Static IP address assignment"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:285
+msgid ""
+"To configure your system to use static address assignment, create a "
+"`netplan` configuration in the file `/etc/netplan/99_config.yaml`. The "
+"example below assumes you are configuring your first Ethernet interface "
+"identified as `eth0`. Change the `addresses`, `routes`, and `nameservers` "
+"values to meet the requirements of your network."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:287
+msgid ""
+"network:\n"
+"  version: 2\n"
+"  renderer: networkd\n"
+"  ethernets:\n"
+"    eth0:\n"
+"      addresses:\n"
+"        - 10.10.10.2/24\n"
+"      routes:\n"
+"        - to: default\n"
+"          via: 10.10.10.1\n"
+"      nameservers:\n"
+"          search: [mydomain, otherdomain]\n"
+"          addresses: [10.10.10.1, 1.1.1.1]\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:303
+msgid "The configuration can then be applied using the `netplan` command."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:314
+msgid ""
+"`netplan` in  Ubuntu Bionic 18.04 LTS doesn't understand the \"`to: "
+"default`\" syntax to specify a default route, and should use the older "
+"`gateway4: 10.10.10.1` key instead of the whole `routes:` block."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:317
+msgid ""
+"The loopback interface is identified by the system as `lo` and has a default "
+"IP address of 127.0.0.1. It can be viewed using the `ip` command."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:-1
+msgid ""
+"1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group "
+"default qlen 1000\n"
+"    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n"
+"    inet 127.0.0.1/8 scope host lo\n"
+"       valid_lft forever preferred_lft forever\n"
+"    inet6 ::1/128 scope host\n"
+"       valid_lft forever preferred_lft forever"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:334
+msgid "Adding a multiple IP addresses to one interface"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:336
+msgid ""
+"A single interface can broadcast multiple IP addresses to the network. "
+"Multiple IP addresses can be used to:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:338
+msgid ""
+"host multiple web domains by configuring virtual hosts using different IP "
+"addresses rather than server names"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:339
+msgid "host multiple server names using Samba"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:341
+msgid ""
+"Add IP addresses to an interface by editing your `netplan` configuration "
+"found in `/etc/netplan`."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:343
+msgid "Multiple static IP addresses"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:345
+msgid ""
+"This example assigns multiple static addresses to a single interface (enter "
+"the appropriate values for your server and network):"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:348
+msgid ""
+"network:\n"
+"  version: 2\n"
+"  ethernets:\n"
+"    eno1:\n"
+"      addresses:\n"
+"        - 192.168.2.99/24\n"
+"        - 192.168.2.100/24:\n"
+"            label: eno1:1\n"
+"        - 192.168.2.101/24:\n"
+"            label: eno1:some-label\n"
+"\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:362
+msgid ""
+"Adding labels to the IP addresses allows you to reference the devices by "
+"name in configuration files rather than the IP address which can change."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:364
+msgid "Dynamic IP addresses"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:366
+msgid ""
+"This example adds one (or more) IP addresses to an interface that also has a "
+"dynamic address assigned by DHCP."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:368
+msgid ""
+"network:\n"
+"  version: 2\n"
+"  ethernets:\n"
+"    eno1:\n"
+"      addresses:\n"
+"        - 192.168.2.100/24:\n"
+"            label: eno1:some-label\n"
+"      dhcp4: true\n"
+"\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:381
+msgid ""
+"A single interface can only have one address assigned by DHCP. To have "
+"multiple dynamic addresses, configure multiple interfaces. Do not add DHCP "
+"if it is configured on the same interface in another netplan file, such as "
+"one written by `cloud-init`."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:384
+msgid "Apply and verify the IP addresses"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:386
+msgid "Apply the configuration to enable the additional IP addresses:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:396
+msgid ""
+"Verify the IP addresses are available locally using one or more of the "
+"following:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:427
+msgid ""
+"Check the output to see that the addresses were applied to the interface "
+"that was configured."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:429
+msgid ""
+"Verify the IP addresses are available on the network. From a different "
+"computer on the network:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:446
+msgid "Name resolution"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:448
+msgid ""
+"Name resolution (as it relates to IP networking) is the process of mapping "
+"{term}`hostnames <hostname>` to IP addresses, and vice-versa, making it "
+"easier to identify resources on a network. The following section will "
+"explain how to properly configure your system for name resolution using DNS "
+"and static hostname records."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:451
+msgid "DNS client configuration"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:454
+msgid ""
+"Traditionally, the file `/etc/resolv.conf` was a static configuration file "
+"that rarely needed to be changed, or it automatically changed via DHCP "
+"client hooks. `systemd-resolved` handles nameserver configuration, and it "
+"should be interacted with through the `resolvectl` command. Up to Ubuntu "
+"20.04 LTS the `systemd-resolve` command could also be used. Netplan "
+"configures `systemd-resolved` to generate a list of nameservers and domains "
+"to put in `/etc/resolv.conf`, which is a symlink:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:456
+msgid "/etc/resolv.conf -> /run/systemd/resolve/stub-resolv.conf\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:460
+msgid ""
+"To configure the resolver, add the IP addresses of the appropriate "
+"nameservers for your network to the `netplan` configuration file. You can "
+"also add optional DNS suffix search-lists to match your network domain "
+"names. The resulting file might look like the following:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:462
+msgid ""
+"network:\n"
+"  version: 2\n"
+"  renderer: networkd\n"
+"  ethernets:\n"
+"    enp0s25:\n"
+"      addresses:\n"
+"        - 192.168.0.100/24\n"
+"      routes:\n"
+"        - to: default\n"
+"          via: 192.168.0.1\n"
+"      nameservers:\n"
+"          search: [mydomain, otherdomain]\n"
+"          addresses: [1.1.1.1, 8.8.8.8, 4.4.4.4]\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:478
+msgid ""
+"The *search* option can also be used with multiple domain names so that DNS "
+"queries will be appended in the order in which they are entered. For "
+"example, your network may have multiple sub-domains to search; a parent "
+"domain of *`example.com`*, and two sub-domains, *`sales.example.com`* and "
+"*`dev.example.com`*."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:480
+msgid ""
+"If you have multiple domains you wish to search, your configuration might "
+"look like the following:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:482
+msgid ""
+"network:\n"
+"  version: 2\n"
+"  renderer: networkd\n"
+"  ethernets:\n"
+"    enp0s25:\n"
+"      addresses:\n"
+"        - 192.168.0.100/24\n"
+"      routes:\n"
+"        - to: default\n"
+"          via: 192.168.0.1\n"
+"      nameservers:\n"
+"          search: [example.com, sales.example.com, dev.example.com]\n"
+"          addresses: [1.1.1.1, 8.8.8.8, 4.4.4.4]\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:498
+msgid ""
+"If you try to ping a host with the name `server1`, your system will "
+"automatically query DNS for its {term}`Fully Qualified Domain Name (FQDN) "
+"<FQDN>` in the following order:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:500
+msgid "`server1.example.com`"
+msgstr "`server1.example.com`"
+
+#: ../../../explanation/networking/configuring-networks.md:502
+msgid "`server1.sales.example.com`"
+msgstr "`server1.sales.example.com`"
+
+#: ../../../explanation/networking/configuring-networks.md:504
+msgid "`server1.dev.example.com`"
+msgstr "`server1.dev.example.com`"
+
+#: ../../../explanation/networking/configuring-networks.md:506
+msgid ""
+"If no matches are found, the DNS server will provide a result of "
+"*`notfound`* and the DNS query will fail."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:508
+msgid "Static hostnames"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:510
+msgid ""
+"Static hostnames are locally defined hostname-to-IP mappings located in the "
+"file `/etc/hosts`. Entries in the `hosts` file will have precedence over DNS "
+"by default. This means that if your system tries to resolve a hostname and "
+"it matches an entry in `/etc/hosts`, it will not attempt to look up the "
+"record in DNS. In some configurations, especially when Internet access is "
+"not required, servers that communicate with a limited number of resources "
+"can be conveniently set to use static hostnames instead of DNS."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:512
+msgid ""
+"The following is an example of a `hosts` file where a number of local "
+"servers have been identified by simple hostnames, aliases and their "
+"equivalent Fully Qualified Domain Names (FQDN's):"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:514
+msgid ""
+"127.0.0.1   localhost\n"
+"127.0.1.1   ubuntu-server\n"
+"10.0.0.11   server1 server1.example.com vpn\n"
+"10.0.0.12   server2 server2.example.com mail\n"
+"10.0.0.13   server3 server3.example.com www\n"
+"10.0.0.14   server4 server4.example.com file\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:524
+msgid ""
+"In this example, notice that each of the servers were given aliases in "
+"addition to their proper names and FQDN's. *Server1* has been mapped to the "
+"name *vpn*, *server2* is referred to as *mail*, *server3* as *www*, and "
+"*server4* as *file*."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:527
+msgid "Name Service Switch (NSS) configuration"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:529
+msgid ""
+"The order in which your system selects a method of resolving hostnames to IP "
+"addresses is controlled by the Name Service Switch (NSS) configuration file "
+"`/etc/nsswitch.conf`. As mentioned in the previous section, typically static "
+"hostnames defined in the systems `/etc/hosts` file have precedence over "
+"names resolved from DNS. The following is an example of the line responsible "
+"for this order of hostname lookups in the file `/etc/nsswitch.conf`."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:531
+msgid "hosts:          files mdns4_minimal [NOTFOUND=return] dns mdns4\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:535
+msgid ""
+"**`files`** first tries to resolve static hostnames located in `/etc/hosts`."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:537
+msgid "**`mdns4_minimal`** attempts to resolve the name using Multicast DNS."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:539
+msgid ""
+"**`[NOTFOUND=return]`** means that any response of `notfound` by the "
+"preceding `mdns4_minimal` process should be treated as authoritative and "
+"that the system should not try to continue hunting for an answer."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:541
+msgid "**`dns`** represents a legacy unicast DNS query."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:543
+msgid "**mdns4** represents a multicast DNS query."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:545
+msgid ""
+"To modify the order of these name resolution methods, you can simply change "
+"the `hosts:` string to the value of your choosing. For example, if you "
+"prefer to use legacy unicast DNS versus multicast DNS, you can change the "
+"string in `/etc/nsswitch.conf` as shown below:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:547
+msgid "hosts:          files dns [NOTFOUND=return] mdns4_minimal mdns4\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:551
+msgid "Bridging multiple interfaces"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:553
+msgid ""
+"Bridging is a more advanced configuration, but is very useful in multiple "
+"scenarios. One scenario is setting up a bridge with multiple network "
+"interfaces, then using a firewall to filter traffic between two network "
+"segments. Another scenario is using bridge on a system with one interface to "
+"allow virtual machines direct access to the outside network. The following "
+"example covers the latter scenario:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:555
+msgid ""
+"Configure the bridge by editing your `netplan` configuration found in `/etc/"
+"netplan/`, entering the appropriate values for your physical interface and "
+"network:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:557
+msgid ""
+"network:\n"
+"  version: 2\n"
+"  renderer: networkd\n"
+"  ethernets:\n"
+"    enp3s0:\n"
+"      dhcp4: no\n"
+"  bridges:\n"
+"    br0:\n"
+"      dhcp4: yes\n"
+"      interfaces:\n"
+"        - enp3s0\n"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:571
+msgid "Now apply the configuration to enable the bridge:"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:581
+msgid ""
+"The new bridge interface should now be up and running. The `brctl` provides "
+"useful information about the state of the bridge, controls which interfaces "
+"are part of the bridge, etc. See `man brctl` for more information."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:583
+msgid "networkd-dispatcher for hook scripts"
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:585
+msgid ""
+"Users of the former  `ifupdown` may be familiar with using hook scripts "
+"(e.g., pre-up, post-up) in their interfaces file. [Netplan configuration]"
+"(https://netplan.readthedocs.io/en/stable/netplan-yaml/) does not currently "
+"support hook scripts in its configuration definition."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:587
+msgid ""
+"Instead, to achieve this functionality with the `networkd` renderer, users "
+"can use {manpage}`networkd-dispatcher(8)`. The package provides both users "
+"and packages with hook points when specific network states are reached, to "
+"aid in reacting to network state."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:590
+msgid ""
+"If you are on Desktop (not Ubuntu Server) the network is driven by Network "
+"Manager - in that case you need [NM Dispatcher scripts](https://"
+"networkmanager.dev/docs/api/latest/) instead."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:593
+msgid ""
+"The [Netplan FAQ has a great table](https://netplan.io/faq/) that compares "
+"event timings between `ifupdown`/`systemd-networkd`/`network-manager`."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:595
+msgid ""
+"It is important to be aware that these hooks run asynchronously; i.e. they "
+"will not block transition into another state."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:597
+msgid ""
+"The [Netplan FAQ also has an example](https://netplan.io/faq/) on converting "
+"an old `ifupdown` hook to `networkd-dispatcher`."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:599
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../explanation/networking/configuring-networks.md:601
+msgid ""
+"The [Ubuntu Wiki Network page](https://help.ubuntu.com/community/Network) "
+"has links to articles covering more advanced network configuration."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:603
+msgid ""
+"The [Netplan website](https://netplan.io) has additional [examples](https://"
+"netplan.readthedocs.io/en/stable/examples/) and documentation."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:605
+msgid ""
+"The Netplan {manpage}`manual page <netplan(5)>` has more information on "
+"Netplan."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:607
+msgid ""
+"The {manpage}`systemd-resolved(8)` manual page has more information on "
+"`systemd-resolved` service."
+msgstr ""
+
+#: ../../../explanation/networking/configuring-networks.md:609
+msgid ""
+"For more information on *bridging* see the [netplan configuration reference]"
+"(https://netplan.readthedocs.io/en/stable/netplan-yaml/#properties-for-"
+"device-type-bridges)"
+msgstr ""

@@ -1,0 +1,77 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/index.md:48
+msgid "vGPU with QEMU/KVM"
+msgstr ""
+
+#: ../../../how-to/virtualization/index.md:1
+msgid "Topics: Index Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/index.md:7
+msgid "Virtualization and containers on Ubuntu"
+msgstr ""
+
+#: ../../../how-to/virtualization/index.md:9
+msgid ""
+"Virtualization lets you run multiple isolated systems on a single machine. "
+"This section covers virtual machines, containers and the tooling to manage "
+"them."
+msgstr ""
+
+#: ../../../how-to/virtualization/index.md:12
+msgid "Virtual machines"
+msgstr ""
+
+#: ../../../how-to/virtualization/index.md:14
+msgid ""
+"Create and run full virtual machines using tools such as Multipass, QEMU and "
+"libvirt."
+msgstr ""
+
+#: ../../../how-to/virtualization/index.md:23
+msgid "Containers"
+msgstr ""
+
+#: ../../../how-to/virtualization/index.md:25
+msgid ""
+"Run lightweight, portable containers with technologies such as LXD and "
+"Docker."
+msgstr ""
+
+#: ../../../how-to/virtualization/index.md:34
+msgid "VM tooling"
+msgstr ""
+
+#: ../../../how-to/virtualization/index.md:36
+msgid ""
+"Tools for managing virtual machines, including libvirt, virt-manager and "
+"confidential computing options."
+msgstr ""
+
+#: ../../../how-to/virtualization/index.md:44
+msgid "Virtual GPU"
+msgstr ""
+
+#: ../../../how-to/virtualization/index.md:46
+msgid ""
+"A virtual GPU (vGPU) partitions a physical GPU to enable GPU-accelerated "
+"workloads in virtualized environments."
+msgstr ""

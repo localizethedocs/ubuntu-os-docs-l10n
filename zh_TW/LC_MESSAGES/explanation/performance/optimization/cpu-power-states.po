@@ -1,0 +1,339 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:0
+msgid ""
+"Learn about Energy Performance Preference (EPP) settings for optimizing "
+"power consumption and performance on Ubuntu Server."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:7
+msgid "Topics: Explanation Performance"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:13
+msgid "CPU Power states"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:16
+msgid ""
+"System tuning tools are either about better understanding the system's "
+"performance, or applying such knowledge to improve it. See our common {ref}"
+"`system tuning thoughts<explanation-system-tuning-disclaimer>` for some "
+"generally applicable considerations about that."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:22
+msgid ""
+"A modern CPU usually can be in one of many P-states (mostly controlling "
+"voltage and frequency) when working as well as C-states (mostly defining how "
+"much of the chip elements are turned off) when idle. Controlling these has "
+"direct influence to performance, but also power consumption and is therefore "
+"considered to be part of [Power Management](https://docs.kernel.org/admin-"
+"guide/pm/working-state.html)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:29
+msgid ""
+"Depending on manufacturer and chip generation different systems might be "
+"active - here we outline some common ones, but actually most others still "
+"share a lot of the same aspects."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:33
+msgid ""
+"Below we will outline the direct access via `sysfs`, but there are tools "
+"that can inspect and manipulate such settings like EPP or scaling governors "
+"on Ubuntu. Please have a look at {ref}`perf-tune-cpupower` as well."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:38
+msgid "CPU governors"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:40
+msgid ""
+"The kernel provides several CPU governors which can be configured, per core, "
+"to optimize for different needs."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid "**Governor**"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid "Design philosophy"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid "`ondemand`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid ""
+"This sets the CPU frequency depending on the current system load. This "
+"behavior is usually a good balance between the more extreme options."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid "`conservative`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid ""
+"Similar to `ondemand`, but adapting CPU speed more gracefully rather than "
+"jumping to max speed the moment there is any load on the CPU. This behavior "
+"is more suitable in a battery-powered environment."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid "`performance`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid ""
+"This sets the CPU statically to the highest frequency. This behavior is best "
+"to optimize for speed and latency, but might waste power if being under-used."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid "`powersave`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid ""
+"Sets the CPU statically to the lowest frequency, essentially locking it to "
+"P2. This behavior is suitable to save power without compromises."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid "`userspace`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid "Allows a user-space program to control the CPU frequency."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:51
+msgid ""
+"See the [Linux {spellexception}`CPUFreq` Governors Documentation](https://"
+"www.kernel.org/doc/Documentation/cpu-freq/governors.txt) for a more "
+"extensive discussion and explanation of the available Linux CPU governors."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:15
+msgid "<spellexception>CPUFreq</spellexception>"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:54
+msgid ""
+"While these governors can be checked and changed directly in `sysfs` at `/"
+"sys/devices/system/cpu/cpu*/cpufreq/scaling_governor`, the command "
+"`cpupower` which comes with the package `linux-tools-common` makes this "
+"easier by providing a command line interface and providing access to several "
+"related values."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:59
+msgid "Setting CPU Governors"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:69
+#: ../../../explanation/performance/optimization/cpu-power-states.md:124
+msgid "This file will normally contain one of the following named profiles:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:71
+#: ../../../explanation/performance/optimization/cpu-power-states.md:126
+msgid "`performance` - Prioritize responsiveness and raw performance."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:72
+msgid "`powersave` - Prioritize a reduction in power consumption."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:74
+msgid "The full list of options is provided in:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:84
+msgid "The value can be set via `sysfs` as well:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:95
+msgid "Energy Performance Preference"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:97
+msgid ""
+"Energy Performance Preference (EPP) is a CPU power-management feature "
+"available on many modern processors (particularly Intel and AMD). It allows "
+"the operating system or user to influence the CPU's balance between "
+"performance and power consumption. Instead of forcing a strict maximum "
+"performance or minimum power mode, EPP provides a hint to the processor’s "
+"hardware power control logic about the desired balance. Consider it to be "
+"quite similar to scaling_governors, but partially handled in a hardware/"
+"firmware assisted way."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:100
+msgid ""
+"The actual effect depends on the CPU model and firmware, but in general, "
+"lower EPP values tell a processor to favor performance while higher values "
+"tell it to favor lower power consumption."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:102
+msgid "Caveats"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:104
+msgid ""
+"EPP is only a *preference* or hint to the hardware. It does not guarantee "
+"that the CPU will behave in a precise or deterministic way."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:106
+msgid "EPP value interpretations will often vary between different CPUs."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:108
+msgid ""
+"Hardware support is required. On some processors, EPP may have no effect "
+"even if it appears to be configurable in the OS."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:110
+msgid ""
+"Some systems may require an update to {term}`BIOS` settings to allow OS "
+"control of power regulation."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:112
+msgid "EPP values on Ubuntu"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:114
+msgid ""
+"On Ubuntu, the EPP for each core on a CPU is stored in `/sys/devices/system/"
+"cpu/cpu#/cpufreq/energy_performance_preference`. To check the current status "
+"on cpu0, for example, you can run:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:127
+msgid ""
+"`balance_performance` - Lean toward performance, with lower power "
+"consumption."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:128
+msgid ""
+"`balance_power` - Lean toward reduced power, with some additional "
+"performance."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:129
+msgid "`power` - Prioritize a reduction in power consumption."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:130
+msgid ""
+"`default` - Use the default mix of power and performance as recommended by "
+"Ubuntu."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:132
+msgid ""
+"The full list of options is provided in `/sys/devices/system/cpu/cpu#/"
+"cpufreq/energy_performance_available_preferences`. To see them, run:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:-1
+msgid "default performance balance_performance balance_power power"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:144
+msgid ""
+"For more specificity, a raw numeric value from **0-255** can also be "
+"provided in the `energy_performance_preference` file. In general, a value "
+"closer to `0` will prioritize performance and a value closer to `255` will "
+"prioritize efficiency."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:146
+msgid "Setting EPP values"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:148
+msgid ""
+"EPP values are managed through each core's `energy_performance_preference` "
+"file, so the EPP values can be updated manually by overriding the contents "
+"of that file. For example, to set cpu0 to the `performance` profile, run the "
+"following:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:158
+msgid ""
+"On Ubuntu Desktop, GNOME provides a power management menu in settings with "
+"options that may modify EPP values."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:160
+msgid "![Power mode settings section](/images/power-mode-settings.png)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:160
+msgid "Power mode settings section"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:162
+msgid "These settings will normally map to the following EPP profiles:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:150
+msgid "Power Mode setting"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:150
+msgid "EPP profile"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:150
+msgid "Performance"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:150
+msgid "performance"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:150
+msgid "Balanced"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:150
+msgid "balance\\_performance"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:150
+msgid "Power Saver"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-power-states.md:150
+msgid "power"
+msgstr ""

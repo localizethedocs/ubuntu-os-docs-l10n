@@ -1,0 +1,441 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:0
+msgid ""
+"Configure peer-to-site WireGuard VPN directly on your home router to provide "
+"secure remote access to your home network."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:7
+msgid "Topics: How-to Security"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:13
+msgid "WireGuard VPN peer-to-site (on router)"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:16
+msgid ""
+"In this diagram, we are depicting a home network with some devices and a "
+"router where we can install WireGuard."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:18
+msgid ""
+"                       public internet              ┌─── wg0 10.10.11.1/24\n"
+"10.10.11.2/24                                       │        VPN network\n"
+"        home0│            xxxxxx       ppp0 ┌───────┴┐\n"
+"           ┌─┴──┐         xx   xxxxx  ──────┤ router │\n"
+"           │    ├─wlan0  xx       xx        └───┬────┘    home "
+"network, .home domain\n"
+"           │    │       xx        x             │.1       10.10.10.0/24\n"
+"           │    │        xxx    xxx             └───┬─────────┬─────────┐\n"
+"           └────┘          xxxxxx                   │         │         │\n"
+"Laptop in                                         ┌─┴─┐     ┌─┴─┐     ┌─┴─┐\n"
+"Coffee shop                                       │   │     │   │     │   │\n"
+"                                                  │pi4│     │NAS│     │...│\n"
+"                                                  │   │     │   │     │   │\n"
+"                                                  └───┘     └───┘     └───┘\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:34
+msgid ""
+"Of course, this setup is only possible if you can install software on the "
+"router. Most of the time, when it's provided by your ISP, you can't. But "
+"some ISPs allow their device to be put into a bridge mode, in which case you "
+"can use your own device (a computer, a Raspberry PI, or something else) as "
+"the routing device."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:36
+msgid ""
+"Since the router is the default gateway of the network already, this means "
+"you can create a whole new network for your VPN users. You also won't have "
+"to create any (D)NAT rules since the router is directly reachable from the "
+"Internet."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:38
+msgid "Let's define some addresses, networks, and terms used in this guide:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:40
+msgid ""
+"**laptop in coffee shop**: just your normal user at a coffee shop, using the "
+"provided Wi-Fi access to connect to their home network. This will be one of "
+"our **peers** in the VPN setup."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:41
+msgid ""
+"**`home0`**: this will be the WireGuard interface on the laptop. It's called "
+"`home0` to convey that it is used to connect to the **home** network."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:42
+msgid ""
+"**router**: the existing router at the home network. It has a public "
+"interface `ppp0` that has a routable but dynamic IPv4 address (not CGNAT), "
+"and an internal interface at `10.10.10.1/24` which is the default gateway "
+"for the home network."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:43
+msgid ""
+"**home network**: the existing home network (`10.10.10.0/24` in this "
+"example), with existing devices that the user wishes to access remotely over "
+"the WireGuard VPN."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:44
+msgid ""
+"**`10.10.11.0/24`**: the WireGuard VPN network. This is a whole new network "
+"that was created just for the VPN users."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:45
+msgid ""
+"**`wg0`** on the **router**: this is the WireGuard interface that we will "
+"bring up on the router, at the `10.10.11.1/24` address. It is the gateway "
+"for the `10.10.11.0/24` VPN network."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:47
+msgid ""
+"With this topology, if, say, the NAS wants to send traffic to "
+"`10.10.11.2/24`, it will send it to the default gateway (since the NAS has "
+"no specific route to `10.10.11.0/24`), and the gateway will know how to send "
+"it to `10.10.11.2/24` because it has the `wg0` interface on that network."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:49
+msgid "Configuration"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:51
+msgid ""
+"First, we need to create keys for the peers of this setup. We need one pair "
+"of keys for the laptop, and another for the home router:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:89
+msgid ""
+"Let's create the router `wg0` interface configuration file. The file will be "
+"`/etc/wireguard/wg0.conf` and have these contents:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:91
+msgid ""
+"[Interface]\n"
+"PrivateKey = <contents-of-router-private.key>\n"
+"ListenPort = 51000\n"
+"Address = 10.10.11.1/24\n"
+"\n"
+"[Peer]\n"
+"PublicKey = <contents-of-laptop-public.key>\n"
+"AllowedIPs = 10.10.11.2\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:102
+msgid ""
+"There is no `Endpoint` configured for the laptop peer, because we don't know "
+"what IP address it will have beforehand, nor will that IP address be always "
+"the same. This laptop could be connecting from a coffee shop's free Wi-Fi, "
+"an airport lounge, or a friend's house."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:104
+msgid ""
+"Not having an endpoint here also means that the home network side will never "
+"be able to *initiate*  the VPN connection. It will sit and wait, and can "
+"only *respond* to VPN handshake requests, at which time it will learn the "
+"endpoint from the peer and use that until it changes (i.e. when the peer "
+"reconnects from a different site) or it times out."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:107
+msgid ""
+"This configuration file contains a secret: **PrivateKey**. Make sure to "
+"adjust its permissions accordingly, as follows:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:126
+msgid ""
+"When activated, this will bring up a `wg0` interface with the address "
+"`10.10.11.1/24`, listening on port `51000/udp`, and add a route for the "
+"`10.10.11.0/24` network using that interface."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:128
+msgid ""
+"The `[Peer]` section is identifying a peer via its public key, and listing "
+"who can connect from that peer. This `AllowedIPs` setting has two meanings:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:130
+msgid ""
+"When sending packets, the `AllowedIPs` list serves as a routing table, "
+"indicating that this peer's public key should be used to encrypt the traffic."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:131
+msgid ""
+"When receiving packets, `AllowedIPs` behaves like an access control list. "
+"After decryption, the traffic is only allowed if it matches the list."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:133
+msgid ""
+"Finally, the `ListenPort` parameter specifies the **UDP** port on which "
+"WireGuard will listen for traffic. This port will have to be allowed in the "
+"firewall rules of the router. There is neither a default nor a standard port "
+"for WireGuard, so you can pick any value you prefer."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:135
+msgid ""
+"Now let's create a similar configuration on the other peer, the laptop. Here "
+"the interface is called `home0`, so the configuration file is `/etc/"
+"wireguard/home0.conf`:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:137
+msgid ""
+"[Interface]\n"
+"PrivateKey = <contents-of-laptop-private.key>\n"
+"ListenPort = 51000\n"
+"Address = 10.10.11.2/24\n"
+"\n"
+"[Peer]\n"
+"PublicKey = <contents-of-router-public.key>\n"
+"Endpoint = <home-ppp0-IP-or-hostname>:51000\n"
+"AllowedIPs = 10.10.11.0/24,10.10.10.0/24\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:150
+msgid ""
+"As before, this configuration file contains a secret: **PrivateKey**. You "
+"need to adjust its permissions accordingly, as follows:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:169
+msgid ""
+"We have given this laptop the `10.10.11.2/24` address. It could have been "
+"any valid address in the `10.10.11.0/24` network, as long as it doesn't "
+"collide with an existing one, and is allowed in the router's peer's "
+"`AllowedIPs` list."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:172
+msgid ""
+"You may have noticed by now that address allocation is manual, and not via "
+"something like {term}`DHCP`. Keep tabs on it!"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:175
+msgid "In the `[Peer]` stanza for the laptop we have:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:177
+msgid ""
+"The usual **`PublicKey`** item, which identifies the peer. Traffic to this "
+"peer will be encrypted using this public key."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:178
+msgid ""
+"**`Endpoint`**: this tells WireGuard where to actually send the encrypted "
+"traffic to. Since in our scenario the laptop will be initiating connections, "
+"it has to know the public IP address of the home router. If your ISP gave "
+"you a fixed IP address, great! You have nothing else to do. If, however, you "
+"have a dynamic IP address (one that changes every time you establish a new "
+"connection), then you will have to set up some sort of dynamic {term}`DNS` "
+"service. There are many such services available for free on the Internet, "
+"but setting one up is out of scope for this guide."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:179
+msgid ""
+"In **`AllowedIPs`** we list our destinations. The VPN network "
+"`10.10.11.0/24` is listed so that we can ping `wg0` on the home router as "
+"well as other devices on the same VPN, and the actual home network, which is "
+"`10.10.10.0/24`."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:181
+msgid ""
+"If we had used `0.0.0.0/0` alone in `AllowedIPs`, then the VPN would become "
+"our default gateway, and all traffic would be sent to this peer. See {ref}"
+"`Default Gateway <using-the-vpn-as-the-default-gateway>` for details on that "
+"type of setup."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:183
+msgid "Testing"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:185
+msgid ""
+"With these configuration files in place, it's time to bring the WireGuard "
+"interfaces up."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:187
+msgid "On the home router, run:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:-1
+msgid ""
+"[#] ip link add wg0 type wireguard\n"
+"[#] wg setconf wg0 /dev/fd/63\n"
+"[#] ip -4 address add 10.10.11.1/24 dev wg0\n"
+"[#] ip link set mtu 1378 up dev wg0"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:202
+msgid ""
+"Verify you have a `wg0` interface up with an address of `10.10.11.1/24`:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:-1
+msgid ""
+"9: wg0: <POINTOPOINT,NOARP,UP,LOWER_UP> mtu 1378 qdisc noqueue state UNKNOWN "
+"group default qlen 1000\n"
+"    link/none\n"
+"    inet 10.10.11.1/24 scope global wg0\n"
+"       valid_lft forever preferred_lft forever"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:217
+msgid "And a route to the `10.10.1.0/24` network via the `wg0` interface:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:-1
+msgid "10.10.11.0/24 dev wg0 proto kernel scope link src 10.10.11.1"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:229
+msgid ""
+"And `wg show` should show some status information, but no connected peer yet:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:-1
+msgid ""
+"interface: wg0\n"
+"  public key: <router public key>\n"
+"  private key: (hidden)\n"
+"  listening port: 51000\n"
+"\n"
+"peer: <laptop public key>\n"
+"  allowed ips: 10.10.11.2/32"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:247
+msgid ""
+"In particular, verify that the listed public keys match what you created "
+"(and expected!)."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:249
+msgid ""
+"Before we start the interface on the other peer, it helps to leave the above "
+"`show` command running continuously, so we can see when there are changes:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:259
+msgid "Now start the interface on the laptop:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:-1
+msgid ""
+"[#] ip link add home0 type wireguard\n"
+"[#] wg setconf home0 /dev/fd/63\n"
+"[#] ip -4 address add 10.10.11.2/24 dev home0\n"
+"[#] ip link set mtu 1420 up dev home0\n"
+"[#] ip -4 route add 10.10.10.0/24 dev home0"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:275
+msgid "Similarly, verify the interface's IP and added routes:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:-1
+msgid ""
+"24: home0: <POINTOPOINT,NOARP,UP,LOWER_UP> mtu 1420 qdisc noqueue state "
+"UNKNOWN group default qlen 1000\n"
+"    link/none\n"
+"    inet 10.10.11.2/24 scope global home0\n"
+"       valid_lft forever preferred_lft forever"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:-1
+msgid ""
+"10.10.10.0/24 dev home0 scope link\n"
+"10.10.11.0/24 dev home0 proto kernel scope link src 10.10.11.2"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:300
+msgid ""
+"Up to this point, the `wg show` output on the home router probably didn't "
+"change. That's because we haven't sent any traffic to the home network, "
+"which didn't trigger the VPN yet. By default, WireGuard is very \"quiet\" on "
+"the network."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:302
+msgid ""
+"If we trigger some traffic, however, the VPN will \"wake up\". Let's ping "
+"the internal address of the home router a few times:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:-1
+msgid ""
+"PING 10.10.10.1 (10.10.10.1) 56(84) bytes of data.\n"
+"64 bytes from 10.10.10.1: icmp_seq=1 ttl=64 time=603 ms\n"
+"64 bytes from 10.10.10.1: icmp_seq=2 ttl=64 time=300 ms\n"
+"64 bytes from 10.10.10.1: icmp_seq=3 ttl=64 time=304 ms"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:317
+msgid ""
+"Note how the first ping was slower. That's because the VPN was \"waking up\" "
+"and being established. Afterwards, with the tunnel already established, the "
+"latency reduced."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:319
+msgid ""
+"At the same time, the `wg show` output on the home router will have changed "
+"to something like this:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/peer-to-site-on-router.md:-1
+msgid ""
+"interface: wg0\n"
+"  public key: <router public key>\n"
+"  private key: (hidden)\n"
+"  listening port: 51000\n"
+"\n"
+"peer: <laptop public key>\n"
+"  endpoint: <laptop public IP>:51000\n"
+"  allowed ips: 10.10.11.2/32\n"
+"  latest handshake: 1 minute, 8 seconds ago\n"
+"  transfer: 564 B received, 476 B sent"
+msgstr ""

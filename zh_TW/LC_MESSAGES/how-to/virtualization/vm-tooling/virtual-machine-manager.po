@@ -1,0 +1,394 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:0
+msgid ""
+"Manage local and remote virtual machines using virt-manager GUI with tools "
+"like virt-install, virt-clone, and virt-viewer on Ubuntu."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:7
+msgid "Topics: How-to Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:13
+msgid "Virtual Machine Manager"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:15
+msgid ""
+"The [Virtual Machine Manager](https://virt-manager.org/), through the `virt-"
+"manager` package, provides a graphical user interface (GUI) for managing "
+"local and remote virtual machines. In addition to the `virt-manager` utility "
+"itself, the package also contains a collection of other helpful tools like "
+"`virt-install`, `virt-clone` and `virt-viewer`."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:17
+msgid "Install virt-manager"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:19
+msgid "To install `virt-manager`, enter:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:29
+msgid ""
+"Since `virt-manager` requires a {term}`Graphical User Interface (GUI) <GUI>` "
+"environment we recommend installing it on a workstation or test machine "
+"instead of a production server. To connect to the local libvirt service, "
+"enter:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:39
+msgid ""
+"You can connect to the libvirt service running on another host by entering "
+"the following in a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:50
+msgid ""
+"The above example assumes that SSH connectivity between the management "
+"system and the target system has already been configured, and uses **SSH "
+"keys** for authentication. SSH keys are needed because libvirt sends the "
+"password prompt to another process. See our guide on OpenSSH for details on "
+"{ref}`how to set up SSH keys <openssh-server-ssh-keys>`."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:53
+msgid "Use virt-manager to manage guests"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:55
+msgid "Guest lifecycle"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:57
+msgid ""
+"When using `virt-manager`, it is always important to know the context you're "
+"looking at. The main window initially lists only the currently-defined "
+"guests. You'll see their **name**, **state** (e.g., 'Shutoff' or 'Running') "
+"and a small chart showing the **CPU usage**."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:59
+msgid ""
+"![virt-manager-gui-start|499x597](/images/07edc140-virt-manager-gui-"
+"start.png)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:59
+msgid "virt-manager-gui-start|499x597"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:61
+msgid ""
+"In this context, there isn't much to do except start/stop a guest. However, "
+"by double-clicking on a guest or by clicking the **Open** button at the top "
+"of the window, you can see the guest itself. For a running guest, that "
+"includes the guest's main-console/virtual-screen output."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:63
+msgid ""
+"![virt-manager-gui-showoutput|690x386](/images/dda60637-virt-manager-gui-"
+"show-output.png)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:63
+msgid "virt-manager-gui-showoutput|690x386"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:65
+msgid ""
+"If you are deeper in the guest configuration, clicking on \"Show the "
+"graphical console\" in the top left of the guest's window will get you back "
+"to this output."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:67
+msgid "Guest modification"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:69
+msgid ""
+"`virt-manager` provides a handy, GUI-assisted way to edit guest definitions. "
+"To do so, the per-guest context view will have \"Show virtual hardware "
+"details\" at the top of the guest window. Here, you can edit the virtual "
+"hardware of the guest, which will alter the [guest representation](https://"
+"libvirt.org/formatdomain.html) behind the scenes."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:71
+msgid ""
+"![virt-manager-gui-edit|690x346](/images/7422b267-virt-manager-gui-edit.png)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:71
+msgid "virt-manager-gui-edit|690x346"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:73
+msgid ""
+"The UI edit ability is limited to the features known to (and supported by) "
+"that GUI feature. Not only does libvirt grow features faster than `virt-"
+"manager` can keep up -- adding every feature would also overload the UI and "
+"render it unusable."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:75
+msgid ""
+"To strike a balance between the two, there also is the XML view which can be "
+"reached via the \"Edit libvirt XML\" button."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:77
+msgid ""
+"![virt-manager-gui-XML|690x346](/images/34e3503f-virt-manager-gui-xml.png)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:77
+msgid "virt-manager-gui-XML|690x346"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:79
+msgid ""
+"By default, this will be read-only and you can see what the UI-driven "
+"actions have changed. You can allow read-write access in this view via the "
+"\"Preferences\". This is the same content that the `virsh edit` of the {ref}"
+"`libvirt-client <libvirt>` exposes."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:81
+msgid "Virtual Machine Viewer (virt-viewer)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:83
+msgid ""
+"The Virtual Machine Viewer application, through `virt-viewer`, allows you to "
+"connect to a virtual machine's console like `virt-manager` does, but reduced "
+"to the GUI functionality. `virt-viewer` requires a GUI to interface with the "
+"virtual machine."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:85
+msgid "Install virt-viewer"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:87
+msgid ""
+"If `virt-viewer` is not already installed, you can install it from the "
+"terminal with the following command:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:97
+msgid ""
+"Once a virtual machine is installed and running you can connect to the "
+"virtual machine's console by using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:107
+msgid ""
+"The UI will show a window representing the virtual screen of the guest, just "
+"like with `virt-manager` above, but without the extra buttons and features "
+"around it."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:109
+msgid ""
+"![virt-viewer-gui-showoutput|690x598](/images/a38dc56a-virt-viewer-gui-show-"
+"output.png)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:109
+msgid "virt-viewer-gui-showoutput|690x598"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:111
+msgid ""
+"Similarly to `virt-manager`, `virt-viewer` can also connect to a remote host "
+"using SSH with key authentication:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:121
+msgid ""
+"If configured to use a **bridged** network interface, you can also set up "
+"SSH access to the virtual machine."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:123
+msgid "virt-install"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:125
+msgid ""
+"`virt-install` is part of the `virtinst` package. It can help with "
+"installing classic ISO-based systems and provides a CLI for the most common "
+"options needed to do so."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:127
+msgid "Install virt-install"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:129
+msgid ""
+"To install `virt-install`, if it is not installed already, run the following "
+"from a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:139
+msgid ""
+"There are several options available when using `virt-install`. For example:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:158
+msgid ""
+"There are many more arguments that can be found in the {manpage}`virt-"
+"install(1)` manual page. However, here is an explanation of arguments used "
+"in the example above, one by one:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:160
+msgid ""
+"`--name web_devel`:  The name of the new virtual machine will be `web_devel`."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:162
+msgid ""
+"`--ram 8192`:  Specifies the amount of memory the virtual machine will use "
+"(in megabytes)."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:164
+msgid ""
+"`--disk path=/home/doug/vm/web_devel.img,bus=virtio,size=50`:  Indicates the "
+"path to the virtual disk which can be a file, partition, or logical volume. "
+"In this example a file named `web_devel.img` in the current user's "
+"directory, with a size of 50 gigabytes, and using `virtio` for the disk bus. "
+"Depending on the disk path, `virt-install` may need to run with elevated "
+"privileges."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:166
+msgid ""
+"`--cdrom focal-desktop-amd64.iso`:  File to be used as a virtual CD-ROM. The "
+"file can be either an ISO file or the path to the host's CD-ROM device."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:168
+msgid ""
+"`--network`:  Provides details related to the VM's network interface. Here "
+"the default network is used, and the interface model is configured for "
+"`virtio`."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:170
+msgid ""
+"`--graphics vnc,listen=0.0.0.0`:  Exports the guest's virtual console using "
+"VNC and on all host interfaces. Typically servers have no GUI, so another "
+"GUI-based computer on the Local Area Network (LAN) can connect via VNC to "
+"complete the installation."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:172
+msgid ""
+"`--noautoconsole`  Will not automatically connect to the virtual machine's "
+"console."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:174
+msgid "`--hvm`: creates a fully virtualized guest."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:175
+msgid "`--vcpus=4`: allocate 4 virtual CPUs."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:177
+msgid ""
+"After launching `virt-install`, you can connect to the virtual machine's "
+"console either locally using a GUI (if your server has a GUI), or via a "
+"remote VNC client from a GUI-based computer."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:179
+msgid "`virt-clone`"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:181
+msgid ""
+"The `virt-clone` application can be used to copy one virtual machine to "
+"another. For example:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:191
+msgid "Options used:"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:192
+msgid ""
+"`--auto-clone`:  To have `virt-clone` create guest names and disk paths on "
+"its own."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:194
+msgid "`--original`:  Name of the virtual machine to copy."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:197
+msgid ""
+"You can also use the `-d` or `--debug` option to help troubleshoot problems "
+"with `virt-clone`."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:199
+msgid ""
+"Replace *`focal`* with the appropriate virtual machine names for your case."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:202
+msgid ""
+"Please be aware that this is a full clone, therefore any secrets, keys, and "
+"for example, `/etc/machine-id`, will be shared. This will cause issues with "
+"security and anything that needs to identify the machine like {term}`DHCP`. "
+"You most likely want to edit those afterward and de-duplicate them as needed."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:205
+msgid "Resources"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:207
+msgid ""
+"See the [KVM](https://linux-kvm.org/page/Main_Page) home page for more "
+"details."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:209
+msgid ""
+"For more information on libvirt see the [libvirt home page](https://"
+"libvirt.org/)"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/virtual-machine-manager.md:211
+msgid ""
+"The [Virtual Machine Manager](https://virt-manager.org/) site has more "
+"information on `virt-manager` development."
+msgstr ""

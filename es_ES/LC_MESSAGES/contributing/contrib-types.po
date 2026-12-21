@@ -1,0 +1,204 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../contributing/contrib-types.md:0
+msgid ""
+"Explore different ways to contribute to Ubuntu OS documentation, from fixing "
+"typos to writing comprehensive guides."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:8
+msgid "Types of contributions"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:10
+msgid ""
+"There are many different ways to contribute, no matter your level of prior "
+"knowledge. Our issue labels include the following options that you can use "
+"to filter the [issues list](https://github.com/canonical/ubuntu-os-"
+"documentation/issues) according to the type of contribution you want to make."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:12
+msgid "Technical"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:14
+msgid ""
+"These types of tasks might require you to have a good amount of prior "
+"experience with servers, networking, hardware, or related topics. This might "
+"include:"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:16
+msgid "Technical reviews"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:17
+msgid "Technical updates"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:19
+msgid ""
+"It could also include creating content, if you want to submit a guide on how "
+"to accomplish a specific task, or an explanation of a topic."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:21
+msgid ""
+"[Find technical issues to work on](https://github.com/canonical/ubuntu-os-"
+"documentation/issues?"
+"q=is%3Aissue+is%3Aopen+label%3A%22code%3A+technical%22+no%3Aassignee)."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:23
+msgid "Coding options"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:25
+msgid "Some issues require specific knowledge or technical expertise, such as:"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:27
+msgid "Creating vale rules"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:28
+msgid "Improving GitHub actions and workflows"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:29
+msgid "Creating graphics from code [using Mermaid](https://mermaid.live/)"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:30
+msgid "Fixing incorrect code snippets in the documentation"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:32
+msgid ""
+"[Find coding issues to work on](https://github.com/canonical/ubuntu-os-"
+"documentation/issues?"
+"q=is%3Aissue+is%3Aopen+label%3A%22code%3A+coding%22+no%3Aassignee)."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:34
+msgid "Low-code options"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:36
+msgid ""
+"If you are happy to work with Markdown (or MyST) formatting, you can edit "
+"our documentation directly to fix:"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:38
+msgid "Spelling and grammatical errors."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:39
+msgid "Updating broken links."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:40
+msgid "Unclear explanations or imprecise language."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:41
+msgid "Testing tutorials and how-to guide steps."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:42
+msgid ""
+"Fixing or creating graphics from code using Mermaid. If you are not familiar "
+"with the Mermaid syntax, they have a live [online generator](https://"
+"www.mermaidchart.com/app/dashboard) tool that will create the code for a "
+"diagram you design."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:44
+msgid ""
+"[Find low-code issues to work on](https://github.com/canonical/ubuntu-os-"
+"documentation/issues?q=is%3Aissue+is%3Aopen+label%3A%22code%3A+low-"
+"code%22+no%3Aassignee)."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:46
+msgid "No-code options"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:48
+msgid ""
+"If you spot something in the documentation that could be improved (or needs "
+"to be corrected), the best way to contribute is to report it!"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:50
+msgid "Creating issues"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:52
+msgid ""
+"Since we use GitHub issues to track problems with the documentation, "
+"creating issues is a great way to contribute. You can use the \"Give "
+"feedback\" button at the top of any page in the documentation to report the "
+"issue you have found."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:54
+msgid ""
+"Take care to describe any issue in detail so that the reviewer can "
+"understand the problem clearly. A detailed issue might include a link to the "
+"affected part of the documentation, a description of the problem and -- "
+"optionally -- a suggested solution."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:56
+msgid ""
+"This can also be a method for suggesting improvements or giving any other "
+"feedback you might want to share!"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:58
+msgid "User-experience testing"
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:60
+msgid ""
+"We want the Ubuntu Operating System documentation to be as accessible as "
+"possible. If you have feedback about any aspect of your experience of using "
+"our documentation, this is incredibly valuable to us! If you have identified "
+"any areas we can improve upon please let us know by opening an issue."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:62
+msgid ""
+"Please check the issues list first to see if someone has already reported "
+"the same (or a similar) issue -- if they have, then leave your thoughts as a "
+"reply on that issue. By keeping discussions together in one place, it makes "
+"it easier for us to understand the impact and gather opinions from affected "
+"readers."
+msgstr ""
+
+#: ../../../contributing/contrib-types.md:65
+msgid ""
+"[Find no-code issues to work on](https://github.com/canonical/ubuntu-os-"
+"documentation/issues?q=is%3Aissue+is%3Aopen+label%3A%22code%3A+non-"
+"code%22+no%3Aassignee)."
+msgstr ""

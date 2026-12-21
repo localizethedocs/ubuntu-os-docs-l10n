@@ -1,0 +1,379 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:0
+msgid ""
+"Legacy guide to configure Samba as Windows NT4-style Primary Domain "
+"Controller with centralized user and machine credentials."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:7
+msgid "Topics: How-to Windows"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:13
+msgid "NT4 domain controller (legacy)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:16
+msgid ""
+"This section is flagged as *legacy* because nowadays, Samba can be deployed "
+"in full Active Directory domain controller mode, and the old-style NT4 "
+"Primary Domain Controller is deprecated."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:19
+msgid ""
+"A Samba server can be configured to appear as a Windows NT4-style domain "
+"controller. A major advantage of this configuration is the ability to "
+"centralise user and machine credentials. Samba can also use multiple "
+"backends to store the user information."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:21
+msgid "Primary domain controller"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:23
+msgid ""
+"In this section, we'll install and configure Samba as a Primary Domain "
+"Controller (PDC) using the default `smbpasswd` backend."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:25
+msgid "Install Samba"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:27
+msgid ""
+"First, we'll install Samba, and `libpam-winbind` (to sync the user "
+"accounts), by entering the following in a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:37
+msgid "Configure Samba"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:39
+msgid ""
+"Next, we'll configure Samba by editing `/etc/samba/smb.conf`. The *security* "
+"mode should be set to *user*, and the *workgroup* should relate to your "
+"organization:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:41
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:201
+msgid ""
+"workgroup = EXAMPLE\n"
+"...\n"
+"security = user\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:47
+msgid ""
+"In the commented \"Domains\" section, add or uncomment the following (the "
+"last line has been split to fit the format of this document):"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:49
+msgid ""
+"domain logons = yes\n"
+"logon path = \\\\%N\\%U\\profile\n"
+"logon drive = H:\n"
+"logon home = \\\\%N\\%U\n"
+"logon script = logon.cmd\n"
+"add machine script = sudo /usr/sbin/useradd -N -g machines -c Machine -d\n"
+"      /var/lib/samba -s /bin/false %u\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:60
+msgid ""
+"If you wish to not use *Roaming Profiles* leave the `logon home` and `logon "
+"path` options commented out."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:63
+msgid ""
+"`domain logons` Provides the `netlogon` service, causing Samba to act as a "
+"domain controller."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:66
+msgid ""
+"`logon path` Places the user's Windows profile into their home directory. It "
+"is also possible to configure a *`[profiles]`* share placing all profiles "
+"under a single directory."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:69
+msgid "`logon drive` Specifies the home directory local path."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:72
+msgid "`logon home`  Specifies the home directory location."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:75
+msgid ""
+"`logon script` Determines the script to be run locally once a user has "
+"logged in. The script needs to be placed in the *`[netlogon]`* share."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:78
+msgid ""
+"`add machine script` A script that will automatically create the *Machine "
+"Trust Account* needed for a workstation to join the domain."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:81
+msgid ""
+"In this example the *machines* group will need to be created using the "
+"`addgroup` utility (see {ref}`Security - Users: Adding and Deleting Users "
+"<user-management>` for details)."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:83
+msgid "Mapping shares"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:85
+msgid "Uncomment the *`[homes]`* share to allow the `logon home` to be mapped:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:87
+msgid ""
+"[homes]\n"
+"   comment = Home Directories\n"
+"   browseable = no\n"
+"   read only = no\n"
+"   create mask = 0700\n"
+"   directory mask = 0700\n"
+"   valid users = %S\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:97
+msgid ""
+"When configured as a domain controller, a *`[netlogon]`* share needs to be "
+"configured. To enable the share, uncomment:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:99
+msgid ""
+"[netlogon]\n"
+"   comment = Network Logon Service\n"
+"   path = /srv/samba/netlogon\n"
+"   guest ok = yes\n"
+"   read only = yes\n"
+"   share modes = no\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:109
+msgid ""
+"The original `netlogon` share path is `/home/samba/netlogon`, but according "
+"to the {term}`Filesystem Hierarchy Standard (FHS) <FHS>`, [`/srv` is the "
+"correct location](https://www.pathname.com/fhs/pub/"
+"fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM) for site-specific data "
+"provided by the system."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:112
+msgid ""
+"Now create the `netlogon` directory, and an empty (for now) `logon.cmd` "
+"script file:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:129
+msgid ""
+"You can enter any normal Windows logon script commands in `logon.cmd` to "
+"customize the client's environment."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:131
+msgid ""
+"Restart Samba to enable the new domain controller, using the following "
+"command:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:141
+msgid "Final setup tasks"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:143
+msgid ""
+"Lastly, there are a few additional commands needed to set up the appropriate "
+"rights."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:145
+msgid ""
+"Since *root* is disabled by default, a system group needs to be mapped to "
+"the Windows *Domain Admins* group in order to join a workstation to the "
+"domain. Using the `net` utility, from a terminal enter:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:155
+msgid ""
+"You should change *sysadmin* to whichever group you prefer. Also, the user "
+"joining the domain needs to be a member of the *sysadmin* group, as well as "
+"a member of the system *admin* group. The *admin* group allows `sudo` use."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:157
+msgid ""
+"If the user does not have Samba credentials yet, you can add them with the "
+"`smbpasswd` utility. Change the *sysadmin* username appropriately:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:167
+msgid ""
+"Also, rights need to be explicitly provided to the *Domain Admins* group to "
+"allow the *add machine script* (and other admin functions) to work. This is "
+"achieved by executing:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:179
+msgid ""
+"You should now be able to join Windows clients to the Domain in the same "
+"manner as joining them to an NT4 domain running on a Windows server."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:181
+msgid "Backup domain controller"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:183
+msgid ""
+"With a Primary Domain Controller (PDC) on the network it is best to have a "
+"Backup Domain Controller ({term}`BDC`) as well. This will allow clients to "
+"authenticate in case the PDC becomes unavailable."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:185
+msgid ""
+"When configuring Samba as a BDC you need a way to sync account information "
+"with the PDC. There are multiple ways of accomplishing this; secure copy "
+"protocol (SCP), `rsync`, or by using LDAP as the `passdb` backend."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:187
+msgid ""
+"Using LDAP is the most robust way to sync account information, because both "
+"domain controllers can use the same information in real time. However, "
+"setting up an LDAP server may be overly complicated for a small number of "
+"user and computer accounts. See {ref}`Samba - OpenLDAP Backend <openldap-"
+"backend-legacy>` for details."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:189
+msgid "First, install `samba` and `libpam-winbind`. From a terminal enter:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:199
+msgid ""
+"Now, edit `/etc/samba/smb.conf` and uncomment the following in the "
+"*`[global]`*:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:207
+msgid "In the commented *Domains* uncomment or add:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:209
+msgid ""
+"domain logons = yes\n"
+"domain master = no\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:214
+msgid ""
+"Make sure a user has rights to read the files in `/var/lib/samba`. For "
+"example, to allow users in the *admin* group to SCP the files, enter:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:224
+msgid ""
+"Next, sync the user accounts, using SCP to copy the `/var/lib/samba` "
+"directory from the PDC:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:234
+msgid ""
+"You can replace *`username`* with a valid username and *`pdc`* with the "
+"{term}`hostname` or IP address of your actual PDC."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:236
+msgid "Finally, restart samba:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:246
+msgid ""
+"You can test that your Backup Domain Controller is working by first stopping "
+"the Samba daemon on the PDC -- then try to log in to a Windows client joined "
+"to the domain."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:248
+msgid ""
+"Another thing to keep in mind is if you have configured the `logon home` "
+"option as a directory on the PDC, and the PDC becomes unavailable, access to "
+"the user's *Home* drive will also be unavailable. For this reason it is best "
+"to configure the `logon home` to reside on a separate file server from the "
+"PDC and BDC."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:250
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:252
+msgid ""
+"For in depth Samba configurations see the [Samba HOWTO Collection](https://"
+"www.samba.org/samba/docs/old/Samba3-HOWTO/)."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:254
+msgid ""
+"The guide is also available [in printed format](https://www.amazon.com/exec/"
+"obidos/tg/detail/-/0131882228)."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:256
+msgid ""
+"O'Reilly's [Using Samba](https://www.oreilly.com/library/view/using-"
+"samba-3rd/0596007698/) is also a good reference."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:258
+msgid ""
+"[Chapter 4](https://www.samba.org/samba/docs/old/Samba3-HOWTO/samba-"
+"pdc.html) of the Samba HOWTO Collection explains setting up a Primary Domain "
+"Controller."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:260
+msgid ""
+"[Chapter 5](https://www.samba.org/samba/docs/old/Samba3-HOWTO/samba-"
+"bdc.html) of the Samba HOWTO Collection explains setting up a Backup Domain "
+"Controller."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/nt4-domain-controller-legacy.md:262
+msgid "The [Ubuntu Wiki Samba](https://help.ubuntu.com/community/Samba) page."
+msgstr ""

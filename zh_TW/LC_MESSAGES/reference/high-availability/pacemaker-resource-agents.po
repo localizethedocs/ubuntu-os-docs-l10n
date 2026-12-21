@@ -1,0 +1,298 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:0
+msgid ""
+"Understand Pacemaker resource agents for managing cluster resources in high-"
+"availability environments on Ubuntu Server."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:7
+msgid "Topics: Reference Server High Availability"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:14
+msgid "Pacemaker resource agents"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:17
+msgid "From the ClusterLabs definition:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:19
+msgid ""
+"Resource agents are the abstraction that allows Pacemaker to manage services "
+"it knows nothing about. They contain the logic for what to do when the "
+"cluster wishes to start, stop or check the health of a service. This "
+"particular set of agents conform to the Open Cluster Framework (OCF) "
+"specification."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:21
+msgid ""
+"Currently, the `resource-agents` binary package has been split into two: "
+"`resource-agents-base` and `resource-agents-extra`. The `resource-agents-"
+"base` binary package contains a set of curated agents which the Ubuntu "
+"Server team continuously runs tests on to make sure everything is working as "
+"expected. All the other agents previously in the `resource-agents` binary "
+"package are now found in the `resource-agents-extra` package."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:23
+msgid ""
+"The `resource-agents-base` binary package contains the following agents in "
+"the latest Ubuntu release:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:25
+msgid "`IPaddr2`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:26
+msgid "`iscsi`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:27
+msgid "`iSCSILogicalUnit`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:28
+msgid "`iSCSITarget`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:29
+msgid "`LVM-activate`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:30
+msgid "`systemd`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:32
+msgid "All of these agents are in `main` and are fully supported."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:34
+msgid ""
+"All other agents are in `resource-agents-extra` and while most of them are "
+"supported by upstream, they are not curated by the Ubuntu Server team. The "
+"set of resource agents that are not maintained by upstream is listed in `/"
+"usr/share/doc/resource-agents-extra/DEPRECATED_AGENTS`, the use of those "
+"agents is discouraged."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:36
+msgid ""
+"For the resource agents provided by `resource-agents-base`, we will briefly "
+"describe how to use them."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:39
+msgid ""
+"There are two well known tools used to manage fence agents, they are `crmsh` "
+"and `pcs`. Here we will present examples with both, since `crmsh` is the "
+"recommended and supported tool until Ubuntu 22.10 Kinetic Kudu, and `pcs` is "
+"the recommended and supported tool from Ubuntu 23.04 Lunar Lobster onwards. "
+"For more information on how to migrate from `crmsh` to `pcs` {ref}`refer to "
+"this migration guide <migrate-from-crmsh-to-pcs>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:42
+msgid "IPaddr2"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:44
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:78
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:112
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:150
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:184
+msgid "From its manual page:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:46
+msgid ""
+"This Linux-specific resource manages IP alias IP addresses. It can add an IP "
+"alias, or remove one. In addition, it can implement Cluster Alias IP "
+"functionality if invoked as a clone resource."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:48
+msgid "One could configure a `IPaddr2` resource with the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:61
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:94
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:130
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:166
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:200
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:226
+msgid "One can do the same using `pcs` via the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:74
+msgid ""
+"This is one way to set up `IPaddr2`, for more information refer {manpage}`to "
+"its manual page <ocf_heartbeat_IPaddr2(7)>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:76
+msgid "iscsi"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:80
+msgid "Manages a local iSCSI initiator and its connections to iSCSI targets."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:82
+msgid ""
+"Once the iSCSI target is ready to accept connections from the initiator(s), "
+"with all the appropriate permissions, the `iscsi` resource can be configured "
+"with the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:106
+msgid ""
+"Where `$TARGET` is the iSCSI Qualified Name (IQN) of the iSCSI target and "
+"`$PORTAL` its address, which can be, for instance, formed by the IP address "
+"and port number used by the target daemon."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:108
+msgid ""
+"This is one way to set up `iscsi`, for more information refer {manpage}`to "
+"its manual page <ocf_heartbeat_iscsi(7)>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:110
+msgid "iSCSILogicalUnit"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:114
+msgid ""
+"Manages iSCSI Logical Unit. An iSCSI Logical unit is a subdivision of an "
+"SCSI Target, exported via a daemon that speaks the iSCSI protocol."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:116
+msgid ""
+"This agent is usually used alongside with `iSCSITarget` to manage the target "
+"itself and its Logical Units. The supported implementation of iSCSI targets "
+"is using `targetcli-fb`, due to that, make sure to use `lio-t` as the "
+"implementation type. Considering one has an iSCSI target in place, the "
+"`iSCSILogicalUnit` resource could be configured with the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:144
+msgid ""
+"Where implementation is set to `lio-t` as mentioned before, `$IQN_TARGET` is "
+"the iSCSI Qualified Name (IQN) that this Logical Unit belongs to, `$DEVICE` "
+"is the path to the exposed block device, and `$LUN` is the number "
+"representing the Logical Unit which will be exposed to initiators."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:146
+msgid ""
+"This is one way to set up `iSCSILogicalUnit`, for more information refer "
+"{manpage}`to its manual page <ocf_heartbeat_iSCSILogicalUnit(7)>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:148
+msgid "iSCSITarget"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:152
+msgid ""
+"Manages iSCSI targets. An iSCSI target is a collection of SCSI Logical Units "
+"(LUs) exported via a daemon that speaks the iSCSI protocol."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:154
+msgid ""
+"This agent is usually used alongside with `iSCSILogicalUnit` to manage the "
+"target itself and its Logical Units. The supported implementation of iSCSI "
+"targets is using `targetcli-fb`, due to that, make sure to use `lio-t` as "
+"the implementation type. With `targetcli-fb` installed on the system, the "
+"`iSCSITarget` resource can be configured with the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:178
+msgid ""
+"Where implementation is set to `lio-t` as mentioned before and `$IQN_TARGET` "
+"is the IQN of the target."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:180
+msgid ""
+"This is one way to set up `iSCSITarget`, for more information refer {manpage}"
+"`to its manual page <ocf_heartbeat_iSCSITarget(7)>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:182
+msgid "LVM-activate"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:186
+msgid ""
+"This agent manages LVM activation/deactivation work for a given volume group."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:188
+msgid ""
+"If the LVM setup is ready to be activated and deactivated by this resource "
+"agent (make sure the `system_id_resource` is set to `uname` in `/etc/lvm/"
+"lvm.conf`), the `LVM-activate` resource can be configured with the following "
+"command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:212
+msgid ""
+"This is one way to set up `LVM-activate`, for more information refer "
+"{manpage}`to its manual page <ocf_heartbeat_LVM-activate(7)>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:214
+msgid "Systemd"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:216
+msgid ""
+"There is also a way to manage systemd unit files via a resource agent. One "
+"need to have the systemd unit file in place (already loaded by systemd) and "
+"configure a resource using the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:236
+msgid ""
+"The `$SERVICE_NAME` can be any service managed by a systemd unit file, and "
+"it needs to be available for the cluster nodes."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:238
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:240
+msgid "[ClusterLabs website](https://clusterlabs.org/)"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-resource-agents.md:241
+msgid ""
+"[The OCF resource-agent developer's guide](https://github.com/ClusterLabs/"
+"resource-agents/blob/master/doc/dev-guides/ra-dev-guide.asc)"
+msgstr ""

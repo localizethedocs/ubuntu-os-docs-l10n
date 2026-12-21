@@ -1,0 +1,770 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../tutorial/try-ubuntu-desktop.md:0
+msgid ""
+"Try Ubuntu Desktop 26.04 LTS from a USB stick on your computer without "
+"making any permanent changes."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:8
+msgid "Topics: Tutorial Desktop Installation"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:15
+msgid "Try Ubuntu Desktop"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:17
+msgid ""
+"In this tutorial, you'll try Ubuntu Desktop 26.04 LTS on your computer "
+"without making any permanent changes. Ubuntu Desktop will run from a USB "
+"drive and your data will be safe."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:20
+msgid "What you’ll need:"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:22
+msgid "A laptop or PC."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:24
+msgid "A flash drive, 8GB or above recommended."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:27
+msgid "Will Ubuntu work on my computer?"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:29
+msgid ""
+"You can test Ubuntu from a USB drive on any computer to see if it works."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:31
+msgid ""
+"You can also try to find your computer on the [Ubuntu certified hardware]"
+"(https://ubuntu.com/certified?q=&category=Laptop&category=Desktop&limit=20) "
+"page. These devices have been tested and confirmed to work well with Ubuntu."
+msgstr ""
+
+#: ../../../reuse/apple-silicon-disclaimer.txt:2
+msgid ""
+"If you want to run Ubuntu on **Apple Silicon** hardware, such as recent Macs "
+"using M1 CPUs or later, refer instead to the [Ubuntu Asahi](https://"
+"ubuntuasahi.org/) community project, which isn't supported by Canonical. The "
+"hardware support might be limited and depends on your specific machine. For "
+"example, Ubuntu Asahi 25.10 only runs on systems with M1 and M2 CPUs."
+msgstr ""
+
+#: ../../../reuse/apple-silicon-disclaimer.txt:4
+msgid ""
+"You can also install Ubuntu in a virtual machine on top of your current "
+"system using [Multipass](https://documentation.ubuntu.com/multipass/)."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:36
+msgid ""
+"For guidance on installing Ubuntu on platforms based on architectures other "
+"than x86 (including **ARM** or **RISC-V** boards, such as **Raspberry Pi**), "
+"see {external+hw:doc}`index`."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:39
+msgid ""
+"<!--\n"
+"The docs/reuse/boot-ubuntu-from-usb.txt file is reused between the live "
+"system tutorial and the installation tutorial.\n"
+"-->\n"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:2
+msgid "Download an Ubuntu image"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:4
+msgid ""
+"Get the Ubuntu installation image from the [Download Ubuntu Desktop](https://"
+"ubuntu.com/download/desktop) page. Save it to a memorable location on your "
+"PC. The downloaded file is called `ubuntu-26.04-desktop-amd64.iso` or "
+"similar."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:6
+msgid ""
+"![The Download Ubuntu Desktop page](/images/download-an-ubuntu-image.png)"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:6
+msgid "The Download Ubuntu Desktop page"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:9
+msgid "Create a bootable USB stick"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:11
+msgid ""
+"Write the downloaded Ubuntu image to a USB stick to create the installation "
+"media. This is not the same as copying the downloaded image file: you have "
+"to use special software."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:14
+msgid "This will erase your USB stick. Back up your files first."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:17
+msgid ""
+"The application that we'll use depends on the system that you're currently "
+"using."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:0
+msgid "On Ubuntu"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:25
+msgid ""
+"<!--\n"
+"The docs/reuse/usb-using-gnome-disks.txt file is reused between the live "
+"system tutorial, the installation tutorial and the bootable USB how-to "
+"guide.\n"
+"-->\n"
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:2
+msgid ""
+"Open the Disks application. You can find it in the applications menu or by "
+"searching for \"Disks\"."
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:4
+msgid "Insert your USB stick. It appears in the sidebar. Select it there."
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:7
+msgid ""
+"Make sure to select the USB stick and **not** the disk with your running "
+"system. Both are listed."
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:10
+msgid "![A USB stick selected in Disks](/images/usb-in-gnome-disks.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:10
+msgid "A USB stick selected in Disks"
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:12
+msgid ""
+"Close all applications that access files or folders on the USB stick, "
+"including the file browser."
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:14
+msgid ""
+"In the Disks window header, click {guilabel}`Drive Options` ({guilabel}`⋮`) "
+"and select {guilabel}`Restore Disk Image…`"
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:16
+msgid "![Restore Disk Image in the menu](/images/restore-disk-image-menu.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:16
+msgid "Restore Disk Image in the menu"
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:18
+msgid ""
+"Next to {guilabel}`Image to Restore`, select the downloaded Ubuntu image "
+"file."
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:20
+msgid ""
+"Click {guilabel}`Start Restoring…` and confirm. The application asks for "
+"your password."
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:22
+msgid "![The Restore Disk Image dialog](/images/restore-disk-image-dialog.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:22
+msgid "The Restore Disk Image dialog"
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:24
+msgid "A progress bar appears while Disks is writing the image."
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:26
+msgid ""
+"![Disks writing the image to USB](/images/gnome-disks-restoring-image.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:26
+msgid "Disks writing the image to USB"
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:28
+msgid ""
+"When the progress bar finishes, click {guilabel}`Eject this disk` ({guilabel}"
+"`⏏`)."
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:30
+msgid ""
+"![Writing finished. Partitions are listed on the USB](/images/gnome-disks-"
+"finished-writing.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-gnome-disks.txt:30
+msgid "Writing finished. Partitions are listed on the USB"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:0
+msgid "On Windows"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:35
+msgid ""
+"<!--\n"
+"The docs/reuse/usb-using-rufus.txt file is reused between the live system "
+"tutorial, the installation tutorial and the bootable USB how-to guide.\n"
+"-->\n"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:2
+msgid ""
+"<!--\n"
+"Originally a Tutorial: https://discourse.ubuntu.com/t/create-a-bootable-usb-"
+"stick-with-rufus-on-windows/14020\n"
+"| Summary | How to write a USB stick with Windows. |\n"
+"| Author |  <oliversmith@canonical.com> |\n"
+"-->\n"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:8
+msgid ""
+"Download and install the latest version of Rufus from the [rufus.ie](https://"
+"rufus.ie/) website."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:10
+msgid ""
+"If you're using Windows 7, install [version 3.22](https://github.com/pbatard/"
+"rufus/releases/download/v3.22/rufus-3.22.exe) of Rufus. On Windows XP or "
+"Vista, install [version 2.18](https://github.com/pbatard/rufus/releases/"
+"download/v2.18/rufus-2.18.exe)."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:12
+msgid "Launch Rufus. If prompted, allow online updates."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:15
+msgid ""
+"Rufus presents many options in its interface. It's safe to leave most of "
+"them with their default values."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:18
+msgid "Insert your USB stick. It appears in the {guilabel}`Device` field."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:20
+msgid ""
+"If {guilabel}`Device` shows the wrong USB device, select the correct one "
+"from the drop-down menu."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:22
+msgid "![Selected a USB drive in Rufus](/images/rufus/rufus-detects-usb.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:22
+msgid "Selected a USB drive in Rufus"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:24
+msgid ""
+"Click {guilabel}`SELECT` next to {guilabel}`Boot selection`. Choose the "
+"Ubuntu image file that you've downloaded and confirm by clicking {guilabel}"
+"`Open`."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:26
+msgid ""
+"If the button reads {guilabel}`DOWNLOAD` instead, click the dropdown and "
+"change it to {guilabel}`SELECT` first."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:28
+msgid "![Selected the ISO file in Rufus](/images/rufus/rufus-iso-selected.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:28
+msgid "Selected the ISO file in Rufus"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:30
+msgid ""
+"If you've already tried Rufus and the USB stick failed to boot on your "
+"system, change {guilabel}`Partitioning scheme` to {guilabel}`GPT` and check "
+"that {guilabel}`Target system` is set to {guilabel}`UEFI (non CSM)`. This "
+"works on modern systems that disable legacy compatibility."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:32
+msgid "Click {guilabel}`START` to write the image to USB."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:34
+msgid ""
+"Rufus tells you that the Ubuntu image is an *ISOHybrid image*. This means "
+"that the same image file can be used as the source for both a USB stick and "
+"a DVD."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:36
+msgid "Confirm the *Write in ISO Image mode* option."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:38
+msgid ""
+"![\"ISOHybrid image detected\" dialog](/images/rufus/rufus-isohybrid-"
+"image.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:38
+msgid "\"ISOHybrid image detected\" dialog"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:40
+msgid ""
+"If Rufus asks to download additional files to complete writing the image, "
+"select {guilabel}`Yes` to continue."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:42
+msgid ""
+"Rufus warns you that all data on the USB device is about to be destroyed. "
+"Double-check that you've selected the correct device and confirm by clicking "
+"{guilabel}`OK`."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:44
+msgid ""
+"![Rufus warning you about data loss](/images/rufus/rufus-data-warning.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:44
+msgid "Rufus warning you about data loss"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:46
+msgid ""
+"Rufus is now writing the image to USB. This usually takes around 10 minutes."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:48
+msgid "![Rufus copying ISO files](/images/rufus/rufus-copying-iso-files.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:48
+msgid "Rufus copying ISO files"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:50
+msgid ""
+"When Rufus has finished writing to the USB device, the Status bar says "
+"{guilabel}`READY`."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:52
+msgid "Click {guilabel}`CLOSE` to complete the write process."
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:54
+msgid ""
+"![Rufus finished writing the ISO](/images/rufus/rufus-finished-writing.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-rufus.txt:54
+msgid "Rufus finished writing the ISO"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:0
+msgid "On macOS"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:45
+msgid ""
+"<!--\n"
+"The docs/reuse/usb-using-balena-etcher-on-macos.txt file is reused between "
+"the live system tutorial, the installation tutorial and the bootable USB how-"
+"to guide.\n"
+"-->\n"
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:2
+msgid ""
+"<!--\n"
+"Originally a Tutorial: https://discourse.ubuntu.com/t/create-a-bootable-usb-"
+"stick-on-macos/14016\n"
+"| Summary | How to write a USB stick with macOS. |\n"
+"| Author | Canonical Web Team <webteam@canonical.com> |\n"
+"-->\n"
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:8
+msgid ""
+"<!--\n"
+"This part no longer applies because the Scheme option no longer exists in "
+"recent macOS (since 2020).\n"
+"\n"
+"To ensure compatibility with Apple hardware, reformat the USB stick with the "
+"GUID partition table. You can skip this part if you intend to use the USB "
+"stick only with PC hardware:\n"
+"\n"
+"1. Launch the *Disk Utility* app from {menuselection}`Applications -> "
+"Utilities` or from the Spotlight search.\n"
+"\n"
+"1. Insert your USB stick. It appears in the sidebar. Select it there.\n"
+"\n"
+"    You might need to enable the {menuselection}`View -> Show All Devices` "
+"option.\n"
+"\n"
+"    :::{warning}\n"
+"    Make sure to select the USB stick and **not** your internal macOS disk. "
+"Both are listed.\n"
+"    :::\n"
+"\n"
+"1. Select {guilabel}`Erase` from the toolbar.\n"
+"\n"
+"1. Set the format to *MS-DOS (FAT)* and the scheme to *GUID Partition Map*.\n"
+"\n"
+"1. Check that you've chosen the correct device and click {guilabel}`Erase`.\n"
+"\n"
+"1. Close the Disk Utility.\n"
+"\n"
+"Write the Ubuntu image to the USB stick:\n"
+"-->\n"
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:34
+msgid "Insert the USB stick."
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:36
+msgid ""
+"At the [balenaEtcher website](https://etcher.balena.io/), download **Etcher "
+"for macOS (arm64)** if you're using an Apple Silicon machine, or download "
+"**Etcher for macOS** if you're using an Intel Mac."
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:38
+msgid "![The Download Etcher page](/images/download-etcher.png)"
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:38
+msgid "The Download Etcher page"
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:40
+msgid "Install and open balenaEtcher."
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:42
+msgid ""
+"Click {guilabel}`Flash from file` and select the downloaded Ubuntu image."
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:44
+msgid "By default, the image file will be in your Downloads folder."
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:46
+msgid "Click {guilabel}`Select target` and choose your USB stick."
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:48
+msgid ""
+"![The Select target step in Etcher](/images/macos-usb-etcher-config.jpg)"
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:48
+msgid "The Select target step in Etcher"
+msgstr ""
+
+#: ../../../reuse/usb-using-balena-etcher-on-macos.txt:50
+msgid "Click {guilabel}`Flash!` to write the image to USB."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:0
+msgid "Other"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:55
+msgid ""
+"See the {ref}`exhaustive how-to guide <create-a-bootable-usb-stick>` for "
+"other platforms and alternative image writers."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:58
+msgid "Now you have a USB stick that works as Ubuntu installation media."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:61
+msgid "Boot from the USB flash drive"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:63
+msgid ""
+"Insert the USB stick into the laptop or PC where you want to install Ubuntu."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:65
+msgid "Restart the computer."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:67
+msgid ""
+"Your device should recognize the installation media and launch the Ubuntu "
+"installer."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:69
+msgid ""
+"If Ubuntu doesn't launch, restart your computer again. This time, hold a key "
+"during startup:"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:71
+msgid ""
+"On a **PC or Windows** computer, {kbd}`F12` is the most common key for "
+"bringing up the system boot menu but {kbd}`Escape`, {kbd}`F2` and {kbd}`F10` "
+"are common alternatives. If unsure, look for a brief message when your "
+"system starts: this often informs you which key to press to access the boot "
+"menu. You can also find the right key in the documentation for your laptop "
+"or PC."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:73
+msgid "In the boot menu that appears, select your USB device."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:75
+msgid ""
+"To start Ubuntu on **Apple hardware**, restart or power-on the Mac with the "
+"USB stick inserted while you hold the {kbd}`Option` or {kbd}`Alt` ({kbd}`⌥`) "
+"key."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:77
+msgid ""
+"This launches the Startup Manager, which shows bootable devices connected to "
+"the machine. Your USB stick should appear as gold or yellow and be labeled "
+"**EFI Boot**. Select it to proceed to the standard Ubuntu boot menu."
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:79
+msgid "![Boot device selection](/images/macos-usb-efi-boot.png)"
+msgstr ""
+
+#: ../../../reuse/boot-ubuntu-from-usb.txt:79
+msgid "Boot device selection"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:46
+msgid "Follow the installer"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:48
+msgid ""
+"The Ubuntu Desktop installer opens. We'll use it to set a couple of options. "
+"Then we'll close it without installing anything on your computer."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:50
+msgid "Choose your language."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:52
+msgid ""
+"![The Choose your language page](/images/installer/choose-your-language.png)"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:52
+msgid "The Choose your language page"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:54
+msgid "Select any accessibility settings that your require."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:56
+msgid "![The Accessibility page](/images/installer/accessibility.png)"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:56
+msgid "The Accessibility page"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:58
+msgid "Select your keyboard layout."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:60
+msgid "![The Keyboard layout page](/images/installer/keyboard-layout.png)"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:60
+msgid "The Keyboard layout page"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:62
+msgid "Connect to your network."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:64
+msgid ""
+"This allows Ubuntu to download updates and third party drivers, such as "
+"NVIDIA graphics drivers, during installation."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:66
+msgid "It also allows you to use a web browser in the Ubuntu preview."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:68
+msgid ""
+"![The Internet connection page](/images/installer/internet-connection.png)"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:68
+msgid "The Internet connection page"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:70
+msgid ""
+"The network connection is optional. If you can't connect, the Ubuntu preview "
+"will still work."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:72
+msgid "The installer gives you the choice to try or install Ubuntu."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:74
+msgid ""
+"Click {guilabel}`Try Ubuntu` so that you can preview Ubuntu without making "
+"any changes to your PC."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:76
+msgid ""
+"![The Try or install Ubuntu page](/images/installer/try-or-install-"
+"ubuntu.png)"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:76
+msgid "The Try or install Ubuntu page"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:79
+msgid "Test the Ubuntu preview"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:81
+msgid ""
+"The installer closes. Use the preview to test if your hardware works "
+"correctly with Ubuntu."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:83
+msgid ""
+"Note that this preview of Ubuntu only uses open-source drivers. If your "
+"hardware requires proprietary drivers, such as for NVIDIA graphics cards, "
+"they are missing in this environment. You can enable them during the Ubuntu "
+"installation or later."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:85
+msgid ""
+"Look around the interface. Try out how Ubuntu is controlled. See what "
+"applications are available."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:88
+msgid "Install Ubuntu or return to your system"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:90
+msgid ""
+"If you decide to install Ubuntu, return to the installer menu at any time by "
+"clicking the {guilabel}`Install Ubuntu` shortcut on the desktop. See {ref}"
+"`install-ubuntu-desktop` to proceed with the installation. If you have any "
+"data on your computer that you want to keep, make sure to {ref}`back up your "
+"data <installation-back-up-your-data>` first."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:92
+msgid ""
+"When you're done testing Ubuntu and you don't want to install it, you can "
+"reboot the computer and return to your regular system:"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:94
+msgid "Click the menu in the upper right corner of the screen on the top bar."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:96
+msgid "Click the power button."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:98
+msgid "Select {guilabel}`Restart` and confirm."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:100
+msgid ""
+"Ubuntu asks you to remove your USB flash drive from the device. Once you’ve "
+"done this, press {guilabel}`Enter`."
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:102
+msgid ""
+"![The Remove the installation medium prompt](/images/installer/remove-the-"
+"installation-medium.png)"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:102
+msgid "The Remove the installation medium prompt"
+msgstr ""
+
+#: ../../../tutorial/try-ubuntu-desktop.md:104
+msgid "Your computer restarts and loads your regular system."
+msgstr ""

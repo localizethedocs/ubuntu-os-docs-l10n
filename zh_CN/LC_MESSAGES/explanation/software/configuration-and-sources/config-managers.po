@@ -1,0 +1,99 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:0
+msgid ""
+"Understand configuration management tools like Ansible and Puppet, for "
+"automating Ubuntu Server configuration and deployment."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:7
+msgid "Topics: Explanation Server Software"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:14
+msgid "Configuration managers"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:16
+msgid ""
+"There are several configuration management tools that can help manage IT "
+"infrastructure, typically through automating configuration and deployment "
+"processes. Some popular options are Ansible and Puppet."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:20
+msgid ""
+"Although they can be complex to set up initially, they have a clear "
+"advantage in environments where scalability and consistency are important. "
+"Both of these tools are available from the Universe repository. This page "
+"will give a short overview of each of them, along with their suggested use "
+"cases."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:25
+msgid "Ansible"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:27
+msgid ""
+"{term}`Ansible` remains one of the most popular options due to its "
+"simplicity. It uses SSH to orchestrate nodes rather than through an "
+"installed agent. It is therefore most often used in cases where an agentless "
+"architecture is desired, or in small to medium-sized environments where the "
+"use of easy-to-write YAML playbooks can reduce the steepness of the initial "
+"learning curve, and requirements may be less complex."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:34
+msgid "**Language**: YAML (for playbooks) and Python."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:36
+msgid "Puppet"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:38
+msgid ""
+"[Puppet](https://www.puppet.com/) uses a client-server architecture; the "
+"Puppet server (the \"{spellexception}`master`\") is installed on one or more "
+"servers, and the client (Puppet Agent) is installed on every machine Puppet "
+"is to manage. It's most often used to manage IT infrastructure lifecycles; "
+"although it can be complicated to set up, it is useful in particularly "
+"complex or large-scale environments where detailed reporting is desired."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:7
+msgid "<spellexception>master</spellexception>"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:45
+msgid "**Language**: Puppet domain-specific language (DSL), based on Ruby."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:47
+msgid "Further reading"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/config-managers.md:49
+msgid ""
+"For a comparison of all open source configuration management software, refer "
+"to [this Wikipedia table](https://en.wikipedia.org/wiki/Comparison_of_open-"
+"source_configuration_management_software)."
+msgstr ""

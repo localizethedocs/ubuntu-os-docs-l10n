@@ -1,0 +1,320 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:0
+msgid ""
+"Learn about Pacemaker fence agents for managing node fencing in high-"
+"availability clusters on Ubuntu Server."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:7
+msgid "Topics: Reference Server High Availability"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:14
+msgid "Pacemaker fence agents"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:17
+msgid "From the ClusterLabs definition:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:19
+msgid ""
+"A **fence agent** (or **fencing agent**) is a **stonith**-class resource "
+"agent."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:21
+msgid ""
+"The fence agent standard provides commands (such as `off` and `reboot`) that "
+"the cluster can use to fence nodes. As with other resource agent classes, "
+"this allows a layer of abstraction so that Pacemaker doesn’t need any "
+"knowledge about specific fencing technologies — that knowledge is isolated "
+"in the agent."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:23
+msgid ""
+"Currently, the `fence-agents` binary package has been split into two: `fence-"
+"agents-base` and `fence-agents-extra`. The `fence-agents-base` binary "
+"package contains a set of curated agents which the Ubuntu Server team "
+"continuously runs tests on to make sure everything is working as expected. "
+"All the other agents previously in the `fence-agents` binary package are now "
+"moved to the `fence-agents-extra`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:25
+msgid ""
+"The `fence-agents-base` binary package contains the following agents in the "
+"latest Ubuntu release:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:27
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:47
+msgid "`fence_ipmilan`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:28
+msgid "`fence_idrac`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:29
+msgid "`fence_ilo3`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:30
+msgid "`fence_ilo4`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:31
+msgid "`fence_ilo5`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:32
+msgid "`fence_imm`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:33
+msgid "`fence_ipmilanplus`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:34
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:91
+msgid "`fence_mpath`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:35
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:133
+msgid "`fence_sbd`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:36
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:161
+msgid "`fence_scsi`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:37
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:197
+msgid "`fence_virsh`"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:39
+msgid ""
+"All of these agents are in `main` and are fully supported. All other agents, "
+"in `fence-agents-extra`, are supported by upstream but are not curated by "
+"the Ubuntu Server team."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:41
+msgid ""
+"For the fence agents provided by `fence-agents-base`, we will briefly "
+"describe how to use them."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:44
+msgid ""
+"There are two well known tools used to manage fence agents, they are `crmsh` "
+"and `pcs`. Here we present examples with both, since `crmsh` is the "
+"recommended and supported tool until Ubuntu 22.10 Kinetic Kudu, and `pcs` is "
+"the recommended and supported tool from Ubuntu 23.04 Lunar Lobster onwards. "
+"For more information on how to migrate from `crmsh` to `pcs` {ref}`refer to "
+"our migration guide <migrate-from-crmsh-to-pcs>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:49
+msgid ""
+"The content of this section is also applicable to the following fence "
+"agents: `fence_idrac`, `fence_ilo3`, `fence_ilo4`, `fence_ilo5`, "
+"`fence_imm`, and `fence_ipmilanplus`. All of them are symlinks to "
+"`fence_ipmilan`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:51
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:93
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:135
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:163
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:199
+msgid "From its manual page:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:53
+msgid ""
+"`fence_ipmilan` is an I/O Fencing agent which can be used with machines "
+"controlled by IPMI. This agent calls support software `ipmitool`. WARNING! "
+"This fence agent might report success before the node is powered off. You "
+"should use `-m/method onoff` if your fence device works correctly with that "
+"option."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:55
+msgid ""
+"In a system which supports IPMI and with `ipmitool` installed, a "
+"`fence_ipmilan` resource can be configured with the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:71
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:113
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:149
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:180
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:219
+msgid "One can do the same using `pcs` via the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:87
+msgid ""
+"Where `$IP` is the IP address or {term}`hostname` of fencing device, `$PORT` "
+"is the TCP/UDP port to use for connection, `$USER` is the login name and "
+"`$PASSWD` its password, and `$ACTION` is the fencing actions which by "
+"default is `reboot`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:89
+msgid ""
+"This is one way to set up `fence_ipmilan`, for more information refer "
+"{manpage}`to its manual page <fence_ipmilan(8)>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:95
+msgid ""
+"`fence_mpath` is an I/O fencing agent that uses SCSI-3 persistent "
+"reservations to control access multipath devices. Underlying devices must "
+"support SCSI-3 persistent reservations (SPC-3 or greater) as well as the "
+"\"preempt-and-abort\" subcommand. The `fence_mpath` agent works by having a "
+"unique key for each node that has to be set in `/etc/multipath.conf`. Once "
+"registered, a single node will become the reservation holder by creating a "
+"\"write exclusive, registrants only\" reservation on the device(s). The "
+"result is that only registered nodes may write to the device(s). When a node "
+"failure occurs, the `fence_mpath` agent will remove the key belonging to the "
+"failed node from the device(s). The failed node will no longer be able to "
+"write to the device(s). A manual reboot is required."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:97
+msgid "One can configure a `fence_mpath` resource with the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:129
+msgid ""
+"The `$NODE1_RES_KEY` is the reservation key used by this node 1 (same for "
+"the others node with access to the multipath device), please make sure you "
+"have `reservation_key <key>` in the `default` section inside `/etc/"
+"multipath.conf` and the multipathed service was reloaded after it."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:131
+msgid ""
+"This is one way to set up `fence_mpath`, for more information please check "
+"{manpage}`its manual page <fence_mpath(8)>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:137
+msgid ""
+"`fence_sbd` is I/O Fencing agent which can be used in environments where SBD "
+"can be used (shared storage)."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:139
+msgid ""
+"With STONITH Block Device (SBD) configured on a system, the `fence_sbd` "
+"resource can be configured with the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:159
+msgid ""
+"This is one way to set up `fence_sbd`, for more information refer {manpage}"
+"`to its manual page <fence_sbd(8)>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:165
+msgid ""
+"`fence_scsi` is an I/O fencing agent that uses SCSI-3 persistent "
+"reservations to control access to shared storage devices. These devices must "
+"support SCSI-3 persistent reservations (SPC-3 or greater) as well as the "
+"\"preempt-and-abort\" subcommand. The `fence_scsi` agent works by having "
+"each node in the cluster register a unique key with the SCSI device(s). "
+"Reservation key is generated from \"node id\" (default) or from \"node name "
+"hash\" (RECOMMENDED) by adjusting \"key_value\" option. Using hash is "
+"recommended to prevent issues when removing nodes from cluster without full "
+"cluster restart. Once registered, a single node will become the reservation "
+"holder by creating a \"write exclusive, registrants only\" reservation on "
+"the device(s). The result is that only registered nodes may write to the "
+"device(s). When a node failure occurs, the `fence_scsi` agent will remove "
+"the key belonging to the failed node from the device(s). The failed node "
+"will no longer be able to write to the device(s). A manual reboot is "
+"required."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:167
+msgid "A `fence_scsi` resource can be configured with the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:193
+msgid ""
+"The `pcmk_host_list` parameter contains a list of cluster nodes that can "
+"access the managed SCSI device."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:195
+msgid ""
+"This is one way to set up `fence_scsi`, for more information refer {manpage}"
+"`to its manual page <fence_scsi(8)>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:201
+msgid ""
+"`fence_virsh` is an I/O Fencing agent which can be used with the virtual "
+"machines managed by libvirt. It logs via SSH to a dom0 and there run `virsh` "
+"command, which does all work. By default, `virsh` needs root account to do "
+"properly work. So you must allow SSH login in your `sshd_config`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:203
+msgid "A `fence_virsh` resource can be configured with the following command:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:235
+msgid ""
+"This is one way to set up `fence_virsh`, for more information refer {manpage}"
+"`to its manual page <fence_virsh(8)>`."
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:237
+msgid ""
+"In order to avoid running the resource in the same node that should be "
+"fenced, we need to add a location restriction:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:247
+msgid "Using `pcs`:"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:257
+msgid "Further reading"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:259
+msgid "[ClusterLabs website](https://clusterlabs.org/)"
+msgstr ""
+
+#: ../../../reference/high-availability/pacemaker-fence-agents.md:260
+msgid ""
+"[Fence agents API documentation](https://github.com/ClusterLabs/fence-agents/"
+"blob/master/doc/FenceAgentAPI.md)"
+msgstr ""

@@ -1,0 +1,63 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/virtualization/containers/about-rock-images.md:0
+msgid ""
+"Learn about rock images, Ubuntu's OCI-compliant container images designed "
+"for secure, minimal, and production-ready deployments."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/about-rock-images.md:7
+msgid "Topics: Explanation Virtualization"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/about-rock-images.md:13
+msgid "About rock images"
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/about-rock-images.md:15
+msgid ""
+"A rock is an [Ubuntu-based container image](https://ubuntu.com/containers/"
+"rockcraft/docs/latest/explanation/rocks/). Rocks are [OCI-compliant](https://"
+"opencontainers.org/) and thus compatible with all popular container "
+"management tools (such as {term}`Docker` and Kubernetes) and container "
+"registries (such as Docker Hub and Amazon ECR). They are built to be secure "
+"and stable by design."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/about-rock-images.md:17
+msgid ""
+"Rocks are [created using Rockcraft](https://ubuntu.com/containers/rockcraft/"
+"docs/latest/explanation/rockcraft/), which in turn [uses Chisel](https://"
+"ubuntu.com/containers/rockcraft/docs/latest/explanation/chisel/) to extract "
+"the relevant parts of Debian packages needed to form a minimal container "
+"image. By keeping rocks small and specific, their exposure to "
+"vulnerabilities is minimized."
+msgstr ""
+
+#: ../../../explanation/virtualization/containers/about-rock-images.md:19
+msgid ""
+"Although rocks can be useful for anyone using containers, in the Ubuntu "
+"Server context they are particularly helpful for system administrators who "
+"want to use containers to manage their infrastructure. To find out how to "
+"run rocks on your server, refer to {ref}`our how-to guide <run-rocks-on-your-"
+"server>`. Alternatively, to find out more about rocks and Rockcraft, refer "
+"to the [official Rockcraft documentation](https://ubuntu.com/containers/"
+"rockcraft/docs/latest/)."
+msgstr ""

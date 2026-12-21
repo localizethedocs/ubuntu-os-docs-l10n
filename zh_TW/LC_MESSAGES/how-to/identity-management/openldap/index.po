@@ -1,0 +1,77 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/openldap/index.md:19
+msgid "Set up access control"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:19
+msgid "OpenLDAP with replication"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:19
+msgid "User and group management"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:19
+msgid "OpenLDAP and TLS"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:19
+msgid "Backup and restore"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:19
+msgid "Introduction to passthrough authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:19
+msgid "Passthrough authentication with Kerberos"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:19
+msgid "Set up an LDAP client"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:0
+msgid ""
+"Install and configure OpenLDAP on Ubuntu Server with guides for access "
+"control, replication, TLS, user management, and backup."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:7
+msgid "Topics: Index Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:13
+msgid "OpenLDAP"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:15
+msgid ""
+"The Lightweight Directory Access Protocol, or LDAP, is a protocol for "
+"managing hierarchical data and accessing directories. The open source "
+"implementation used in Ubuntu is OpenLDAP."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/index.md:17
+msgid ""
+"These guides are intended to be sequential, so following them in the order "
+"presented below is suggested."
+msgstr ""
