@@ -1,0 +1,87 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="980"
+  height="210"
+  viewBox="0 0 980 210"
+>
+  <style>
+    .contributor { cursor: pointer; }
+    .name {
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      fill: #6B6B6C;
+      text-anchor: middle;
+    }
+    .username {
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      fill: #6B6B6C;
+      text-anchor: middle;
+    }
+    .words {
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      fill: #6B6B6C;
+      text-anchor: middle;
+    }
+    .languages {
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      fill: #6B6B6C;
+      text-anchor: middle;
+    }
+    .project-link {
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      fill: #3b82f6;
+      text-anchor: middle;
+    }
+    .project-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+  
+    <g class="contributor">
+      <defs>
+        <clipPath id="clip-2">
+          <circle cx="70" cy="70" r="50"/>
+        </clipPath>
+      </defs>
+      <title>Haowei Hsu (hwhsu1231)</title>
+      <image 
+        x="20" 
+        y="20" 
+        width="100" 
+        height="100" 
+        xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACv0lEQVR42u2dsU4yQRRGv5lQ0FgQ4vaU0FiRbeAVlMre1poYnsFYk2wsTCyt1MYH0EZKi6XcHrPZwoYEM/NXFmbXQp39QTgnoVmSe2HOztybLDMYSV6wNixDgAAEAAIQAAhAACAAAYAABAACEAAIQAAgAAFQL42QwYwxMsZs9YB57+W93zwBxhhdXV2p1+tttYA0TXVychJMQlABvV5P/X5/65cNY0wwAdQAijACAAG0obUyn8/1+PgYJFYURTo8PJS1n+8d55zu7++1WCyC5BkOh+p2u/+ntQ3xstb62Wzmq0iSxIfKE8exX61WpRyr1crHcRwsT5Ikld9lNpt5a22wPCxB1AAEAALogtZj31q1Wq1SRyNJb29vWi6XQfI0m03t7e2VrjvnVBSFnHO7KaDVaunp6Untdrv03ng81vX1dZA8x8fHuri4KF3P81yDwUB5nu/uDGi329rf36+8a0PRbDYrc3x8BmoARRgQgADYuSL8E7Is0+npaenZs/deWZYhoG4Wi4UuLy9ZggABCAAE0AXVRafTURzHwWIh4JucnZ1pPB6HmebWIuAng7bJA0cNQAAggC6oPpxzwR4VbnI92VgB5+fnur29DRJrNBppMpkg4DtkWabn5+cgsQ4ODqgBgAAEAAIowr8liiIdHR1VPpK8u7sLtj8AAV/Q6XQ0nU7VaHz+6O/v73p5eflzAliCEIAAQABd0Fpwzn350/BQewM+Yr2+vpau53m+1r0BaxdQFIUGg8GXGzRCcXNzo4eHh8oboCgKZkDdLJfLoDOKGkARBgQgAP5MER4Oh0qSJEisKIoquyZrrSaTSdDDOrZGQLfbrf3kEWutRqMRSxAgAAGAgN3rgrz3StN06wcsTdOgJ+caBfwzT44uXrMAoAYgABCAAEAAAgABCAAEIAAQgABAAAIAAQgABGwc/wBRjl+W9J6jBgAAAABJRU5ErkJggg=="
+        clip-path="url(#clip-2)"
+        preserveAspectRatio="xMidYMid slice"
+      />
+      <text x="70" y="150" class="name">Haowei Hsu</text>
+      <text x="70" y="170" class="username">(hwhsu1231)</text>
+      <text x="70" y="190" class="words">382 words</text>
+    </g>
+    <g class="contributor">
+      <defs>
+        <clipPath id="clip-124">
+          <circle cx="210" cy="70" r="50"/>
+        </clipPath>
+      </defs>
+      <title>Rodhos</title>
+      <image 
+        x="160" 
+        y="20" 
+        width="100" 
+        height="100" 
+        xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAE1ElEQVR4nO3d3U9TdxzH8c/v9ECfKC0wcEwhLETdokwX5rAwfADCfEh0iWaX3G2XuzXZ5f6DZdvlkmXLbswys5llcwY1VgIMxKcxlZFIKgjy0CcK9PGcXZBVDiilBPv99fh9JVycX2nzJe/2HM5pCeLsZ5/rYGQU6gFedRyAGAcgxgGIcQBiHIAYByDGAYhxAGIcgBgHIMYBiHEAYhyAGAcgxgGIcQBiHIAYByDGAYhxAGIcgBgHIMYBiHEAYhyAGAcgxgGIcQBiHICYSj3ASh3NB9D0zp6s36fpOpLJFBZjMQTDEUzNBuCfnML41DTiiWQeJt06UgXwuFyoqd62qfumNQ2hyDxuDj/A9YFbmA2Gt3i6l8M0uyCLoqDC40ZnSxPOfdIF77sNEEJQj5WVVK+A1WKJBEbHHq9ZF4oCa5EKl9OJCo8bqmox3O5yOtB1+gTsViuu9t+Ersv7R0BSBwiEIvj6x5+ee5uiKFAtCmxWK3a9WYvWxv3YVVeTedYLAXzUcQj+J1MY9Y/nc+ycFOwuSNM0JJIpRKILGLx3H1/9cB4Xr/igaVrme4qLinD8sFfqXVHBBlgtlU7jd18vhv4ZMazX1+xAZbmHaKrsTBMAAHQd6O4dQDqdzqzZrMWorX6dcKr1mSoAADydDSASXTCs8Ssgj5biccRWnYzZrVaiabIzXQAhBFYfc9MrDsyyMV0Ah80K26pnfCgyTzRNdqYL8EZVJUqdjsx2WtMwPjVNONH6TBVACIF27wEoyrMfayYQxGOJA0h9JpwLi6Lg2CEvGnbXZ9aWfy0dRCIp7xXSgg4ghICtuBg7qqvQ4X0fDbvroaw4At8bGUX/nb8JJ8xO6gDuEic+Pt6+Zl0IAZu1GB6XC9sqylHmdq253DDyyI/vLvyGRDKVr3E3ReoATocdbQffy+k+i0sxdPcN4pKvD6kVZ8SykjpALuKJJLp7B9AzdBeBUBjyXoA2kjqArusv3IUIsXy1c+X27fsjmAsVxjth/5M6wOTMHL745tvn3ua023Du0y5UlZcBWI5x9lgbvvz+vOFinOwK9jxgYSmGX7qvG9Z21tXi4L69RBNtTsEGAIBbww/x8JE/sy0AnDzSDE+pi26oHBV0AE3XceHyNcNxotxdihOHmwmnyk1BBwCAsYlJ9AzdMax59+/FzroaoolyU/ABAODSjX4Ew5HMdpGq4kznUagWyzr3koMpAoQi8/jD12dYq9tejQ8a9xFNtHGmCAAAPUN3MTYxaVg7eaQFFR430UQbY5oAqXQaP1++Zrj84HI6cKqtlT+Wki//jvkxNPzAsNa45y28XV9HM9AGmCqArgMXr95AdHExs6aqFpz58CiKVDlP+k0VAABmAiH82fOXYW17VSXavbldVc0X0wUAAN/AbUw8nTGsdbY0oaqijGiiF5MsgA5dN35txlI8jl+v+KBpzx7HbrPiVFsrFEWuA7KQ6R84uEtKUOKwZ7aT6RSm54KbfrzqytcMb1FquobpuaBUnxOS6sgUjkYRjka37PEmZ2a37LFeFsl2Qa8eDkCMAxDjAMQ4ADEOQIwDEOMAxDgAMQ5AjAMQ4wDEOAAxDkCMAxDjAMQ4ADEOQIwDEOMAxDgAMQ5AjAMQ4wDEOAAxDkCMAxDjAMQ4ALH/AH19UeQJ4w6tAAAAAElFTkSuQmCC"
+        clip-path="url(#clip-124)"
+        preserveAspectRatio="xMidYMid slice"
+      />
+      <text x="210" y="150" class="name">Rodhos</text>
+      <text x="210" y="170" class="words">137 words</text>
+    </g>
+</svg>
