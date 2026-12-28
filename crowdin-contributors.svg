@@ -1,0 +1,107 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="980"
+  height="210"
+  viewBox="0 0 980 210"
+>
+  <style>
+    .contributor { cursor: pointer; }
+    .name {
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      fill: #6B6B6C;
+      text-anchor: middle;
+    }
+    .username {
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      fill: #6B6B6C;
+      text-anchor: middle;
+    }
+    .words {
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      fill: #6B6B6C;
+      text-anchor: middle;
+    }
+    .languages {
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      fill: #6B6B6C;
+      text-anchor: middle;
+    }
+    .project-link {
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      fill: #3b82f6;
+      text-anchor: middle;
+    }
+    .project-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+  
+    <g class="contributor">
+      <defs>
+        <clipPath id="clip-118">
+          <circle cx="70" cy="70" r="50"/>
+        </clipPath>
+      </defs>
+      <title>Adolfo Jayme Barrientos (fito)</title>
+      <image 
+        x="20" 
+        y="20" 
+        width="100" 
+        height="100" 
+        xlink:href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD//gA7Q1JFQVRPUjogZ2QtanBlZyB2MS4wICh1c2luZyBJSkcgSlBFRyB2NjIpLCBxdWFsaXR5ID0gOTAK/9sAQwADAgIDAgIDAwMDBAMDBAUIBQUEBAUKBwcGCAwKDAwLCgsLDQ4SEA0OEQ4LCxAWEBETFBUVFQwPFxgWFBgSFBUU/9sAQwEDBAQFBAUJBQUJFA0LDRQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU/8AAEQgAYABgAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMRAD8A/VCiiigAooqjq+q2mhaXealf3EdpYWUL3FxPKcJHGilmY+gCgn8KAKXizxZo/gPw3qWveINTg0fRdPha4ur66bbHDGoyST+gA5PAGTXxx4t/4K0fCzR7+S20Lw34q8T26Abb6G3htIX9cLPIkgx7oPavib9rf9qPXf2ovHG+R5rDwPplwzaJou4gYGVF5MCATO6ngEfugxReS7P5dofgbU9U/wCPTTJpd/3H8o7Cf69zgZ6dKxlUUVdnVTw86j0R+kXhD/grZ8NNY1ZLbxF4W8T+GLJ241FoobyKMYPMiQuZBkgD5EfqM4GTX178PPil4S+LWhjWvBviPTfEumbhG8+nXCy+VIVDeXIAcxuAy5RwGGRkCvxPs/2Z/iLrFulxB4S1CWJ/uv5G3kY7Ng468/rW34J+HXxr+AniODxb4c0zWtB1K0wzTRQsY54xk+XPGOJIzkja3rkFWwRisVSvbmX3nQ8BW3UX9x+4VFeIfsp/tJ2X7S3w7fVxY/2N4g02UWeraZuyIpigYSRk8mJwSVJGchlOSpr2+upO+x5zTi7MKKKKoQUUUUAFfNn7cEmp+IPh34e+Hei3i2F7471yHRp7p+kVmkctzcsR1YbICm3+LftyM5H0nXi37QGgrf8AiP4cam7ELp+qXP0y9lMP5KaxrScabaOrDQU68Yy2PBfhr+xj8L/BYdLvTJPFuoO3zXWs/MOMfKsagKBx3BPqTX0ToOg6Zo9nBb2Gn2traQr5cUMKKqRgDoABx+FeTXv7RHwv8L6hPZat4t0+K9t3McsG/wAwo4OCuAD0IxwOteoeBPiR4P8AHelpe+HtdtdUtv8Ap3cHn0I6j8a+ZUak5c02fW1lyR5aadv67FzVLOKT/V7Yvl/T8a514vLk+/8Axf5zWv4k+JHhTw/p/wBt1bVbXS7TcVae7lVFBHBGScdRXkGp/tUfDCLVEt4/EEcqO+1b2FGktg+ccyKMAZxz096znQbfNE3w85pcsk16lb4EeCJfhd+0tqN/Zq1rpXiiCa1urZEGxplY3EEpPUbQJ1x/02+lfZJ714noslprGpaLqVg8ctvNcQyK6NkHDjJBHX5Sa9tr6HBt+zsz5fM0vbXta6Ciiiu88kKKKKAEzziuT+J1m114F1ponWK6t7SW4t5nGRHIqEhun1/M11tcV8UNKvdU0C0ewuJ4WsdQttQligcq1zFFIHaHgjh8AYOR6ion8LuaUr+0jZ9T5Q8QfCP4OfCv4d2qfELSvDOjW7qVbUPEMRm1G7l6uxWLDB9xJwjtgEdOleVfDDwX4X+GnjuDxnoNxJYeAruUWc107XMQ3OAIgFlQMxLMoUAvknbkMVDfY/jT4W+GfiB4mtfEE6Q3V39mC217w/7lzv8A3e7IUMSDkDnAyTgVz3jPwPa6Xo+l+H7CJZXvtVtJH875meKKeOSViTzgIhHpll6ZrzZKn7OUWnc+2w1ZWU+b3n5bd7Hy78afhD4Y+NHxTgfQ9T1j7A9sdQvrWaKa3hByBui81QFZ8846YOQM8+gnSvhh8P8AwZZWFh8E5rq2mYW815E0F7IQVP7zc8hYnJPGM+gAr3j4n6FqFrreg6/Y2q3X2dZIbuBB+8ltnUH93zgsJI42weoDAYJq1YeKtD1zT/Nj1K13oNrpMyo8Z7qQeVI6YIz64rqoV6VHDzpVIXk7Weuny6mFalKvUpYmM2oxvdLrfTV26WOQ8O+Hbj4Z+H9Ih8LRSS6fcXe54L5/JFoAd7SoGHyARoymMDG4owUfvC3uXg7x7a+Lr3UbSO3uraeyEbN9oQhZEcEqyHuOD7jv2rzfUtQTWfD2oxbpIrSKzuFiniAUmV4yoaPPopOCRg7x6c+jfDvSmtNIjuLg+bdNGkbztjL7RgnjjqO1c1GUudRjt1ODGwg6UqlRe9ey/rrodjRRRXqHzYUUUUAFRzxLPE6P91htNSUUBtqjzDUvDMtpdv8AZLuawbed6W+woSed211YKTnccAZJJOTXnXxf8Rat8NPCt1rmmvpcusNtQT63K2wgZLfd56ZO1ABycDrn0/4iazB4T1GwvLtvJ03UpVsXuedkNwQfKLcYAcZTcT94Rr1YV4r4w8Cax8QfiY93JFpl9pGjxCG2s9SLmNJmwxl8tRhiBjgn05FeBibwlZH2WWuNW0qluVLX/I8F139of4ofFqdNF8N29zDGl0bea60JDlCiByjSEOYwylegzgjkDr7n4A8crL4ng8N65p974d194h5Tz/vY78BR8xdQMNgd+O2SeK6C90+y8HaPMmteIYdNsw25oLKJLaHJbnCqCx6jo3rmuJvPC3hC4tJvFem3t1FdaNm4gvbi6lmjfA+4FdmG0+uOvSuSo2mn+p9GnSlCUYqy6NLTy7fkeoeK79LK80LTUi8641XUYLVkQ4IUuPMk9gACf5Zr3eJFjiCqvyqOK+GvgJ4x1X43ftE6frF1F5elaSktwiJyn+rdE+nL55I6L1r7ozz7Yr2cGvdcj4bNrxqRp32Vx1FFFeieGFFFFABRRRQBieKvDGn+M/Duo6Fq1uLrTdQgaC4h3FSVYYyCOVYdQwIIIBHIr5n0zxNf/CLxPL4A8UXrS/J52mavdtxdwbiqFmAADjGGXsRnoRX0v4r8UWvhHR7jULvdL5SMyQxDLyEDOAP89a/Nmwk8RftR6n8VpddvJLPWLfU4rjR3SUullsh8trVMdIfljY46tubknNeZjeRU+eTtY9/Ked1HG14v8zoPj54M0rVNc+0f28t09xcbnhSYuEHAKjnGOTwPfiuc8efG7QtD+HaeEtFuFurvd5dw78RonIUDv1x27cV4d4r+DXxT0O4+zybZURiyPDcHB7ZHGe2au/CP4L69eeLLW91q0a6uIZfMhtX+55i9JHPouM5PTFeVGFOSTUr+h9hKvXnaHI4rq3tZdT6m+DvjpPgTZaKILKG/13VpYmurVMrstsgMckZ3HJCg8Zye2D96aTq1rrenw3to/mW8q7lP+Nfmv4V8Da3rHjifU/tq+a8ojh2MxPZUlIZcAZy5XB2+4FfZ3gLxTL4VE9pdLJ9jhUbofvNGoAAceowPXtjrxXvUqTw0EpPV6s+MzKccTVc4K3Reh7TRVHTNXtNZtkuLK4juYW/jRunsR1B9jV6uq9zw9gpCcVS1jUotI0ue7k+5EhbGcZ4rz6fUr2/j/wBPuFunf5vJRwEHXAxjH4n9aiUuU0hBzO4ufEdhbj/XCVv+mfP6/wCTXP6t4wYae9wksdrat+7V/vF2PAVeOSTxgA8njNYNrZP5flRv99tz/KD+f/6/XFJYafF9oe7kRfNRfJSeXgohIYgc8Zz2xnAyDiudzkzpVOK1OU+Jz6hceH3srDddXssMjReaxJJRCEOc8HeYzknv7186/skeGpfD/wDbqTxeVcJcfvkdcFMEAg55B5PHsKsftt/tL638I/7B0LwYkMviPVpYWSa4QuiQJIDIoGQf3rCOPcGB2s5UqwUjxXwh+1n498L+JLXVfGfw68rTIm8nVb3QYpowQxDbzES6OygqcbwcHgnoccVhZ4ihyw3vc9bA4uGGm+ZaNWP0G1jwDaf2PPPJ/qkXd90H8s/1r80bj9uLT7u+u4bTwlNoPhXUsK2tJdl9QghbncyKm0jkZRGzt3YLmvsn9o348eZ8J7XTPBG7Wb7xfpr3Fle27DyLa0CBjcu2c8ggIoBLHPpXwZ8J/gvb/ETxRZeEfs/+jvLHG7oxAjQKS7ggHBCByCRjO0HGarL8JGEedxs/MzxWMrtez59D7o+D3hvUNP0OC7u7tb+4mlM1o+7eJE2FVyT2OZDgE4KggnmvW4lt7y3nt7t5In2nzfKd4pIwTjCshBGTnkEfhXOeD/Bf/CH6PZaFBL5WmaZaLZ6YnXyoQCEUnPzbUwu70B/vVvXumXEen/Z7t1liRN0023OMA8cc/KoJ5OckfWuqtLnlc8+LW7Oa0bRLLwXrm7Rb3XpZbtftE013rFzdeUisSoX7RK7DcXPCEDC4IxgV6dp3xmWDZFd20l0FzumVdjYAzuI6HjHp34rz/wANaTcXFm+pz280X2uUTLauoV4oiAEXgkghcEj1LVd1LSYo44JZ0jiRJXjd5pSvytGc55xnJP5DFYe8tYsu0JaSR//Z"
+        clip-path="url(#clip-118)"
+        preserveAspectRatio="xMidYMid slice"
+      />
+      <text x="70" y="150" class="name">Adolfo Jayme Barrien...</text>
+      <text x="70" y="170" class="username">(fito)</text>
+      <text x="70" y="190" class="words">394 words</text>
+    </g>
+    <g class="contributor">
+      <defs>
+        <clipPath id="clip-2">
+          <circle cx="210" cy="70" r="50"/>
+        </clipPath>
+      </defs>
+      <title>Haowei Hsu (hwhsu1231)</title>
+      <image 
+        x="160" 
+        y="20" 
+        width="100" 
+        height="100" 
+        xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACv0lEQVR42u2dsU4yQRRGv5lQ0FgQ4vaU0FiRbeAVlMre1poYnsFYk2wsTCyt1MYH0EZKi6XcHrPZwoYEM/NXFmbXQp39QTgnoVmSe2HOztybLDMYSV6wNixDgAAEAAIQAAhAACAAAYAABAACEAAIQAAgAAFQL42QwYwxMsZs9YB57+W93zwBxhhdXV2p1+tttYA0TXVychJMQlABvV5P/X5/65cNY0wwAdQAijACAAG0obUyn8/1+PgYJFYURTo8PJS1n+8d55zu7++1WCyC5BkOh+p2u/+ntQ3xstb62Wzmq0iSxIfKE8exX61WpRyr1crHcRwsT5Ikld9lNpt5a22wPCxB1AAEAALogtZj31q1Wq1SRyNJb29vWi6XQfI0m03t7e2VrjvnVBSFnHO7KaDVaunp6Untdrv03ng81vX1dZA8x8fHuri4KF3P81yDwUB5nu/uDGi329rf36+8a0PRbDYrc3x8BmoARRgQgADYuSL8E7Is0+npaenZs/deWZYhoG4Wi4UuLy9ZggABCAAE0AXVRafTURzHwWIh4JucnZ1pPB6HmebWIuAng7bJA0cNQAAggC6oPpxzwR4VbnI92VgB5+fnur29DRJrNBppMpkg4DtkWabn5+cgsQ4ODqgBgAAEAAIowr8liiIdHR1VPpK8u7sLtj8AAV/Q6XQ0nU7VaHz+6O/v73p5eflzAliCEIAAQABd0Fpwzn350/BQewM+Yr2+vpau53m+1r0BaxdQFIUGg8GXGzRCcXNzo4eHh8oboCgKZkDdLJfLoDOKGkARBgQgAP5MER4Oh0qSJEisKIoquyZrrSaTSdDDOrZGQLfbrf3kEWutRqMRSxAgAAGAgN3rgrz3StN06wcsTdOgJ+caBfwzT44uXrMAoAYgABCAAEAAAgABCAAEIAAQgABAAAIAAQgABGwc/wBRjl+W9J6jBgAAAABJRU5ErkJggg=="
+        clip-path="url(#clip-2)"
+        preserveAspectRatio="xMidYMid slice"
+      />
+      <text x="210" y="150" class="name">Haowei Hsu</text>
+      <text x="210" y="170" class="username">(hwhsu1231)</text>
+      <text x="210" y="190" class="words">382 words</text>
+    </g>
+    <g class="contributor">
+      <defs>
+        <clipPath id="clip-124">
+          <circle cx="350" cy="70" r="50"/>
+        </clipPath>
+      </defs>
+      <title>Rodhos</title>
+      <image 
+        x="300" 
+        y="20" 
+        width="100" 
+        height="100" 
+        xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAE1ElEQVR4nO3d3U9TdxzH8c/v9ECfKC0wcEwhLETdokwX5rAwfADCfEh0iWaX3G2XuzXZ5f6DZdvlkmXLbswys5llcwY1VgIMxKcxlZFIKgjy0CcK9PGcXZBVDiilBPv99fh9JVycX2nzJe/2HM5pCeLsZ5/rYGQU6gFedRyAGAcgxgGIcQBiHIAYByDGAYhxAGIcgBgHIMYBiHEAYhyAGAcgxgGIcQBiHIAYByDGAYhxAGIcgBgHIMYBiHEAYhyAGAcgxgGIcQBiHICYSj3ASh3NB9D0zp6s36fpOpLJFBZjMQTDEUzNBuCfnML41DTiiWQeJt06UgXwuFyoqd62qfumNQ2hyDxuDj/A9YFbmA2Gt3i6l8M0uyCLoqDC40ZnSxPOfdIF77sNEEJQj5WVVK+A1WKJBEbHHq9ZF4oCa5EKl9OJCo8bqmox3O5yOtB1+gTsViuu9t+Ersv7R0BSBwiEIvj6x5+ee5uiKFAtCmxWK3a9WYvWxv3YVVeTedYLAXzUcQj+J1MY9Y/nc+ycFOwuSNM0JJIpRKILGLx3H1/9cB4Xr/igaVrme4qLinD8sFfqXVHBBlgtlU7jd18vhv4ZMazX1+xAZbmHaKrsTBMAAHQd6O4dQDqdzqzZrMWorX6dcKr1mSoAADydDSASXTCs8Ssgj5biccRWnYzZrVaiabIzXQAhBFYfc9MrDsyyMV0Ah80K26pnfCgyTzRNdqYL8EZVJUqdjsx2WtMwPjVNONH6TBVACIF27wEoyrMfayYQxGOJA0h9JpwLi6Lg2CEvGnbXZ9aWfy0dRCIp7xXSgg4ghICtuBg7qqvQ4X0fDbvroaw4At8bGUX/nb8JJ8xO6gDuEic+Pt6+Zl0IAZu1GB6XC9sqylHmdq253DDyyI/vLvyGRDKVr3E3ReoATocdbQffy+k+i0sxdPcN4pKvD6kVZ8SykjpALuKJJLp7B9AzdBeBUBjyXoA2kjqArusv3IUIsXy1c+X27fsjmAsVxjth/5M6wOTMHL745tvn3ua023Du0y5UlZcBWI5x9lgbvvz+vOFinOwK9jxgYSmGX7qvG9Z21tXi4L69RBNtTsEGAIBbww/x8JE/sy0AnDzSDE+pi26oHBV0AE3XceHyNcNxotxdihOHmwmnyk1BBwCAsYlJ9AzdMax59+/FzroaoolyU/ABAODSjX4Ew5HMdpGq4kznUagWyzr3koMpAoQi8/jD12dYq9tejQ8a9xFNtHGmCAAAPUN3MTYxaVg7eaQFFR430UQbY5oAqXQaP1++Zrj84HI6cKqtlT+Wki//jvkxNPzAsNa45y28XV9HM9AGmCqArgMXr95AdHExs6aqFpz58CiKVDlP+k0VAABmAiH82fOXYW17VSXavbldVc0X0wUAAN/AbUw8nTGsdbY0oaqijGiiF5MsgA5dN35txlI8jl+v+KBpzx7HbrPiVFsrFEWuA7KQ6R84uEtKUOKwZ7aT6RSm54KbfrzqytcMb1FquobpuaBUnxOS6sgUjkYRjka37PEmZ2a37LFeFsl2Qa8eDkCMAxDjAMQ4ADEOQIwDEOMAxDgAMQ5AjAMQ4wDEOAAxDkCMAxDjAMQ4ADEOQIwDEOMAxDgAMQ5AjAMQ4wDEOAAxDkCMAxDjAMQ4ALH/AH19UeQJ4w6tAAAAAElFTkSuQmCC"
+        clip-path="url(#clip-124)"
+        preserveAspectRatio="xMidYMid slice"
+      />
+      <text x="350" y="150" class="name">Rodhos</text>
+      <text x="350" y="170" class="words">137 words</text>
+    </g>
+</svg>
