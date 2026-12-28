@@ -1,0 +1,23 @@
+Topics: [Index](../../../_tags/index.md) [Performance](../../../_tags/performance.md)
+
+<a id="how-to-observability"></a>
+
+# Observability
+
+In Ubuntu, it is recommended to use the [Canonical Observability Stack](https://documentation.ubuntu.com/observability/track-2/) to monitor your infrastructure. For more information, see the following links:
+
+* [How to migrate from LMA to COS Lite](https://documentation.ubuntu.com/observability/track-2/how-to/migrate-lma-to-cos-lite/)
+* [Integrate COS Lite with un-charmed applications](https://documentation.ubuntu.com/observability/track-2/how-to/integrating-cos-lite-with-uncharmed-applications/)
+* [The OpenTelemetry Collector snap](https://snapcraft.io/opentelemetry-collector)
+
+## Classical options
+
+While the classic Logging, Monitoring and Alerting (LMA) stack still works, it is no longer recommended. The documentation in this section will be deprecated for Ubuntu 26.04 LTS and onward.
+
+If you do not need a full LMA stack, there are some other supported tools that can provide similar capabilities.
+
+* [Set up your LMA stack](set-up-your-lma-stack.md)
+* [Install Logwatch](install-logwatch.md)
+* [Install Munin](install-munin.md)
+* [Install Nagios Core 3](install-nagios.md)
+* [Use Nagios with Munin](use-nagios-with-munin.md)

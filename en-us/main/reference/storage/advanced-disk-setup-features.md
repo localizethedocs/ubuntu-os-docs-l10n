@@ -1,0 +1,27 @@
+Topics: [Reference](../../_tags/reference.md) [Desktop](../../_tags/desktop.md) [Security](../../_tags/security.md) [Installation](../../_tags/installation.md)
+
+<a id="advanced-disk-setup-features"></a>
+
+# Advanced disk setup features
+
+When installing Ubuntu Desktop, the installer offers several disk setup options. The recommended ones are as follows:
+
+No encryption
+: Use regular disk partitioning with no extra features.
+
+Encrypt with a passphrase
+: Enable Logical Volume Management (LVM) with disk encryption. This is the recommended option to encrypt your data.
+
+Use hardware-backed disk encryption
+: This is a new encryption method that can unlock your disk automatically without a password. For details, see [Hardware-backed disk encryption](../../explanation/security/hardware-backed-disk-encryption.md#hardware-backed-disk-encryption).
+
+The following advanced features are available:
+
+Use LVM without encryption
+: LVM makes it easier to create and manage partitions after the installation. For details, see [About Logical Volume Management (LVM)](https://ubuntu.com/server/docs/explanation/storage/about-lvm/#about-lvm).
+
+Use ZFS without encryption
+: This advanced file system allows you to create pooled storage volumes that span multiple drives. It supports snapshots and data repair features. It is a powerful option for advanced users.
+
+Encrypt with a passphrase using ZFS
+: Use ZFS and enable its data encryption feature.
