@@ -270,7 +270,7 @@ msgstr ""
 
 #: ../../../contributing/local-development.md:99
 msgid "Navigate to this folder:"
-msgstr ""
+msgstr "Navegue a esta carpeta:"
 
 #: ../../../contributing/local-development.md:109
 msgid "Create a new branch"
@@ -336,7 +336,7 @@ msgstr ""
 
 #: ../../../contributing/local-development.md:167
 msgid "Other build commands"
-msgstr ""
+msgstr "Otras órdenes de construcción"
 
 #: ../../../contributing/local-development.md:169
 msgid "You can also use these commands for different purposes:"

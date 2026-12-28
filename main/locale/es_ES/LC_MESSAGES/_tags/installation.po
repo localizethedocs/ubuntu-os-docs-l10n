@@ -23,4 +23,4 @@ msgstr ""
 
 #: ../../../_tags/installation.md:2
 msgid "Topic: Installation"
-msgstr ""
+msgstr "Tema: instalación"

@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../../../topics.md:5
 msgid "Topics"
-msgstr ""
+msgstr "Temas"
 
 #: ../../../topics.md:7
 msgid "You can browse this documentation using the following tags."

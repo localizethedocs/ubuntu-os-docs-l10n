@@ -23,4 +23,4 @@ msgstr ""
 
 #: ../../../_tags/high-availability.md:2
 msgid "Topic: High Availability"
-msgstr ""
+msgstr "Tema: disponibilidad alta"

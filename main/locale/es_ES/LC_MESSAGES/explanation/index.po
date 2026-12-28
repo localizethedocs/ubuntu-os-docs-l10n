@@ -65,7 +65,7 @@ msgstr ""
 
 #: ../../../explanation/index.md:31
 msgid "About Ubuntu"
-msgstr ""
+msgstr "Acerca de Ubuntu"
 
 #: ../../../explanation/index.md:33
 msgid ""

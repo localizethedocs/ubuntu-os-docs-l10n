@@ -27,7 +27,7 @@ msgstr ""
 
 #: ../../../how-to/index.md:6 ../../../how-to/index.md:62
 msgid "Accessibility"
-msgstr ""
+msgstr "Accesibilidad"
 
 #: ../../../how-to/index.md:6 ../../../how-to/index.md:70
 msgid "Authentication"

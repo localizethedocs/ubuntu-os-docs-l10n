@@ -787,7 +787,7 @@ msgstr ""
 
 #: ../../../reference/command-line/cli-cheatsheet.md:156
 msgid "Getting help"
-msgstr ""
+msgstr "Obtención de ayuda"
 
 #: ../../../reference/command-line/cli-cheatsheet.md:137
 msgid "`man <command>`"

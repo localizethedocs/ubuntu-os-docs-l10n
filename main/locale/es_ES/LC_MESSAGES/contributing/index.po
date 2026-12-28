@@ -64,7 +64,7 @@ msgstr ""
 
 #: ../../../contributing/index.md:21
 msgid "Contributions we accept"
-msgstr ""
+msgstr "Contribuciones que aceptamos"
 
 #: ../../../contributing/index.md:23
 msgid ""
@@ -208,7 +208,7 @@ msgstr ""
 
 #: ../../../contributing/index.md:61
 msgid "AI policy"
-msgstr ""
+msgstr "Normativa de IA"
 
 #: ../../../contributing/index.md:63
 msgid ""
@@ -218,6 +218,13 @@ msgid ""
 "collaborated to create it. We don't want to average those away by passing "
 "the documentation through LLMs."
 msgstr ""
+"La documentación del sistema operativo Ubuntu ha sido creada por personas y "
+"para personas. Las pequeñas imperfecciones que pueda encontrar de vez en "
+"cuando (errores tipográficos, expresiones un tanto poco convencionales o "
+"toques de humor) reflejan las voces auténticas de las personas que "
+"colaboraron en su creación. No queremos perder esa diversidad al "
+"homogeneizar la documentación mediante su procesamiento con modelos de "
+"lenguaje extensos (LLM)."
 
 #: ../../../contributing/index.md:65
 msgid ""
@@ -225,10 +232,14 @@ msgid ""
 "and the project maintainers. As AI continues to evolve, we will update these "
 "guidelines accordingly."
 msgstr ""
+"Esta normativa existe para proteger a quienes leen nuestra documentación, a "
+"nuestra comunidad de colaboradores y al equipo de mantenimiento del "
+"proyecto. A medida que la IA siga evolucionando, actualizaremos estas "
+"directrices en consecuencia."
 
 #: ../../../contributing/index.md:68
 msgid "Acceptable use of AI"
-msgstr ""
+msgstr "Usos aceptables de la IA"
 
 #: ../../../contributing/index.md:70
 msgid ""
@@ -305,7 +316,7 @@ msgstr ""
 
 #: ../../../contributing/index.md:90
 msgid "Thank you!"
-msgstr ""
+msgstr "¡Gracias!"
 
 #: ../../../contributing/index.md:92
 msgid ""
@@ -313,6 +324,9 @@ msgid ""
 "Ubuntu documentation better. Every step in the right direction is a step "
 "worth taking, no matter how large or small."
 msgstr ""
+"Por último, nos gustaría darle las gracias por dedicar su tiempo a mejorar "
+"la documentación de Ubuntu. Cada paso en la dirección correcta merece la "
+"pena, sea grande o pequeño."
 
 #: ../../../contributing/index.md:94
 msgid ""

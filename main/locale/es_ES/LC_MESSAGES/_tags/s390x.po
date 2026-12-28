@@ -23,4 +23,4 @@ msgstr ""
 
 #: ../../../_tags/s390x.md:2
 msgid "Topic: s390x"
-msgstr ""
+msgstr "Tema: s390x"

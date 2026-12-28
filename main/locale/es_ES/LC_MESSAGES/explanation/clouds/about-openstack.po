@@ -135,7 +135,7 @@ msgstr ""
 
 #: ../../../explanation/clouds/about-openstack.md:54
 msgid "[Manual Installation](https://docs.openstack.org/install-guide/)"
-msgstr ""
+msgstr "[Instalación manual](https://docs.openstack.org/install-guide/)"
 
 #: ../../../explanation/clouds/about-openstack.md:56
 msgid "[DevStack](https://docs.openstack.org/devstack/latest/)"

@@ -25,7 +25,7 @@ msgstr ""
 
 #: ../../../contributing/get-help.md:8
 msgid "Getting help"
-msgstr ""
+msgstr "Obtención de ayuda"
 
 #: ../../../contributing/get-help.md:10
 msgid ""
@@ -73,7 +73,7 @@ msgstr ""
 
 #: ../../../contributing/get-help.md:24
 msgid "Community forums"
-msgstr ""
+msgstr "Foros comunitarios"
 
 #: ../../../contributing/get-help.md:26
 msgid ""
@@ -91,7 +91,7 @@ msgstr ""
 
 #: ../../../contributing/get-help.md:32
 msgid "Chat to us"
-msgstr ""
+msgstr "Charle con nosotros"
 
 #: ../../../contributing/get-help.md:34
 msgid "For more interactive chat, you can use Matrix:"

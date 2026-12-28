@@ -23,4 +23,4 @@ msgstr ""
 
 #: ../../../_tags/virtualization.md:2
 msgid "Topic: Virtualization"
-msgstr ""
+msgstr "Tema: virtualización"

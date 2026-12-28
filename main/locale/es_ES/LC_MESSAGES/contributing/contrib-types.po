@@ -48,11 +48,11 @@ msgstr ""
 
 #: ../../../contributing/contrib-types.md:16
 msgid "Technical reviews"
-msgstr ""
+msgstr "Revisiones técnicas"
 
 #: ../../../contributing/contrib-types.md:17
 msgid "Technical updates"
-msgstr ""
+msgstr "Actualizaciones técnicas"
 
 #: ../../../contributing/contrib-types.md:19
 msgid ""
@@ -110,7 +110,7 @@ msgstr ""
 
 #: ../../../contributing/contrib-types.md:38
 msgid "Spelling and grammatical errors."
-msgstr ""
+msgstr "Errores de ortografía y gramática."
 
 #: ../../../contributing/contrib-types.md:39
 msgid "Updating broken links."
@@ -118,7 +118,7 @@ msgstr ""
 
 #: ../../../contributing/contrib-types.md:40
 msgid "Unclear explanations or imprecise language."
-msgstr ""
+msgstr "Explicaciones poco claras o lenguaje impreciso."
 
 #: ../../../contributing/contrib-types.md:41
 msgid "Testing tutorials and how-to guide steps."
@@ -151,7 +151,7 @@ msgstr ""
 
 #: ../../../contributing/contrib-types.md:50
 msgid "Creating issues"
-msgstr ""
+msgstr "Creación de informes"
 
 #: ../../../contributing/contrib-types.md:52
 msgid ""

@@ -23,4 +23,4 @@ msgstr ""
 
 #: ../../../_tags/accessibility.md:2
 msgid "Topic: Accessibility"
-msgstr ""
+msgstr "Tema: accesibilidad"

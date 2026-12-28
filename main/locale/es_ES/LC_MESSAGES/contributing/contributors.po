@@ -504,7 +504,7 @@ msgstr ""
 
 #: ../../../contributing/contributors.md:197
 msgid "Glossary"
-msgstr ""
+msgstr "Glosario"
 
 #: ../../../contributing/contributors.md:206
 msgid ""

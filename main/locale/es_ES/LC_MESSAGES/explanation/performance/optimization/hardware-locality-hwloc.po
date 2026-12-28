@@ -78,7 +78,7 @@ msgstr ""
 #: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:110
 #: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:188
 msgid "Command:"
-msgstr ""
+msgstr "Orden:"
 
 #: ../../../explanation/performance/optimization/hardware-locality-hwloc.md:-1
 msgid ""

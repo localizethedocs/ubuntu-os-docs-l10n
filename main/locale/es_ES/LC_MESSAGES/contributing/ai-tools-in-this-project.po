@@ -64,6 +64,10 @@ msgid ""
 "These prompts point to the specific instructions an agent or LLM needs to "
 "complete the task."
 msgstr ""
+"Contiene los flujos de trabajo bajo demanda que puede ejecutar desde la "
+"consola. Estas indicaciones remiten a las instrucciones específicas que "
+"necesita un agente o un modelo de lenguaje extenso (LLM) para completar la "
+"tarea."
 
 #: ../../../contributing/ai-tools-in-this-project.md:25
 msgid "`.github/instructions/`:"
@@ -95,6 +99,10 @@ msgid ""
 "either run the command by itself, or with additional instructions/"
 "information that you want your LLM to include."
 msgstr ""
+"Ejecute estas indicaciones como órdenes en la interfaz de línea de órdenes "
+"(CLI) o en la ventana de chat. Puede ejecutar la orden por sí sola o añadir "
+"instrucciones o información adicional que quiera que su modelo de lenguaje "
+"extenso (LLM) tenga en cuenta."
 
 #: ../../../contributing/ai-tools-in-this-project.md:38
 msgid "new-page"

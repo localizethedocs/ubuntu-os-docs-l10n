@@ -52,7 +52,7 @@ msgstr ""
 
 #: ../../../explanation/clouds/cloud-init.md:29
 msgid "How does it work?"
-msgstr ""
+msgstr "¿Cómo funciona?"
 
 #: ../../../explanation/clouds/cloud-init.md:31
 msgid ""
@@ -78,7 +78,7 @@ msgstr ""
 
 #: ../../../explanation/clouds/cloud-init.md:43
 msgid "Related products"
-msgstr ""
+msgstr "Productos relacionados"
 
 #: ../../../explanation/clouds/cloud-init.md:45
 msgid ""

@@ -22,6 +22,8 @@ msgid ""
 "Follow style guidelines and writing best practices for contributing high-"
 "quality documentation."
 msgstr ""
+"Siga las directrices de estilo y las prácticas modélicas de escritura para "
+"contribuir documentación de alta calidad."
 
 #: ../../../contributing/writing-guidance.md:8
 msgid "Guidance for writing"
@@ -29,11 +31,11 @@ msgstr ""
 
 #: ../../../contributing/writing-guidance.md:10
 msgid "If you get stuck at all -- please don't hesitate to reach out for help!"
-msgstr ""
+msgstr "Si tiene cualquier dificultad, no dude en pedir ayuda."
 
 #: ../../../contributing/writing-guidance.md:12
 msgid "Files and structure"
-msgstr ""
+msgstr "Archivos y estructura"
 
 #: ../../../contributing/writing-guidance.md:14
 msgid ""
@@ -164,7 +166,7 @@ msgstr ""
 
 #: ../../../contributing/writing-guidance.md:60
 msgid "Accessibility"
-msgstr ""
+msgstr "Accesibilidad"
 
 #: ../../../contributing/writing-guidance.md:62
 msgid ""
@@ -174,7 +176,7 @@ msgstr ""
 
 #: ../../../contributing/writing-guidance.md:64
 msgid "Alt text"
-msgstr ""
+msgstr "Texto alternativo"
 
 #: ../../../contributing/writing-guidance.md:66
 msgid ""
@@ -185,7 +187,7 @@ msgstr ""
 
 #: ../../../contributing/writing-guidance.md:68
 msgid "Acronyms"
-msgstr ""
+msgstr "Siglas"
 
 #: ../../../contributing/writing-guidance.md:70
 msgid "Acronyms should always be capitalised."

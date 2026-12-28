@@ -1690,7 +1690,7 @@ msgstr ""
 
 #: ../../../tutorial/learn-the-command-line/welcome-to-the-terminal.md:949
 msgid "Getting help"
-msgstr ""
+msgstr "Obtención de ayuda"
 
 #: ../../../tutorial/learn-the-command-line/welcome-to-the-terminal.md:951
 msgid ""

@@ -19,116 +19,116 @@ msgstr ""
 
 #: ../../../_tags/tagsindex.md:5
 msgid "AMD (3)"
-msgstr ""
+msgstr "AMD (3)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "ARM (2)"
-msgstr ""
+msgstr "ARM (2)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Accessibility (69)"
-msgstr ""
+msgstr "Accesibilidad (69)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Authentication (33)"
-msgstr ""
+msgstr "Autenticación (33)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Clouds (5)"
-msgstr ""
+msgstr "Nubes (5)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Command line (7)"
-msgstr ""
+msgstr "Consola (7)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Cryptography (13)"
-msgstr ""
+msgstr "Criptografía (13)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Desktop (114)"
-msgstr ""
+msgstr "Escritorio (114)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Explanation (72)"
-msgstr ""
+msgstr "Explicación (72)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Graphics (3)"
-msgstr ""
+msgstr "Gráficos (3)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "High Availability (6)"
-msgstr ""
+msgstr "Disponibilidad alta (6)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "How-to (177)"
-msgstr ""
+msgstr "Procedimientos (177)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Index (92)"
-msgstr ""
+msgstr "Índice (92)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Installation (31)"
-msgstr ""
+msgstr "Instalación (31)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Networking (31)"
-msgstr ""
+msgstr "Redes (31)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Performance (21)"
-msgstr ""
+msgstr "Rendimiento (21)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Reference (54)"
-msgstr ""
+msgstr "Referencia (54)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Security (57)"
-msgstr ""
+msgstr "Seguridad (57)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Server (83)"
-msgstr ""
+msgstr "Servidor (83)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Software (18)"
-msgstr ""
+msgstr "Software (18)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Storage (18)"
-msgstr ""
+msgstr "Almacenamiento (18)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "System management (22)"
-msgstr ""
+msgstr "Gestión de sistemas (22)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Tutorial (9)"
-msgstr ""
+msgstr "Tutoriales (9)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Virtualization (27)"
-msgstr ""
+msgstr "Virtualización (27)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "Windows (30)"
-msgstr ""
+msgstr "Windows (30)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "macOS (1)"
-msgstr ""
+msgstr "macOS (1)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "ppc64el (2)"
-msgstr ""
+msgstr "ppc64el (2)"
 
 #: ../../../_tags/tagsindex.md:5
 msgid "s390x (4)"
-msgstr ""
+msgstr "s390x (4)"
 
 #: ../../../_tags/tagsindex.md:3 ../../../_tags/tagsindex.md:5
 msgid "Topics"
-msgstr ""
+msgstr "Temas"

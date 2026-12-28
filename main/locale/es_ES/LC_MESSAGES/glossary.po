@@ -29,7 +29,7 @@ msgstr ""
 
 #: ../../../glossary.md:13
 msgid "Glossary"
-msgstr ""
+msgstr "Glosario"
 
 #: ../../../glossary.md:15
 msgid ""
@@ -418,7 +418,7 @@ msgstr ""
 
 #: ../../../glossary.md:154
 msgid "API"
-msgstr ""
+msgstr "API"
 
 #: ../../../glossary.md:155
 msgid "Application Programming Interface"

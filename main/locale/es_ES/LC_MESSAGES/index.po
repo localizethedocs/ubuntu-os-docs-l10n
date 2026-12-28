@@ -263,7 +263,7 @@ msgstr ""
 
 #: ../../../index.md:139
 msgid "Learn the command line"
-msgstr "Aprenda la línea de comandos"
+msgstr "Aprenda a usar la consola"
 
 #: ../../../index.md:141
 msgid ""
@@ -561,7 +561,7 @@ msgstr ""
 
 #: ../../../index.md:368
 msgid "Accessibility"
-msgstr ""
+msgstr "Accesibilidad"
 
 #: ../../../index.md:370
 msgid "Visual impairments"

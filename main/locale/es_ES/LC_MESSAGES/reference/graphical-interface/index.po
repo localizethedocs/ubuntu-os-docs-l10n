@@ -37,7 +37,7 @@ msgstr ""
 
 #: ../../../reference/graphical-interface/index.md:17
 msgid "Accessibility"
-msgstr ""
+msgstr "Accesibilidad"
 
 #: ../../../reference/graphical-interface/index.md:26
 msgid "Development reference"

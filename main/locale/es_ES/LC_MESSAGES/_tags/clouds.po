@@ -23,4 +23,4 @@ msgstr ""
 
 #: ../../../_tags/clouds.md:2
 msgid "Topic: Clouds"
-msgstr ""
+msgstr "Tema: nubes"

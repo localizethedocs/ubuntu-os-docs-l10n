@@ -149,7 +149,7 @@ msgstr ""
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 #: ../../../explanation/graphical-interface/accessibility-stack.md:52
 msgid "Flutter"
-msgstr ""
+msgstr "Flutter"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:54
 msgid ""
@@ -167,7 +167,7 @@ msgstr ""
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid "Application"
-msgstr ""
+msgstr "Aplicación"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid "Built with"
@@ -175,7 +175,7 @@ msgstr ""
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid "API"
-msgstr ""
+msgstr "API"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid "Gnome Initial Setup"
@@ -207,7 +207,7 @@ msgstr ""
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid "App Center"
-msgstr ""
+msgstr "Centro de aplicaciones"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid ""
@@ -217,7 +217,7 @@ msgstr ""
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:7
 msgid "Software and Updates"
-msgstr ""
+msgstr "Programas y actualizaciones"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:68
 msgid "Screen reader and speech synthesis"
@@ -236,7 +236,7 @@ msgstr ""
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:73
 msgid "Orca"
-msgstr ""
+msgstr "Orca"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:75
 msgid "Orca is a screen reader for vision impaired and blind users."
@@ -295,7 +295,7 @@ msgstr ""
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:95
 msgid "On-screen keyboards"
-msgstr ""
+msgstr "Teclados en pantalla"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:97
 msgid "GNOME on-screen keyboard"
@@ -364,7 +364,7 @@ msgstr ""
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:124
 msgid "not require proprietary drivers"
-msgstr ""
+msgstr "no requerir controladores privativos"
 
 #: ../../../explanation/graphical-interface/accessibility-stack.md:126
 msgid ""
