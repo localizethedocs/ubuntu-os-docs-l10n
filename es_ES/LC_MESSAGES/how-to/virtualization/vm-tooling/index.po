@@ -1,0 +1,76 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:21
+msgid "AMD SEV"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:21
+msgid "Intel TDX"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:21
+msgid "Hardware enablement virtualization stack"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:33
+msgid "Libvirt and virsh"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:33
+msgid "virt-manager"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:0
+msgid ""
+"Understanding virtualization and containers on Ubuntu including VMs, "
+"OpenStack, Docker, LXD, and ROCK images."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:7
+msgid "Topics: Index Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:13
+msgid "Virtual machine tooling"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:15
+msgid ""
+"Tools and technologies for creating, managing and securing virtual machines "
+"on Ubuntu."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:17
+msgid "Confidential computing"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:19
+msgid ""
+"Protect data in use with hardware-based confidential computing, including "
+"AMD SEV and Intel TDX."
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:29
+msgid "VM tooling"
+msgstr ""
+
+#: ../../../how-to/virtualization/vm-tooling/index.md:31
+msgid "Manage virtual machines with libvirt, virsh and virt-manager."
+msgstr ""

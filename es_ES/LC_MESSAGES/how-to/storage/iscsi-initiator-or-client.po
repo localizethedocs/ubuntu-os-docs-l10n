@@ -1,0 +1,749 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:0
+msgid ""
+"Configure Ubuntu Server as an iSCSI initiator to connect to remote iSCSI "
+"targets for block-level network storage access."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:7
+msgid "Topics: How-to Server Storage"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:14
+msgid "iSCSI initiator (or client)"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:17
+msgid "Wikipedia [iSCSI Definition](https://en.wikipedia.org/wiki/ISCSI):"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:19
+msgid ""
+"iSCSI an acronym for  **Internet Small Computer Systems Interface** , an "
+"[Internet Protocol](https://en.wikipedia.org/wiki/Internet_Protocol) (IP)-"
+"based storage networking standard for linking data storage facilities. It "
+"provides [block-level access](https://en.wikipedia.org/wiki/Block-"
+"level_storage) to [storage devices](https://en.wikipedia.org/wiki/"
+"Computer_data_storage) by carrying [SCSI](https://en.wikipedia.org/wiki/"
+"SCSI) commands over a [TCP/IP](https://en.wikipedia.org/wiki/TCP/IP) network."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:21
+msgid ""
+"iSCSI is used to facilitate data transfers over [intranets](https://"
+"en.wikipedia.org/wiki/Intranet) and to manage storage over long distances. "
+"It can be used to transmit data over [local area networks](https://"
+"en.wikipedia.org/wiki/Local_area_network) (LANs), [wide area networks]"
+"(https://en.wikipedia.org/wiki/Wide_area_network) (WANs), or the [Internet]"
+"(https://en.wikipedia.org/wiki/Internet) and can enable location-independent "
+"data storage and retrieval."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:23
+msgid ""
+"The [protocol](https://en.wikipedia.org/wiki/Protocol_(computing)) allows "
+"clients (called  *initiators*) to send SCSI commands ([*CDBs*](https://"
+"en.wikipedia.org/wiki/SCSI_CDB)) to storage devices (*targets*) on remote "
+"servers.  It is a [storage area network](https://en.wikipedia.org/wiki/"
+"Storage_area_network) (SAN) protocol, allowing organizations to consolidate "
+"storage into [storage arrays](https://en.wikipedia.org/wiki/Storage_array) "
+"while providing clients (such as database and web servers) with the illusion "
+"of locally attached SCSI disks."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:25
+msgid ""
+"It mainly competes with [Fibre Channel](https://en.wikipedia.org/wiki/"
+"Fibre_Channel), but unlike traditional {term}`Fibre Channel <FC>`, which "
+"usually requires dedicated cabling, iSCSI can be run over long distances "
+"using existing network infrastructure."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:27
+msgid ""
+"Ubuntu Server can be configured as both: **iSCSI initiator** and **iSCSI "
+"target**. This guide provides commands and configuration options to setup an "
+"**iSCSI initiator** (or Client)."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:30
+msgid ""
+"It is assumed that **you already have an iSCSI target on your local "
+"network** and have the appropriate rights to connect to it. The instructions "
+"for setting up a target vary greatly between hardware providers, so consult "
+"your vendor documentation to configure your specific iSCSI target."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:33
+msgid "Network Interfaces Configuration"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:35
+msgid ""
+"Before start configuring iSCSI, make sure to have the network interfaces "
+"correctly set and configured in order to have open-iscsi package to behave "
+"appropriately, specially during boot time. In Ubuntu 20.04 LTS, the default "
+"network configuration tool is [netplan.io](https://netplan.readthedocs.io/en/"
+"latest/examples/)."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:37
+msgid ""
+"For all the iSCSI examples below please consider the following netplan "
+"configuration for my iSCSI initiator:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:39
+msgid "*/etc/cloud/cloud.cfg.d/99-disable-network-config.cfg*"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:40
+msgid "{config: disabled}\n"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:44
+msgid "*/etc/netplan/50-cloud-init.yaml*"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:45
+msgid ""
+"network:\n"
+"    ethernets:\n"
+"        enp5s0:\n"
+"            match:\n"
+"                macaddress: 00:16:3e:af:c4:d6\n"
+"            set-name: eth0\n"
+"            dhcp4: true\n"
+"            dhcp-identifier: mac\n"
+"        enp6s0:\n"
+"            match:\n"
+"                macaddress: 00:16:3e:50:11:9c\n"
+"            set-name: iscsi01\n"
+"            dhcp4: true\n"
+"            dhcp-identifier: mac\n"
+"            dhcp4-overrides:\n"
+"              route-metric: 300\n"
+"        enp7s0:\n"
+"            match:\n"
+"                macaddress: 00:16:3e:b3:cc:50\n"
+"            set-name: iscsi02\n"
+"            dhcp4: true\n"
+"            dhcp-identifier: mac\n"
+"            dhcp4-overrides:\n"
+"              route-metric: 300\n"
+"    version: 2\n"
+"    renderer: networkd\n"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:74
+msgid ""
+"With this configuration, the interfaces names change by matching their mac "
+"addresses. This makes it easier to manage them in a server containing "
+"multiple interfaces."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:76
+msgid ""
+"From this point and beyond, 2 interfaces are going to be mentioned:  "
+"**iscsi01** and **iscsi02**. This helps to demonstrate how to configure "
+"iSCSI in a multipath environment as well (check the Device Mapper Multipath "
+"session in this same Server Guide)."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:78
+msgid ""
+"If you have only a single interface for the iSCSI network, make sure to "
+"follow the same instructions, but only consider the **iscsi01** interface "
+"command line examples."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:80
+msgid "iSCSI Initiator Install"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:82
+msgid ""
+"To configure Ubuntu Server as an iSCSI initiator install the open-iscsi "
+"package. In a terminal enter:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:92
+msgid "Once the package is installed you will find the following files:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:94
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:101
+msgid "`/etc/iscsi/iscsid.conf`"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:95
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:173
+msgid "`/etc/iscsi/initiatorname.iscsi`"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:97
+msgid "iSCSI Initiator Configuration"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:99
+msgid "Configure the main configuration file like the example below:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:103
+msgid ""
+"### startup settings\n"
+"\n"
+"## will be controlled by systemd, leave as is\n"
+"iscsid.startup = /usr/sbin/iscsidnode.startup = manual\n"
+"\n"
+"### chap settings\n"
+"\n"
+"# node.session.auth.authmethod = CHAP\n"
+"\n"
+"## authentication of initiator by target (session)\n"
+"# node.session.auth.username = username\n"
+"# node.session.auth.password = password\n"
+"\n"
+"# discovery.sendtargets.auth.authmethod = CHAP\n"
+"\n"
+"## authentication of initiator by target (discovery)\n"
+"# discovery.sendtargets.auth.username = username\n"
+"# discovery.sendtargets.auth.password = password\n"
+"\n"
+"### timeouts\n"
+"\n"
+"## control how much time iscsi takes to propagate an error to the\n"
+"## upper layer. if using multipath, having 0 here is desirable\n"
+"## so multipath can handle path errors as quickly as possible\n"
+"## (and decide to queue or not if missing all paths)\n"
+"node.session.timeo.replacement_timeout = 0\n"
+"\n"
+"node.conn[0].timeo.login_timeout = 15\n"
+"node.conn[0].timeo.logout_timeout = 15\n"
+"\n"
+"## interval for a NOP-Out request (a ping to the target)\n"
+"node.conn[0].timeo.noop_out_interval = 5\n"
+"\n"
+"## and how much time to wait before declaring a timeout\n"
+"node.conn[0].timeo.noop_out_timeout = 5\n"
+"\n"
+"## default timeouts for error recovery logics (lu & tgt resets)\n"
+"node.session.err_timeo.abort_timeout = 15\n"
+"node.session.err_timeo.lu_reset_timeout = 30\n"
+"node.session.err_timeo.tgt_reset_timeout = 30\n"
+"\n"
+"### retry\n"
+"\n"
+"node.session.initial_login_retry_max = 8\n"
+"\n"
+"### session and device queue depth\n"
+"\n"
+"node.session.cmds_max = 128\n"
+"node.session.queue_depth = 32\n"
+"\n"
+"### performance\n"
+"\n"
+"node.session.xmit_thread_priority = -20\n"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:159
+msgid "and re-start the iSCSI daemon:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:169
+msgid "This will set basic things up for the rest of configuration."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:171
+msgid "The other file mentioned:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:175
+msgid "InitiatorName=iqn.2004-10.com.ubuntu:01:60f3517884c3\n"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:179
+msgid ""
+"contains this node's initiator name and is generated during `open-iscsi` "
+"package installation. If you modify this setting, make sure that you don't "
+"have duplicates in the same iSCSI SAN (Storage Area Network)."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:181
+msgid "iSCSI Network Configuration"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:183
+msgid ""
+"Before configuring the Logical Units that are going to be accessed by the "
+"initiator, it is important to inform the iSCSI service what are the "
+"interfaces acting as paths."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:185
+msgid "A straightforward way to do that is by:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:187
+msgid "configuring the following environment variables:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:218
+msgid "configuring **`iscsi01`** interface:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid "New interface iscsi01 added"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid "iscsi01 updated."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:248
+msgid "configuring **`iscsi02`** interface"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid "New interface iscsi02 added"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid "iscsi02 updated."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:278
+msgid "discovering the **targets**:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid ""
+"10.250.94.99:3260,1 iqn.2003-01.org.linux-iscsi.storage.x8664:sn.2c084c8320ca"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid ""
+"10.250.93.99:3260,1 iqn.2003-01.org.linux-iscsi.storage.x8664:sn.2c084c8320ca"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:299
+msgid "configuring **automatic login**"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:316
+msgid "make sure needed **services** are enabled during OS initialization:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid ""
+"Synchronizing state of open-iscsi.service with SysV service script with /lib/"
+"systemd/systemd-sysv-install.\n"
+"Executing: /lib/systemd/systemd-sysv-install enable open-iscsi\n"
+"Created symlink /etc/systemd/system/iscsi.service → /lib/systemd/system/open-"
+"iscsi.service.\n"
+"Created symlink /etc/systemd/system/sysinit.target.wants/open-iscsi.service "
+"→ /lib/systemd/system/open-iscsi.service."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid ""
+"Synchronizing state of iscsid.service with SysV service script with /lib/"
+"systemd/systemd-sysv-install.\n"
+"Executing: /lib/systemd/systemd-sysv-install enable iscsid\n"
+"Created symlink /etc/systemd/system/sysinit.target.wants/iscsid.service → /"
+"lib/systemd/system/iscsid.service."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:342
+msgid "restarting **`iscsid`** service:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:352
+msgid "and, finally, **login in** discovered logical units:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid ""
+"Logging in to [iface: iscsi02, target: iqn.2003-01.org.linux-"
+"iscsi.storage.x8664:sn.2c084c8320ca, portal: 10.250.93.99,3260] (multiple)\n"
+"Logging in to [iface: iscsi01, target: iqn.2003-01.org.linux-"
+"iscsi.storage.x8664:sn.2c084c8320ca, portal: 10.250.94.99,3260] (multiple)\n"
+"Login to [iface: iscsi02, target: iqn.2003-01.org.linux-"
+"iscsi.storage.x8664:sn.2c084c8320ca, portal: 10.250.93.99,3260] successful.\n"
+"Login to [iface: iscsi01, target: iqn.2003-01.org.linux-"
+"iscsi.storage.x8664:sn.2c084c8320ca, portal: 10.250.94.99,3260] successful."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:367
+msgid "Accessing the Logical Units (or LUNs)"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:369
+msgid "Check {term}`dmesg` to make sure that the new disks have been detected:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:371
+msgid "`dmesg`"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:373
+msgid ""
+"[  166.840694] scsi 7:0:0:4: Direct-Access     LIO-ORG  TCMU device >      "
+"0002 PQ: 0 ANSI: 5\n"
+"[  166.840892] scsi 8:0:0:4: Direct-Access     LIO-ORG  TCMU device >      "
+"0002 PQ: 0 ANSI: 5\n"
+"[  166.841741] sd 7:0:0:4: Attached scsi generic sg2 type 0\n"
+"[  166.841808] sd 8:0:0:4: Attached scsi generic sg3 type 0\n"
+"[  166.842278] scsi 7:0:0:3: Direct-Access     LIO-ORG  TCMU device >      "
+"0002 PQ: 0 ANSI: 5\n"
+"[  166.842571] scsi 8:0:0:3: Direct-Access     LIO-ORG  TCMU device >      "
+"0002 PQ: 0 ANSI: 5\n"
+"[  166.843482] sd 8:0:0:3: Attached scsi generic sg4 type 0\n"
+"[  166.843681] sd 7:0:0:3: Attached scsi generic sg5 type 0\n"
+"[  166.843706] sd 8:0:0:4: [sdd] 2097152 512-byte logical blocks: > (1.07 GB/"
+"1.00 GiB)\n"
+"[  166.843884] scsi 8:0:0:2: Direct-Access     LIO-ORG  TCMU device >      "
+"0002 PQ: 0 ANSI: 5\n"
+"[  166.843971] sd 8:0:0:4: [sdd] Write Protect is off\n"
+"[  166.843972] sd 8:0:0:4: [sdd] Mode Sense: 2f 00 00 00\n"
+"[  166.844127] scsi 7:0:0:2: Direct-Access     LIO-ORG  TCMU device >      "
+"0002 PQ: 0 ANSI: 5\n"
+"[  166.844232] sd 7:0:0:4: [sdc] 2097152 512-byte logical blocks: > (1.07 GB/"
+"1.00 GiB)\n"
+"[  166.844421] sd 8:0:0:4: [sdd] Write cache: enabled, read cache: > "
+"enabled, doesn't support DPO or FUA\n"
+"[  166.844566] sd 7:0:0:4: [sdc] Write Protect is off\n"
+"[  166.844568] sd 7:0:0:4: [sdc] Mode Sense: 2f 00 00 00\n"
+"[  166.844846] sd 8:0:0:2: Attached scsi generic sg6 type 0\n"
+"[  166.845147] sd 7:0:0:4: [sdc] Write cache: enabled, read cache: > "
+"enabled, doesn't support DPO or FUA\n"
+"[  166.845188] sd 8:0:0:4: [sdd] Optimal transfer size 65536 bytes\n"
+"[  166.845527] sd 7:0:0:2: Attached scsi generic sg7 type 0\n"
+"[  166.845678] sd 8:0:0:3: [sde] 2097152 512-byte logical blocks: > (1.07 GB/"
+"1.00 GiB)\n"
+"[  166.845785] scsi 8:0:0:1: Direct-Access     LIO-ORG  TCMU device >      "
+"0002 PQ: 0 ANSI: 5\n"
+"[  166.845799] sd 7:0:0:4: [sdc] Optimal transfer size 65536 bytes\n"
+"[  166.845931] sd 8:0:0:3: [sde] Write Protect is off\n"
+"[  166.845933] sd 8:0:0:3: [sde] Mode Sense: 2f 00 00 00\n"
+"[  166.846424] scsi 7:0:0:1: Direct-Access     LIO-ORG  TCMU device >      "
+"0002 PQ: 0 ANSI: 5\n"
+"[  166.846552] sd 8:0:0:3: [sde] Write cache: enabled, read cache: > "
+"enabled, doesn't support DPO or FUA\n"
+"[  166.846708] sd 7:0:0:3: [sdf] 2097152 512-byte logical blocks: > (1.07 GB/"
+"1.00 GiB)\n"
+"[  166.847024] sd 8:0:0:1: Attached scsi generic sg8 type 0\n"
+"[  166.847029] sd 7:0:0:3: [sdf] Write Protect is off\n"
+"[  166.847031] sd 7:0:0:3: [sdf] Mode Sense: 2f 00 00 00\n"
+"[  166.847043] sd 8:0:0:3: [sde] Optimal transfer size 65536 bytes\n"
+"[  166.847133] sd 8:0:0:2: [sdg] 2097152 512-byte logical blocks: > (1.07 GB/"
+"1.00 GiB)\n"
+"[  166.849212] sd 8:0:0:2: [sdg] Write Protect is off\n"
+"[  166.849214] sd 8:0:0:2: [sdg] Mode Sense: 2f 00 00 00\n"
+"[  166.849711] sd 7:0:0:3: [sdf] Write cache: enabled, read cache: > "
+"enabled, doesn't support DPO or FUA\n"
+"[  166.849718] sd 7:0:0:1: Attached scsi generic sg9 type 0\n"
+"[  166.849721] sd 7:0:0:2: [sdh] 2097152 512-byte logical blocks: > (1.07 GB/"
+"1.00 GiB)\n"
+"[  166.853296] sd 8:0:0:2: [sdg] Write cache: enabled, read cache: > "
+"enabled, doesn't support DPO or FUA\n"
+"[  166.853721] sd 8:0:0:2: [sdg] Optimal transfer size 65536 bytes\n"
+"[  166.853810] sd 7:0:0:2: [sdh] Write Protect is off\n"
+"[  166.853812] sd 7:0:0:2: [sdh] Mode Sense: 2f 00 00 00\n"
+"[  166.854026] sd 7:0:0:3: [sdf] Optimal transfer size 65536 bytes\n"
+"[  166.854431] sd 7:0:0:2: [sdh] Write cache: enabled, read cache: > "
+"enabled, doesn't support DPO or FUA\n"
+"[  166.854625] sd 8:0:0:1: [sdi] 2097152 512-byte logical blocks: > (1.07 GB/"
+"1.00 GiB)\n"
+"[  166.854898] sd 8:0:0:1: [sdi] Write Protect is off\n"
+"[  166.854900] sd 8:0:0:1: [sdi] Mode Sense: 2f 00 00 00\n"
+"[  166.855022] sd 7:0:0:2: [sdh] Optimal transfer size 65536 bytes\n"
+"[  166.855465] sd 8:0:0:1: [sdi] Write cache: enabled, read cache: > "
+"enabled, doesn't support DPO or FUA\n"
+"[  166.855578] sd 7:0:0:1: [sdj] 2097152 512-byte logical blocks: > (1.07 GB/"
+"1.00 GiB)\n"
+"[  166.855845] sd 7:0:0:1: [sdj] Write Protect is off\n"
+"[  166.855847] sd 7:0:0:1: [sdj] Mode Sense: 2f 00 00 00\n"
+"[  166.855978] sd 8:0:0:1: [sdi] Optimal transfer size 65536 bytes\n"
+"[  166.856305] sd 7:0:0:1: [sdj] Write cache: enabled, read cache: > "
+"enabled, doesn't support DPO or FUA\n"
+"[  166.856701] sd 7:0:0:1: [sdj] Optimal transfer size 65536 bytes\n"
+"[  166.859624] sd 8:0:0:4: [sdd] Attached SCSI disk\n"
+"[  166.861304] sd 7:0:0:4: [sdc] Attached SCSI disk\n"
+"[  166.864409] sd 8:0:0:3: [sde] Attached SCSI disk\n"
+"[  166.864833] sd 7:0:0:3: [sdf] Attached SCSI disk\n"
+"[  166.867906] sd 8:0:0:2: [sdg] Attached SCSI disk\n"
+"[  166.868446] sd 8:0:0:1: [sdi] Attached SCSI disk\n"
+"[  166.871588] sd 7:0:0:1: [sdj] Attached SCSI disk\n"
+"[  166.871773] sd 7:0:0:2: [sdh] Attached SCSI disk\n"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:440
+msgid ""
+"In the output above you will find **8 x SCSI disks** recognized. The storage "
+"server is mapping **4 x LUNs** to this node, AND the node has **2 x PATHs** "
+"to each LUN. The OS recognizes each path to each device as 1 SCSI device."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:442
+msgid ""
+"You will find different output depending on the storage server your node is "
+"mapping the LUNs from, and the amount of LUNs being mapped as well."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:444
+msgid ""
+"Although not the objective of this session, let's find the 4 mapped LUNs "
+"using multipath-tools."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:446
+msgid ""
+"You will find further details about multipath in {ref}`introduction-to-"
+"multipath`."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid ""
+"mpathd (360014051a042fb7c41c4249af9f2cfbc) dm-3 LIO-ORG,TCMU device\n"
+"size=1.0G features='0' hwhandler='0' wp=rw\n"
+"|-+- policy='service-time 0' prio=1 status=active\n"
+"| `- 7:0:0:4 sde 8:64  active ready running\n"
+"`-+- policy='service-time 0' prio=1 status=enabled\n"
+"  `- 8:0:0:4 sdc 8:32  active ready running\n"
+"mpathc (360014050d6871110232471d8bcd155a3) dm-2 LIO-ORG,TCMU device\n"
+"size=1.0G features='0' hwhandler='0' wp=rw\n"
+"|-+- policy='service-time 0' prio=1 status=active\n"
+"| `- 7:0:0:3 sdf 8:80  active ready running\n"
+"`-+- policy='service-time 0' prio=1 status=enabled\n"
+"  `- 8:0:0:3 sdd 8:48  active ready running\n"
+"mpathb (360014051f65c6cb11b74541b703ce1d4) dm-1 LIO-ORG,TCMU device\n"
+"size=1.0G features='0' hwhandler='0' wp=rw\n"
+"|-+- policy='service-time 0' prio=1 status=active\n"
+"| `- 7:0:0:2 sdh 8:112 active ready running\n"
+"`-+- policy='service-time 0' prio=1 status=enabled\n"
+"  `- 8:0:0:2 sdg 8:96  active ready running\n"
+"mpatha (36001405b816e24fcab64fb88332a3fc9) dm-0 LIO-ORG,TCMU device\n"
+"size=1.0G features='0' hwhandler='0' wp=rw\n"
+"|-+- policy='service-time 0' prio=1 status=active\n"
+"| `- 7:0:0:1 sdj 8:144 active ready running\n"
+"`-+- policy='service-time 0' prio=1 status=enabled\n"
+"  `- 8:0:0:1 sdi 8:128 active ready running"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:495
+msgid ""
+"Now it is much easier to understand each recognized SCSI device and common "
+"paths to same LUNs in the storage server. With the output above one can "
+"easily see that:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:497
+msgid "**`mpatha` device** (`/dev/mapper/mpatha`) is a multipath device for:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:498
+msgid "`/dev/sdj`"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:499
+msgid "`/dev/dsi`"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:500
+msgid "**`mpathb` device** (`/dev/mapper/mpathb`) is a multipath device for:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:501
+msgid "`/dev/sdh`"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:502
+msgid "`/dev/dsg`"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:503
+msgid "**`mpathc` device** (`/dev/mapper/mpathc`) is a multipath device for:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:504
+msgid "`/dev/sdf`"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:505
+msgid "`/dev/sdd`"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:506
+msgid "**`mpathd` device** (`/dev/mapper/mpathd`) is a multipath device for:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:507
+msgid "`/dev/sde`"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:508
+msgid "`/dev/sdc`"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:511
+msgid ""
+"**Do not use this in production** without checking appropriate multipath "
+"configuration options in the **Device Mapper Multipathing** section. The "
+"*default multipath configuration* is sub-optimal for regular usage."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:514
+msgid "Finally, to access the LUN (or remote iSCSI disk) you will:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:516
+msgid "If accessing through a single network interface:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:517
+msgid "access it through /dev/sdX where X is a letter given by the OS"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:519
+msgid "If accessing through multiple network interfaces:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:520
+msgid "configure multipath and access the device through /dev/mapper/X"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:522
+msgid ""
+"For everything else, the created devices are block devices and all commands "
+"used with local disks should work the same way:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:524
+msgid "Creating a partition:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid ""
+"Welcome to fdisk (util-linux 2.34).\n"
+"Changes will remain in memory only, until you decide to write them.\n"
+"Be careful before using the write command.\n"
+"\n"
+"Device does not contain a recognized partition table.\n"
+"Created a new DOS disklabel with disk identifier 0x92c0322a.\n"
+"\n"
+"Command (m for help): p\n"
+"Disk /dev/mapper/mpatha: 1 GiB, 1073741824 bytes, 2097152 sectors\n"
+"Units: sectors of 1 * 512 = 512 bytes\n"
+"Sector size (logical/physical): 512 bytes / 512 bytes\n"
+"I/O size (minimum/optimal): 512 bytes / 65536 bytes\n"
+"Disklabel type: dos\n"
+"Disk identifier: 0x92c0322a\n"
+"\n"
+"Command (m for help): n\n"
+"Partition type\n"
+"   p   primary (0 primary, 0 extended, 4 free)\n"
+"   e   extended (container for logical partitions)\n"
+"Select (default p): p\n"
+"Partition number (1-4, default 1):\n"
+"First sector (2048-2097151, default 2048):\n"
+"Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-2097151, default "
+"2097151):\n"
+"\n"
+"Created a new partition 1 of type 'Linux' and of size 1023 MiB.\n"
+"\n"
+"Command (m for help): w\n"
+"The partition table has been altered."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:563
+msgid "Creating a {term}`filesystem`:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid ""
+"mke2fs 1.45.5 (07-Jan-2020)\n"
+"Creating filesystem with 261888 4k blocks and 65536 inodes\n"
+"Filesystem UUID: cdb70b1e-c47c-47fd-9c4a-03db6f038988\n"
+"Superblock backups stored on blocks:\n"
+"        32768, 98304, 163840, 229376\n"
+"\n"
+"Allocating group tables: done\n"
+"Writing inode tables: done\n"
+"Creating journal (4096 blocks): done\n"
+"Writing superblocks and filesystem accounting information: done"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:584
+msgid "Mounting the block device:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:594
+msgid "Accessing the data:"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:-1
+msgid "lost+found"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:606
+msgid ""
+"Make sure to read other important sessions in Ubuntu Server Guide to follow "
+"up with concepts explored in this one."
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:608
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:610
+msgid "[`iscsid`](https://linux.die.net/man/8/iscsid)"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:611
+msgid "[`iscsi.conf`](https://linux.die.net/man/5/iscsi.conf)"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:612
+msgid ""
+"[`iscsid.conf`](https://github.com/open-iscsi/open-iscsi/blob/master/etc/"
+"iscsid.conf)"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:613
+msgid ""
+"[`iscsi.service`](https://github.com/open-iscsi/open-iscsi/blob/master/etc/"
+"systemd/iscsi.service.template)"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:614
+msgid ""
+"[`iscsid.service`](https://github.com/open-iscsi/open-iscsi/blob/master/etc/"
+"systemd/iscsid.service.template)"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:615
+msgid "[Open-iSCSI](http://www.open-iscsi.com/)"
+msgstr ""
+
+#: ../../../how-to/storage/iscsi-initiator-or-client.md:616
+msgid "[Debian Open-iSCSI](https://wiki.debian.org/SAN/iSCSI/open-iscsi)"
+msgstr ""

@@ -1,0 +1,151 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:0
+msgid ""
+"Introduction to Samba for file and print sharing between Ubuntu and Windows "
+"systems including SMB protocol and Active Directory integration."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:7
+msgid "Topics: Explanation Windows"
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:13
+msgid "Introduction to Samba"
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:15
+msgid ""
+"Computer networks are often comprised of diverse systems. While operating a "
+"network made up entirely of Ubuntu desktop and server computers would "
+"definitely be fun, some network environments require both Ubuntu and "
+"Microsoft Windows systems working together in harmony."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:17
+msgid ""
+"This is where [Samba](https://www.samba.org/) comes in! Samba provides "
+"various tools for configuring your Ubuntu Server to share network resources "
+"with Windows clients. In this overview, we'll look at some of the key "
+"principles, how to install and configure the tools available, and some "
+"common Samba use cases."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:19
+msgid "Samba functionality"
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:21
+msgid ""
+"There are several services common to Windows environments that your Ubuntu "
+"system needs to integrate with in order to set up a successful network. "
+"These services share data and configuration details of the computers and "
+"users on the network between them, and can each be classified under one of "
+"three main categories of functionality."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:23
+msgid "File and printer sharing services"
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:25
+msgid ""
+"These services use the Server Message Block (SMB) protocol to facilitate the "
+"sharing of files, folders, volumes, and the sharing of printers throughout "
+"the network."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:27
+msgid ""
+"**File server** Samba can be {ref}`configured as a file server <samba-file-"
+"server>` to share files with Windows clients - our guide will walk you "
+"through that process."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:30
+msgid ""
+"**Print server** Samba can also be {ref}`configured as a print server <samba-"
+"print-server>` to share printer access with Windows clients, as detailed in "
+"this guide."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:33
+msgid "Directory services"
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:35
+msgid ""
+"These services share vital information about the computers and users of the "
+"network. They use technologies like the Lightweight Directory Access "
+"Protocol (LDAP) and Microsoft Active Directory."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:37
+msgid ""
+"**Microsoft Active Directory** An Active Directory domain is a collection of "
+"users, groups, or hardware components within a Microsoft Active Directory "
+"network. This guide will show you how to set up your server as a {ref}"
+"`member of an Active Directory domain <member-server-in-an-ad-domain>`."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:40
+msgid ""
+"NT4 Domain Controller *(deprecated)* This guide will show you how to "
+"configure your Samba server to appear {ref}`as a Windows NT4-style domain "
+"controller <nt4-domain-controller-legacy>`."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:43
+msgid ""
+"OpenLDAP backend *(deprecated)* This guide will show you how to integrate "
+"Samba with {ref}`LDAP in Windows NT4 mode <openldap-backend-legacy>`."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:46
+msgid "Authentication and access"
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:48
+msgid ""
+"These services establish the identity of a computer or network user, and "
+"determine the level of access that should be granted to the computer or "
+"user. The services use such principles and technologies as file permissions, "
+"group policies, and the Kerberos authentication service."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:50
+msgid ""
+"**Share access controls** This article provides more details on {ref}"
+"`controlling access to shared directories <share-access-controls>`."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:53
+msgid ""
+"**AppArmor profile for Samba** This guide will briefly cover how to {ref}"
+"`set up a profile for Samba <samba-apparmor-profile>` using the Ubuntu "
+"security module, AppArmor."
+msgstr ""
+
+#: ../../../explanation/windows-integration/samba/intro-to-samba.md:56
+msgid ""
+"**Mounting CIFS shares permanently** This guide will show you {ref}`how to "
+"set up Common Internet File System (CIFS) shares <mount-cifs-shares-"
+"permanently>` to automatically provide access to network files and resources."
+msgstr ""

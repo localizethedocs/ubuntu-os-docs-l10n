@@ -1,0 +1,176 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:0
+msgid ""
+"Configure Orca key echo to choose whether keys, characters, words or "
+"sentences are spoken as you type."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:7
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:13
+msgid "Key echo preferences"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:15
+msgid "Enable key echo"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:17
+msgid "Controls whether key presses are spoken."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:19
+msgid "**Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:21
+msgid ""
+"Enabling this shows additional checkboxes to fine-tune which keys are echoed:"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:23
+msgid "**Enable alphabetic keys**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:24
+msgid "a, b, c, etc.   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:7
+msgid "<br />\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:7
+msgid "\\\\\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:27
+msgid "**Enable numeric keys**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:28
+msgid "1, 2, 3, etc.   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:31
+msgid "**Enable punctuation keys**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:32
+msgid "`%, ;, ?`   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:35
+msgid "**Enable space**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:36
+msgid "{kbd}`Spacebar`   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:39
+msgid "**Enable modifier keys**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:40
+msgid ""
+"{kbd}`Shift`, {kbd}`Ctrl`, {kbd}`Alt`, {kbd}`Meta`   **Default value:** "
+"Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:43
+msgid "**Enable function keys**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:44
+msgid "{kbd}`F1` to {kbd}`F12`   **Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:47
+msgid "**Enable action keys**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:48
+msgid ""
+"{kbd}`Backspace`, {kbd}`Delete`, {kbd}`Return`, {kbd}`Esc`, {kbd}`Tab`, {kbd}"
+"`Page Up`, {kbd}`Page Down`, {kbd}`Home`, {kbd}`End`   **Default value:** "
+"Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:51
+msgid "**Enable navigation keys**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:52
+msgid ""
+"{kbd}`Left`, {kbd}`Right`, {kbd}`Up`, {kbd}`Down` (Also applies when Orca "
+"Modifier is held down)   **Default value:** Not checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:55
+msgid "**Enable non-spacing diacritical keys**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:56
+msgid "dead keys used for accented letters   **Default value:** Not checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:59
+msgid "Enable echo by character"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:61
+msgid ""
+"Causes Orca to announce the character inserted, not just the key pressed."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:63
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:78
+msgid "**Default value:** Not checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:66
+msgid ""
+"Key echo announces what you pressed.   Character echo announces what was "
+"inserted."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:70
+msgid "Enable echo by word or sentence"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:72
+msgid "**Echo by word**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:73
+msgid "announces the word you just typed"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:75
+msgid "**Echo by sentence**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-key-echo.md:76
+msgid "announces the sentence you just typed"
+msgstr ""

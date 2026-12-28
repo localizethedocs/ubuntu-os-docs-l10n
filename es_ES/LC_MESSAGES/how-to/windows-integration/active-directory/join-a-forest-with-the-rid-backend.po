@@ -1,0 +1,247 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:0
+msgid ""
+"Join an Active Directory forest with the RID identity mapping backend, "
+"managing multiple domains with carefully planned UID/GID ranges."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:7
+msgid "Topics: How-to Windows"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:13
+msgid "Join a forest with the rid backend"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:15
+msgid ""
+"It's also possible to join an Active Directory forest using the *rid* "
+"identity mapping backend. To better understand what is involved, and why it "
+"is tricky, let's reuse the example where we joined a single domain with this "
+"backend:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:17
+msgid ""
+"[global]\n"
+"    security = ads\n"
+"    realm = EXAMPLE.INTERNAL\n"
+"    workgroup = EXAMPLE\n"
+"\n"
+"    idmap config * : backend       = tdb\n"
+"    # 100,000 - 199,999\n"
+"    idmap config * : range         = 100000 - 199999\n"
+"    idmap config EXAMPLE : backend = rid\n"
+"    # 1,000,000 - 1,999,999\n"
+"    idmap config EXAMPLE : range   = 1000000 - 1999999\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:31
+msgid ""
+"![simple-rid-ranges|600x238, 100%](/images/87c43d5d-simple-rid-ranges.png)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:31
+msgid "simple-rid-ranges|600x238, 100%"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:34
+msgid ""
+"With this configuration, we are expected to join the *EXAMPLE.INTERNAL* "
+"domain, and have given it a range of 1 million IDs starting with the ID "
+"`1000000` (1,000,000). There is also the mandatory reserved range for the "
+"default domain, represented by the identity mapping configuration for "
+"\"`*`\", which has a smaller range of 100,000 IDs, starting at `100000` "
+"(100,000)."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:36
+msgid ""
+"The `testparm` utility is happy with this configuration, and there is no "
+"overlap of ID ranges:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:-1
+msgid ""
+"Load smb config files from /etc/samba/smb.conf\n"
+"Loaded services file OK.\n"
+"Weak crypto is allowed by GnuTLS (e.g. NTLM as a compatibility fallback)\n"
+"\n"
+"Server role: ROLE_DOMAIN_MEMBER"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:52
+msgid "We next adjust the {term}`hostname` and perform the join:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:-1
+msgid "n3.example.internal"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:-1
+msgid ""
+"Password for [EXAMPLE\\Administrator]:\n"
+"Using short domain name -- EXAMPLE\n"
+"Joined 'N3' to dns domain 'example.internal'"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:105
+msgid ""
+"A quick check shows that the users from *EXAMPLE.INTERNAL* are recognized:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:-1
+msgid ""
+"uid=1001103(EXAMPLE\\jammy) gid=1000513(EXAMPLE\\domain users) "
+"groups=1000513(EXAMPLE\\domain users),1001103(EXAMPLE\\jammy)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:117
+msgid ""
+"But what happens if this single domain establishes a trust relationship with "
+"another domain, and we don't modify the `/etc/samba/smb.conf` file to cope "
+"with that? Where will the users from the new trusted domain get their IDs "
+"from? Since there is no specific idmap configuration for the new trusted "
+"domain, its users will get IDs from the default domain:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:-1
+msgid ""
+"uid=100000(MYDOMAIN\\noble) gid=100000(MYDOMAIN\\domain users) "
+"groups=100000(MYDOMAIN\\domain users)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:129
+msgid ""
+"Oops. That is from the much smaller range 100,000 - 199,999, reserved for "
+"the catch-all default domain. Furthermore, if yet another trust relationship "
+"is established, those users will also get their IDs from this range, mixing "
+"multiple domains up in the same ID range, in whatever order they are being "
+"looked up."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:131
+msgid ""
+"If above we had looked up another user instead of *noble@mydomain.internal*, "
+"that other user would have been given the ID 100000. There is no "
+"deterministic formula for the default domain ID allocation, like there is "
+"for the *rid* backend. In the default domain, IDs are allocated on a first "
+"come, first serve basis."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:133
+msgid ""
+"To address this, we can add another *idmap config* configuration for the "
+"*rid* backend, giving the new domain a separate range:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:135
+msgid ""
+"[global]\n"
+"    security = ads\n"
+"    realm = EXAMPLE.INTERNAL\n"
+"    workgroup = EXAMPLE\n"
+"\n"
+"    idmap config * : backend       = tdb\n"
+"    # 100,000 - 199,999\n"
+"    idmap config * : range         = 100000 - 199999\n"
+"    idmap config EXAMPLE : backend = rid\n"
+"    # 1,000,000 - 1,999,999\n"
+"    idmap config EXAMPLE : range   = 1000000 - 1999999\n"
+"\n"
+"    # MYDOMAIN.INTERNAL idmap configuration\n"
+"    idmap config MYDOMAIN : backend = rid\n"
+"    # 2,000,000 - 2,999,999\n"
+"    idmap config MYDOMAIN : range   = 2000000 - 2999999\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:154
+msgid "![forest-rid-ranges|799x238](/images/42506c6d-forest-rid-ranges.png)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:154
+msgid "forest-rid-ranges|799x238"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:156
+msgid ""
+"With this configuration, nothing changed for the *EXAMPLE.INTERNAL* users, "
+"as expected:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:168
+msgid ""
+"But the users from the trusted domain *MYDOMAIN.INTERNAL* will get their IDs "
+"allocated from the 2,000,000 - 2,999,999 range, instead of the default one:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:-1
+msgid ""
+"uid=2001104(MYDOMAIN\\noble) gid=2000513(MYDOMAIN\\domain users) "
+"groups=2000513(MYDOMAIN\\domain users),2001104(MYDOMAIN\\noble)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:180
+msgid ""
+"And this allocation, which is using the *rid* backend, is deterministic."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:182
+msgid ""
+"Problem solved! Well, until another trust relationship is established, then "
+"we have to allocate another range for it."
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:184
+msgid ""
+"So is it possible to use the *rid* identity mapping backend with an Active "
+"Directory forest, with multiple domains? Yes, but following these steps "
+"**BEFORE** establishing any new trust relationship:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:186
+msgid "plan an ID range for the new domain"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:187
+msgid ""
+"update **ALL** systems that are using the *rid* idmap backend with the new "
+"range configuration for the new domain"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:188
+msgid "restart winbind on **ALL** such systems"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:189
+msgid "then the new trust relationship can be established"
+msgstr ""
+
+#: ../../../how-to/windows-integration/active-directory/join-a-forest-with-the-rid-backend.md:191
+msgid ""
+"If a system is missed, and doesn't have an idmap configuration entry for the "
+"new domain, the moment a user from that new domain is looked up, it will be "
+"assigned an ID from the default domain, which will be non-deterministic and "
+"different from the ID assigned to the same user in another system which had "
+"the new idmap configuration entry. Quite a mess. Unless the different ID is "
+"not important, in which case it's much simpler to just use the *autorid* "
+"identity mapping backend."
+msgstr ""

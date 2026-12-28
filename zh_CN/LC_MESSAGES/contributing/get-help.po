@@ -1,0 +1,111 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../contributing/get-help.md:0
+msgid ""
+"Find support and guidance for contributing to Ubuntu OS documentation, "
+"including community resources and help channels."
+msgstr ""
+
+#: ../../../contributing/get-help.md:8
+msgid "Getting help"
+msgstr ""
+
+#: ../../../contributing/get-help.md:10
+msgid ""
+"You might occasionally run into problems -- this is normal and expected! We "
+"will do our best to help."
+msgstr ""
+
+#: ../../../contributing/get-help.md:12
+msgid "Directly on GitHub issues"
+msgstr ""
+
+#: ../../../contributing/get-help.md:14
+msgid ""
+"Each issue should contain a description of the task to be completed, and "
+"some suggestions for how you might want to tackle it if there are several "
+"options. You can always leave a question on an issue to ask for more "
+"information if you need more details or for something to be clarified."
+msgstr ""
+
+#: ../../../contributing/get-help.md:16
+msgid ""
+"If you have not been able to work on the issue for a while, please leave a "
+"comment on it. This helps us know if you intend to complete the task, and to "
+"reassign the task to someone else if you know you will not be able to finish "
+"it."
+msgstr ""
+
+#: ../../../contributing/get-help.md:18
+msgid ""
+"If you want help from another contributor, that's also fine! Leave a comment "
+"describing the problem you're facing and what help you need to resolve it."
+msgstr ""
+
+#: ../../../contributing/get-help.md:20
+msgid "Help with your submission"
+msgstr ""
+
+#: ../../../contributing/get-help.md:22
+msgid ""
+"Your pull request will be assigned a reviewer from among the repository "
+"maintainers. You can contact them by leaving a comment on your own PR -- you "
+"can also \"ping\" them in that comment to send them a notification by using "
+"`@<their username>`."
+msgstr ""
+
+#: ../../../contributing/get-help.md:24
+msgid "Community forums"
+msgstr ""
+
+#: ../../../contributing/get-help.md:26
+msgid ""
+"For more general questions about the Ubuntu OS (Desktop or Server), you're "
+"welcome to [create a post](https://discourse.ubuntu.com/) on the Ubuntu "
+"forum."
+msgstr ""
+
+#: ../../../contributing/get-help.md:28
+msgid ""
+"The Canonical Open Documentation Academy (CODA) [also has a forum](https://"
+"discourse.ubuntu.com/c/community/open-documentation-academy/166), which is "
+"the hub for questions specifically about documentation."
+msgstr ""
+
+#: ../../../contributing/get-help.md:32
+msgid "Chat to us"
+msgstr ""
+
+#: ../../../contributing/get-help.md:34
+msgid "For more interactive chat, you can use Matrix:"
+msgstr ""
+
+#: ../../../contributing/get-help.md:36
+msgid "{matrix}`To chat to the Desktop team <desktop>`"
+msgstr ""
+
+#: ../../../contributing/get-help.md:37
+msgid "{matrix}`To chat to the Server team <server>`"
+msgstr ""
+
+#: ../../../contributing/get-help.md:38
+msgid ""
+"{matrix}`To talk to technical authors about documentation <documentation>`"
+msgstr ""

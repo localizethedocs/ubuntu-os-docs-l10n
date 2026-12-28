@@ -1,0 +1,509 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/security/cryptography/gnutls.md:0
+msgid ""
+"Learn about GnuTLS cryptographic library configuration and usage on Ubuntu "
+"Server for secure communications."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:7
+msgid "Topics: Explanation Security Cryptography"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:14
+msgid "GnuTLS"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:16
+msgid ""
+"When initialized, the {term}`GnuTLS` library tries to read its system-wide "
+"configuration file `/etc/gnutls/config`. This file is present in Ubuntu "
+"Noble 24.04 LTS and later, but previous releases did not ship it. In that "
+"case, if you want to make configuration changes, it has to be created "
+"manually."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:18
+msgid ""
+"This config file can be used to disable (or mark as insecure) algorithms and "
+"protocols in a system-wide manner, overriding the library defaults. Note "
+"that, intentionally, any algorithms or protocols that were disabled or "
+"marked as insecure cannot then be re-enabled or marked as secure."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:22
+msgid ""
+"There are many configuration options available for GnuTLS, and we strongly "
+"recommend that you carefully read the upstream documentation listed in the "
+"References section at the end of this page if creating this file or making "
+"changes to it."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:26
+msgid "Structure of the config file"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:28
+msgid ""
+"The GnuTLS configuration file is structured as an INI-style text file. There "
+"are three sections, and each section contains `key = values` lines. For "
+"example:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:32
+msgid ""
+"[global]\n"
+"override-mode = blocklist\n"
+"\n"
+"[priorities]\n"
+"SYSTEM = NORMAL:-MD5\n"
+"\n"
+"[overrides]\n"
+"tls-disabled-mac = sha1\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:43
+msgid "The `global` section"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:45
+msgid ""
+"The `[global]` section sets the override mode used in the `[overrides]` "
+"section:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:47
+msgid ""
+"`override-mode = blocklist`: the algorithms listed in `[overrides]` are "
+"disabled"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:48
+msgid ""
+"`override-mode = allowlist`: the algorithms listed in `[overrides]` are "
+"enabled."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:50
+msgid ""
+"Note that in the `allowlist` mode, all algorithms that should be enabled "
+"must be listed in `[overrides]`, as the library starts with marking all "
+"existing algorithms as disabled/insecure. In practice, this means that using "
+"`allowlist` tends to make the list in `[overrides]` quite large. "
+"Additionally, GnuTLS automatically constructs a `SYSTEM` keyword (that can "
+"be used in `[priorities]`) with all the allowed algorithms and ciphers "
+"specified in `[overrides]`."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:52
+msgid ""
+"When using `allowlist`, all options in `[overrides]` will be of the "
+"`enabled` form. For example:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:54
+msgid ""
+"[global]\n"
+"override-mode = allowlist\n"
+"\n"
+"[overrides]\n"
+"secure-hash = sha256\n"
+"enabled-curve = secp256r1\n"
+"secure-sig = ecdsa-secp256r1-sha256\n"
+"enabled-version = tls1.3\n"
+"tls-enabled-cipher = aes-128-gcm\n"
+"tls-enabled-mac = aead\n"
+"tls-enabled-group = secp256r1\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:68
+msgid ""
+"And when using `blocklist`, all `[override]` options have the opposite "
+"meaning (i.e. `disabled`):"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:70
+msgid ""
+"[global]\n"
+"override-mode = blocklist\n"
+"\n"
+"[overrides]\n"
+"tls-disabled-cipher = aes-128-cbc\n"
+"tls-disabled-cipher = aes-256-cbc\n"
+"tls-disabled-mac = sha1\n"
+"tls-disabled-group = group-ffdhe8192\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:81
+msgid ""
+"For other examples and a complete list of the valid keys in the "
+"`[overrides]` section, please refer to [disabling algorithms and protocols]"
+"(https://www.gnutls.org/manual/html_node/Disabling-algorithms-and-"
+"protocols.html)."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:83
+msgid "Priority strings"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:85
+msgid ""
+"The `[priorities]` section is used to construct **priority strings**. These "
+"strings are a way to specify the TLS session's handshake algorithms and "
+"options in a compact, easy-to-use, format. Note that priority strings are "
+"not guaranteed to imply the same set of algorithms and protocols between "
+"different GnuTLS versions."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:87
+msgid ""
+"The default priority string is selected at package build time by the vendor, "
+"and in the case of Ubuntu Jammy it's [defined in `debian/rules`](https://"
+"git.launchpad.net/ubuntu/+source/gnutls28/tree/debian/rules?h=ubuntu/jammy-"
+"devel#n38) as:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:89
+msgid ""
+"NORMAL:-VERS-ALL:+VERS-TLS1.3:+VERS-TLS1.2:+VERS-DTLS1.2:%PROFILE_MEDIUM\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:93
+msgid ""
+"A priority string can start with a single initial keyword, and then add or "
+"remove algorithms or special keywords. The `NORMAL` priority string is "
+"[defined in this table](https://gnutls.org/manual/html_node/Priority-"
+"Strings.html#tab_003aprio_002dkeywords) in the upstream documentation "
+"reference, which also includes many other useful keywords that can be used."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:95
+msgid ""
+"To see the resulting list of ciphers and algorithms from a priority string, "
+"one can use the `gnutls-cli` command-line tool. For example, to list all the "
+"ciphers and algorithms allowed with the priority string `SECURE256`:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:-1
+msgid ""
+"Cipher suites for SECURE256\n"
+"TLS_AES_256_GCM_SHA384                                  0x13, 0x02      "
+"TLS1.3\n"
+"TLS_CHACHA20_POLY1305_SHA256                            0x13, 0x03      "
+"TLS1.3\n"
+"TLS_ECDHE_ECDSA_AES_256_GCM_SHA384                      0xc0, 0x2c      "
+"TLS1.2\n"
+"TLS_ECDHE_ECDSA_CHACHA20_POLY1305                       0xcc, 0xa9      "
+"TLS1.2\n"
+"TLS_ECDHE_ECDSA_AES_256_CCM                             0xc0, 0xad      "
+"TLS1.2\n"
+"TLS_ECDHE_RSA_AES_256_GCM_SHA384                        0xc0, 0x30      "
+"TLS1.2\n"
+"TLS_ECDHE_RSA_CHACHA20_POLY1305                         0xcc, 0xa8      "
+"TLS1.2\n"
+"TLS_RSA_AES_256_GCM_SHA384                              0x00, 0x9d      "
+"TLS1.2\n"
+"TLS_RSA_AES_256_CCM                                     0xc0, 0x9d      "
+"TLS1.2\n"
+"TLS_DHE_RSA_AES_256_GCM_SHA384                          0x00, 0x9f      "
+"TLS1.2\n"
+"TLS_DHE_RSA_CHACHA20_POLY1305                           0xcc, 0xaa      "
+"TLS1.2\n"
+"TLS_DHE_RSA_AES_256_CCM                                 0xc0, 0x9f      "
+"TLS1.2\n"
+"\n"
+"Protocols: VERS-TLS1.3, VERS-TLS1.2, VERS-TLS1.1, VERS-TLS1.0, VERS-DTLS1.2, "
+"VERS-DTLS1.0\n"
+"Ciphers: AES-256-GCM, CHACHA20-POLY1305, AES-256-CBC, AES-256-CCM\n"
+"MACs: AEAD\n"
+"Key Exchange Algorithms: ECDHE-ECDSA, ECDHE-RSA, RSA, DHE-RSA\n"
+"Groups: GROUP-SECP384R1, GROUP-SECP521R1, GROUP-FFDHE8192\n"
+"PK-signatures: SIGN-RSA-SHA384, SIGN-RSA-PSS-SHA384, SIGN-RSA-PSS-RSAE-"
+"SHA384, SIGN-ECDSA-SHA384, SIGN-ECDSA-SECP384R1-SHA384, SIGN-EdDSA-Ed448, "
+"SIGN-RSA-SHA512, SIGN-RSA-PSS-SHA512, SIGN-RSA-PSS-RSAE-SHA512, SIGN-ECDSA-"
+"SHA512, SIGN-ECDSA-SECP521R1-SHA512"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:126
+msgid ""
+"You can manipulate the resulting set by manipulating the priority string. "
+"For example, to remove `CHACHA20-POLY1305` from the `SECURE256` set:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:-1
+msgid ""
+"Cipher suites for SECURE256:-CHACHA20-POLY1305\n"
+"TLS_AES_256_GCM_SHA384                                  0x13, 0x02      "
+"TLS1.3\n"
+"TLS_ECDHE_ECDSA_AES_256_GCM_SHA384                      0xc0, 0x2c      "
+"TLS1.2\n"
+"TLS_ECDHE_ECDSA_AES_256_CCM                             0xc0, 0xad      "
+"TLS1.2\n"
+"TLS_ECDHE_RSA_AES_256_GCM_SHA384                        0xc0, 0x30      "
+"TLS1.2\n"
+"TLS_RSA_AES_256_GCM_SHA384                              0x00, 0x9d      "
+"TLS1.2\n"
+"TLS_RSA_AES_256_CCM                                     0xc0, 0x9d      "
+"TLS1.2\n"
+"TLS_DHE_RSA_AES_256_GCM_SHA384                          0x00, 0x9f      "
+"TLS1.2\n"
+"TLS_DHE_RSA_AES_256_CCM                                 0xc0, 0x9f      "
+"TLS1.2\n"
+"\n"
+"Protocols: VERS-TLS1.3, VERS-TLS1.2, VERS-TLS1.1, VERS-TLS1.0, VERS-DTLS1.2, "
+"VERS-DTLS1.0\n"
+"Ciphers: AES-256-GCM, AES-256-CBC, AES-256-CCM\n"
+"MACs: AEAD\n"
+"Key Exchange Algorithms: ECDHE-ECDSA, ECDHE-RSA, RSA, DHE-RSA\n"
+"Groups: GROUP-SECP384R1, GROUP-SECP521R1, GROUP-FFDHE8192\n"
+"PK-signatures: SIGN-RSA-SHA384, SIGN-RSA-PSS-SHA384, SIGN-RSA-PSS-RSAE-"
+"SHA384, SIGN-ECDSA-SHA384, SIGN-ECDSA-SECP384R1-SHA384, SIGN-EdDSA-Ed448, "
+"SIGN-RSA-SHA512, SIGN-RSA-PSS-SHA512, SIGN-RSA-PSS-RSAE-SHA512, SIGN-ECDSA-"
+"SHA512, SIGN-ECDSA-SECP521R1-SHA512"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:153
+msgid ""
+"And you can give this a new name by adding the following to the "
+"`[priorities]` section:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:155
+msgid ""
+"[priorities]\n"
+"MYSET = SECURE256:-CHACHA20-POLY1305\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:160
+msgid "Which allows the `MYSET` priority string to be used like this:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:170
+msgid "Verification profile (overrides)"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:172
+msgid ""
+"When verifying a certificate, or TLS session parameters, GnuTLS uses a set "
+"of profiles associated with the session to determine whether the parameters "
+"seen in the session are acceptable. These profiles are normally set using "
+"the `%PROFILE` priority string, but it is also possible to set a low bar "
+"that applications cannot override. This is done with the `min-verification-"
+"profile` setting in the `[overrides]` section."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:174
+msgid "For example:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:176
+msgid ""
+"[overrides]\n"
+"# do not allow applications use the LOW or VERY-WEAK profiles.\n"
+"min-verification-profile = legacy\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:182
+msgid ""
+"The list of values that can be used, and their meaning, is shown in the [key "
+"sizes and security parameters](https://gnutls.org/manual/html_node/Selecting-"
+"cryptographic-key-sizes.html#tab_003akey_002dsizes) table in the upstream "
+"documentation."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:184
+msgid "Practical examples"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:186
+msgid ""
+"Let's see some practical examples of how we can use the configuration file "
+"to tweak the default cryptographic settings of an application linked with "
+"GnuTLS."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:188
+msgid ""
+"Contrary to OpenSSL, GnuTLS does not allow a cipher that was once removed to "
+"be allowed again. So if you have a setting in the GnuTLS config file that "
+"prohibits `CHACHA20`, an application using GnuTLS will not be able to allow "
+"it."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:190
+msgid "Only use TLSv1.3"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:192
+msgid ""
+"One way to do it is to set a new default priority string that removes all "
+"TLS versions and then adds back just TLS 1.3:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:194
+msgid ""
+"[global]\n"
+"override-mode = blocklist\n"
+"\n"
+"[overrides]\n"
+"default-priority-string = NORMAL:-VERS-TLS-ALL:+VERS-TLS1.3\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:202
+msgid "With our test server providing everything but TLSv1.3:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:212
+msgid "Connections will fail:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:-1
+msgid ""
+"Processed 125 CA certificate(s).\n"
+"Resolving 'j-server.lxd:443'...\n"
+"Connecting to '10.0.100.87:443'...\n"
+"*** Fatal error: A TLS fatal alert has been received.\n"
+"*** Received alert [70]: Error in protocol version"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:228
+msgid "An application linked with GnuTLS will also fail:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:-1
+msgid ""
+"cat: /status: Fatal error: gnutls_handshake: A TLS fatal alert has been "
+"received."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:240
+msgid ""
+"But an application can override these settings, because it's only the "
+"priority string that is being manipulated in the GnuTLS config:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:-1
+msgid "New, TLSv1.2, Cipher is ECDHE-RSA-AES256-GCM-SHA384"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:252
+msgid ""
+"Another way to limit the TLS versions is via specific protocol version "
+"configuration keys:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:254
+msgid ""
+"[global]\n"
+"override-mode = blocklist\n"
+"\n"
+"[overrides]\n"
+"disabled-version = tls1.1\n"
+"disabled-version = tls1.2\n"
+"disabled-version = tls1.0\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:264
+msgid ""
+"Note that setting the same key multiple times will append the new value to "
+"the previous value(s)."
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:266
+msgid "In this scenario, the application cannot override the config anymore:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:278
+msgid "Use only AES256 with TLSv1.3"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:280
+msgid ""
+"TLSv1.3 has a small list of ciphers, but it includes {term}`AES`128. Let's "
+"remove it:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:282
+msgid ""
+"[global]\n"
+"override-mode = blocklist\n"
+"\n"
+"[overrides]\n"
+"disabled-version = tls1.1\n"
+"disabled-version = tls1.2\n"
+"disabled-version = tls1.0\n"
+"tls-disabled-cipher = AES-128-GCM\n"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:293
+msgid "If we now connect to a server that was brought up with this config:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:303
+msgid "Our GnuTLS client will fail:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:-1
+msgid ""
+"Processed 126 CA certificate(s).\n"
+"Resolving 'j-server.lxd:443'...\n"
+"Connecting to '10.0.100.87:443'...\n"
+"*** Fatal error: A TLS fatal alert has been received.\n"
+"*** Received alert [40]: Handshake failed"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:319
+msgid ""
+"And given GnuTLS' behavior regarding re-enabling a cipher that was once "
+"removed, we cannot allow AES128 from the command line either:"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:335
+msgid "Further reading"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:337
+msgid ""
+"[System-wide configuration](https://www.gnutls.org/manual/html_node/"
+"System_002dwide-configuration-of-the-library.html)"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:339
+msgid ""
+"[Priority strings](https://gnutls.org/manual/html_node/Priority-Strings.html)"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:341
+msgid ""
+"[`min-verification-profile` values](https://gnutls.org/manual/html_node/"
+"Selecting-cryptographic-key-sizes.html#tab_003akey_002dsizes)"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:343
+msgid ""
+"[Disabling algorithms and protocols](https://www.gnutls.org/manual/html_node/"
+"Disabling-algorithms-and-protocols.html)"
+msgstr ""
+
+#: ../../../explanation/security/cryptography/gnutls.md:345
+msgid ""
+"[Invoking the `gnutls-cli` command line tool](https://gnutls.org/manual/"
+"html_node/gnutls_002dcli-Invocation.html)"
+msgstr ""

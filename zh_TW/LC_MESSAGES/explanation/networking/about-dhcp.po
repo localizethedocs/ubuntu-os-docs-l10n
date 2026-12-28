@@ -1,0 +1,217 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/networking/about-dhcp.md:0
+msgid ""
+"Learn how Dynamic Host Configuration Protocol (DHCP) automatically assigns "
+"network settings to host computers, including IP addresses and gateway "
+"configurations."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:7
+msgid "Topics: Explanation Networking"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:13
+msgid "About DHCP"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:15
+msgid ""
+"The Dynamic Host Configuration Protocol (DHCP) is a network service that "
+"enables host computers to be automatically assigned settings from a server "
+"as opposed to manually configuring each network host. Computers configured "
+"to be DHCP clients have no control over the settings they receive from the "
+"DHCP server, and the configuration is transparent to the computer's user."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:17
+msgid ""
+"The most common settings provided by a DHCP server to DHCP clients include:"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:19
+msgid "IP address and netmask"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:21
+msgid "IP address of the default-gateway to use"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:23
+msgid "IP addresses of the {term}`DNS` servers to use"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:25
+msgid ""
+"However, a DHCP server can also supply configuration properties such as:"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:27
+msgid "{term}`Hostname <hostname>`"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:29
+msgid "Domain name"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:31
+msgid "Time server"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:33
+msgid "Print server"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:35
+msgid ""
+"The advantage of using DHCP is that any changes to the network, such as a "
+"change in the DNS server address, only need to be changed at the DHCP "
+"server, and all network hosts will be reconfigured the next time their DHCP "
+"clients poll the DHCP server. As an added advantage, it is also easier to "
+"integrate new computers into the network, as there is no need to check for "
+"the availability of an IP address. Conflicts in IP address allocation are "
+"also reduced."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:37
+msgid "DHCP configuration"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:39
+msgid ""
+"A DHCP server can provide configuration settings using the following methods:"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:41
+msgid "Manual allocation (MAC address)"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:43
+msgid ""
+"This method uses DHCP to identify the unique hardware address of each "
+"network card connected to the network, and then supplies a static "
+"configuration each time the DHCP client makes a request to the DHCP server "
+"using that network device. This ensures that a particular address is "
+"assigned automatically to that network card, based on its MAC address."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:45
+msgid "Dynamic allocation (address pool)"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:47
+msgid ""
+"In this method, the DHCP server assigns an IP address from a pool of "
+"addresses (sometimes also called a range or scope) for a period of time "
+"(known as a lease) configured on the server, or until the client informs the "
+"server that it doesn't need the address anymore. This way, the clients "
+"receive their configuration properties dynamically and on a \"first come, "
+"first served\" basis. When a DHCP client is no longer on the network for a "
+"specified period, the configuration is expired and released back to the "
+"address pool for use by other DHCP clients. After the lease period expires, "
+"the client must renegotiate the lease with the server to maintain use of the "
+"same address."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:49
+msgid "Automatic allocation"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:51
+msgid ""
+"Using this method, the DHCP automatically assigns an IP address permanently "
+"to a device, selecting it from a pool of available addresses. Usually, DHCP "
+"is used to assign a temporary address to a client, but a DHCP server can "
+"allow an infinite lease time."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:53
+msgid ""
+"The last two methods can be considered \"automatic\" because in each case "
+"the DHCP server assigns an address with no extra intervention needed. The "
+"only difference between them is in how long the IP address is leased; in "
+"other words, whether a client's address varies over time."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:55
+msgid "Available servers"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:57
+msgid ""
+"Ubuntu provides several DHCP servers. The following are the most common:"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:59
+msgid ""
+"`isc-kea`: [Kea](https://www.isc.org/kea/) is the recommended DHCP server "
+"for new deployments. It was created by ISC to replace `isc-dhcp-server` and "
+"is supported in Ubuntu releases from 23.04 onward."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:62
+msgid "Find out {ref}`how to install and configure isc-kea <install-isc-kea>`."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:64
+msgid ""
+"`dnsmasq`: [dnsmasq](https://thekelleys.org.uk/dnsmasq/doc.html) provides "
+"combined DNS and DHCP functionality. It is lightweight and suitable for "
+"small networks and development environments."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:68
+msgid ""
+"The `isc-dhcp-server` package is deprecated and unsupported since Ubuntu "
+"24.04 LTS. Please use `isc-kea` or `dnsmasq` instead."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:71
+msgid ""
+"Legacy documentation for `isc-dhcp-server` is still available for existing "
+"deployments. You can find {ref}`information on how to configure it <install-"
+"isc-dhcp-server>` if needed."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:74
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../explanation/networking/about-dhcp.md:76
+msgid ""
+"The [`isc-dhcp-server` Ubuntu Wiki](https://help.ubuntu.com/community/isc-"
+"dhcp-server) page has more information."
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:78
+msgid ""
+"For more `/etc/dhcp/dhcpd.conf` options see the {manpage}`dhcpd.conf(5)` "
+"manual page"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:80
+msgid "[ISC `dhcp-server`](https://www.isc.org/dhcp/)"
+msgstr ""
+
+#: ../../../explanation/networking/about-dhcp.md:82
+msgid ""
+"[ISC Kea Documentation](https://kb.isc.org/docs/kea-administrator-reference-"
+"manual)"
+msgstr ""

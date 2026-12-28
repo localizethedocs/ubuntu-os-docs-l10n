@@ -1,0 +1,166 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/clouds/find-cloud-images.md:0
+msgid ""
+"Learn how to find and use Ubuntu cloud images for AWS, Azure, Google Cloud, "
+"and other cloud platforms."
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:7
+msgid "Topics: Explanation Server Clouds"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:14
+msgid "Cloud images"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:17
+msgid ""
+"Canonical produces a variety of cloud-specific images, which are available "
+"directly via the clouds themselves, as well as on [https://cloud-"
+"images.ubuntu.com](https://cloud-images.ubuntu.com)."
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:19
+msgid ""
+"For expanded documentation, please see the separate [public-cloud "
+"documentation.](https://documentation.ubuntu.com/public-cloud/)"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:21
+msgid "Public clouds"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:23
+msgid "Compute offerings"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:25
+msgid ""
+"Users can find Ubuntu images for virtual machines and bare-metal offerings "
+"published directly to the following clouds:"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:27
+msgid ""
+"[Amazon Elastic Compute Cloud (EC2)](https://documentation.ubuntu.com/aws/"
+"aws-how-to/instances/find-ubuntu-images/)"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:28
+msgid ""
+"[Google Compute Engine (GCE)](https://documentation.ubuntu.com/gcp/google-"
+"how-to/gce/find-ubuntu-images/)"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:29
+msgid ""
+"[IBM Cloud](https://canonical-ibm.readthedocs-hosted.com/ibm-how-to/find-"
+"ubuntu-images/)"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:30
+msgid ""
+"[Microsoft Azure](https://documentation.ubuntu.com/azure/azure-how-to/"
+"instances/find-ubuntu-images/)"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:31
+msgid ""
+"[Oracle Cloud](https://documentation.ubuntu.com/oracle/oracle-how-to/find-"
+"ubuntu-images/)"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:33
+msgid "Container offerings"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:35
+msgid "Ubuntu images are also produced for a number of container offerings:"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:37
+msgid ""
+"[Amazon Elastic Kubernetes Service (EKS)](https://cloud-images.ubuntu.com/"
+"docs/aws/eks/)"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:38
+msgid ""
+"Google Kubernetes Engine (GKE) works differently as it has no portfolio of "
+"images to start. For each [release of GKE](https://docs.cloud.google.com/"
+"kubernetes-engine/docs/release-schedule#schedule-for-release-channels) it "
+"will select the appropriate image."
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:40
+msgid "Private clouds"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:42
+msgid ""
+"On [cloud-images.ubuntu.com](https://cloud-images.ubuntu.com), users can "
+"find standard and minimal images for the following:"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:44
+msgid "Hyper-V"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:45
+msgid "KVM"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:46
+msgid "OpenStack"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:47
+msgid "Vagrant"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:48
+msgid "VMware"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:50
+msgid "Release support"
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:52
+msgid ""
+"Cloud images are published and supported throughout the [lifecycle of an "
+"Ubuntu release](https://ubuntu.com/about/release-cycle). During this time "
+"images can receive all published security updates and bug fixes."
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:54
+msgid ""
+"For users wanting to upgrade from one release to the next, the recommended "
+"path is to launch a new image with the desired release and then migrate any "
+"workload or data to the new image."
+msgstr ""
+
+#: ../../../explanation/clouds/find-cloud-images.md:56
+msgid ""
+"Some cloud image customization must be applied during image creation, which "
+"would be missing if an in-place upgrade were performed. For that reason, in-"
+"place upgrades of cloud images are not recommended."
+msgstr ""

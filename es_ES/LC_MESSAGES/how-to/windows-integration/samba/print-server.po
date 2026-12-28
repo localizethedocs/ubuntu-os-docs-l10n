@@ -1,0 +1,127 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/windows-integration/samba/print-server.md:0
+msgid ""
+"Configure Samba as a print server to share CUPS printers with Windows "
+"clients over the network with or without authentication."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:7
+msgid "Topics: How-to Windows"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:13
+msgid "Set up Samba as a print server"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:15
+msgid ""
+"Another common way to network Ubuntu and Windows computers is to configure "
+"Samba as a *print server*. This will allow it to share printers installed on "
+"an Ubuntu server, whether locally or over the network."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:17
+msgid ""
+"Just as we did in {ref}`using Samba as a file server <samba-file-server>`, "
+"this section will configure Samba to allow any client on the local network "
+"to use the installed printers without prompting for a username and password."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:19
+msgid ""
+"If your environment requires stricter Access Controls see {ref}`share-access-"
+"controls`."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:21
+msgid "Install and configure CUPS"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:23
+msgid ""
+"Before installing and configuring Samba as a print server, it is best to "
+"already have a working CUPS installation. See {ref}`our guide on CUPS <cups-"
+"print-server>` for details."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:25
+msgid "Install Samba"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:27
+msgid ""
+"To install the `samba` package, run the following command in your terminal:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:37
+msgid "Configure Samba"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:39
+msgid ""
+"After installing `samba`, edit `/etc/samba/smb.conf`. Change the *workgroup* "
+"attribute to what is appropriate for your network, and set printing to cups:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:41
+msgid ""
+"workgroup = EXAMPLE\n"
+"printing = cups\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:46
+msgid "In the *`[printers]`* section, change the *guest ok* option to 'yes':"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:48
+msgid ""
+"browsable = yes\n"
+"guest ok = yes\n"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:53
+msgid "After editing `smb.conf`, restart Samba:"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:63
+msgid ""
+"The default Samba configuration will automatically share any printers "
+"installed. Now all you need to do is install the printer locally on your "
+"Windows clients."
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:65
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:67
+msgid "The `[printers]` section of the {manpage}`smb.conf(5)` manual page"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:69
+msgid "[Samba wiki](https://wiki.samba.org/index.php/Main_Page)"
+msgstr ""
+
+#: ../../../how-to/windows-integration/samba/print-server.md:71
+msgid ""
+"The [CUPS Website](http://www.cups.org/) has more information on configuring "
+"CUPS"
+msgstr ""

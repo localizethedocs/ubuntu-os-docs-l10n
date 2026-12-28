@@ -1,0 +1,256 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:0
+msgid ""
+"How Ubuntu verifies the boot chain, protects data at rest, and controls "
+"devices, kernel modules, and firmware."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:8
+msgid "Kernel, hardware, boot, and storage boundary"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:10
+msgid ""
+"This page looks at the lower (see {ref}`layered-defense-in-depth-"
+"architecture`) boundary: how Ubuntu establishes trust in the code that runs "
+"at boot, how it protects data at rest, and how the running kernel deals with "
+"hardware and firmware."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:14
+msgid ""
+"The diagrams on this page follow the {ref}`diagram conventions <security-"
+"architecture-legend>`. To go to the explanation of a box, select the box in "
+"the diagram."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:19
+msgid "Verified and measured boot"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:21
+msgid ""
+"The boot chain decides which kernel runs. With secure boot enabled each "
+"stage either verifies or measures the next one."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:24
+msgid "Verified and measured boot chain"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:106
+msgid ""
+"When UEFI Secure Boot is enabled, each boot stage verifies the signature of "
+"the next one before running it:"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:109
+msgid ""
+"The UEFI firmware verifies `shim`, which is signed by the Microsoft UEFI "
+"certificate authority (CA)."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:111
+msgid ""
+"`shim` verifies GRUB, which is signed by Canonical. `shim` also accepts code "
+"signed with a Machine Owner Key (MOK) that you enrolled."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:113
+msgid ""
+"GRUB asks `shim` to verify the Linux kernel, which is signed by Canonical."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:114
+msgid ""
+"The kernel enables lockdown in integrity mode, and only loads kernel modules "
+"with a valid signature."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:117
+msgid ""
+"GRUB also loads the initial RAM file system (`initramfs`). Ubuntu generates "
+"the `initramfs` on the system when you install or update a kernel, so it is "
+"not signed, and Secure Boot does not verify it."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:121
+msgid ""
+"Without UEFI Secure Boot the chain of trust is not complete, and therefore "
+"kernel lockdown and module signature enforcement are not enabled by default. "
+"They work independently though and can still be enabled."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:125
+msgid ""
+"If the system has a Trusted Platform Module (TPM) 2.0, the firmware and the "
+"boot chain extend a measurement of each stage, its configuration, and the "
+"`initramfs` into the TPM's Platform Configuration Registers (PCRs). The PCR "
+"values do not stop a modified system from booting, but the TPM only releases "
+"secrets sealed to the expected PCR values. See [UEFI Secure Boot](https://"
+"documentation.ubuntu.com/security/security-features/platform-protections/"
+"secure-boot/) and [Trusted Platform Module](https://documentation.ubuntu.com/"
+"security/security-features/platform-protections/trusted-platform-module/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:135
+msgid "Data at rest and key protection"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:137
+msgid ""
+"Encryption protects data on disk, and the kernel protects the keys in memory."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:139
+msgid "Unlocking encrypted storage"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:232
+msgid "Full disk encryption"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:234
+msgid ""
+"Both the Ubuntu Server and the Ubuntu Desktop installers can encrypt the "
+"disk with Linux Unified Key Setup (LUKS) and `dm-crypt`, for example by "
+"encrypting the Logical Volume Manager (LVM) volume group. By default, you "
+"unlock the disk at boot with a passphrase. See [full disk encryption]"
+"(https://documentation.ubuntu.com/security/security-features/storage/"
+"encryption-full-disk/) and [encrypted LVM](https://documentation.ubuntu.com/"
+"security/security-features/storage/encrypted-lvm/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:242
+msgid "TPM-backed unlocking"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:244
+msgid ""
+"On supported hardware, which provides UEFI Secure Boot, a TPM 2.0, and an "
+"IOMMU, the Ubuntu Desktop installer offers TPM-backed full disk encryption. "
+"The kernel and `initramfs` are then delivered as a single signed image, so "
+"that Secure Boot verifies both, and the TPM releases the disk key only if "
+"the measured boot state matches the expected state. On Ubuntu Server, and on "
+"any existing LUKS installation, you can bind the encrypted volume to the TPM "
+"with Clevis to unlock it without a passphrase, which suits unattended "
+"systems. See {ref}`tpm-backed-luks-decryption-with-clevis`."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:254
+msgid ""
+"In Ubuntu 24.04 LTS, TPM-backed FDE in the Desktop installer is an "
+"experimental feature."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:259
+msgid "Kernel keyrings"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:261
+msgid ""
+"Kernel keyrings hold keys, such as disk encryption keys and authentication "
+"tokens, in kernel memory with per-key access control. Processes access them "
+"with {manpage}`keyctl(1)`. See {manpage}`keyrings(7)`."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:266
+msgid "Runtime hardware and firmware boundary"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:268
+msgid ""
+"At runtime, the kernel controls which code it loads, which devices it "
+"accepts, and which memory devices can reach."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:271
+msgid "Devices, kernel modules, and firmware at runtime"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:384
+msgid ""
+"Other pages describe further elements of this diagram. See {ref}`security-"
+"architecture-lvfs`."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:387
+msgid "Module signature check"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:389
+msgid "Stock modules"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:391
+msgid ""
+"Modules represent code running with kernel privileges, but are artifacts on "
+"disk that could be tampered with. Therefore there are multiple [Kernel "
+"protections](https://documentation.ubuntu.com/security/security-features/"
+"kernel-protections/#kernel-protections) that help to control module loading. "
+"With Secure Boot enabled, the kernel only loads modules signed by Canonical."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:396
+msgid "Third party kernel modules"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:398
+msgid ""
+"The kernel can also load modules signed with an enrolled MOK. When you "
+"install a third-party driver with DKMS, Ubuntu signs the module with a MOK, "
+"which you enroll at the next boot."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:403
+msgid "Kernel drivers and udev"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:405
+msgid ""
+"The kernel drivers and {manpage}`udev(7)` handle every new device. Data on "
+"removable media is untrusted input. To control which USB devices the system "
+"accepts, you can install {manpage}`usbguard-daemon(8)`. See [devices]"
+"(https://documentation.ubuntu.com/security/security-features/platform-"
+"protections/devices/)."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:411
+msgid "IOMMU"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:413
+msgid ""
+"An Input-Output Memory Management Unit (IOMMU) restricts which memory a "
+"device can access through DMA. This protects against malicious peripherals, "
+"such as Thunderbolt devices. The protection depends on hardware support and "
+"firmware settings."
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:419
+msgid "Firmware updates (fwupd)"
+msgstr ""
+
+#: ../../../reference/security-architecture/kernel-hardware-boundary.md:421
+msgid ""
+"`fwupd` downloads firmware from the LVFS, verifies the signed metadata, and "
+"installs the update through the device's or system's update mechanism."
+msgstr ""

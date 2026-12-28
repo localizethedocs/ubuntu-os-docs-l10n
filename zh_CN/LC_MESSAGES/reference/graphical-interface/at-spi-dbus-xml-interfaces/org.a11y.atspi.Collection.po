@@ -1,0 +1,121 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:1
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:7
+msgid "org.a11y.atspi.Collection"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:9
+msgid "Description"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:11
+msgid ""
+"An ordered list of accessible objects, used to avoid iteration or client-"
+"side search of the object tree."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:13
+msgid "Methods"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:15
+msgid "org.a11y.atspi.Collection.GetMatches"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:17
+msgid "Gets all objects from the collection matching a given `rule`."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:21
+msgid ""
+"GetMatches (\n"
+"  IN rule (aiia{ss}iaiiasib),\n"
+"  IN sortby u,\n"
+"  IN count i,\n"
+"  IN traverse b,\n"
+"  OUT unnamed_arg4 a(so)\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:29
+msgid "org.a11y.atspi.Collection.GetMatchesTo"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:31
+msgid ""
+"Gets all objects from the collection, after `current_object`, matching a "
+"given `rule`."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:35
+msgid ""
+"GetMatchesTo (\n"
+"  IN current_object o,\n"
+"  IN rule (aiia{ss}iaiiasib),\n"
+"  IN sortby u,\n"
+"  IN tree u,\n"
+"  IN limit_scope b,\n"
+"  IN count i,\n"
+"  IN traverse b,\n"
+"  OUT unnamed_arg7 a(so)\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:46
+msgid "org.a11y.atspi.Collection.GetMatchesFrom"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:48
+msgid ""
+"Gets all objects from the collection, before `current_object`, matching a "
+"given `rule`."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:52
+msgid ""
+"GetMatchesFrom (\n"
+"  IN current_object o,\n"
+"  IN rule (aiia{ss}iaiiasib),\n"
+"  IN sortby u,\n"
+"  IN tree u,\n"
+"  IN count i,\n"
+"  IN traverse b,\n"
+"  OUT unnamed_arg6 a(so)\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:62
+msgid "org.a11y.atspi.Collection.GetActiveDescendant"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:64
+msgid "Get an active descendant of the given object."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Collection.md:68
+msgid ""
+"GetActiveDescendant (\n"
+"  OUT unnamed_arg0 (so)\n"
+")\n"
+msgstr ""

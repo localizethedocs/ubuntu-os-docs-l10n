@@ -1,0 +1,134 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../_tags/tagsindex.md:5
+msgid "AMD (3)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "ARM (2)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Accessibility (69)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Authentication (33)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Clouds (5)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Command line (7)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Cryptography (13)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Desktop (114)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Explanation (72)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Graphics (3)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "High Availability (6)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "How-to (177)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Index (92)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Installation (31)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Networking (31)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Performance (21)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Reference (54)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Security (57)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Server (83)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Software (18)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Storage (18)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "System management (22)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Tutorial (9)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Virtualization (27)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "Windows (30)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "macOS (1)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "ppc64el (2)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:5
+msgid "s390x (4)"
+msgstr ""
+
+#: ../../../_tags/tagsindex.md:3 ../../../_tags/tagsindex.md:5
+msgid "Topics"
+msgstr ""

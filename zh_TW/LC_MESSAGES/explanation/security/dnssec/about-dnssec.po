@@ -1,0 +1,900 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:0
+msgid ""
+"Learn about DNS Security Extensions (DNSSEC) for securing DNS queries and "
+"protecting against DNS spoofing on Ubuntu Server."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid "Topics: Explanation Security Networking"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:14
+msgid "DNS Security Extensions (DNSSEC)"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:16
+msgid ""
+"DNSSEC is a security extension for the Domain Name System (DNS). DNS is a "
+"mapping between names and Internet Protocol (IP) addresses, allowing the use "
+"of friendly names instead of sequences of numbers when reaching web sites. "
+"Additionally, it stores extra information about a given domain, such as:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:18
+msgid "Who the point of contact is"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:19
+msgid "When it was last updated"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:20
+msgid "What are the authoritative name servers for the domain"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:21
+msgid ""
+"What are the mail exchangers for the domain (i.e., which systems are "
+"responsible for email for this domain)"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:22
+msgid "How host names are mapped to IP addresses, and vice-versa"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:23
+msgid ""
+"What information about other services, such as kerberos realms, LDAP "
+"servers, etc (usually on internal domains only) are there"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:25
+msgid ""
+"When DNS was first conceived, security wasn't a top priority. At its "
+"origins, DNS is susceptible to multiple vulnerabilities, and has many "
+"weaknesses. Most of them are a consequence of spoofing: there is no "
+"guarantee that the reply you received to a DNS query was not tampered with "
+"or that it came from the true source."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:27
+msgid ""
+"This is not news, and other mechanisms on top of DNS and around it are in "
+"place to counteract that weakness. For example, the famous *HTTPS* padlock "
+"that can be seen when accessing most websites nowadays, which uses the TLS "
+"protocol to both authenticate the website, and encrypt the connection. It "
+"doesn't prevent DNS spoofing, and your web browser might still be tricked "
+"into attempting a connection with a fraudulent website, but the moment the "
+"TLS certificate is inspected, a warning will be issued to the user. "
+"Depending on local policies, the connection might be even immediately "
+"blocked. Still, DNS spoofing is a real problem, and TLS itself is subject to "
+"other types of attacks."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:29
+msgid "What is it?"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:31
+msgid ""
+"DNSSEC, which stands for Domain Name System Security Extensions, is an "
+"extension to DNS that introduces digital signatures. This allows each DNS "
+"response to be verified for:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:33
+msgid ""
+"**Integrity**: The answer was not tampered with and did not change during "
+"transit."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:34
+msgid ""
+"**Authenticity**: The data came from the true source, and not another entity "
+"impersonating the source."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:36
+msgid ""
+"It's important to note that DNSSEC, however, will NOT encrypt the data: it "
+"is still sent in the clear."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:38
+msgid ""
+"DNSSEC is based on public key cryptography, meaning that every DNS zone has "
+"a public/private key pair. The private key is used to sign the zone's DNS "
+"records, and the corresponding public key can be used to verify those "
+"signatures. This public key is also published in the zone. Anyone querying "
+"the zone can also fetch the public key to verify the signature of the data."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:40
+msgid ""
+"A crucial question arises: How can we trust the authenticity of this public "
+"key? The answer lies in a hierarchical signing process. The key is signed by "
+"the parent zone's key, which, in turn, is signed by its parent, and so on, "
+"forming the \"chain of trust\", ensuring the integrity and authenticity of "
+"DNS records. The **root zone keys** found at the root DNS zone are "
+"implicitly trusted, serving as the foundation of the trust chain."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:42
+msgid ""
+"The public key cryptography underpinning SSL/TLS operates in a similar "
+"manner, but relies on Certificate Authority (CA) entities to issue and vouch "
+"for certificates. Web browsers and other SSL/TLS clients must maintain a "
+"list of trusted CAs, typically numbering in the dozens. In contrast, DNSSEC "
+"simplifies this process by requiring only a single trusted root zone key."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:44
+msgid ""
+"For a more detailed explanation of how the DNSSEC validation is performed, "
+"please refer to the [Simplified 12-step DNSSEC validation process](https://"
+"bind9.readthedocs.io/en/latest/dnssec-guide.html#the-12-step-dnssec-"
+"validation-process-simplified) guide from ISC."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:46
+msgid "DNS daemons"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:48
+msgid ""
+"Ubuntu supports multiple DNS resolvers, covering a variety of use cases. "
+"Most of them support DNSSEC validation, but it might not be activated and "
+"set up with valid trust-anchors automatically."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:50
+msgid ""
+"<!-- Using non-breaking hyphen & non-breaking space for improved table "
+"spacing. -->\n"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid "Daemon"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid "Type"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid "DNSSEC support"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid "systemd&#8209;resolved"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid "Stub&nbsp;Resolver&nbsp;(local)"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid ""
+"Yes. Disabled by default. Controlled via `DNSSEC=...` setting in `/etc/"
+"systemd/resolved.conf.d`."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid "dnsmasq"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+#: ../../../explanation/security/dnssec/about-dnssec.md:185
+msgid "Stub Resolver"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid ""
+"Yes. Disabled by default. Controlled via `dnssec` and `conf-file=../trust-"
+"anchors.conf` settings."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid "bind9"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid "Recursive Resolver"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:7
+msgid "Yes. Enabled by default via `dnssec-validation auto;` setting."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:56
+msgid "<!-- TODO: What about \"unbound\"? -->\n"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:58
+msgid ""
+"The **systemd-resolved** stub resolver is pre-installed in Ubuntu but ships "
+"with DNSSEC validation disabled by default. It supports two optional DNSSEC "
+"modes: fallback or strict validation. Either mode can be configured using "
+"the `DNSSEC=` setting, e.g. in a new `/etc/systemd/resolved.conf.d/10-"
+"dnssec.conf` drop-in configuration (see example below)."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:60
+msgid ""
+"You can enable the **fallback mode**, using the `DNSSEC=allow-downgrade` "
+"setting, which tries to validate the DNSSEC records whenever possible, but "
+"at the same time accepts unsigned responses for backwards compatibility with "
+"unsigned zones."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:62
+msgid ""
+"Should authenticity of DNS records be a concern to you, it's advised to opt-"
+"in to the **strict mode** by using the `DNSSEC=yes` setting and reloading "
+"the configuration."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:64
+msgid ""
+"For example, here is how the strict mode can be enabled. To use the fallback "
+"mode instead, replace `DNSSEC=yes` with `DNSSEC=allow-downgrade`:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:-1
+msgid ""
+"[Resolve]\n"
+"DNSSEC=yes\n"
+"EOF"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:92
+msgid ""
+"Once reloaded, the functionality of DNSSEC in **systemd-resolved** can be "
+"confirmed, using the `dig` command on the local stub resolver at "
+"`127.0.0.53`, by checking for the existence of the **ad** (Authenticated "
+"Data) flag:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:-1
+msgid ""
+"[...]\n"
+";; flags: qr rd ra ad; QUERY: 1, ANSWER: 5, AUTHORITY: 0, ADDITIONAL: 1"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:105
+msgid ""
+"DNSSEC validation will reject DNS resource records, originating from a DNS "
+"resolver that indicates DNSSEC support through the `EDNS0` \"DNSSEC OK\" "
+"(`DO`) flag (c.f. [RFC 3225](https://datatracker.ietf.org/doc/html/"
+"rfc3225)), but at the same time does not properly respond to DNSSEC queries "
+"(e.g. the missing \"authenticated data\" = `AD` flag or missing `RRSIG` or "
+"`NSEC` records). In the past this has led to issues, especially in "
+"virtualization environments or when edge routers are involved, e.g. those "
+"provided by ISPs for home connectivity ({lpbug}`2119652`, [ref2](https://"
+"lists.fedoraproject.org/archives/list/devel@lists.fedoraproject.org/message/"
+"AFHNUEHKC5KJVGBGSJBH2BMESUAGDF4H/), [ref3](https://lists.fedoraproject.org/"
+"archives/list/devel@lists.fedoraproject.org/message/"
+"P63RI3VBQ7NGL3AKMTR7PCVHVSCPYCLF/), {lpbug}`2121483`). Therefore, DNSSEC "
+"should only be enabled in controlled environments, where the upstream DNS "
+"server is correctly configured to handle DNSSEC queries."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:108
+msgid ""
+"Be aware that enforcing DNSSEC in strict mode can lead to errors, especially "
+"for local, unsigned domains and you would only be able to reach such "
+"services by accessing them through their IP address directly. For example "
+"this could manifest itself by errors like `DNS_PROBE_FINISHED_NXDOMAIN` in "
+"your browser, when trying to access services in the local network."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:109
+msgid ""
+"<!-- TODO: What about DNS64? (https://blog.apnic.net/2016/06/09/lets-talk-"
+"ipv6-dns64-dnssec/) -->\n"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:112
+msgid ""
+"Once strict DNSSEC validation is enabled, you should also be able to confirm "
+"it through higher level checks in your browser, e.g. using those 3rd party "
+"services:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:113
+msgid "https://internet.nl/test-connection/"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:114
+msgid "https://wander.science/projects/dns/dnssec-resolver-test/"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:117
+msgid ""
+"In case of issues with Domain Name resolution, make sure to remove relevant "
+"drop-in configs in `/etc/resolved.conf.d` and execute `systemctl reload "
+"systemd-resolved.service`. This will reset any DNSSEC configuration to the "
+"default `DNSSEC=no` and can be confirmed by executing `resolvectl dnssec`."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:120
+msgid "New Resource Records (RRs)"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:122
+msgid ""
+"DNSSEC introduces a set of new Resource Records. Here are the most important "
+"ones:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:124
+msgid ""
+"RRSIG: Resource Record Signature. Each RRSIG record matches a corresponding "
+"Resource Record, i.e., it's the digital cryptographic signature of that "
+"Resource Record."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:125
+msgid ""
+"DNSKEY: There are several types of keys used in DNSSEC, and this record is "
+"used to store the public key in each case."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:126
+msgid ""
+"DS: Delegation Signer. This stores a secure delegation, and is used to build "
+"the authentication chain to child DNS zones. This makes it possible for a "
+"parent zone to \"vouch\" for its child zone."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:127
+msgid ""
+"NSEC, NSEC3, NSEC3PARAM: Next Secure record. These records are used to prove "
+"that a DNS name does not exist."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:129
+msgid ""
+"For instance, when a DNSSEC-aware client queries a Resource Record that is "
+"signed, the corresponding RRSIG record is also returned:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:-1
+msgid ""
+"; <<>> DiG 9.18.28-0ubuntu0.24.04.1-Ubuntu <<>> @1.1.1.1 +dnssec -t MX "
+"isc.org\n"
+"; (1 server found)\n"
+";; global options: +cmd\n"
+";; Got answer:\n"
+";; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 51256\n"
+";; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1\n"
+"\n"
+";; OPT PSEUDOSECTION:\n"
+"; EDNS: version: 0, flags: do; udp: 1232\n"
+";; QUESTION SECTION:\n"
+";isc.org.                       IN      MX\n"
+"\n"
+";; ANSWER SECTION:\n"
+"isc.org.                300     IN      MX      5 mx.pao1.isc.org.\n"
+"isc.org.                300     IN      MX      10 mx.ams1.isc.org.\n"
+"isc.org.                300     IN      RRSIG   MX 13 2 300 20241029080338 "
+"20241015071431 27566 isc.org. LG/"
+"cvFmZ8jLz+CM14foaCtwsyCTwKXfVBZV2jcl2UV8zV79QRLs0YXJ3 sjag1vYCqc+Q5AwUi2DB8L/"
+"wZR6EJQ==\n"
+"\n"
+";; Query time: 199 msec\n"
+";; SERVER: 1.1.1.1#53(1.1.1.1) (UDP)\n"
+";; WHEN: Tue Oct 22 16:44:33 UTC 2024\n"
+";; MSG SIZE  rcvd: 187"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:161
+msgid "Other uses"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:163
+msgid ""
+"DNSSEC makes it more attractive and secure to store other types of "
+"information in DNS zones. Although it has always been possible to store SRV, "
+"TXT and other generic records in DNS, now these can be signed, and can thus "
+"be relied upon to be true. A well known initiative that leverages DNSSEC for "
+"this purpose is DANE: DNS-based Authentication of Named Entities (RFC 6394, "
+"RFC 6698, RFC 7671, RFC 7672, RFC 7673)."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:165
+msgid ""
+"For example, consider a scenario where SSH host keys are stored and secured "
+"in DNS using DNSSEC. Rather than manually verifying a host key fingerprint, "
+"the verification process could be automated using DNSSEC and the SSHFP "
+"Resource Record published in the DNS zone for that host. OpenSSH already "
+"supports this feature through the `VerifyHostKeyDNS` configuration option."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:168
+msgid "Where does the DNSSEC validation happen?"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:170
+msgid ""
+"DNSSEC validation involves fetching requested DNS data, retrieving their "
+"corresponding digital signatures, and cryptographically verifying them. Who "
+"is responsible for this process?"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:172
+msgid "It depends."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:174
+msgid ""
+"Let's analyze the simple scenario of a system on a local network performing "
+"a DNS query for a domain."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:176
+msgid "![Simple DNS](/images/ubuntu-local-recursive-dns.png)"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:176
+msgid "Simple DNS"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:178
+msgid "Here we have:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:180
+msgid ""
+"An Ubuntu system, like a desktop, configured to use a DNS server in the "
+"local network."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:181
+msgid ""
+"A DNS server configured to perform recursive queries on behalf of the "
+"clients from the local network."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:183
+msgid "Let's zoom in a little bit on that Ubuntu system:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:185
+msgid "![Stub Resolver](/images/ubuntu-stub-resolver.png)"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:187
+msgid ""
+"To translate a {term}`hostname` into an IP address, applications typically "
+"rely on standard `glibc` functions. This process involves a stub resolver, "
+"often referred to as a DNS client. A stub resolver is a simple client that "
+"doesn't perform recursive queries itself; instead, it delegates the task to "
+"a recursive DNS server, which handles the complex query resolution."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:189
+msgid ""
+"In Ubuntu, the default stub resolver is `systemd-resolved`. That's a daemon, "
+"running locally, and listening on port 53/udp on IP 127.0.0.53. The system "
+"is configured to use that as its nameserver via `/etc/resolv.conf`:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:191
+#: ../../../explanation/security/dnssec/about-dnssec.md:240
+msgid ""
+"nameserver 127.0.0.53\n"
+"options edns0 trust-ad\n"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:196
+msgid ""
+"This stub resolver has its own configuration for which recursive DNS servers "
+"to use. That can be seen with the command `resolvectl`. For example:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:198
+msgid ""
+"Global\n"
+"            Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\n"
+"    resolv.conf mode: stub\n"
+"\n"
+"Link 12 (eth0)\n"
+"    Current Scopes: DNS\n"
+"            Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/"
+"unsupported\n"
+"Current DNS Server: 10.10.17.1\n"
+"        DNS Servers: 10.10.17.1\n"
+"        DNS Domain: lxd\n"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:211
+msgid ""
+"This configuration is usually provided via {term}`DHCP`, but could also be "
+"set via other means. In this particular example, the DNS server that the "
+"stub resolver (`systemd-resolved`) will use for all queries that go out on "
+"that network interface is 10.10.17.1. The output above also has `DNSSEC=no/"
+"unsupported`: we will get back to that in a moment, but it means that "
+"`systemd-resolved` is not performing the DNSSEC cryptographic validation."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:213
+msgid "Given what we have:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:215
+msgid "an application"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:216
+msgid "stub resolver (\"DNS client\")"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:217
+msgid "recursive DNS server in the local network"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:218
+msgid ""
+"several other DNS servers in the internet that will be queried by our "
+"recursive DNS server"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:220
+msgid "Where does the DNSSEC validation happen? Who is responsible?"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:222
+msgid ""
+"Well, any DNS server can perform the validation. Let's look at two "
+"scenarios, and what it means in each case."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:224
+#: ../../../explanation/security/dnssec/about-dnssec.md:228
+msgid "Validating Resolver"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:226
+msgid ""
+"When a recursive DNS server is also performing DNSSEC validation, it's "
+"called a *Validating Resolver*. That will typically be the DNS server on "
+"your local network, at your company, or in some cases at your ISP."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:228
+msgid "![Validating Resolver](/images/ubuntu-local-validating-resolver.png)"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:230
+msgid ""
+"This is the case if you install the BIND9 DNS server: The default "
+"configuration is to act as a Validating Resolver, by having the `dnssec-"
+"validation auto` option implicitly enabled."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:233
+msgid ""
+"Up to Ubuntu 24.04 LTS (version `1:9.18.34-1`) the default was explicitly "
+"stated as `dnssec-validation auto;` in `/etc/bind/named.conf.options`."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:236
+msgid ""
+"A critical aspect of this deployment model is the trust in the network "
+"segment between the stub resolver and the Validating Resolver. If this "
+"network is compromised, the security benefits of DNSSEC can be undermined. "
+"While the Validating Resolver performs DNSSEC checks and returns only "
+"verified responses, the response could still be tampered with on the final "
+"(\"last mile\") network segment."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:238
+msgid ""
+"This is where the `trust-ad` setting from `/etc/resolv.conf` comes into play:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:245
+msgid ""
+"The `trust-ad` setting is documented in the {manpage}`resolv.conf(5)` manual "
+"page. It means that the local resolver will:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:247
+msgid "Set the `ad` bit (Authenticated Data) in the outgoing queries."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:248
+msgid "Trust the `ad` bit in the responses from the specified nameserver."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:250
+msgid ""
+"When the `ad` bit is set in a DNS response, it means that DNSSEC validation "
+"was performed and successful. The data was authenticated."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:252
+msgid "Specifying `trust-ad` in `/etc/resolv.conf` implies these assumptions:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:254
+msgid ""
+"The 127.0.0.53 name server is trusted to set the `ad` flag correctly in its "
+"responses. If it performs DNSSEC validation, it is trusted to perform this "
+"validation correctly, and set the `ad` flag accordingly. If it does not "
+"perform DNSSEC validation, then the `ad` flag will always be unset in the "
+"responses."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:255
+msgid "The network path between localhost and 127.0.0.53 is trusted."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:257
+msgid ""
+"When using `systemd-resolved` as a stub resolver, as configured above, the "
+"network path to the local DNS resolver is inherently trusted, as it is a "
+"localhost interface. However, the actual nameserver used is not 127.0.0.53; "
+"it depends on `systemd-resolved`'s configuration. Unless local DNSSEC "
+"validation is enabled, `systemd-resolved` will strip the ad bit from queries "
+"sent to the Validating Resolver and from the received responses."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:259
+msgid "This is the default case in Ubuntu systems."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:261
+msgid ""
+"Another valid configuration is to not use `systemd-resolved`, but rather "
+"point at the Validating Resolver of the network directly, like in this "
+"example:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:263
+msgid ""
+"nameserver 10.10.17.11\n"
+"options edns0 trust-ad\n"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:268
+msgid ""
+"The `trust-ad` configuration functions similarly to the previous scenario. "
+"The `ad` bit is set in outgoing queries, and the resolver trusts the `ad` "
+"bit in incoming responses. However, in this case, the nameserver is located "
+"at a different IP address on the network. This configuration relies on the "
+"same assumptions as before:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:270
+msgid ""
+"The 10.10.17.11 name server is trusted to perform DNSSEC validation and set "
+"the `ad` flag accordingly in its responses."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:271
+msgid "The network path between localhost and 10.10.17.11 is trusted."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:273
+msgid ""
+"As these assumptions have a higher chance of not being true, this is not the "
+"default configuration."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:275
+msgid ""
+"In any case, having a Validating Resolver in the network is a valid and very "
+"useful scenario, and good enough for most cases. And it has the extra "
+"benefit that the DNSSEC validation is done only once, at the resolver, for "
+"all clients on the network."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:277
+msgid "Local DNSSEC validation"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:279
+msgid ""
+"Some stub resolvers, such as systemd-resolved, can perform DNSSEC validation "
+"locally. This eliminates the risk of network attacks between the resolver "
+"and the client, as they reside on the same system. However, local DNSSEC "
+"validation introduces additional overhead in the form of multiple DNS "
+"queries. For each DNS query, the resolver must fetch the desired record, its "
+"digital signature, and the corresponding public key. This process can "
+"increase latency, and with multiple clients on the same network requesting "
+"the same records, that's duplicated work."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:281
+msgid ""
+"In general, local DNSSEC validation is still the more secure approach, "
+"validating and authenticating the DNS resource records end-to-end, without "
+"the need to trust any DNS server along the way. Besides this, {term}`DNS-"
+"over-TLS (DoT) <DoT>` or {term}`DNS-over-HTTPS (DoH) <DoH>` could be used to "
+"increase privacy, by encrypting the DNS connection between your local client "
+"and the remote Recursive Resolver."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:283
+msgid ""
+"As an example, let's perform the same query using `systemd-resolved` with "
+"and without local DNSSEC validation enabled."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:285
+msgid ""
+"Without local DNSSEC validation. First, let's show it's disabled indeed:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:-1
+msgid ""
+"Global: no\n"
+"Link 44 (eth0): no"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:298
+msgid "Now we perform the query:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:-1
+msgid ""
+"isc.org IN MX 10 mx.ams1.isc.org                            -- link: eth0\n"
+"isc.org IN MX 5 mx.pao1.isc.org                             -- link: eth0\n"
+"\n"
+"-- Information acquired via protocol DNS in 37.2ms.\n"
+"-- Data is authenticated: no; Data was acquired via local or encrypted "
+"transport: no\n"
+"-- Data from: network"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:315
+msgid "Notice the `Data is authenticated: no` in the result."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:317
+msgid "Now we enable local DNSSEC validation:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:327
+msgid "And repeat the query:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:-1
+msgid ""
+"isc.org IN MX 5 mx.pao1.isc.org                             -- link: eth0\n"
+"isc.org IN MX 10 mx.ams1.isc.org                            -- link: eth0\n"
+"\n"
+"-- Information acquired via protocol DNS in 3.0ms.\n"
+"-- Data is authenticated: yes; Data was acquired via local or encrypted "
+"transport: no\n"
+"-- Data from: network"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:344
+msgid "There is a tiny difference in the output:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:346
+msgid "-- Data is authenticated: yes\n"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:350
+msgid ""
+"This shows that local DNSSEC validation was applied, and the result is "
+"authenticated."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:352
+msgid "What happens when DNSSEC validation fails"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:354
+msgid ""
+"When DNSSEC validation fails, how this error is presented to the user "
+"depends on multiple factors."
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:356
+msgid ""
+"For example, if the DNS client is not performing DNSSEC validation, and "
+"relying on a Validating Resolver for that, typically what the client will "
+"see is a generic failure. For example:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:-1
+msgid ""
+"www.dnssec-failed.org: resolve call failed: Could not resolve 'www.dnssec-"
+"failed.org', server or network returned error SERVFAIL"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:368
+msgid ""
+"The Validating Resolver logs, however, will have more details about what "
+"happened:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:370
+msgid ""
+"Oct 22 17:14:50 n-dns named[285]: validating dnssec-failed.org/DNSKEY: no "
+"valid signature found (DS)\n"
+"Oct 22 17:14:50 n-dns named[285]: no valid RRSIG resolving 'dnssec-"
+"failed.org/DNSKEY/IN': 68.87.68.244#53\n"
+"...\n"
+"Oct 22 17:14:52 n-dns named[285]: broken trust chain resolving 'www.dnssec-"
+"failed.org/AAAA/IN': 68.87.72.244#53\n"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:377
+msgid ""
+"In contrast, when DNSSEC validation is being performed locally, the error is "
+"more specific:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:-1
+msgid ""
+"www.dnssec-failed.org: resolve call failed: DNSSEC validation failed: no-"
+"signature"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:396
+msgid ""
+"But even when the validation is local, simpler clients might not get the "
+"full picture, and still just return a generic error:"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:-1
+msgid "Host www.dnssec-failed.org not found: 2(SERVFAIL)"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:408
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:410
+msgid ""
+"[DNSSEC - What Is It and Why Is It Important](https://www.icann.org/"
+"resources/pages/dnssec-what-is-it-why-important-2019-03-05-en)"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:411
+msgid ""
+"[Tool to visualize the DNSSEC chain of trust of a domain](https://"
+"dnsviz.net/)"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:412
+msgid ""
+"[DANE](https://en.wikipedia.org/wiki/DNS-"
+"based_Authentication_of_Named_Entities)"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:413
+msgid ""
+"[RFC 4255](https://datatracker.ietf.org/doc/html/rfc4255) - Using DNS to "
+"Securely Publish Secure Shell (SSH) Key Fingerprints"
+msgstr ""
+
+#: ../../../explanation/security/dnssec/about-dnssec.md:414
+msgid "{ref}`dnssec-troubleshooting`"
+msgstr ""

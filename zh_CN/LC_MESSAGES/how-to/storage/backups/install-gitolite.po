@@ -1,0 +1,324 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/storage/backups/install-gitolite.md:0
+msgid ""
+"Set up Gitolite for hosting and managing git repositories for collaboration, "
+"using fine-grained access control and SSH key authentication."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:7
+msgid "Topics: How-to Storage"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:13
+msgid "How to set up Gitolite"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:15
+msgid ""
+"{term}`Gitolite` allows you to setup git hosting on a central server, with "
+"fine-grained access control and many more powerful features."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:17
+msgid ""
+"You can use your served repositories as `git remote` in the form of "
+"`git@yourserver:some/repo/path`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:19
+msgid ""
+"Gitolite stores [\"bare git\"](https://git-scm.com/docs/"
+"gitglossary#Documentation/gitglossary.txt-"
+"aiddefbarerepositoryabarerepository) repositories at a location of your "
+"choice, usually `/home/git`. It has its independent user realm, each user is "
+"created by assigning their {term}`SSH-key`. The repositories itself are "
+"owned by one system user of your choice, usually `git`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:23
+msgid "Install a Gitolite server"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:25
+msgid "Gitolite can be installed with the following command."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:35
+msgid ""
+"The install automation will ask for a path or content of your `admin` SSH "
+"key. For a better control & understanding of your setup we recommend to "
+"leave that prompt empty (so you can use `git` as the username instead of the "
+"default `gitolite3`, and customize the storage path)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:39
+msgid "Configure Gitolite"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:41
+msgid ""
+"Gitolite stores its configuration in a git repository (called `gitolite-"
+"admin`), so there's no configuration in `/etc`. This configuration "
+"repository manages all other git repositories, users and their permissions."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:44
+msgid ""
+"Create a `git` user for Gitolite to use for the service (you can adjust the "
+"git repository storage path as the `--home` directory):"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:54
+msgid ""
+"To access the config repository, we now register the administrator's public "
+"{term}`SSH-key` to Gitolite. If you have not yet configured an SSH key, "
+"refer to the section on {ref}`SSH keys in our OpenSSH guide <openssh-"
+"server>`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:57
+msgid ""
+"We copy it to `/tmp` so our new `git` user is allowed to read the file to "
+"import it. Please adjust the path to the desired admin user's {term}`SSH-"
+"key` (and algorithm, like `id_rsa.pub`)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:69
+msgid ""
+"As the `git` user, proceed to import the administrator's key into Gitolite "
+"(it will get the `admin` username due to that key's filename)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:79
+msgid "This command creates several files in `git`'s home directory:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:81
+msgid "A global config in `~git/.gitolite.rc`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:82
+msgid "`~git/projects.list` as repository overview"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:83
+msgid ""
+"`~git/.ssh/authorized_keys` with `command=` to force running Gitolite in "
+"`ssh` connections"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:84
+msgid "Later it will contain the `ssh` public key for each user you configured"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:85
+msgid ""
+"The 'bare' management repository in `~git/repositories/gitolite-admin.git`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:86
+msgid ""
+"`~git/.gitolite`: current configuration, logs, and latest state of `gitolite-"
+"admin`"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:88
+msgid ""
+"You should not change these files - as they are managed through a cloned "
+"copy of `gitolite-admin` (see below)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:90
+msgid ""
+"To try if the setup worked, try `ssh` as the user owning the admin key we "
+"just added, so see the _Gitolite repository overview_:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:-1
+msgid ""
+"hello admin, this is git@your-gitolite-server running gitolite3\n"
+"\n"
+" R W\tgitolite-admin\n"
+" R W\ttesting"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:106
+msgid "Managing Gitolite users and repositories"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:108
+msgid ""
+"To configure Gitolite users, repositories and permissions, clone the "
+"configuration repository. `$yourserver` can be an IP address, hostname, or "
+"just `localhost` for your current machine."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:119
+msgid ""
+"To apply configuration change, commit them in the repository and **push the "
+"changes** back to the server with:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:136
+msgid "The `gitolite-admin` contains two subdirectories:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:137
+msgid "**`keydir`** (which contains the list of users' public SSH keys)"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:138
+msgid "**`conf`** (which contains configuration files)"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:141
+msgid "Adding a Gitolite user"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:143
+msgid ""
+"Gitolite users are virtual - they are not a system username (from {term}"
+"`nsswitch <NSS>`)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:145
+msgid ""
+"Obtain their SSH public key (from their machine in `~user/.ssh/"
+"id_<name>.pub`) and add it to the `keydir` directory as `<desired-"
+"username>.pub` in the `gitolite-admin` repository, then commit and push the "
+"changes."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:148
+msgid "Deleting a Gitolite user"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:150
+msgid ""
+"You only need to delete their public key files in the `gitolite-admin` "
+"repository under `keydir/`. Commit and push the changes."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:153
+msgid "Managing repositories"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:155
+msgid ""
+"To manage repositories and groups, change the `gitolite-admin` repository in "
+"`conf/gitolite.conf`. You can specify the list of repositories followed by "
+"some access rules. When you commit and push your changes, gitolite applies "
+"them."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:160
+msgid "Example configuration"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:162
+msgid ""
+"# Gitolite config\n"
+"# Users are created by having their public key in keydir/$username.pub\n"
+"\n"
+"# Group creation\n"
+"@bestproject          = name1 name2\n"
+"@projectwatchers      = name3 @bestproject\n"
+"\n"
+"# This repo itself\n"
+"repo    gitolite-admin\n"
+"        RW+     =   admin\n"
+"        R       =   alice\n"
+"\n"
+"# A repo with access to anybody\n"
+"repo    testing\n"
+"        RW+     = @all\n"
+"\n"
+"# A repo with special privileges, to tags and branches\n"
+"repo    some/awesome/project\n"
+"        RW                      =   alice @bestproject\n"
+"        RW+                     =   bob\n"
+"        RW+   dev/              =   @bestproject\n"
+"        R                       =   @projectwatchers carol\n"
+"# bestproject members and alice can push code (but not force-push)\n"
+"# bestproject members can force-push branches starting with dev/\n"
+"# bob can forcepush anything\n"
+"# projectwatchers and carol have readonly access\n"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:191
+msgid ""
+"For more advanced permission configuration (restricting tags, "
+"branches, ...), please see the examples in the upstream documentation [page "
+"1](https://gitolite.com/gitolite/conf.html) and [page 2](https://"
+"gitolite.com/gitolite/conf-2.html)."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:194
+msgid "Using your server"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:196
+msgid ""
+"Now you can use your newly set up Gitolite server as a regular `git remote`."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:198
+msgid ""
+"Once a user is created and has permissions, they can access the repositories."
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:200
+msgid "As a fresh clone:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:210
+msgid "Or as a remote to an existing repository:"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:220
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:222
+msgid ""
+"[Gitolite's code repository](https://github.com/sitaramc/gitolite) provides "
+"access to source code"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:223
+msgid ""
+"[Gitolite's documentation](https://gitolite.com/gitolite/) includes more "
+"detailed configuration guides and a \"fool-proof setup\", with how-tos for "
+"common tasks"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:224
+msgid ""
+"Gitolite's maintainer has written a book, [Gitolite Essentials](https://"
+"www.packtpub.com/en-us/product/gitolite-essentials-9781783282388), for more "
+"in-depth information about the software"
+msgstr ""
+
+#: ../../../how-to/storage/backups/install-gitolite.md:225
+msgid ""
+"General information about `git` itself can be found at the [Git homepage]"
+"(https://git-scm.com/)"
+msgstr ""

@@ -1,0 +1,676 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:0
+msgid ""
+"Understand CPU affinity, NUMA memory policies, and CPU isolation on Ubuntu "
+"Server, including taskset, numactl, and isolcpus."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:8
+msgid "CPU affinity, NUMA placement, and isolation"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:11
+msgid ""
+"System tuning tools are either about better understanding the system's "
+"performance, or applying such knowledge to improve it. See our common {ref}"
+"`system tuning thoughts<explanation-system-tuning-disclaimer>` for some "
+"generally applicable considerations about that."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:17
+msgid ""
+"Controlling where a workload runs cuts contention for central processing "
+"unit ({term}`CPU`) resources and reduces memory latency. Without care, "
+"manual restrictions can also leave cores idle or overload a single memory "
+"node. This guide covers CPU affinity, non-uniform memory access ({term}"
+"`NUMA`) policies, CPU isolation, and how they interact."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:23
+msgid ""
+"Manual placement works best when you already know how a workload uses "
+"threads, memory, and devices together. Always measure the default scheduler "
+"against a representative workload first, since tuning for lower latency can "
+"reduce overall throughput or starve background services."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:28
+msgid "CPU and memory topology"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:30
+msgid ""
+"A NUMA system groups CPUs and memory into nodes. A CPU can access memory on "
+"another node, but that access generally has higher latency than access to "
+"local memory. Nodes do not necessarily correspond one-to-one with processor "
+"sockets: a socket can contain several NUMA nodes."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:35
+msgid ""
+"{manpage}`lscpu(1)` maps logical CPU numbers to nodes, sockets, and cores. "
+"{manpage}`numactl(8)` reports the CPUs, memory capacity, free memory, and "
+"relative distances for each NUMA node. Ubuntu provides `lscpu` and {manpage}"
+"`taskset(1)` in the `util-linux` package; `numactl` and {manpage}"
+"`numastat(8)` are in the `numactl` package."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:41
+msgid "To inspect the topology visible to the kernel:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:-1
+msgid ""
+"CPU NODE SOCKET CORE ONLINE\n"
+"  0    0      0    0    yes\n"
+"  1    0      0    1    yes\n"
+"  2    1      0    2    yes\n"
+"  3    1      0    3    yes"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:-1
+msgid ""
+"available: 2 nodes (0-1)\n"
+"node 0 cpus: 0 1\n"
+"node 0 size: 1930 MB\n"
+"node 0 free: 1614 MB\n"
+"node 1 cpus: 2 3\n"
+"node 1 size: 1965 MB\n"
+"node 1 free: 1710 MB\n"
+"node distances:\n"
+"node     0    1\n"
+"   0:   10   20\n"
+"   1:   20   10"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:77
+msgid ""
+"CPU lists in `taskset` and `numactl` use logical CPU numbers, not core or "
+"socket numbers. With simultaneous multithreading (SMT), several logical CPUs "
+"share a physical core. Rows with the same socket and core identify these "
+"siblings. Consecutive CPU numbers are not necessarily separate cores or "
+"members of the same node."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:83
+msgid ""
+"In `numactl --hardware`, lower distance numbers indicate closer nodes. In "
+"this output, the relative access latency from a core to memory on the same "
+"node is 10, and the relative access latency to memory on the other node is "
+"20, which means that it would take twice as long. These numbers reflect "
+"relative distance rather than measured latency. If the command reports only "
+"node 0, there are no remote nodes to balance against, but CPU affinity still "
+"applies. Keep in mind that virtual machines (VMs) report the virtual "
+"topology presented by their hypervisor, which does not always mirror the "
+"host hardware (and the host would need to pin virtual CPUs to a topology "
+"that the guests can rely on)."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:93
+msgid ""
+"For cache sharing and the relationship between CPUs and attached devices, "
+"see {ref}`hardware topology with hwloc <perf-tune-hwloc>`."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:96
+msgid "CPU affinity"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:98
+msgid ""
+"CPU affinity is the set of logical CPUs on which a thread may run. The "
+"scheduler can move the thread within that set. Pinning a thread to a single "
+"CPU removes that choice; allowing several CPUs retains some scheduling "
+"flexibility."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:102
+msgid ""
+"The Linux scheduler already balances tasks for CPU locality. Setting "
+"explicit affinity helps when you need deterministic placement or want "
+"cooperating threads to share cache levels. However, it hurts performance "
+"when the chosen CPUs saturate while other cores sit idle. Affinity does not "
+"reserve CPU cycles, prevent other tasks from using those cores, or migrate "
+"existing memory."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:108
+msgid ""
+"The following examples assume that CPUs 2 and 3 are online and available to "
+"your workload. In the topology shown above, those two CPUs belong to node 1."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:111
+msgid ""
+"In the examples below, replace `./workload` with your executable and its "
+"arguments, and `1864` with the process ID (PID) of a running workload."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:114
+msgid "To start a program pinned to CPUs 2 and 3:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:124
+msgid ""
+"Spawned threads and child processes inherit this affinity mask, though "
+"applications can alter their own masks later."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:127
+msgid ""
+"When targeting a running process ID, `taskset` affects only the main thread "
+"unless you pass `--all-tasks` (`-a`) to include every thread. To query every "
+"thread in a process:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:-1
+msgid ""
+"pid 1864's current affinity list: 0,1\n"
+"pid 1866's current affinity list: 0,1\n"
+"pid 1867's current affinity list: 0,1\n"
+"pid 1868's current affinity list: 0,1"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:144
+msgid "To move all threads to CPUs 2 and 3:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:-1
+msgid ""
+"pid 1864's current affinity list: 0,1\n"
+"pid 1864's new affinity list: 2,3\n"
+"pid 1866's current affinity list: 0,1\n"
+"pid 1866's new affinity list: 2,3\n"
+"pid 1867's current affinity list: 0,1\n"
+"pid 1867's new affinity list: 2,3\n"
+"pid 1868's current affinity list: 0,1\n"
+"pid 1868's new affinity list: 2,3"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:163
+msgid ""
+"Take note of original affinity masks before altering them. Applying a single "
+"mask across an entire process overwrites any internal thread placement "
+"configured by the application. You can adjust your own processes, but "
+"changing tasks owned by another user requires root privileges. A process "
+"also cannot use CPUs disallowed by its control group (cgroup), regardless of "
+"requested affinity."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:170
+msgid ""
+"Affinity dictates where code runs, not how the scheduler shares time among "
+"tasks. Tools like {manpage}`nice(1)` and {manpage}`renice(1)` adjust "
+"relative scheduling priorities instead. Lower nice values grant higher "
+"priority, while higher values ensure background jobs yield to time-sensitive "
+"work."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:175
+msgid "NUMA memory policies"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:177
+msgid ""
+"CPU placement and memory placement are separate decisions. Under the default "
+"memory policy, the kernel generally allocates a new private memory page on "
+"the node of the CPU that first triggers a {term}`page fault` for it. This is "
+"often called *first-touch allocation*. If one thread initializes memory "
+"before worker threads start on other nodes, those workers can end up "
+"accessing remote memory."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:184
+msgid ""
+"Automatic NUMA balancing, when enabled, can move eligible memory pages and "
+"tasks to improve locality. Explicit CPU and memory restrictions limit the "
+"placements it can choose. Changing affinity with `taskset` does not itself "
+"migrate pages that a process has already allocated."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:189
+msgid ""
+"`numactl` launches a program with a CPU binding, a memory policy, or both. "
+"`--cpunodebind=0` selects the available CPUs belonging to node 0, whereas `--"
+"physcpubind=2-3` selects logical CPUs 2 and 3. Despite its name, `--"
+"physcpubind` does not select whole physical cores. Neither option sets a "
+"memory policy."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:195
+msgid ""
+"For memory placement, `numactl` provides options such as `--preferred` and "
+"`--membind`. While `--preferred` expresses a soft preference that falls back "
+"to other nodes under memory pressure, `--membind` strictly confines "
+"allocations to the specified nodes."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:200
+msgid "The main memory-policy choices are:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:206
+msgid "Option"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:207
+msgid "Allocation behavior"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:208
+msgid "Trade-off"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:210
+msgid "`--localalloc`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:211
+msgid ""
+"Prefer the node of the CPU making the allocation, with fallback to other "
+"nodes."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:212
+msgid "Locality follows the allocating thread, which may move between nodes."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:214
+msgid "`--preferred=0`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:215
+msgid "Prefer node 0, with fallback to other nodes."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:216
+msgid "Keeps a preferred location without making it a strict requirement."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:218
+msgid "`--membind=0`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:219
+msgid "Allocate only from node 0."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:220
+msgid ""
+"Allocation can fail when that node lacks memory, even if other nodes have "
+"free memory."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:222
+msgid "`--interleave=all`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:223
+msgid ""
+"Distribute allocations round-robin across the allowed nodes, with fallback "
+"under memory pressure."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:224
+msgid ""
+"Can spread memory-bandwidth demand but increases remote accesses for threads "
+"running on one node."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:227
+msgid ""
+"To run a workload on node 0 and prefer memory allocations from that same "
+"node:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:237
+msgid ""
+"To pin strictly to CPUs 2 and 3 and require memory allocation exclusively "
+"from node 1:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:248
+msgid ""
+"This policy applies to the launched process and its children. It governs "
+"future allocations rather than migrating existing shared or file-backed "
+"pages already resident in memory. NUMA-aware software can also configure "
+"policies for specific memory ranges programmatically using {manpage}"
+"`numa(3)` from the `libnuma-dev` package. As with CPU affinity, cgroup "
+"memory limits constrain the nodes available to the program."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:255
+msgid ""
+"`numactl --show` reports the policy of `numactl` itself, not an external "
+"running process. To inspect where a running workload holds resident memory "
+"across nodes, run `numastat -p`:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:-1
+msgid ""
+"\n"
+"Per-node process memory usage (in MBs) for PID 1864 (workload)\n"
+"                           Node 0          Node 1           Total\n"
+"                  --------------- --------------- ---------------\n"
+"Huge                         0.00            0.00            0.00\n"
+"Heap                         0.00            0.00            0.00\n"
+"Stack                        0.02            0.00            0.02\n"
+"Private                    578.89          190.78          769.67\n"
+"----------------  --------------- --------------- ---------------\n"
+"Total                      578.91          190.78          769.69"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:278
+msgid ""
+"This workload started on node 0 and was moved to the CPUs of node 1 by the "
+"earlier `taskset` command. Most of its memory remains on node 0, which is "
+"what makes those accesses remote."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:282
+msgid ""
+"The columns show memory resident on each node, in megabytes. They do not "
+"measure how often the CPUs access remote memory. Similarly, the `numa_hit` "
+"and `numa_miss` counters from `numastat` without arguments describe "
+"allocation decisions, not processor cache hits and misses. Memory on several "
+"nodes is not by itself evidence of a problem."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:288
+msgid "Placement for systemd services"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:290
+msgid ""
+"Changes made with `taskset` disappear when a service restarts. For "
+"persistent placement across restarts, systemd provides `CPUAffinity=`, "
+"`NUMAPolicy=`, and `NUMAMask=` in {manpage}`systemd.exec(5)`."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:294
+msgid ""
+"[Service]\n"
+"CPUAffinity=2-3\n"
+"NUMAPolicy=preferred\n"
+"NUMAMask=1\n"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:-1
+msgid ""
+"CPUAffinity=2-3\n"
+"NUMAPolicy=preferred\n"
+"NUMAMask=1"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:313
+msgid ""
+"These directives set initial process policies rather than dedicated CPU "
+"reservations. To enforce boundaries through cgroup cpuset controls, use "
+"`AllowedCPUs=` from {manpage}`systemd.resource-control(5)`. Constraining one "
+"service does not keep unconstrained units off the same CPUs."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:318
+msgid "CPU isolation"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:320
+msgid ""
+"Isolation shields designated CPUs from general system work and scheduler "
+"balancing. This prevents context switches from interrupting latency-"
+"sensitive tasks, but leaves fewer CPUs for the rest of the system. Pinning "
+"alone does not isolate cores: it only dictates where a workload runs, "
+"without keeping other tasks away."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:326
+msgid ""
+"The `isolcpus` kernel command-line parameter removes CPUs from normal "
+"scheduler load balancing. For example:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:329
+msgid "isolcpus=domain,2-3\n"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:333
+msgid ""
+"This removes logical CPUs 2 and 3 from standard scheduling domains. Tasks "
+"will not run on these cores unless assigned there explicitly using affinity "
+"masks or cpusets. Because the scheduler will not balance load across "
+"isolated cores automatically, you must position individual worker threads "
+"deliberately. Note that any other process with matching affinity can still "
+"run on these CPUs."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:339
+msgid ""
+"Domain isolation configured via `isolcpus` is locked at boot. Updating or "
+"clearing the isolated list requires a reboot. If you need dynamic isolation "
+"at runtime without rebooting, use cgroup v2 cpuset partitions instead. "
+"Limiting `cpuset.cpus` alone is not equivalent to an isolated scheduling "
+"partition; consult the kernel's CPU isolation documentation for partition "
+"setup requirements."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:346
+msgid "To inspect the active kernel parameters and isolated CPUs:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:-1
+msgid ""
+"BOOT_IMAGE=/vmlinuz-7.0.0-30-generic root=UUID=90d99162-58b5-439f-b459-"
+"a3d205abce11 ro console=tty1 console=ttyS0 isolcpus=domain,2-3"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:-1
+msgid "2-3"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:368
+msgid ""
+"An empty `isolated` file means no CPUs have this form of boot-time domain "
+"isolation. It does not report every form of isolation, such as runtime "
+"cpuset partitions."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:372
+msgid ""
+"`isolcpus=domain` only affects thread balancing. It does not disable device "
+"interrupts, suppress kernel background threads, or stop the scheduler clock "
+"tick. Hardware {term}`IRQ` steering ({manpage}`irqbalance(1)`) must be "
+"configured separately. You can combine isolation with `nohz_full` to disable "
+"the timer tick when a single task runs on a core, and `isolcpus=managed_irq` "
+"to divert managed device interrupts, though neither offers a complete "
+"guarantee against system jitter."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:381
+msgid ""
+"Reserve enough housekeeping CPUs for operating-system tasks, device drivers, "
+"and SSH access. Remember SMT siblings: an unconstrained task running on a "
+"sibling thread will still contend for execution pipelines on the same core. "
+"Always verify boot isolation on a test host with remote console access "
+"before modifying production bootloaders."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:388
+msgid "Placement for virtual machines and packet processing"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:390
+msgid ""
+"For virtual machines managed by {ref}`libvirt`, pinning and memory policies "
+"belong in the host's domain XML. A guest's virtual CPU ({term}`vCPU`) index "
+"does not map directly to host CPU numbers: setting affinity inside the VM "
+"only constrains guest processes to guest vCPUs, leaving the hypervisor's "
+"underlying execution threads floating across the host."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:396
+msgid "Libvirt separates these controls:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "Domain setting"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "Purpose"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "`cputune/vcpupin`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "Map each guest vCPU to an allowed set of host logical CPUs."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "`cputune/emulatorpin`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "Place emulator threads separately from vCPU threads."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "`cputune/iothreadpin`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "Place configured input/output (I/O) threads."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "`numatune/memory`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "Set the host NUMA memory policy and node set for the guest."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "`cpu/numa`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:380
+msgid "Describe the NUMA topology visible inside the guest."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:406
+msgid ""
+"Guest-visible topology alone does not establish host placement. A practical "
+"configuration pins a guest's vCPU threads and memory to matching host nodes, "
+"while leaving enough host capacity for emulator and I/O work. Strict memory "
+"binding can prevent a guest from starting if the chosen nodes run out of "
+"memory. Host CPU and node numbers also need adjustment when migrating guests "
+"between physical hosts. See {ref}`libvirt` for guest-management instructions "
+"and the upstream references below for domain configuration details."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:414
+msgid "Checking the effect"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:416
+msgid ""
+"Verify affinity masks and node-resident memory with `taskset --all-tasks --"
+"pid --cpu-list` and `numastat -p`. To monitor CPU utilization and voluntary "
+"or involuntary context switches per thread, use {manpage}`pidstat(1)` from "
+"the `sysstat` package:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:-1
+msgid ""
+"Linux 7.0.0-30-generic (numa2) \t09/15/26 \t_x86_64_\t(4 CPU)\n"
+"\n"
+"18:49:51      UID      TGID       TID    %usr %system  %guest   %wait    "
+"%CPU   CPU  Command\n"
+"18:49:52        0      1864         -  200.00    0.00    0.00    0.00  "
+"200.00     1  workload\n"
+"18:49:52        0         -      1864    0.00    0.00    0.00    0.00    "
+"0.00     1  |__workload\n"
+"18:49:52        0         -      1866   69.00    0.00    0.00   31.00   "
+"69.00     2  |__workload\n"
+"18:49:52        0         -      1867   65.00    0.00    0.00   36.00   "
+"65.00     2  |__workload\n"
+"18:49:52        0         -      1868   68.00    0.00    0.00   33.00   "
+"68.00     3  |__workload\n"
+"\n"
+"18:49:51      UID      TGID       TID   cswch/s nvcswch/s  Command\n"
+"18:49:52        0      1864         -      0.00      0.00  workload\n"
+"18:49:52        0         -      1864      0.00      0.00  |__workload\n"
+"18:49:52        0         -      1866      0.00    115.00  |__workload\n"
+"18:49:52        0         -      1867      0.00    129.00  |__workload\n"
+"18:49:52        0         -      1868      0.00    115.00  |__workload"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:445
+msgid ""
+"This command takes a 1-second sample across all threads of PID 1864 "
+"(omitting final summary averages). Note that the `CPU` column shows which "
+"core ran the task during that snapshot, not its allowed mask, and context-"
+"switch counts do not measure cross-node migrations. Always measure "
+"application throughput and latency under identical load before and after "
+"tuning: verifying an affinity mask only confirms that placement took effect, "
+"not that it improved performance."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:453
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:455
+msgid ""
+"{manpage}`sched_setaffinity(2)` for affinity inheritance and restrictions"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:456
+msgid ""
+"{manpage}`numa(7)` and {manpage}`set_mempolicy(2)` for Linux NUMA policy "
+"semantics"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:458
+msgid ""
+"[Linux kernel CPU isolation documentation](https://www.kernel.org/doc/html/"
+"latest/admin-guide/cpu-isolation.html)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:460
+msgid ""
+"[Linux kernel parameters](https://www.kernel.org/doc/html/latest/admin-guide/"
+"kernel-parameters.html) for `isolcpus` and `nohz_full`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:463
+msgid ""
+"[Control group v2 cpuset controller](https://www.kernel.org/doc/html/latest/"
+"admin-guide/cgroup-v2.html#cpuset)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/cpu-affinity-numa-placement.md:465
+msgid ""
+"[Libvirt CPU tuning](https://libvirt.org/formatdomain.html#cpu-tuning) and "
+"[NUMA node tuning](https://libvirt.org/formatdomain.html#numa-node-tuning)"
+msgstr ""

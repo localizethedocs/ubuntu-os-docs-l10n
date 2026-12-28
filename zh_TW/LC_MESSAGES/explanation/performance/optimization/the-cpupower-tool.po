@@ -1,0 +1,444 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:0
+msgid ""
+"Learn about CPU governors and the cpupower tool for managing CPU frequency "
+"scaling and power management on Ubuntu Server."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:7
+msgid "Topics: Explanation Performance"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:13
+msgid "The cpupower tool"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:16
+msgid ""
+"System tuning tools are either about better understanding the system's "
+"performance, or applying such knowledge to improve it. See our common {ref}"
+"`system tuning thoughts<explanation-system-tuning-disclaimer>` for some "
+"generally applicable considerations about that."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:22
+msgid ""
+"This page is about the `cpupower` tool, which can be handy to inspect and "
+"manage the CPU power settings. This is mostly controlled via {ref}`cpu-power-"
+"states` which are important to be understood before taking action."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:26
+msgid "Monitor CPU frequency"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:28
+msgid ""
+"Before changing anything, look at the current frequencies via `cpupower "
+"monitor`. Many systems have various potential monitors, and by default one "
+"sees all of them which can be quite confusing. Therefore start with looking "
+"at the available power monitors."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:33
+msgid ""
+"Command (list all available `cpupower` monitors available on the system):"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:-1
+msgid ""
+"Monitor \"Nehalem\" (4 states) - Might overflow after 922000000 s\n"
+"  C3\t[C] -> Processor Core C3\n"
+"  C6\t[C] -> Processor Core C6\n"
+"  PC3\t[P] -> Processor Package C3\n"
+"  PC6\t[P] -> Processor Package C6\n"
+"Monitor \"Mperf\" (3 states) - Might overflow after 922000000 s\n"
+"  C0\t[T] -> Processor Core not idle\n"
+"  Cx\t[T] -> Processor Core in an idle state\n"
+"  Freq\t[T] -> Average Frequency (including boost) in MHz\n"
+"Monitor \"RAPL\" (4 states) - Might overflow after 8640000 s\n"
+"  pack\t[M] -> \n"
+"  dram\t[M] -> \n"
+"  core\t[M] -> \n"
+"  unco\t[M] -> \n"
+"Monitor \"Idle_Stats\" (9 states) - Might overflow after 4294967295 s\n"
+"  POLL\t[T] -> CPUIDLE CORE POLL IDLE\n"
+"  C1\t[T] -> MWAIT 0x00\n"
+"  C1E\t[T] -> MWAIT 0x01\n"
+"  C3\t[T] -> MWAIT 0x10\n"
+"  C6\t[T] -> MWAIT 0x20\n"
+"  C7s\t[T] -> MWAIT 0x33\n"
+"  C8\t[T] -> MWAIT 0x40\n"
+"  C9\t[T] -> MWAIT 0x50\n"
+"  C10\t[T] -> MWAIT 0x60"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:68
+msgid ""
+"This example output is from a common consumer laptop. Here we can see that "
+"the machine has four available monitors shown in `\"`."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:71
+msgid "`Nehalem` - Hardware specific C states."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:72
+msgid ""
+"`Mperf` - Average of frequencies and time in active (`C0`) or sleep (`Cx`) "
+"states."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:73
+msgid ""
+"`RAPL` - Running Average Power Limit covering different system elements."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:74
+msgid ""
+"`Idle_Stats` - Statistics of the `cpuidle` kernel subsystem (software based)."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:76
+msgid "Those counters can represent different system units:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:78
+msgid "[T] -> Thread"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:79
+msgid "[C] -> Core"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:80
+msgid "[P] -> Processor Package (Socket)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:81
+msgid "[M] -> Machine/Platform wide counter"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:83
+msgid ""
+"So if we want to know what frequency the CPU threads were in (`Mperf`) and "
+"what was consumed at the different system levels of package, dram, core and "
+"{spellexception}`uncore` (RAPL) averages over a minute (`-i <seconds>`) we "
+"would run:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:35
+msgid "<spellexception>uncore</spellexception>"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:87
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:109
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:153
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:219
+msgid "Command:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:-1
+msgid ""
+"    | Mperf              || RAPL\n"
+" CPU| C0   | Cx   | Freq || pack    | dram    | core    | unco\n"
+"   0| 61,83| 38,17|  1850||616950936|145911797|375373063|71556823\n"
+"   1| 62,03| 37,97|  1848||616950936|145911797|375373063|71556823\n"
+"   2| 65,51| 34,49|  1852||616950936|145911797|375373063|71556823\n"
+"   3| 62,04| 37,96|  1852||616950936|145911797|375373063|71556823"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:104
+msgid "Get details about the boundaries for the CPU frequency"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:106
+msgid ""
+"There are more details influencing the CPU frequency, such as the driver "
+"used to control the hardware, the min and max frequencies, and potential "
+"boost states. These can be collected with `cpupower frequency-info`"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:-1
+msgid ""
+"analyzing CPU 8:\n"
+"  driver: amd-pstate-epp\n"
+"  CPUs which run at the same hardware frequency: 8\n"
+"  CPUs which need to have their frequency coordinated by software: 8\n"
+"  energy performance preference: balance_performance\n"
+"  hardware limits: 400 MHz - 5.14 GHz\n"
+"  available cpufreq governors: performance powersave\n"
+"  current policy: frequency should be within 1.10 GHz and 5.14 GHz.\n"
+"                  The governor \"powersave\" may decide which speed to use\n"
+"                  within this range.\n"
+"  current CPU frequency: 2.63 GHz (asserted by call to kernel)\n"
+"  boost state support:\n"
+"    Supported: yes\n"
+"    Active: yes\n"
+"  amd-pstate limits:\n"
+"    Highest Performance: 196. Maximum Frequency: 5.14 GHz.\n"
+"    Nominal Performance: 145. Nominal Frequency: 3.80 GHz.\n"
+"    Lowest Non-linear Performance: 42. Lowest Non-linear Frequency: 1.10 "
+"GHz.\n"
+"    Lowest Performance: 16. Lowest Frequency: 400 MHz.\n"
+"    Preferred Core Support: 1. Preferred Core Ranking: 220."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:140
+msgid ""
+"By default this checks the CPU it is executed on. The argument `-c` can be "
+"set to either a number representing a core or `all` to get the info for all "
+"available CPUs."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:144
+msgid "Get details about the idle states"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:146
+msgid ""
+"[Idle states](https://docs.kernel.org/admin-guide/pm/cpuidle.html) represent "
+"situations when a CPU enters a state of suspension to save power. The tool "
+"`cpupower idle-info` reports about the available idle states, their "
+"description and attributes. These can be useful when debugging CPU "
+"performance if one is curious about the details of a given state after "
+"running `cpupower monitor` above."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:-1
+msgid ""
+"CPUidle driver: intel_idle\n"
+"CPUidle governor: menu\n"
+"analyzing CPU 0:\n"
+"\n"
+"Number of idle states: 9\n"
+"Available idle states: POLL C1 C1E C3 C6 C7s C8 C9 C10\n"
+"POLL:\n"
+"Flags/Description: CPUIDLE CORE POLL IDLE\n"
+"Latency: 0\n"
+"Usage: 26053898\n"
+"Duration: 695768311\n"
+"C1:\n"
+"Flags/Description: MWAIT 0x00\n"
+"Latency: 2\n"
+"Usage: 263751626\n"
+"Duration: 21296361635\n"
+"C1E:\n"
+"Flags/Description: MWAIT 0x01\n"
+"Latency: 10\n"
+"Usage: 1071864698\n"
+"Duration: 122465703132\n"
+"C3:\n"
+"Flags/Description: MWAIT 0x10\n"
+"Latency: 70\n"
+"Usage: 941753727\n"
+"Duration: 117177626397\n"
+"C6:\n"
+"Flags/Description: MWAIT 0x20\n"
+"Latency: 85\n"
+"Usage: 2580936435\n"
+"Duration: 1258804567087\n"
+"C7s:\n"
+"Flags/Description: MWAIT 0x33\n"
+"Latency: 124\n"
+"Usage: 2946723\n"
+"Duration: 1783856599\n"
+"C8:\n"
+"Flags/Description: MWAIT 0x40\n"
+"Latency: 200\n"
+"Usage: 1580297534\n"
+"Duration: 1234136981613\n"
+"C9:\n"
+"Flags/Description: MWAIT 0x50\n"
+"Latency: 480\n"
+"Usage: 2015405\n"
+"Duration: 3198208930\n"
+"C10:\n"
+"Flags/Description: MWAIT 0x60\n"
+"Latency: 890\n"
+"Usage: 511786893\n"
+"Duration: 1546264384800"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:215
+msgid ""
+"After reading a bit (much more in the _Further reading_ section) into C-"
+"states, P-states and Idle states we can also re-run `cpupower monitor` "
+"without filtering as now the further columns can be related to the above "
+"output."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:-1
+msgid ""
+"    | Nehalem                   || Mperf              || "
+"RAPL                           || Idle_Stats\n"
+" CPU| C3   | C6   | PC3  | PC6  || C0   | Cx   | Freq || pack | dram | core "
+"| unco      || POLL | C1   | C1E  | C3   | C6   | C7s  | C8   | C9   | C10\n"
+"   0|  2,99| 11,92|  0,00|  0,00|| 70,98| 29,02|  1991||13733058|2706597|"
+"7438396|3080986||  0,05|  1,84|  5,01|  3,87| 14,05|  0,06|  3,81|  0,00|  "
+"0,04\n"
+"   1|  3,58| 14,84|  0,00|  0,00|| 67,65| 32,35|  1991||13733058|2706597|"
+"7438396|3080986||  0,07|  1,87|  5,42|  4,46| 17,21|  0,36|  2,73|  0,00|  "
+"0,00\n"
+"   2|  3,99|  7,15|  0,00|  0,00|| 73,25| 26,75|  1990||13733058|2706597|"
+"7438396|3080986||  0,09|  1,95|  8,76|  5,20|  9,44|  0,01|  1,12|  0,04|  "
+"0,00\n"
+"   3|  3,86| 13,68|  0,00|  0,00|| 68,40| 31,60|  1990||13733058|2706597|"
+"7438396|3080986||  0,03|  2,52|  6,35|  4,92| 15,97|  0,00|  1,52|  0,00|  "
+"0,00"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:236
+msgid "What should I do with all of this?"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:238
+msgid ""
+"All this information is usually only _data_ without any insight until you "
+"either:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:241
+msgid ""
+"compare them with historical data (it is generally recommended to gather "
+"performance and power metrics regularly to be able to compare them to the "
+"healthy state in case of any debugging scenario), or"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:242
+msgid "compare them with your expectations and act on any mismatch"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:244
+msgid "Does it match what you expect?"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:246
+msgid ""
+"One might have expectations about the behavior of a system. Examples are:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:248
+msgid "I'm not doing much -- it should be idling most of the time"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:249
+msgid "I have a very busy workload, I expect it to run at highest frequency"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:250
+msgid ""
+"I do not expect my workload to allow the system to go into low power states"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:252
+msgid ""
+"You can hold any of these assumptions against the output of `cpupower "
+"monitor` and verify that they are true. If they are not, use `cpupower "
+"frequency-info` to check if the current constraints match what you think. "
+"And use `cpupower frequency-set` (below) to set a different governor if "
+"needed."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:257
+msgid "Control the CPU governors and CPU frequency"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:259
+msgid ""
+"An administrator can execute the `cpupower` command to set the CPU governor."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:261
+msgid "Command (set the CPU governor to `performance` mode on all CPUs):"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:271
+msgid ""
+"Since all commands of `cpupower` can be for a sub-set of CPUs, one can use `-"
+"c` here as well if that matches what is needed for more complex scenarios."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:274
+msgid "Command (Set `conservative` on the first 8 cores in a system):"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:284
+msgid "Powertop"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:286
+msgid ""
+"`powertop` supports the user in identifying reasons for unexpected high "
+"power consumption by listing reasons to wake up from low power states. The "
+"look and feel aligns with the well known `top`. `powertop` is not installed "
+"by default, before trying run `sudo apt install powertop`. This command "
+"needs elevated permissions, so run it with `sudo`."
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:300
+msgid "It has six tabs for the various areas of interest:"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:302
+msgid "Overview - frequency and reason for activity"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:303
+msgid "Idle stats - time spent in the different idle states"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:304
+msgid "Frequency stats - current frequency per core"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:305
+msgid "Device stats - activity of devices"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:306
+msgid ""
+"Tunables - a list of system tunables related to power (ratings are to save "
+"power, you might have some `Bad` for that being considered better for "
+"performance)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:307
+msgid "WakeUp - device wake-up status"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:309
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:311
+msgid ""
+"[Intel Frequency scaling](https://docs.kernel.org/admin-guide/pm/"
+"intel_uncore_frequency_scaling.html)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:312
+msgid "[Idle states](https://docs.kernel.org/admin-guide/pm/cpuidle.html)"
+msgstr ""
+
+#: ../../../explanation/performance/optimization/the-cpupower-tool.md:313
+msgid "[C-states](https://docs.kernel.org/admin-guide/pm/intel_idle.html)"
+msgstr ""

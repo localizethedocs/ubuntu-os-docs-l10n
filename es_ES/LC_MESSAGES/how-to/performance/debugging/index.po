@@ -1,0 +1,68 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/performance/debugging/index.md:0
+msgid ""
+"Understanding debugging tools on Ubuntu Server including debuginfod and "
+"debug symbols, as well as the use of eBPF for system analysis."
+msgstr ""
+
+#: ../../../how-to/performance/debugging/index.md:7
+msgid "Topics: Index Performance"
+msgstr ""
+
+#: ../../../how-to/performance/debugging/index.md:13
+msgid "Debugging"
+msgstr ""
+
+#: ../../../how-to/performance/debugging/index.md:15
+msgid ""
+"These pages are for those interested in deeper debugging and analysis on an "
+"Ubuntu system."
+msgstr ""
+
+#: ../../../how-to/performance/debugging/index.md:17
+msgid "{ref}`About debuginfod <about-debuginfod>`"
+msgstr ""
+
+#: ../../../how-to/performance/debugging/index.md:18
+msgid "{ref}`Debug symbol packages <debug-symbol-packages>`"
+msgstr ""
+
+#: ../../../how-to/performance/debugging/index.md:19
+msgid ""
+"{ref}`Introduction to eBPF <introduction-to-ebpf>` discusses eBPF, which is "
+"a lightweight VM that runs in the kernel space"
+msgstr ""
+
+#: ../../../how-to/performance/debugging/index.md:20
+msgid ""
+"{ref}`Kernel crash dump <kernel-crash-dump>` shows how to use the kernel "
+"crash dump utility"
+msgstr ""
+
+#: ../../../how-to/performance/debugging/index.md:31
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/performance/debugging/index.md:33
+msgid ""
+"External: [The Ubuntu Project documentation](https://"
+"documentation.ubuntu.com/project/contributors/debugging/)"
+msgstr ""

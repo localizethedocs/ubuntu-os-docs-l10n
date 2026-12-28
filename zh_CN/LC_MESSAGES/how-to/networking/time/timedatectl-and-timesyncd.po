@@ -1,0 +1,170 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:0
+msgid ""
+"Configure timedatectl and timesyncd for time synchronization on Ubuntu as an "
+"alternative to chrony for network time protocol services."
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:7
+msgid "Topics: How-to Networking"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:13
+msgid "Synchronize time using timedatectl and timesyncd"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:15
+msgid ""
+"Ubuntu can use `timedatectl` and `timesyncd` for synchronizing time, which "
+"can be installed as follows. `systemd-timesyncd` used to be part of the "
+"default installation, but was replaced by `chrony` since Ubuntu 25.10. You "
+"can optionally use `chrony` as a {ref}`Network Time Security (NTS) client "
+"<chrony-client>` or to {ref}`serve the Network Time Protocol <serve-ntp-with-"
+"chrony>`."
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:25
+msgid "In this guide, we will show you how to configure these services."
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:28
+msgid ""
+"If `chrony` is installed, `timedatectl` steps back to let `chrony` handle "
+"timekeeping. This ensures that no two time-syncing services will be in "
+"conflict."
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:31
+msgid "Check status of `timedatectl`"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:33
+msgid ""
+"The current status of time and time configuration via `timedatectl` and "
+"`timesyncd` can be checked with the `timedatectl status` command, which will "
+"produce output like this:"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:-1
+msgid ""
+"               Local time: Wed 2023-06-14 12:05:11 BST\n"
+"           Universal time: Wed 2023-06-14 11:05:11 UTC\n"
+"                 RTC time: Wed 2023-06-14 11:05:11\n"
+"                Time zone: Europe/Isle_of_Man (BST, +0100)\n"
+"System clock synchronized: yes\n"
+"              NTP service: active\n"
+"          RTC in local TZ: no"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:46
+msgid "If `chrony` is running, it will automatically switch to:"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:-1
+msgid ""
+"[...]\n"
+" systemd-timesyncd.service active: no "
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:54
+msgid "Configure `timedatectl`"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:56
+msgid ""
+"By using `timedatectl`, an admin can control the timezone, how the system "
+"clock should relate to the `hwclock` and whether permanent synchronization "
+"should be enabled. See `man timedatectl` for more details."
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:58
+msgid "Check status of `timesyncd`"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:60
+msgid ""
+"`timesyncd` itself is a normal service, so you can check its status in more "
+"detail using:"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:-1
+msgid ""
+"      systemd-timesyncd.service - Network Time Synchronization\n"
+"       Loaded: loaded (/lib/systemd/system/systemd-timesyncd.service; "
+"enabled; vendor preset: enabled)\n"
+"       Active: active (running) since Fri 2018-02-23 08:55:46 UTC; 10s ago\n"
+"         Docs: man:systemd-timesyncd.service(8)\n"
+"     Main PID: 3744 (systemd-timesyn)\n"
+"       Status: \"Synchronized to time server 91.189.89.198:123 "
+"(ntp.ubuntu.com).\"\n"
+"        Tasks: 2 (limit: 4915)\n"
+"       CGroup: /system.slice/systemd-timesyncd.service\n"
+"               |-3744 /lib/systemd/systemd-timesyncd\n"
+"    \n"
+"    Feb 23 08:55:46 test-host systemd[1]: Starting Network Time "
+"Synchronization...\n"
+"    Feb 23 08:55:46 test-host systemd[1]: Started Network Time "
+"Synchronization.\n"
+"    Feb 23 08:55:46 test-host systemd-timesyncd[3744]: Synchronized to time "
+"server 91.189.89.198:123 (ntp.ubuntu.com)."
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:84
+msgid "Configure `timesyncd`"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:86
+msgid ""
+"The server from which to fetch time for `timedatectl` and `timesyncd` can be "
+"specified in `/etc/systemd/timesyncd.conf`. Additional config files can be "
+"stored in `/etc/systemd/timesyncd.conf.d/`. The entries for `NTP=` and "
+"`FallbackNTP=` are space-separated lists. See `man timesyncd.conf` for more "
+"details."
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:88
+msgid "Next steps"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:90
+msgid ""
+"If you would now like to serve the Network Time Protocol via `chrony`, this "
+"guide will walk you through {ref}`how to install and configure your setup "
+"<serve-ntp-with-chrony>`."
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:92
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:94
+msgid "{manpage}`timedatectl(1)`"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:96
+msgid "{manpage}`systemd-timesyncd.service(8)`"
+msgstr ""
+
+#: ../../../how-to/networking/time/timedatectl-and-timesyncd.md:98
+msgid ""
+"See the [Ubuntu Time wiki page](https://help.ubuntu.com/community/"
+"UbuntuTime) for more information."
+msgstr ""

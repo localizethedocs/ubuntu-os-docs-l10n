@@ -1,0 +1,779 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:0
+msgid ""
+"Deploy Logging, Monitoring, and Alerting (LMA) stack with Telegraf, "
+"Prometheus, Grafana, and Alertmanager for infrastructure observability."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:7
+msgid "Topics: How-to Performance"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:13
+msgid "Set up your LMA stack"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:16
+msgid "**LMA to COS**"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:18
+msgid ""
+"The LMA stack is being succeeded by the Canonical Observability Stack (COS). "
+"While the current LMA still works, most users are recommended to consider "
+"COS instead. For more information, refer to [this COS topic](https://"
+"charmhub.io/topics/canonical-observability-stack/). In environments with "
+"more limited resources, there is also [COS lite](https://charmhub.io/topics/"
+"canonical-observability-stack/editions/lite)."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:21
+msgid ""
+"Logging, Monitoring, and Alerting (LMA) is a collection of tools that "
+"guarantee the availability of your running infrastructure. Your LMA stack "
+"will help point out issues in load, networking, and other resources before "
+"they become a failure point."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:23
+msgid "Architectural overview"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:25
+msgid ""
+"Canonical's LMA stack involves several discrete software services acting in "
+"concert."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:27
+msgid ""
+"[**Telegraf**](https://docs.influxdata.com/telegraf/v1/) collects metrics "
+"from the operating system, running software, and other inputs. Its plugin "
+"system permits export of data in any arbitrary format; for this system we "
+"collect the data in a central data manager called [**Prometheus**](https://"
+"prometheus.io/docs/introduction/overview/)."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:29
+msgid ""
+"Prometheus works as a hub, polling data from different Telegraf nodes and "
+"sending it to various outputs, including persistent storage. For this LMA "
+"stack, visualization is handled via [**Grafana**](https://grafana.com/docs/) "
+"and email/pager alerts are generated via the Prometheus {term}`Alertmanager` "
+"plugin. See [**Prometheus Alertmanager**](https://prometheus.io/docs/"
+"alerting/latest/alertmanager/) for more details."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:31
+msgid "Getting started"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:33
+msgid ""
+"Let's set up a basic demonstration with two **nodes**, the first acting as a "
+"placeholder load with Telegraf installed - the \"Workload\", and the second "
+"acting as our data visualization system - the \"Monitor\". This will help us "
+"familiarize ourselves with the various components and how they inter-operate."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:36
+msgid ""
+"For clarity, we'll refer to these two hosts as named: `workload` and "
+"`monitor`. If you use other {term}`hostnames <hostname>`, substitute your "
+"preferred names as we go through this guide."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:39
+msgid ""
+"The Workload node will be running Telegraf to collect metrics from whatever "
+"load we're monitoring. For demonstration purposes we'll just read the CPU/"
+"memory data from the node. In a real environment, we'd have multiple hosts "
+"(each with their own Telegraf instance) collecting hardware, network, and "
+"software statuses particular to that node."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:41
+msgid ""
+"Our Monitor node will double as both a data store and a web UI, receiving "
+"data from the Workload, storing it to disk, and displaying it for analysis."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:43
+msgid "Ports"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:45
+msgid "As reference, here are the ports we'll be binding for each service:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:35
+msgid "Prometheus"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:35
+msgid "`monitor:9090`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:35
+msgid "Alertmanager"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:35
+msgid "`monitor:9093`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:35
+msgid "Grafana"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:35
+msgid "`monitor:3000`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:35
+msgid "Telegraf"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:35
+msgid "`workload:9273`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:54
+msgid "Set up the Workload node"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:56
+msgid ""
+"First, let's set up the Workload. We'll be using LXD as our container "
+"technology in this guide, but any VM, container, or bare metal host should "
+"work, so long as it's running Ubuntu 20.10. With LXD installed on our host "
+"we can use its `lxc` command line tool to create our containers:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:-1
+msgid ""
+"Creating workload\n"
+"Starting workload"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:76
+msgid "On the Workload, install Telegraf:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:78
+msgid "workload:~# apt update && apt install telegraf\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:82
+msgid ""
+"Telegraf processes input data to transform, filter, and decorate it, and "
+"then performs selected aggregation functions on it such as tallies, "
+"averages, etc. The results are published for collection by external "
+"services; in our case Prometheus will be collecting the CPU/memory data from "
+"the Monitor node."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:84
+msgid ""
+"Open `/etc/telegraf/telegraf.conf` and scroll down to the \"INPUT PLUGINS\" "
+"section. What we'll need is the following configuration settings, which you "
+"should find already enabled by default:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:86
+msgid ""
+"[[inputs.cpu]]\n"
+"  percpu = true\n"
+"  totalcpu = true\n"
+"  collect_cpu_time = false\n"
+"  report_active = false\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:93
+msgid ""
+"Looking at the config file you'll notice it's almost entirely commented out. "
+"There are three different types of sections in the file: `[[inputs]]`, which "
+"we set above; `[[outputs]]`, which we'll set up next; and the `[[agent]]` "
+"setting, with several performance tuning parameters such as the collection "
+"interval, which we're setting to 10 seconds. The agent defaults are fine for "
+"our example and for basic use."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:95
+msgid ""
+"Finally, we need to define where Telegraf will provide its output. Open `/"
+"etc/telegraf/telegraf.conf` and scroll down to the \"OUTPUT PLUGINS\" "
+"section and add the following output configuration:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:97
+msgid ""
+"[[outputs.prometheus_client]]\n"
+"  listen = \"workload:9273\"\n"
+"  metric_version = 2\n"
+"\n"
+"#[[outputs.influxdb]]\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:105
+msgid ""
+"We won't be using `Influxdb`, so you can comment that section out (if it's "
+"enabled)."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:107
+msgid "Now restart the Telegraf service:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:109
+msgid ""
+"workload:~# systemctl restart telegraf\n"
+"workload:~# systemctl status telegraf\n"
+"● telegraf.service - The plugin-driven server agent for reporting metrics "
+"into InfluxDB\n"
+"\t Loaded: loaded (/lib/systemd/system/telegraf.service; enabled; vendor "
+"preset: enabled)\n"
+"\t Active: active (running) since Sat 2020-10-31 02:17:57 UTC; 6s ago\n"
+"\t   Docs: https://github.com/influxdata/telegraf\n"
+"   Main PID: 2562 (telegraf)\n"
+"\t  Tasks: 17 (limit: 77021)\n"
+"\t Memory: 42.2M\n"
+"\t CGroup: /system.slice/telegraf.service\n"
+"\t\t\t └─2562 /usr/bin/telegraf -config /etc/telegraf/telegraf.conf -config-"
+"directory /etc/telegraf/telegraf.d\n"
+"\n"
+"...I! Loaded inputs: swap system cpu disk diskio kernel mem processes\n"
+"...I! Loaded outputs: http prometheus_client\n"
+"...I! [agent] Config: Interval:10s, Quiet:false, Hostname:\"workload\", "
+"Flush Interval:10s\n"
+"...I! [outputs.prometheus_client] Listening on http://127.0.0.1:9273/"
+"metrics\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:128
+msgid ""
+"Verify that it is collecting metrics by connecting to Telegraf's web "
+"interface:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:130
+msgid ""
+"workload:~# wget -O- http://workload:9273/metrics\n"
+"\n"
+"# HELP cpu_usage_guest Telegraf collected metric\n"
+"# TYPE cpu_usage_guest gauge\n"
+"cpu_usage_guest{cpu=\"cpu-total\",host=\"workload\"} 0\n"
+"cpu_usage_guest{cpu=\"cpu0\",host=\"workload\"} 0\n"
+"cpu_usage_guest{cpu=\"cpu1\",host=\"workload\"} 0\n"
+"cpu_usage_guest{cpu=\"cpu10\",host=\"workload\"} 0\n"
+"...\n"
+"cpu_usage_idle{cpu=\"cpu-total\",host=\"workload\"} 92.74914376428686\n"
+"cpu_usage_idle{cpu=\"cpu0\",host=\"workload\"} 86.72897196325539\n"
+"cpu_usage_idle{cpu=\"cpu1\",host=\"workload\"} 90.11857707405758\n"
+"cpu_usage_idle{cpu=\"cpu10\",host=\"workload\"} 95.95141700494543\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:146
+msgid "Set up the Monitor node"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:148
+msgid ""
+"Now let's create the Monitor. As before, we'll be using LXD as the container "
+"technology but feel free to adapt these steps to your chosen alternative:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:-1
+msgid ""
+"Creating monitor\n"
+"Starting monitor"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:168
+msgid ""
+"Make a note of the newly created container's IP address, which we'll need "
+"later on;"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:170
+msgid ""
+"monitor:~# ip addr | grep 'inet .* global'\n"
+"inet 10.69.244.104/24 brd 10.69.244.255 scope global dynamic eth0\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:175
+msgid ""
+"Verify the Workload's Telegraf instance can be reached from the Monitor:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:177
+msgid "monitor:~# wget -O- http://workload:9273/metrics\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:181
+msgid ""
+"We'll be setting up a few components to run on this node using their "
+"respective Snap packages. LXD images should normally have snap pre-"
+"installed, but if not, install it manually:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:183
+msgid "monitor:~# apt install snapd\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:187
+msgid "Install Prometheus"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:189
+msgid ""
+"Prometheus will be our data manager. It collects data from external sources "
+"-- Telegraf in our case -- and distributes it to various destinations such "
+"as email/pager alerts, web UIs, API clients, remote storage services, etc. "
+"We'll get into those shortly."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:191
+msgid ""
+"Let's install Prometheus itself, and the Prometheus Alertmanager plugin for "
+"alerts, along with the required dependencies:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:193
+msgid ""
+"monitor:~# snap install prometheus\n"
+"monitor:~# snap install prometheus-alertmanager\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:198
+msgid ""
+"The snap will automatically configure and start the service. To verify this, "
+"run:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:200
+msgid ""
+"monitor:~# snap services\n"
+"Service                Startup  Current   Notes\n"
+"lxd.activate           enabled  inactive  -\n"
+"lxd.daemon             enabled  inactive  socket-activated\n"
+"prometheus.prometheus  enabled  active    -\n"
+"prometheus-alertmanager.alertmanager  enabled  active    -\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:209
+msgid "Verify that Prometheus is listening on the port as we expect:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:211
+msgid ""
+"visualizer:~# ss -tulpn | grep prometheus\n"
+"tcp    LISTEN  0      128                     *:9090               *:*      "
+"users:((\"prometheus\",pid=618,fd=8))\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:216
+msgid ""
+"`journalctl` can be also used to review the state of Snap services if more "
+"detail is needed. For example, to see where Prometheus is loading its config "
+"from:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:218
+msgid ""
+"monitor:~# journalctl | grep \"prometheus.*config\"\n"
+"...\n"
+"...msg=\"Completed loading of configuration file\" filename=/var/snap/"
+"prometheus/32/prometheus.yml\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:224
+msgid ""
+"Although the file name points to a specific Snap revision (`32`, in this "
+"case), we can use the generic config file `/var/snap/prometheus/current/"
+"prometheus.yml` here in order to make things more general. Edit this config "
+"file to register the targets we'll be reading data from. This will go under "
+"the `scrape_configs` section of the file:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:226
+msgid ""
+"scrape_configs:\n"
+"  # The job name is added as a label `job=<job_name>` to any timeseries "
+"scraped from this config.\n"
+"  - job_name: 'prometheus'\n"
+"\n"
+"\t# metrics_path defaults to '/metrics'\n"
+"\t# scheme defaults to 'http'.\n"
+"\n"
+"\tstatic_configs:\n"
+"\t- targets: ['localhost:9090']\n"
+"\n"
+"  - job_name: 'telegraf'\n"
+"\tstatic_configs:\n"
+"\t- targets: ['workload:9273']\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:242
+msgid "Then restart Prometheus:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:244
+msgid "monitor:~# snap restart prometheus\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:248
+msgid ""
+"While we'll be using Grafana for visualization, Prometheus also has a web "
+"interface for viewing and interacting with the collected data. At this "
+"stage, we can load it to verify that our setup is working properly. In a web "
+"browser, navigate to the Monitor's IP address, and port `9090`. You should "
+"see Prometheus' interface, as in the following image:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:250
+msgid "![prometheus_0|690x454,80%](/images/54610cab-promotheus_0.png)"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:250
+msgid "prometheus_0|690x454,80%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:252
+msgid ""
+"In the entry box, enter `cpu_usage_system`, select the \"Graph\" tab and "
+"click \"Execute\". This should show a graph of our collected CPU data so "
+"far. Prometheus also has a secondary web UI using `React.js`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:254
+msgid ""
+"![prometheus_1|690x638,40%](/images/d56f0ceb-promotheus_1.png) !"
+"[prometheus_2|690x638,40%](/images/d46d3705-promotheus_2.png)"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:254
+msgid "prometheus_1|690x638,40%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:254
+msgid "prometheus_2|690x638,40%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:256
+msgid "Configure Alertmanager"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:258
+msgid ""
+"Let's tackle the Alert Manager next. Edit `/var/snap/prometheus/current/"
+"prometheus.yml` again, adding the following to the `alerting` and "
+"`rules_files` sections:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:260
+msgid ""
+"## /var/snap/prometheus/current/prometheus.yml\n"
+"#...\n"
+"# Alertmanager configuration\n"
+"alerting:\n"
+"  alertmanagers:\n"
+"  - static_configs:\n"
+"\t- targets:\n"
+"\t  - 127.0.0.1:9093\n"
+"rule_files:\n"
+"  - 'alerts.yml'\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:273
+msgid ""
+"Now create `/var/snap/prometheus/current/alerts.yml` with the following "
+"contents:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:275
+msgid ""
+"## /var/snap/prometheus/current/alerts.yml\n"
+"groups:\n"
+"- name: demo-alerts\n"
+"  rules:\n"
+"  - alert: HighLoad\n"
+"\texpr: node_load1 > 2.0\n"
+"\tfor: 60m\n"
+"\tlabels:\n"
+"\t  severity: normal\n"
+"\tannotations:\n"
+"\t  description: '{{ $labels.instance }} of job {{ $labels.job }} is under "
+"high load.'\n"
+"\t  summary: Instance {{ $labels.instance }} under high load.\n"
+"\t  value: '{{ $value }}'\n"
+"\n"
+"  - alert: InstanceDown\n"
+"\texpr: up == 0\n"
+"\tfor: 5m\n"
+"\tlabels:\n"
+"\t  severity: major\n"
+"\tannotations:\n"
+"\t  summary: \"Instance {{ $labels.instance }} down\"\n"
+"\t  description: \"{{ $labels.instance }} of job {{ $labels.job }} has been "
+"down for more than 5 minutes.\"\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:300
+msgid ""
+"This adds two alerts: one for high processor load, and one to report if the "
+"node has been unreachable for over 5 minutes. We're considering high CPU to "
+"be a load of 2 or higher for an hour; this would need to be set to something "
+"more sensible for the style of workloads your production system experiences."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:302
+msgid ""
+"With the alerts themselves now defined, we next need to instruct "
+"Alertmanager how to handle them. There is a sample configuration installed "
+"to `/var/snap/prometheus-alertmanager/current/alertmanager.yml`, however "
+"it's full of example data. Instead, replace it entirely with this content:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:304
+msgid ""
+"## /var/snap/prometheus-alertmanager/current/alertmanager.yml\n"
+"global:\n"
+"  resolve_timeout: 5m\n"
+"\n"
+"route:\n"
+"  group_by: ['alertname']\n"
+"  group_wait: 10s\n"
+"  group_interval: 10s\n"
+"  repeat_interval: 1h\n"
+"\n"
+"inhibit_rules:\n"
+"  - source_match:\n"
+"\t  severity: 'critical'\n"
+"\ttarget_match:\n"
+"\t  severity: 'warning'\n"
+"\tequal: ['alertname', 'dev', 'instance']\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:323
+msgid "Restart Alertmanager after making the configuration change:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:325
+msgid "workload:~# snap restart prometheus-alertmanager\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:329
+msgid "Install Grafana"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:331
+msgid ""
+"Grafana provides our main dashboard, from which we can generate graphs and "
+"other visuals to study the collected metrics. Grafana can read its data "
+"directly from log files, but we'll focus on using Prometheus as its "
+"principle data source. Grafana is available as a Snap and can be installed "
+"like this:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:333
+msgid ""
+"monitor:~# snap install grafana\n"
+"grafana 6.7.4 from Alvaro Uría (aluria) installed\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:338
+msgid "It uses port `3000`:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:340
+msgid ""
+"# ss -tulpn | grep grafana\n"
+"tcp    LISTEN  0      128                     *:3000               *:*      "
+"users:((\"grafana-server\",pid=1449,fd=10))\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:345
+msgid "We next need to know where it expects its configuration:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:347
+msgid ""
+"monitor:~# journalctl | grep \"grafana.*conf\"\n"
+"... msg=\"Config loaded from\" logger=settings file=/snap/grafana/36/conf/"
+"defaults.ini\n"
+"... msg=\"Config overridden from Environment variable\" logger=settings "
+"var=\"GF_PATHS_PROVISIONING=/var/snap/grafana/common/conf/provisioning\"\n"
+"... error=\"open /var/snap/grafana/common/conf/provisioning/datasources: no "
+"such file or directory\"\n"
+"...\n"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:355
+msgid ""
+"We can see it is getting its defaults from `/snap/grafana/36/conf/`, but `/"
+"snap/` is a read-only directory and therefore we cannot edit the file. "
+"Instead, we should put our customisations inside `/var/snap/grafana/36/conf/"
+"grafana.ini`. You can also use the generic path `/var/snap/grafana/current/"
+"conf/grafana.ini`."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:357
+msgid ""
+"For a production installation, the `defaults.ini` has numerous parameters "
+"we'd want to customize for our site, however for the demo we'll accept all "
+"the defaults. We do need to configure our data sources, but can do this via "
+"the web interface:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:367
+msgid ""
+"Log in with 'admin' and 'admin' as the username and password. This should "
+"bring you to the main Grafana page, where you can find links to tutorials "
+"and documentation. Delete any example data sources and/or dashboards."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:369
+msgid "![grafana_0|690x638,80%](/images/bb8a72f8-grafana_0.png)"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:369
+msgid "grafana_0|690x638,80%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:371
+msgid ""
+"Select the button to add a new data source and select \"Prometheus\". On the "
+"\"Data Sources / Prometheus\" edit page, set:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:373
+msgid "the name to Prometheus"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:374
+msgid "the URL to `http://localhost:9090`"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:375
+msgid ""
+"'Access' to \"Server (default)\" to make Grafana pull data from the "
+"Prometheus service we set up."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:377
+msgid "The remaining settings can be left as defaults. Click \"Save & Test\"."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:379
+msgid ""
+"![grafana_1|690x638,40%](/images/5bf5a238-grafana_1.png) ![grafana_2|"
+"690x638,40%](/images/72f14261-grafana_2.png)"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:379
+msgid "grafana_1|690x638,40%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:379
+msgid "grafana_2|690x638,40%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:381
+msgid ""
+"Returning to the Grafana home page, next set up a \"New Dashboard\". A "
+"dashboard can hold one or more panels, each of which can be connected to one "
+"or more data queries. Let's add a panel for CPU data. For the query, enter "
+"\"cpu_usage_system\" in the Metrics field."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:383
+msgid ""
+"![grafana_3|690x638,25%](/images/bf7c1660-grafana_3.png) ![grafana_4|"
+"690x638,25%](/images/50532a03-grafana_4.png) ![grafana_5|690x638,25%](/"
+"images/0830c195-grafana_5.png)"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:383
+msgid "grafana_3|690x638,25%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:383
+msgid "grafana_4|690x638,25%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:383
+msgid "grafana_5|690x638,25%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:385
+msgid ""
+"On the left you can see four buttons to configure four elements of the "
+"panel: data source, visualization, general settings, and alerts. The general "
+"settings page allows us to set a title for the panel, for instance. Make any "
+"other customizations you want, and then save the dashboard using the save "
+"icon at the top of the page."
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:387
+msgid ""
+"![grafana_6|690x638,40%](/images/cfaca920-grafana_6.png) ![grafana_7|"
+"690x638,40%](/images/3dfc6d9d-grafana_7.png)"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:387
+msgid "grafana_6|690x638,40%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:387
+msgid "grafana_7|690x638,40%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:389
+msgid ""
+"Using the same procedure, add additional panels for processor load and "
+"memory usage. Panels can be used to present other types of data as well, "
+"such as numerical indicators, logs, news feeds, or markdown-formatted "
+"documentation. For example, you can add a panel to display the system "
+"uptime, such as in the following image:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:391
+msgid "![grafana_9|690x638,40%](/images/2441c52c-grafana_9.png)"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:391
+msgid "grafana_9|690x638,40%"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:393
+msgid ""
+"Try also adding a panel with the \"Text\" visualization option for entering "
+"descriptive text about our demo. Save, and then view the final dashboard:"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:395
+msgid "![grafana_X|690x638,80%](/images/55658d4d-grafana_X.png)"
+msgstr ""
+
+#: ../../../how-to/performance/observability/set-up-your-lma-stack.md:395
+msgid "grafana_X|690x638,80%"
+msgstr ""

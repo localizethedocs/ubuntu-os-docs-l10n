@@ -1,0 +1,175 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:0
+msgid ""
+"Back up and restore OpenLDAP configuration and data using slapcat and "
+"systemd timers."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:7
+msgid "Topics: How-to Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:13
+msgid "Backup and restore OpenLDAP"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:15
+msgid ""
+"Once you have LDAP running the way you want, it is time to ensure you can "
+"save all your work and restore it as needed."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:17
+msgid ""
+"What we need is a way to back up the directory database(s) -- specifically "
+"the configuration backend (`cn=config`) and the {term}`DIT` "
+"(`dc=example,dc=com`)."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:19
+msgid "Backup script"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:21
+msgid "Create `/usr/local/bin/ldapbackup` with the following content:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:23
+msgid ""
+"#!/bin/bash\n"
+"set -euo pipefail\n"
+"\n"
+"BACKUP_PATH=/export/backup\n"
+"CONFIG_BACKUP=f${BACKUP_PATH}/config.ldif\"\n"
+"DATA_BACKUP=\"${BACKUP_PATH}/example.com.ldif\"\n"
+"\n"
+"# create and secure backup files\n"
+"touch \"$CONFIG_BACKUP\" \"$DATA_BACKUP\"\n"
+"chmod 600 \"$CONFIG_BACKUP\" \"$DATA_BACKUP\"\n"
+"\n"
+"# Backup server config\n"
+"nice slapcat -b cn=config > \"$CONFIG_BACKUP\"\n"
+"# Backup directory tree\n"
+"nice slapcat -b dc=example,dc=com > \"$DATA_BACKUP\"\n"
+"\n"
+"# Optionally, use a backup tool like borgbackup to store the backups off-"
+"site\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:43
+msgid "Make it executable:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:54
+msgid ""
+"These files are uncompressed text files containing everything in your "
+"directory including the tree layout, usernames, and every password. Consider "
+"making `/export/backup` an encrypted partition and even having the script "
+"encrypt files as it creates them."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:57
+msgid "Schedule backups with systemd"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:59
+msgid ""
+"Create a systemd service unit at `/etc/systemd/system/ldapbackup.service`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:61
+msgid ""
+"[Unit]\n"
+"Description=LDAP backup\n"
+"\n"
+"[Service]\n"
+"Type=oneshot\n"
+"ExecStart=/usr/local/bin/ldapbackup\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:70
+msgid "Create a timer unit at `/etc/systemd/system/ldapbackup.timer`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:72
+msgid ""
+"[Unit]\n"
+"Description=Run LDAP backup daily\n"
+"\n"
+"[Timer]\n"
+"OnCalendar=*-*-* 22:45:00\n"
+"Persistent=true\n"
+"\n"
+"[Install]\n"
+"WantedBy=timers.target\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:84
+msgid "Enable and start the timer:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:101
+msgid "Verify the timer is active:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:111
+msgid "Now the files are created, they should be copied to a backup server."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:113
+msgid "Restore script"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:115
+msgid ""
+"Assuming a fresh reinstall of LDAP, create `/usr/local/bin/ldaprestore`:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:117
+msgid ""
+"#!/bin/bash\n"
+"set -euo pipefail\n"
+"\n"
+"BACKUP_PATH=/export/backup\n"
+"\n"
+"if [ -n \"$(ls -l /var/lib/ldap/* 2>/dev/null)\" ] || [ -n \"$(ls -l /etc/"
+"ldap/slapd.d/* 2>/dev/null)\" ]; then\n"
+"    echo \"Existing database found. Run the following to remove it:\"\n"
+"    echo \"  sudo systemctl stop slapd.service\"\n"
+"    echo \"  sudo rm -rf /etc/ldap/slapd.d/* /var/lib/ldap/*\"\n"
+"    exit 1\n"
+"fi\n"
+"\n"
+"sudo systemctl stop slapd.service || :\n"
+"sudo slapadd -F /etc/ldap/slapd.d -b cn=config -l ${BACKUP_PATH}/"
+"config.ldif\n"
+"sudo slapadd -F /etc/ldap/slapd.d -b dc=example,dc=com -l ${BACKUP_PATH}/"
+"example.com.ldif\n"
+"sudo chown -R openldap:openldap /etc/ldap/slapd.d/\n"
+"sudo chown -R openldap:openldap /var/lib/ldap/\n"
+"sudo systemctl start slapd.service\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/backup-and-restore.md:138
+msgid ""
+"This is a basic backup strategy shown here as a reference for the tooling "
+"available for backups and restores."
+msgstr ""

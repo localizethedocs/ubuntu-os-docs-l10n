@@ -1,0 +1,122 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:0
+msgid ""
+"Configure which text attributes Orca speaks or shows in Braille, such as "
+"font, style and alignment, and reorder or reset them."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:7
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:13
+msgid "Text attributes preferences"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:15
+msgid ""
+"Text attributes include font, style, alignment, and other formatting "
+"features."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:17
+msgid "Attributes Table"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:19
+msgid "Each row contains:"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:21
+msgid "**Attribute Name:** name of the attribute"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:22
+msgid ""
+"**Speak:** whether Orca speaks it ({kbd}`CapsLock+F` or {kbd}`Insert+F`)"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:23
+msgid "**Mark in Braille:** whether to underline the attribute in braille"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:24
+msgid "**Present Unless:**  condition to suppress the attribute"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:26
+msgid ""
+"Example: To always announce underlined text, clear the **Present Unless** "
+"field and check **\"Speak**."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:28
+msgid "Undoing Changes"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:30
+msgid ""
+"Use the **Reset** button (`Alt+R`) to restore table values to initial state."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:32
+msgid "Rearranging Attribute Order"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:34
+msgid "**Move to Top** ({kbd}`Alt+T`)"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:35
+msgid "**Move Up** ({kbd}`Alt+U`)"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:36
+msgid "**Move Down** ({kbd}`Alt+D`)"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:37
+msgid "**Move to Bottom** ({kbd}`Alt+B`)"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:39
+msgid "Braille Underlining Options"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:41
+msgid "Select how to indicate formatting via dots:"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:43
+msgid "**None** *(default)*"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:44
+msgid "**Dot 7**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:45
+msgid "**Dot 8**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-text-attributes.md:46
+msgid "**Dots 7 and 8**"
+msgstr ""

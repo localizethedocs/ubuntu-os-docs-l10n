@@ -1,0 +1,723 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/sharing/install-nfs.md:0
+msgid ""
+"Set up NFS on Ubuntu to share files over a network, including optional "
+"Kerberos authentication."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:7
+msgid "Topics: How-to Networking"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:13
+msgid "Network File System (NFS)"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:15
+msgid ""
+"NFS allows a system to share directories and files with others over a "
+"network. By using NFS, users and programs can access files on remote systems "
+"almost as if they were local files."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:17
+msgid "Some of the most notable benefits that NFS can provide are:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:19
+msgid ""
+"Local workstations use less disk space because commonly used data can be "
+"stored on a single machine and still remain accessible to others over the "
+"network."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:21
+msgid ""
+"There is no need for users to have separate home directories on every "
+"network machine. Home directories could be set up on the NFS server and made "
+"available throughout the network."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:23
+msgid ""
+"Storage devices such as floppy disks, CDROM drives, and USB Thumb drives can "
+"be used by other machines on the network. This may reduce the number of "
+"removable media drives throughout the network."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:26
+msgid ""
+"If you use **NFS and authd** at the same time, you must add a Kerberos "
+"configuration on both the client and the server. Otherwise, you will "
+"encounter permission issues due to mismatched user and group identifiers."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:28
+msgid ""
+"For details, see [Using authd with NFS](https://documentation.ubuntu.com/"
+"authd/stable-docs/howto/use-with-nfs/)."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:31
+msgid "Installation"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:33
+msgid ""
+"At a terminal prompt enter the following command to install the NFS Server:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:43
+msgid ""
+"To start the NFS server, you can run the following command at a terminal "
+"prompt:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:53
+msgid "Configuration"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:55
+msgid ""
+"You can configure the directories to be exported by adding them to the `/etc/"
+"exports` file. For example:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:57
+msgid ""
+"/srv     *(ro,sync,subtree_check)\n"
+"/home    *.hostname.com(rw,sync,no_subtree_check)\n"
+"/scratch *(rw,async,no_subtree_check,no_root_squash)\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:63
+msgid ""
+"Make sure any custom mount points you're adding have been created (`/srv` "
+"and `/home` will already exist):"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:73
+msgid "Apply the new config via:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:83
+msgid ""
+"You can replace `*` with one of the {term}`hostname` formats. Make the "
+"hostname declaration as specific as possible so unwanted systems cannot "
+"access the NFS mount. Be aware that `*.hostname.com` will match "
+"`foo.hostname.com` and all its subdomains, as the `*` character also matches "
+"dots."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:85
+msgid ""
+"The *`sync`*/*`async`* options control whether changes are guaranteed to be "
+"committed to stable storage before replying to requests. *`async`* thus "
+"gives a performance benefit but risks data loss or corruption. Some older "
+"versions of `exportfs` will issue a warning if this option is left "
+"unspecified."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:87
+msgid ""
+"*`subtree_check`* and *`no_subtree_check`* enables or disables a security "
+"verification that subdirectories a client attempts to mount for an exported "
+"{term}`filesystem` are ones they're permitted to do so. This verification "
+"step has some performance implications for some use cases, such as home "
+"directories with frequent file renames. Read-only filesystems are more "
+"suitable to enable *`subtree_check`* on. In some older versions, `exportfs` "
+"will warn if this option is left unspecified."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:89
+msgid ""
+"There are a number of optional settings for NFS mounts for tuning "
+"performance, tightening security, or providing conveniences. These settings "
+"each have their own trade-offs so it is important to use them with care, "
+"only as needed for the particular use case. *`no_root_squash`*, for example, "
+"adds a convenience to allow root-owned files to be modified by any client "
+"system's root user; in a multi-user environment where executables are "
+"allowed on a shared mount point, this could lead to security problems."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:91
+msgid ""
+"Please see the {manpage}`exports(5)` manual page for details about this "
+"configuration file."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:93
+msgid "NFS Client Configuration"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:95
+msgid ""
+"To enable NFS support on a client system, enter the following command at the "
+"terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:105
+msgid ""
+"Use the mount command to mount a shared NFS directory from another machine, "
+"by typing a command line similar to the following at a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:123
+msgid ""
+"The mount point directory `/opt/example` must exist. There should be no "
+"files or subdirectories in the `/opt/example` directory, else they will "
+"become inaccessible until the nfs filesystem is unmounted."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:126
+msgid ""
+"An alternate way to mount an NFS share from another machine is to add a line "
+"to the `/etc/fstab` file. The line must state the hostname of the NFS "
+"server, the directory on the server being exported, and the directory on the "
+"local machine where the NFS share is to be mounted."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:128
+msgid "The general syntax for the line in `/etc/fstab` file is as follows:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:130
+msgid "example.hostname.com:/srv /opt/example nfs\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:135
+msgid ""
+"Details about all the NFS related options that can go into `/etc/fstab` can "
+"be found in the {manpage}`nfs(5)` manual page."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:138
+msgid ""
+"After modifying `/etc/fstab`, systemd should be told about the change, "
+"otherwise you will get this warning when trying to mount:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:140
+msgid ""
+"mount: (hint) your fstab has been modified, but systemd still uses\n"
+"       the old version; use 'systemctl daemon-reload' to reload.\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:145
+msgid "Therefore, issue the command:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:155
+msgid "Advanced configuration"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:157
+msgid ""
+"NFS is comprised of several services, both on the server and the client. "
+"Each one of these services can have its own default configuration, and "
+"depending on the Ubuntu Server release you have installed, this "
+"configuration is done in different files, and with a different syntax."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:159
+msgid ""
+"All NFS related services read a single configuration file: `/etc/nfs.conf`. "
+"This is an INI-style config file, see the {manpage}`nfs.conf(5)` manual page "
+"for details. Furthermore, there is a `/etc/nfs.conf.d` directory which can "
+"hold `*.conf` snippets that can override settings from previous snippets or "
+"from the `nfs.conf` main config file itself."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:161
+msgid ""
+"There is a new command-line tool called {manpage}`nfsconf(8)` which can be "
+"used to query or even set configuration parameters in `nfs.conf`. In "
+"particular, it has a `--dump` parameter which will show the effective "
+"configuration including all changes done by `/etc/nfs.conf.d/*.conf` "
+"snippets."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:163
+msgid "Restarting NFS services"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:165
+msgid ""
+"Since NFS is comprised of several individual services, it can be difficult "
+"to determine what to restart after a certain configuration change."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:167
+msgid ""
+"The tables below summarize all available services, which \"meta\" service "
+"they are linked to, and which configuration file each service uses."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "Service"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "`nfs-utils.service`"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "`nfs-server.service`"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "config file"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "`nfs-blkmap`"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "PartOf"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "`nfs.conf`"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "`nfs-mountd`"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "BindsTo"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "`nfsdcld`"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "`nfs-idmapd`"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "`nfs.conf`, `idmapd.conf`"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "`rpc-gssd`"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "`rpc-statd`"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:147
+msgid "`rpc-svcgssd`"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:179
+msgid ""
+"For example, `systemctl restart nfs-server.service` will restart `nfs-"
+"mountd`, `nfs-idmapd` and `rpc-svcgssd` (if running). On the other hand, "
+"restarting `nfs-utils.service` will restart `nfs-blkmap`, `rpc-gssd`, `rpc-"
+"statd` and `rpc-svcgssd`."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:181
+msgid ""
+"Of course, each service can still be individually restarted with the usual "
+"`systemctl restart <service>`."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:183
+msgid ""
+"The {manpage}`nfs.systemd(7)` manual page has more details on the several "
+"systemd units available with the NFS packages."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:186
+msgid "NFS with Kerberos"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:188
+msgid ""
+"Kerberos with NFS adds an extra layer of security on top of NFS. It can be "
+"just a stronger authentication mechanism, or it can also be used to sign and "
+"encrypt the NFS traffic."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:190
+msgid ""
+"This section will assume you already have setup a Kerberos server, with a "
+"running KDC and admin services. Setting that up is explained elsewhere in "
+"the Ubuntu Server Guide."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:192
+msgid "NFS server (using Kerberos)"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:194
+msgid ""
+"The NFS server will have the usual `nfs-kernel-server` package and its "
+"dependencies, but we will also have to install Kerberos packages. The "
+"Kerberos packages are not strictly necessary, as the necessary keys can be "
+"copied over from the KDC, but it makes things much easier."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:196
+msgid "For this example, we will use:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:197
+msgid "`.vms` {term}`DNS` domain"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:198
+msgid "`VMS` Kerberos realm"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:199
+msgid "`nfs-server.vms` for the NFS server"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:200
+msgid "`nfs-client.vms` for the NFS client"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:201
+msgid "`ubuntu/admin` principal has admin privileges on the KDC"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:203
+msgid "Adjust these names according to your setup."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:205
+msgid "First, install the `krb5-user` package:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:215
+msgid "Then, with an admin principal, let's create a key for the NFS server:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:225
+msgid "And extract the key into the local keytab:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:-1
+msgid ""
+"Authenticating as principal ubuntu/admin with password.\n"
+"Password for ubuntu/admin@VMS:\n"
+"Entry for principal nfs/nfs-server.vms with kvno 2, encryption type aes256-"
+"cts-hmac-sha1-96 added to keytab FILE:/etc/krb5.keytab.\n"
+"Entry for principal nfs/nfs-server.vms with kvno 2, encryption type aes128-"
+"cts-hmac-sha1-96 added to keytab FILE:/etc/krb5.keytab."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:240
+msgid "Confirm the key is available:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:-1
+msgid ""
+"Keytab name: FILE:/etc/krb5.keytab\n"
+"KVNO Principal\n"
+"---- "
+"--------------------------------------------------------------------------\n"
+"    2 nfs/nfs-server.vms@VMS\n"
+"    2 nfs/nfs-server.vms@VMS"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:256
+msgid "Now install the NFS server:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:266
+msgid ""
+"This will already automatically start the Kerberos-related nfs services, "
+"because of the presence of `/etc/krb5.keytab`."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:268
+#: ../../../how-to/networking/sharing/install-nfs.md:343
+msgid ""
+"If you had this package already installed, and were just enabling Kerberos "
+"for the first time, then at this point the NFS services should be restarted, "
+"so that the Kerberos-related NFS services are also started:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:278
+msgid ""
+"Now populate `/etc/exports`, restricting the exports to krb5 authentication. "
+"For example, exporting `/storage` using `krb5p`:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:280
+msgid "/storage *(rw,sync,no_subtree_check,sec=krb5p)\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:284
+msgid "Refresh the exports:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:-1
+msgid "exporting *:/storage"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:296
+msgid ""
+"The security options are explained in the {manpage}`exports(5)` manual page, "
+"but generally they are:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:297
+msgid ""
+"`krb5`: use Kerberos for authentication only (non-auth traffic is in clear "
+"text)"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:298
+msgid ""
+"`krb5i`: use Kerberos for authentication and integrity checks (non-auth "
+"traffic is in clear text)"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:299
+msgid ""
+"`krb5p`: use Kerberos for authentication, integrity and privacy protection "
+"(non-auth traffic is encrypted)"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:301
+msgid "NFS client (using Kerberos)"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:303
+msgid ""
+"The NFS client has a similar set of steps. First we will prepare the "
+"client's keytab, so that when we install the NFS client package it will "
+"start the extra Kerberos services automatically just by detecting the "
+"presence of the keytab:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:313
+msgid ""
+"To allow the `root` user to mount NFS shares via Kerberos without a "
+"password, we have to create a host key for the NFS client:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:323
+msgid "And extract it:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:333
+msgid "Now install the NFS client package:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:353
+msgid "And you should be able to do your first NFS Kerberos mount:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:363
+msgid ""
+"This setup is using a so called *machine credential*, which means the above "
+"mount command works without having a Kerberos ticket. The `klist` will show "
+"no tickets:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:365
+msgid ""
+"# mount nfs-server:/storage /mnt\n"
+"# ls -l /mnt/*\n"
+"-rw-r--r-- 1 root root 0 Apr  5 14:50 /mnt/hello-from-nfs-server.txt\n"
+"# klist\n"
+"klist: No credentials cache found (filename: /tmp/krb5cc_0)\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:373
+msgid ""
+"Notice the above was done with `root`. Let's try accessing that existing "
+"mount with the `ubuntu` user, without acquiring a Kerberos ticket:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:375
+msgid ""
+"# sudo -u ubuntu -i\n"
+"$ ls -l /mnt/*\n"
+"ls: cannot access '/mnt/*': Permission denied\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:381
+msgid ""
+"The `ubuntu` user will only be able to access that mount if they have a "
+"Kerberos ticket:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:-1
+msgid "Password for ubuntu@VMS: "
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:-1
+msgid "-rw-r--r-- 1 root root 0 Apr  5 14:50 /mnt/hello-from-nfs-server.txt"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:402
+msgid ""
+"And now we have not only the TGT, but also a ticket for the NFS service:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:-1
+msgid ""
+"Ticket cache: FILE:/tmp/krb5cc_1000\n"
+"Default principal: ubuntu@VMS\n"
+"\n"
+"Valid starting     Expires            Service principal\n"
+"04/05/22 17:48:50  04/06/22 03:48:50  krbtgt/VMS@VMS\n"
+"        renew until 04/06/22 17:48:48\n"
+"04/05/22 17:48:52  04/06/22 03:48:50  nfs/nfs-server.vms@\n"
+"        renew until 04/06/22 17:48:48\n"
+"        Ticket server: nfs/nfs-server.vms@VMS"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:422
+msgid ""
+"One drawback of using a machine credential for mounts done by the `root` "
+"user is that you need a persistent secret (the `/etc/krb5.keytab` file) in "
+"the filesystem. Some sites may not allow such a persistent secret to be "
+"stored in the filesystem. An alternative is to use `rpc.gssd`'s `-n` option. "
+"From {manpage}`rpc.gssd(8)`:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:424
+msgid ""
+"`-n`: when specified, UID 0 is forced to obtain user credentials which are "
+"used instead of the local system's machine credentials."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:426
+msgid ""
+"When this option is enabled and `rpc.gssd` restarted, then even the `root` "
+"user will need to obtain a Kerberos ticket to perform an NFS Kerberos mount."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:429
+msgid ""
+"Note that this prevents automatic NFS mounts via `/etc/fstab`, unless a "
+"Kerberos ticket is obtained before."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:432
+msgid "This option is controlled in `/etc/nfs.conf` in the `[gssd]` section:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:434
+msgid ""
+"[gssd]\n"
+"use-machine-creds=0\n"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:439
+msgid ""
+"After you restart the service with `sudo systemctl restart rpc-"
+"gssd.service`, the `root` user won't be able to mount the NFS Kerberos share "
+"without obtaining a ticket first."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:441
+msgid "Upgrading from Ubuntu 20.04 LTS and earlier"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:443
+msgid ""
+"Earlier Ubuntu releases used the traditional configuration mechanism for the "
+"NFS services via `/etc/defaults/` configuration files. These are `/etc/"
+"default/nfs-common` and `/etc/default/nfs/kernel-server`, and were basically "
+"used to adjust the command-line options given to each daemon."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:445
+msgid "Each file has a small explanation about the available settings."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:448
+msgid ""
+"The `NEED_*` parameters have no effect on systemd-based installations, like "
+"Ubuntu 20.04 LTS (Focal) and Ubuntu 18.04 LTS (Bionic). In those systems, to "
+"control whether a service should be running or not, use `systemctl enable` "
+"or `systemctl disable`, respectively."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:452
+msgid ""
+"Ubuntu 22.04 LTS (Jammy) and later releases have a new configuration file "
+"format for the NFS packages. Instead of multiple files sourced by startup "
+"scripts from `/etc/default/nfs-*`, there is one main configuration file in `/"
+"etc/nfs.conf`, with an INI-style syntax."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:454
+msgid ""
+"When upgrading from Ubuntu 20.04 LTS (Focal) and earlier, the following will "
+"happen:"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:456
+msgid "a default `/etc/nfs.conf` configuration file will be installed"
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:457
+msgid ""
+"if the `/etc/default/nfs-*` files have been modified, a conversion script "
+"will run and create `/etc/nfs.conf.d/local.conf` with the local "
+"modifications."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:459
+msgid ""
+"If this conversion script fails, then the package installation will fail. "
+"This can happen if the `/etc/default/nfs-*` files have an option that the "
+"conversion script wasn't prepared to handle, or a syntax error for example. "
+"In such cases, please [file a bug for the nfs-utils package](https://"
+"bugs.launchpad.net/ubuntu/+source/nfs-utils/+filebug)."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:461
+msgid ""
+"The conversion tool can be run manually to gather more information about the "
+"error: it's in `/usr/share/nfs-common/nfsconvert.py` and must be run as "
+"`root`."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:463
+msgid ""
+"If all goes well, as it should in most cases, the system will have `/etc/"
+"nfs.conf` with the defaults, and `/etc/nfs.conf.d/local.conf` with the "
+"changes. You can merge these two together manually, and then delete "
+"`local.conf`, or leave it as is. Just keep in mind that `/etc/nfs.conf` is "
+"not the whole story: always inspect `/etc/nfs.conf.d` as well, as it may "
+"contain files overriding the defaults."
+msgstr ""
+
+#: ../../../how-to/networking/sharing/install-nfs.md:465
+msgid ""
+"You can always run `nfsconf --dump` to check the final settings, as it "
+"merges together all configuration files and shows the resulting non-default "
+"settings."
+msgstr ""

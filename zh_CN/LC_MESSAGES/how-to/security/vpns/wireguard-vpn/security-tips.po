@@ -1,0 +1,169 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:0
+msgid ""
+"Security best practices for WireGuard VPN including bidirectional traffic "
+"considerations, firewall rules, and PreSharedKey configuration."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:7
+msgid "Topics: How-to Security"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:13
+msgid "Security tips for WireGuard VPN"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:16
+msgid "Here are some security tips for your WireGuard deployment."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:18
+msgid "Traffic goes both ways"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:20
+msgid ""
+"Remember that the VPN traffic goes both ways. Once you are connected to the "
+"remote network, it means any device on that network can connect back to you! "
+"That is, unless you create specific firewall rules for this VPN network."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:22
+msgid ""
+"Since WireGuard is \"just\" an interface, you can create normal firewall "
+"rules for its traffic, and control the access to the network resources as "
+"usual. This is done more easily if you have a dedicated network for the VPN "
+"clients."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:24
+msgid "Using PreSharedKey"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:26
+msgid ""
+"You can add another layer of cryptographic protection to your VPN with the "
+"`PreSharedKey` option. Its use is optional, and adds a layer of symmetric-"
+"key cryptography to the traffic between specific peers."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:28
+msgid "Such a key can be generated with the `genpsk` command:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:-1
+msgid "vxlX6eMMin8uhxbKEhe/iOxi8ru+q1qWzCdjESXoFZY="
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:40
+msgid "And then used in a `[Peer]` section, like this:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:42
+msgid ""
+"[Peer]\n"
+"PublicKey = ....\n"
+"Endpoint = ....\n"
+"AllowedIPs = ....\n"
+"PresharedKey = vxlX6eMMin8uhxbKEhe/iOxi8ru+q1qWzCdjESXoFZY=\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:51
+msgid ""
+"Both sides need to have the same `PresharedKey` in their respective `[Peer]` "
+"sections."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:54
+msgid "Preventing accidental leakage of private keys"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:56
+msgid ""
+"When troubleshooting WireGuard, it's common to post the contents of the "
+"interface configuration file somewhere for others to help, like in a mailing "
+"list, or internet forum. Since the private key is listed in that file, one "
+"has to remember to strip or obfuscate it before sharing, or else the secret "
+"is leaked."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:58
+msgid ""
+"To avoid such mistakes, we can remove the private key from the configuration "
+"file and leave it in its own file. This can be done via a `PostUp`` hook. "
+"For example, let's update the `home0.conf` file to use such a hook:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:60
+msgid ""
+"[Interface]\n"
+"ListenPort = 51000\n"
+"Address = 10.10.11.3/24\n"
+"PostUp = wg set %i private-key /etc/wireguard/%i.key\n"
+"\n"
+"[Peer]\n"
+"PublicKey = <contents-of-router-public.key>\n"
+"Endpoint = 10.48.132.39:51000\n"
+"AllowedIPs = 10.10.11.0/24,10.10.10.0/24\n"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:72
+msgid ""
+"The `%i` macro is replaced by the WireGuard interface name (`home0` in this "
+"case). When the interface comes up, the `PostUp` shell commands will be "
+"executed with that substitution in place, and the private key for this "
+"interface will be set with the contents of the `/etc/wireguard/home0.key` "
+"file."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:74
+msgid ""
+"There are some other advantages to this method, and perhaps one disadvantage."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:76
+msgid "Pros:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:78
+msgid ""
+"The configuration file can now safely be stored in version control, like a "
+"git repository, without fear of leaking the private key (unless you also use "
+"the `PreSharedKey` option, which is also a secret)."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:79
+msgid ""
+"Since the key is now stored in a file, you can give that file a meaningful "
+"name, which helps to avoid mix-ups with keys and peers when setting up "
+"WireGuard."
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:81
+msgid "Cons:"
+msgstr ""
+
+#: ../../../how-to/security/vpns/wireguard-vpn/security-tips.md:83
+msgid ""
+"You cannot directly use the `qrcode` tool to convert this image to a QR code "
+"and use it to configure the mobile version of WireGuard, because that tool "
+"won't go after the private key in that separate file."
+msgstr ""

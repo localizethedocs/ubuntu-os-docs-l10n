@@ -1,0 +1,647 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/storage/databases/install-mysql.md:0
+msgid ""
+"Install and configure MySQL database server on Ubuntu for mission-critical, "
+"multi-threaded SQL database applications and workloads."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:7
+msgid "Topics: How-to Storage"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:13
+msgid "Install and configure a MySQL server"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:15
+msgid ""
+"[MySQL](https://www.mysql.com/) is a fast, multi-threaded, multi-user, and "
+"robust SQL database server. It is intended for mission-critical, heavy-load "
+"production systems and mass-deployed software."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:17
+msgid "Install MySQL"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:19
+msgid "To install MySQL, run the following command from a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:29
+msgid ""
+"Once the installation is complete, the MySQL server should be started "
+"automatically. You can quickly check its current status via systemd:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:-1
+msgid ""
+"● mysql.service - MySQL Community Server\n"
+"   Loaded: loaded (/lib/systemd/system/mysql.service; enabled; vendor "
+"preset: enabled)\n"
+"   Active: active (running) since Tue 2019-10-08 14:37:38 PDT; 2 weeks 5 "
+"days ago\n"
+" Main PID: 2028 (mysqld)\n"
+"    Tasks: 28 (limit: 4915)\n"
+"   CGroup: /system.slice/mysql.service\n"
+"           └─2028 /usr/sbin/mysqld --daemonize --pid-file=/run/mysqld/"
+"mysqld.pid\n"
+" Oct 08 14:37:36 db.example.org systemd[1]: Starting MySQL Community "
+"Server...\n"
+"Oct 08 14:37:38 db.example.org systemd[1]: Started MySQL Community Server."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:49
+msgid ""
+"The network status of the MySQL service can also be checked by running the "
+"`ss` command at the terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:-1
+msgid ""
+"LISTEN    0         151              127.0.0.1:mysql             "
+"0.0.0.0:*       users:((\"mysqld\",pid=149190,fd=29))\n"
+"LISTEN    0         70                       *:33060                   "
+"*:*       users:((\"mysqld\",pid=149190,fd=32))"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:62
+msgid ""
+"If the server is not running correctly, you can type the following command "
+"to start it:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:72
+msgid ""
+"A good starting point for troubleshooting problems is the systemd journal, "
+"which can be accessed from the terminal prompt with this command:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:82
+msgid "Configure MySQL"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:84
+msgid ""
+"You can edit the files in `/etc/mysql/` to configure the basic settings -- "
+"log file, port number, etc. For example, to configure MySQL to listen for "
+"connections from network hosts, in the file `/etc/mysql/mysql.conf.d/"
+"mysqld.cnf`, change the `bind-address` directive to the server's IP address:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:86
+msgid "bind-address            = 192.168.0.5\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:91
+msgid ""
+"Replace `192.168.0.5` with the appropriate address, which can be determined "
+"via the `ip address show` command."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:94
+msgid ""
+"After making a configuration change, the MySQL daemon will need to be "
+"restarted with the following command:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:104
+msgid "User setup"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:106
+msgid ""
+"By default, `mysql-server` initially provides a `'root'@'localhost'` user "
+"for managing the server locally. You can enter the MySQL command-line as "
+"this user by running:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:116
+msgid ""
+"No password is required by MySQL as it authenticates with [auth_socket]"
+"(https://dev.mysql.com/doc/mysql-secure-deployment-guide/8.0/en/secure-"
+"deployment-configure-authentication.html)."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:118
+msgid "Create a new user"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:120
+msgid ""
+"From the command-line, you can create additional MySQL users with different "
+"privileges using the `CREATE USER` command. For authentication, the two main "
+"options are to use a password or use a socket like the root user."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:122
+msgid ""
+"To create a user authenticated with a password, you can use MySQL's provided "
+"`caching_sha2_password` plugin. It can be invoked in the following way, "
+"providing the password in plain text:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:124
+msgid ""
+"CREATE USER 'username'@'localhost' IDENTIFIED WITH caching_sha2_password BY "
+"'password';\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:128
+msgid "A random password can also be generated here with:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:130
+msgid ""
+"CREATE USER 'username'@'localhost' IDENTIFIED WITH caching_sha2_password BY "
+"RANDOM PASSWORD;\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:134
+msgid ""
+"[MySQL's upstream documentation](https://dev.mysql.com/doc/mysql-secure-"
+"deployment-guide/8.0/en/secure-deployment-user-accounts.html) provides an "
+"overview of additional options when creating accounts with passwords."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:136
+msgid ""
+"Socket-based authentication is used to allow a local system user to access "
+"an account without entering a password. Invoke this with:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:138
+msgid "CREATE USER 'username'@'localhost' IDENTIFIED WITH auth_socket;\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:142
+msgid ""
+"By default, only the system user with the matching username can access this "
+"account. If you want the MySQL account username to differ from the system "
+"user username, then use the `AS` option:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:144
+msgid ""
+"CREATE USER 'username'@'localhost' IDENTIFIED WITH auth_socket AS 'system-"
+"user-username';\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:148
+msgid "Adding user permissions"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:150
+msgid ""
+"A newly created user will require privilege updates to interact with "
+"databases in any way. These are provided by the `GRANT` command alongside "
+"specified roles or operations. For example, to give your user the ability to "
+"view table entries using the `SELECT` operation on all databases, run the "
+"following:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:152
+msgid "GRANT SELECT on *.* TO 'username'@'localhost';\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:156
+msgid "Database engines"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:158
+msgid ""
+"Whilst the default configuration of MySQL provided by the Ubuntu packages is "
+"perfectly functional and performs well there are things you may wish to "
+"consider before you proceed."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:160
+msgid ""
+"MySQL is designed to allow data to be stored in different ways. These "
+"methods are referred to as either database or storage engines. There are two "
+"main storage engines that you'll be interested in: [InnoDB](https://"
+"dev.mysql.com/doc/refman/8.0/en/innodb-storage-engine.html) and [MyISAM]"
+"(https://dev.mysql.com/doc/refman/8.0/en/myisam-storage-engine.html). "
+"Storage engines are transparent to the end user. MySQL will handle things "
+"differently under the surface, but regardless of which storage engine is in "
+"use, you will interact with the database in the same way."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:162
+msgid "Each engine has its own advantages and disadvantages."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:164
+msgid ""
+"While it is possible (and may be advantageous) to mix and match database "
+"engines on a table level, doing so reduces the effectiveness of the "
+"performance tuning you can do as you'll be splitting the resources between "
+"two engines instead of dedicating them to one."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:166
+msgid "InnoDB"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:168
+msgid ""
+"As of MySQL 5.5, InnoDB is the default engine, and is highly recommended "
+"over MyISAM unless you have specific needs for features unique to that "
+"engine."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:170
+msgid ""
+"InnoDB is a more modern database engine, designed to be [ACID compliant]"
+"(https://en.wikipedia.org/wiki/ACID) which guarantees database transactions "
+"are processed reliably. To meet ACID compliance all transactions are "
+"journaled independently of the main tables. This allows for much more "
+"reliable data recovery as data consistency can be checked."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:172
+msgid ""
+"Write locking can occur on a row-level basis within a table. That means "
+"multiple updates can occur on a single table simultaneously. Data caching is "
+"also handled in memory within the database engine, allowing caching on a "
+"more efficient row-level basis rather than file block."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:174
+msgid "MyISAM"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:176
+msgid ""
+"MyISAM is the older of the two. It can be faster than InnoDB under certain "
+"circumstances and favors a read-only workload. Some web applications have "
+"been tuned around MyISAM (though that's not to imply that they will be "
+"slower under InnoDB)."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:178
+msgid ""
+"MyISAM also supports the {term}`FULLTEXT` index type, which allows very fast "
+"searches of large quantities of text data. However MyISAM is only capable of "
+"locking an entire table for writing. This means only one process can update "
+"a table at a time. As any application that uses the table scales this may "
+"prove to be a hindrance."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:180
+msgid ""
+"It also lacks journaling, which makes it harder for data to be recovered "
+"after a crash. The following link provides some points for consideration "
+"about using [MyISAM on a production database](https://www.percona.com/blog/"
+"using-myisam-in-production/)."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:182
+msgid "Backups"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:184
+msgid ""
+"MySQL databases should be backed up regularly. Backups can be accomplished "
+"through several methods, of which we'll discuss three here."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:186
+msgid ""
+"{ref}`mysqldump <mysqldump>` is included with `mysql-server`. It is useful "
+"for backing up smaller databases, allows backups to be edited prior to a "
+"restore, and can be used for exporting to CSV and XML."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:188
+msgid ""
+"{ref}`MySQL Shell's Dump Utility <mysql-shell-dump-utility>` allows for "
+"backups of specific schema and tables, both to local files and remote secure "
+"servers. It is recommended for creating partial backups, and for integration "
+"with Python programs."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:190
+msgid ""
+"{ref}`Percona Xtrabackup <percona-xtrabackup>` creates full backups with far "
+"greater performance than the former options. However, it lacks the ability "
+"to customize schema and tables. It is the recommended option for backing up "
+"large databases in a production environment."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:193
+msgid "mysqldump"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:195
+msgid ""
+"`mysqldump` is a built-in tool that performs [logical backups](https://"
+"dev.mysql.com/doc/refman/8.4/en/glossary.html#glos_logical_backup) for MySQL."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:197
+msgid ""
+"To dump the data of a publicly available database on the local MySQL server "
+"into a file, run the following:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:207
+msgid ""
+"For restricted databases, specify a user with the proper permissions using `-"
+"u`:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:217
+msgid ""
+"To restore a database from the backup file, run the `mysql` command and pipe "
+"the file through stdin:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:227
+msgid ""
+"See the [upstream documentation](https://dev.mysql.com/doc/refman/8.4/en/"
+"mysqldump.html) for more information."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:230
+msgid "MySQL Shell Dump Utility"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:232
+msgid ""
+"MySQL Shell, supported in Ubuntu 24.04 LTS and later, contains a set of "
+"utilities for dumping, backing up, and restoring MySQL data. It provides a "
+"programmatic option for logical backups with filtering options."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:234
+msgid "To install MySQL Shell, run the following:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:244
+msgid ""
+"Run the following to connect to the local MySQL server on Ubuntu with MySQL "
+"Shell in Python mode:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:254
+msgid "Initiate a local backup of all data in Python mode with:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:256
+msgid "util.dump_instance(\"/tmp/worlddump\")\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:260
+msgid "Dump a specific set of tables with `dump_tables`:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:262
+msgid ""
+"util.dump_tables(\"database name\", [\"table 1\", \"table 2\"], \"/tmp/"
+"tabledump\")\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:266
+msgid ""
+"To restore dumped data, use the [dump loading utility](https://dev.mysql.com/"
+"doc/mysql-shell/8.0/en/mysql-shell-utilities-load-dump.html)."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:268
+msgid "util.load_dump(\"/tmp/worlddump\")\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:273
+msgid ""
+"To restore data from a local file, `local_infile` needs to be enabled on the "
+"MySQL server. Activate this by accessing the server with the `mysql` command "
+"and entering `SET GLOBAL local_infile=1;`."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:276
+msgid ""
+"See the [MySQL Shell dump documentation](https://dev.mysql.com/doc/mysql-"
+"shell/8.4/en/mysql-shell-utilities-dump-instance-schema.html) for more "
+"information."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:279
+msgid "Percona Xtrabackup"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:281
+msgid ""
+"Also supported in Ubuntu 24.04 LTS and later, Percona Xtrabackup is a tool "
+"for creating [physical backups](https://dev.mysql.com/doc/refman/8.4/en/"
+"glossary.html#glos_physical_backup). It is similar to the commercial "
+"offering of [MySQL Enterprise Backup](https://www.mysql.com/products/"
+"enterprise/backup.html)."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:283
+msgid ""
+"To install Xtrabackup, run the following command from a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:293
+msgid ""
+"Create a new backup with the `xtrabackup` command. This can be done while "
+"the server is running."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:303
+msgid ""
+"To restore from a backup, service will need to be interrupted. This can be "
+"achieved with the following:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:318
+msgid ""
+"For more information, see [Percona's upstream documentation](https://"
+"docs.percona.com/percona-xtrabackup/8.0/)."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:320
+msgid "Advanced configuration"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:322
+msgid "Creating a tuned configuration"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:324
+msgid ""
+"There are a number of parameters that can be adjusted within MySQL's "
+"configuration files. This will allow you to improve the server's performance "
+"over time."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:326
+msgid ""
+"Many parameters can be adjusted with the existing database, however some may "
+"affect the data layout and thus need more care to apply."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:328
+msgid ""
+"First, if you have existing data, you will first need to carry out a "
+"`mysqldump` and reload:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:338
+msgid ""
+"This will then prompt you for the root password before creating a copy of "
+"the data. It is advisable to make sure there are no other users or processes "
+"using the database while this takes place. Depending on how much data you've "
+"got in your database, this may take a while. You won't see anything on the "
+"screen during the process."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:340
+msgid "Once the dump has been completed, shut down MySQL:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:350
+msgid "It's also a good idea to backup the original configuration:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:360
+msgid ""
+"Next, make any desired configuration changes. Then, delete and re-initialize "
+"the database space and make sure ownership is correct before restarting "
+"MySQL:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:373
+msgid ""
+"The final step is re-importation of your data by piping your SQL commands to "
+"the database."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:383
+msgid ""
+"For large data imports, the 'Pipe Viewer' utility can be useful to track "
+"import progress. Ignore any ETA times produced by `pv`; they're based on the "
+"average time taken to handle each row of the file, but the speed of "
+"inserting can vary wildly from row to row with `mysqldumps`:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:400
+msgid "Once this step is complete, you are good to go\\!"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:403
+msgid ""
+"This is not necessary for all `my.cnf` changes. Most of the variables you "
+"can change to improve performance are adjustable even whilst the server is "
+"running. As with anything, make sure to have a good backup copy of your "
+"config files and data before making changes."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:406
+msgid "MySQL Tuner"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:408
+msgid ""
+"[MySQL Tuner](https://github.com/major/MySQLTuner-perl) is a Perl script "
+"that connects to a running MySQL instance and offers configuration "
+"suggestions for optimising the database for your workload. The longer the "
+"server has been running, the better the advice `mysqltuner` can provide. In "
+"a production environment, consider waiting for at least 24 hours before "
+"running the tool. You can install `mysqltuner` with the following command:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:418
+msgid ""
+"Then once it has been installed, simply run: `mysqltuner` -- and wait for "
+"its final report."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:420
+msgid ""
+"The top section provides general information about the database server, and "
+"the bottom section provides tuning suggestions to alter in your `my.cnf`. "
+"Most of these can be altered live on the server without restarting; look "
+"through the [official MySQL documentation](https://dev.mysql.com/doc/) for "
+"the relevant variables to change in production."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:422
+msgid ""
+"The following example is part of a report from a production database showing "
+"potential benefits from increasing the query cache:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:424
+msgid ""
+"-------- Recommendations "
+"-----------------------------------------------------\n"
+"General recommendations:\n"
+"    Run OPTIMIZE TABLE to defragment tables for better performance\n"
+"    Increase table_cache gradually to avoid file descriptor limits\n"
+"Variables to adjust:\n"
+"    key_buffer_size (> 1.4G)\n"
+"    query_cache_size (> 32M)\n"
+"    table_cache (> 64)\n"
+"    innodb_buffer_pool_size (>= 22G)\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:436
+msgid ""
+"Obviously, performance optimisation strategies vary from application to "
+"application; what works best for WordPress might not be the best for Drupal "
+"or Joomla. Performance can depend on the types of queries, use of indexes, "
+"how efficient the database design is and so on."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:438
+msgid ""
+"You may find it useful to spend some time searching for database tuning tips "
+"based on the applications you're using. Once you've reached the point of "
+"diminishing returns from database configuration adjustments, look to the "
+"application itself for improvements, or invest in more powerful hardware and/"
+"or scale up the database environment."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:440
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:442
+msgid ""
+"Full documentation is available in both online and offline formats from the "
+"[MySQL Developers portal](https://dev.mysql.com/doc/)"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:444
+msgid ""
+"For general SQL information see the O'Reilly books [Getting Started with "
+"SQL: A Hands-On Approach for Beginners](https://www.oreilly.com/library/view/"
+"getting-started-with/9781491938607/) by {spellexception}`Thomas Nield` as an "
+"entry point and [SQL in a Nutshell](https://www.oreilly.com/library/view/sql-"
+"in-a/9780596155322/) as a quick reference."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-mysql.md:410
+msgid "<spellexception>Thomas Nield</spellexception>"
+msgstr ""

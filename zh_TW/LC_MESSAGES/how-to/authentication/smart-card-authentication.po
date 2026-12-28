@@ -1,0 +1,749 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/authentication/smart-card-authentication.md:0
+msgid ""
+"Configure smart card authentication on Ubuntu Server 20.04+ using SSSD, "
+"pcscd, and PIV/CAC drivers for two-factor security."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:7
+msgid "Topics: How-to Server Authentication Security"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:15
+msgid "Smart card authentication"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:17
+msgid ""
+"One of the most popular uses for smart cards is to control access to "
+"computer systems. The owner must physically *have* the smart card, and they "
+"must know the PIN to unlock it. This provides a higher degree of security "
+"than single-factor authentication (such as just using a password). In this "
+"page, we describe how to enable smart card authentication on Ubuntu."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:20
+msgid ""
+"This guide is meant for Ubuntu Server 20.04 LTS and newer. If you want to "
+"configure a desktop installation refer to the {ref}`desktop guide <log-in-"
+"using-a-smart-card>`."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:23
+msgid "Software requirements"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:25
+msgid ""
+"The following packages must be installed to obtain a smart card "
+"configuration on Ubuntu:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:27
+msgid ""
+"**`pcscd`**: contains the drivers needed to communicate with the CCID smart "
+"card readers"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:28
+msgid ""
+"**`opensc-pkcs11`**: (optional, depending on your smart card hardware) "
+"contains the smart card drivers, such as Personal Identify Verification "
+"(PIV) or Common Access Card (CAC)"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:29
+msgid ""
+"**`sssd`**: the authentication daemon that manages smart card access and "
+"certificate verification"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:31
+msgid "To install these packages, run the following command in your terminal:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:41
+msgid "Hardware requirements"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:43
+msgid ""
+"Any PIV or CAC smart card with the corresponding reader should be "
+"sufficient. USB smart cards like Yubikey embed the reader, and work like "
+"regular PIV cards."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:45
+msgid ""
+"Each smart card is expected to contain an X.509 certificate and the "
+"corresponding private key to be used for authentication."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:47
+msgid "Smart card PKCS#11 modules"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:49
+msgid ""
+"While `opensc-pkcs11` supports a wide number of smart cards, some of them "
+"may require specific PKCS#11 modules, and you must refer to your vendor to "
+"install the proper one. From Ubuntu 20.04 LTS onward, all modules supported "
+"by [`p11-kit`](https://p11-glue.github.io/p11-glue/p11-kit.html) can be used."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:51
+msgid ""
+"If custom PKCS#11 modules are used, you need to ensure that `p11-kit` is "
+"[properly configured](https://p11-glue.github.io/p11-glue/p11-kit/manual/"
+"config.html)."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:53
+msgid ""
+"In any case, `p11-kit` can be used to see all the configured modules that "
+"can be used for authentication:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:-1
+msgid ""
+"p11-kit-trust: p11-kit-trust.so\n"
+"    library-description: PKCS#11 Kit Trust Module\n"
+"    library-manufacturer: PKCS#11 Kit\n"
+"    library-version: 0.23\n"
+"    token: System Trust\n"
+"        manufacturer: PKCS#11 Kit\n"
+"        model: p11-kit-trust\n"
+"        serial-number: 1\n"
+"        hardware-version: 0.23\n"
+"        flags:\n"
+"               write-protected\n"
+"               token-initialized\n"
+"opensc-pkcs11: opensc-pkcs11.so\n"
+"    library-description: OpenSC smartcard framework\n"
+"    library-manufacturer: OpenSC Project\n"
+"    library-version: 0.20\n"
+"    token: MARCO TREVISAN (PIN CNS0)\n"
+"        manufacturer: IC: STMicroelectronics; mask:...\n"
+"        model: PKCS#15 emulated\n"
+"        serial-number: 6090010669298009\n"
+"        flags:\n"
+"               login-required\n"
+"               user-pin-initialized\n"
+"               token-initialized\n"
+"               user-pin-locked"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:89
+msgid "X.509 smart card certificates"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:91
+msgid ""
+"The authentication is based on X.509 certificate validation and a smart card "
+"can provide one or more certificates that can be used for this purpose."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:93
+msgid ""
+"Before continuing, you may need to export or reference the certificate ID "
+"that must be used and associated to each user; such operations can be "
+"performed in one of the following three ways:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:95
+msgid "Using p11tool"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:97
+msgid ""
+"This is a more generic implementation that just uses the PKCS#11 protocol so "
+"it should work with all modules:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:108
+msgid "Alternatively, URLs can be listed via:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:-1
+msgid ""
+"Token 1:\n"
+"\tURL: "
+"pkcs11:model=PKCS%2315%20emulated;manufacturer=IC%3A%20Infineon%3B%20mask%3A%20IDEMIA%20%28O...;serial=6090033068507002;token=MARCO%20TREVISAN%20%28PIN%20CNS1%29\n"
+"\tLabel: MARCO TREVISAN (PIN CNS1)\n"
+"\tType: Hardware token\n"
+"\tFlags: Requires login\n"
+"\tManufacturer: IC: Infineon; mask: IDEMIA (O...\n"
+"\tModel: PKCS#15 emulated\n"
+"\tSerial: 6090033068507002\n"
+"\tModule: opensc-pkcs11.so"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:128
+msgid ""
+"The command above will show all the available smart cards in the system and "
+"their associated PKCS#11 URI. Copy the URI token of the selected card in the "
+"following command, which prints all certificates that can be used for "
+"authentication and their associated token URIs."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:138
+msgid "So in the above example:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:-1
+msgid ""
+"Object 0:\n"
+"\tURL: "
+"pkcs11:model=PKCS%2315%20emulated;manufacturer=IC%3A%20Infineon%3B%20mask%3A%20IDEMIA%20%28O...;serial=6090033068507002;token=MARCO%20TREVISAN%20%28PIN%20CNS1%29;id=%02;object=CNS1;type=cert\n"
+"\tType: X.509 Certificate (RSA-2048)\n"
+"\tExpires: ven 17 dic 2027, 00:00:00\n"
+"\tLabel: CNS1\n"
+"\tID: 02"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:155
+msgid ""
+"Now, once the URI of the certificate that will be used for authentication is "
+"known, let's extract the **Common Name** from the certificate. In the "
+"example we are assuming that our certificate URI is "
+"`pkcs11:id=%02;type=cert`."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:157
+msgid "It can be exported as text Privacy Enhanced Mail (PEM) format using:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:167
+msgid "Using opensc"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:177
+msgid "Certificates can be via:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:187
+msgid "And exported using"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:197
+msgid "So, for example:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:-1
+msgid ""
+"Using reader with a card: Alcor Micro AU9560 00 00\n"
+"X.509 Certificate [CNS1]\n"
+"\tObject Flags   : [0x00]\n"
+"\tAuthority      : no\n"
+"\tPath           : 3f00140090012002\n"
+"\tID             : 02\n"
+"\tEncoded serial : 02 10 0357B1EC0EB725BA67BD2D838DDF93D5"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:-1
+msgid ""
+"Using reader with a card: Alcor Micro AU9560 00 00\n"
+"-----BEGIN CERTIFICATE-----\n"
+"MIIHXDCCBUSgAwIBAgIQA1ex7A6....."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:226
+#: ../../../how-to/authentication/smart-card-authentication.md:352
+#: ../../../how-to/authentication/smart-card-authentication.md:435
+#: ../../../how-to/authentication/smart-card-authentication.md:583
+msgid "Troubleshooting"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:228
+msgid "The card certificate verification can be simulated using openssl:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:238
+msgid "Save the certificate, using one of the methods stated above:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:255
+msgid "See the certificate contents with:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:265
+msgid ""
+"Verify it is valid for the given CA, where 'Ca-Auth-CERT.pem' contains all "
+"the certificates chain:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:275
+msgid ""
+"If only the parent CA Certificate is available, you can use `-partial_chain`:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:286
+msgid "PAM configuration"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:288
+msgid ""
+"To enable smart card authentication we should rely on a module that allows "
+"PAM supported systems to use X.509 certificates to authenticate logins. The "
+"module relies on a PKCS#11 library, such as `opensc-pkcs11` to access the "
+"smart card for the credentials it will need."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:290
+msgid ""
+"When a PAM smart card module is enabled, the login process is as follows:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:292
+msgid "Enter login"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:293
+msgid "Enter PIN"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:294
+msgid "Validate the X.509 certificate"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:295
+msgid "Map the certificate to a user"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:296
+msgid "Verify the login and match"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:298
+msgid ""
+"To enable that process we have to configure the PAM module, add the relevant "
+"certificate authorities, add the PAM module to PAM configuration and set the "
+"mapping of certificate names to logins."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:301
+msgid "Setup guide"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:303
+msgid ""
+"This configuration uses SSSD as authentication mechanism, and the example "
+"shown here is showing a possible usage for local users, but more complex "
+"setups using external remote identity managers such as {term}`FreeIPA`, "
+"LDAP, Kerberos or others can be used."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:305
+msgid ""
+"Refer to [SSSD documentation](https://sssd.io/docs/introduction.html) to "
+"learn more about this."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:307
+msgid "Enable SSSD PAM service"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:309
+msgid ""
+"Pam service must be enabled in SSSD configuration, it can be done by "
+"ensuring that `/etc/sssd/sssd.conf` contains:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:311
+msgid ""
+"[sssd]\n"
+"services = pam\n"
+"\n"
+"[pam]\n"
+"pam_cert_auth = True\n"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:319
+msgid ""
+"Further `[pam]` configuration options can be changed according to the "
+"{manpage}`sssd.conf(5)` manual page."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:321
+msgid "Configure SSSD Certificate Authorities database"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:323
+msgid ""
+"The card certificate must be allowed by a Certificate Authority, these "
+"should be part of `/etc/sssd/pki/sssd_auth_ca_db.pem` (or any other location "
+"configured in `[pam]` config section of `sssd.conf` as `pam_cert_db_path`)."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:325
+msgid ""
+"As per SSSD using openssl, we need to add the whole certificates chain to "
+"the SSSD CA certificates path (if not changed via "
+"`sssd.certificate_verification` ), so adding the certificates to the "
+"`pam_cert_db_path` is enough:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:335
+msgid ""
+"Certification Revocation List can be also defined in `sssd.conf`, providing "
+"a CRL file path in PEM format"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:337
+msgid ""
+"[sssd]\n"
+"crl_file = /etc/sssd/pki/sssd_auth_crl.pem\n"
+"soft_crl = /etc/sssd/pki/sssd_auth_soft_crl.pem\n"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:343
+msgid ""
+"In case that a full certificate authority chain is not available, openssl "
+"won't verify the card certificate, and so SSSD should be instructed about."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:345
+msgid ""
+"This is not suggested, but it can be done changing `/etc/sssd/sssd.conf` so "
+"that it contains:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:347
+msgid ""
+"[sssd]\n"
+"certificate_verification = partial_chain\n"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:354
+msgid ""
+"Card certificate verification can be simulated using SSSD tools directly, by "
+"using the command SSSD's `p11_child`:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:0
+msgid "22.04 LTS onward"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:0
+msgid "20.04 LTS and earlier"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:383
+msgid ""
+"If certificate verification succeeds, the tool should output the card "
+"certificate name, its ID and the certificate itself in base64 format (other "
+"than debug data):"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:-1
+msgid ""
+"(Mon Sep 11 16:33:32:129558 2023) [p11_child[1965]] [do_card] (0x4000): "
+"Found certificate has key id [02].\n"
+"MARCO TREVISAN (PIN CNS1)\n"
+"/usr/lib/x86_64-linux-gnu/pkcs11/opensc-pkcs11.so\n"
+"02\n"
+"CNS1\n"
+"MIIHXDCCBUSgAwIBAgIQA1ex7...."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:395
+msgid ""
+"For checking if the smart card works, without doing any verification check "
+"(and so for debugging purposes the option) `--verify=no_ocsp` can also be "
+"used, while `--verify=partial_chain` can be used to do partial CA "
+"verification."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:397
+msgid "Map certificates to user names"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:399
+msgid ""
+"The `sss` PAM module allows certificates to be used for login, though our "
+"Linux system needs to know the username associated to a certificate. SSSD "
+"provides a variety of cert mappers to do this. Each cert mapper uses "
+"specific  information from the certificate to map to a user on the system. "
+"The  different cert mappers may even be stacked. In other words, if the "
+"first defined mapper fails to map to a user on the system, the next one will "
+"be tried, and so on until a user is found."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:401
+msgid ""
+"For the purposes of this guide, we will use a simple local user mapping as "
+"reference."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:403
+msgid ""
+"Mapping for more complex configurations can be done following the official "
+"[SSSD documentation](https://sssd.io/design-pages/"
+"matching_and_mapping_certificates.html) depending on [providers](https://"
+"sssd.io/design-pages/certmaps_for_LDAP_AD_file.html). For up-to-date "
+"information on certificate mapping, please also consult the {manpage}`sss-"
+"certmap(5)` manual page."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:405
+msgid "Local users mapping"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:407
+msgid ""
+"When using only local users, SSSD can be easily configured to define an "
+"`implicit_domain` that maps all the local users."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:409
+msgid ""
+"Certificate mapping for local users can be easily done using the certificate "
+"Subject check, in our example:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:-1
+msgid ""
+"subject=C=IT,O=Actalis S.p.A.,OU=REGIONE "
+"TOSCANA,SN=TREVISAN,GN=MARCO,CN=TRVMRC[...data-removed...]/"
+"6090033068507002.UyMnHxfF3gkAeBYHhxa6V1Edazs="
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:421
+msgid "So we can use for the user `foo`:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:423
+msgid ""
+"[sssd]\n"
+"enable_files_domain = True\n"
+"services = pam\n"
+"\n"
+"[certmap/implicit_files/foo]\n"
+"matchrule = <SUBJECT>.*CN=TRVMRC[A-Z0-9]+/"
+"6090033068507002\\.UyMnHxfF3gkAeBYHhxa6V1Edazs=.*\n"
+"\n"
+"[pam]\n"
+"pam_cert_auth = True\n"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:437
+msgid ""
+"User mapping can be tested working in versions newer than Ubuntu 20.04 LTS "
+"with:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:451
+msgid "That should return the object path containing the expected user ID:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:-1
+msgid ""
+"method return time=1605127192.698667 sender=:1.1628 -> destination=:1.1629 "
+"serial=6 reply_serial=2\n"
+"   array [\n"
+"      object path \"/org/freedesktop/sssd/infopipe/Users/implicit_5ffiles/"
+"1000\"\n"
+"   ]"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:461
+msgid "Basic SSSD configuration"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:463
+msgid ""
+"The SSSD configuration for accessing to the system is out of the scope of "
+"this document, however for smart card login it should contain at least such "
+"values:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:465
+msgid ""
+"[sssd]\n"
+"# Comma separated list of domains\n"
+";domains = your-domain1, your-domain2\n"
+"\n"
+"# comma-separated list of SSSD services\n"
+"# pam might be implicitly loaded already, so the line is optional\n"
+"services = pam\n"
+"\n"
+"# You can enable debug of the SSSD daemon\n"
+"# Logs will be in /var/log/sssd/sssd.log\n"
+";debug_level = 10\n"
+"\n"
+"# A mapping between the SC certificate and users\n"
+";[certmap/your-domain1/<username>]\n"
+";matchrule = <SUBJECT>.*CN=<REGEX MATCHING YOUR CN>.*\n"
+"\n"
+"[pam]\n"
+"pam_cert_auth = True\n"
+"\n"
+"# The Certificate DB to be used:\n"
+"# - Needs to be an openSSL CA certificates\n"
+";pam_cert_db_path = /etc/ssl/certs/ca-certificates.crt\n"
+"\n"
+"# You can enable debug infos for the PAM module\n"
+"# Logs will be in /var/log/sssd/sssd_pam.log\n"
+"# p11 child logs are in /var/log/sssd/p11_child.log\n"
+"# standard auth logs are in /var/log/auth.log\n"
+";pam_verbosity = 10\n"
+";debug_level = 10\n"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:497
+msgid ""
+"In general what's in the configuration file will affect the way SSSD will "
+"call the `p11_child` tool (that is the one in charge for the actual "
+"authentication). Check `man sssd.conf` for details."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:500
+msgid ""
+"Remember that this file should be owned by `root` and have permission set to "
+"`600`, otherwise won't be loaded and SSSD will not complain gracefully. On "
+"errors you can test running SSSD temporary with `sudo sssd -d9 -i`."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:503
+msgid ""
+"Every time the configuration is changed SSSD should be restarted (`systemctl "
+"restart sssd`)."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:505
+msgid "Add `pam_sss` to PAM"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:507
+msgid ""
+"The next step includes the `pam_sss` module into the PAM stack. There are "
+"various ways to do this depending on your local policy. The following "
+"example enables smart card support for general authentication."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:509
+msgid ""
+"Edit `/etc/pam.d/common-auth` to include the `pam_sss` module as follows:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:0
+msgid "For Ubuntu later than 23.10"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:523
+msgid ""
+"Then you can interactively enable SSSD profiles for smart-card-only or "
+"optional smart card access. You can also set this non-interactively."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:526
+msgid "To use smart-card only authentication:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:536
+msgid "To use smart-card authentication with fallback:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:0
+msgid "For Ubuntu 23.10 and earlier"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:-1
+msgid ""
+"auth    [success=done default=die]    pam_sss.so allow_missing_name "
+"require_cert_auth"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:559
+msgid "or only try to use it:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:-1
+msgid ""
+"auth    [success=ok default=ignore]    pam_sss.so allow_missing_name "
+"try_cert_auth"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:573
+msgid "See {manpage}`pam.conf(5)`, {manpage}`pam_sss(8)` for further details."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:576
+msgid ""
+"A global configuration such as this requires a smart card for `su` and "
+"`sudo` authentication as well!"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:578
+msgid ""
+"If you want to reduce the scope of this module, move it to the appropriate "
+"PAM configuration file in `/etc/pam.d` and ensure that it's referenced by "
+"`pam_p11_allowed_services` in `sssd.conf`."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:581
+msgid "The OS is now ready to do a smart card login for the user `foo`."
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:585
+msgid "`pamtester` is your friend!"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:587
+msgid ""
+"To get better debug logging, also increase the SSSD verbosity by changing `/"
+"etc/sssd/sssd.conf` so that it has:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:589
+msgid ""
+"[pam]\n"
+"pam_verbosity = 10\n"
+"debug_level = 10\n"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:595
+msgid ""
+"You can use it to check your configuration without having to login/logout "
+"for real. First install it:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:605
+msgid "Run the authentication service as standalone:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:615
+msgid "Run the authentication service to get user from cert:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:625
+msgid "You can check what happened in the logs:"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:649
+msgid "SSH authentication"
+msgstr ""
+
+#: ../../../how-to/authentication/smart-card-authentication.md:651
+msgid ""
+"See {ref}`this page on SSH authentication with smart cards <smart-card-"
+"authentication-with-ssh>`."
+msgstr ""

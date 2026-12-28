@@ -1,0 +1,74 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/networking/about-netplan.md:0
+msgid ""
+"Learn about Netplan, Ubuntu's network configuration abstraction layer that "
+"simplifies network management with YAML files."
+msgstr ""
+
+#: ../../../explanation/networking/about-netplan.md:7
+msgid "Topics: Explanation Networking"
+msgstr ""
+
+#: ../../../explanation/networking/about-netplan.md:13
+msgid "About Netplan"
+msgstr ""
+
+#: ../../../explanation/networking/about-netplan.md:15
+msgid ""
+"Network configuration on Ubuntu is handled through [Netplan](https://"
+"netplan.io/), which provides a high-level, distribution-agnostic way to "
+"define how the network on your system should be set up via a [YAML "
+"configuration file](https://netplan.readthedocs.io/en/stable/netplan-yaml/)."
+msgstr ""
+
+#: ../../../explanation/networking/about-netplan.md:17
+msgid ""
+"It is just as useful for configuring networking connectivity on a personal "
+"Raspberry Pi project as it is for enterprise systems administrators, who may "
+"need to configure and deploy complex networking setups in a consistent way "
+"across servers."
+msgstr ""
+
+#: ../../../explanation/networking/about-netplan.md:19
+msgid ""
+"It is also flexible enough to be used in virtual environments and "
+"containerized deployments where network requirements might be more dynamic. "
+"Network bridges for VMs and containers can be straightforwardly defined in "
+"the YAML configuration file, and changed without needing to restart the "
+"entire network."
+msgstr ""
+
+#: ../../../explanation/networking/about-netplan.md:21
+msgid ""
+"Netplan integrates with both of the primary Linux network management "
+"daemons: NetworkManager and systemd-networkd. For more general information "
+"about Netplan and how it works, see the [introduction to Netplan](https://"
+"netplan.readthedocs.io/en/stable/structure-id/) in the official Netplan "
+"documentation."
+msgstr ""
+
+#: ../../../explanation/networking/about-netplan.md:23
+msgid ""
+"Server admins may want to get started by checking out our guide to {ref}"
+"`configuring networks <configuring-networks>`.  For more specific networking "
+"tasks with Netplan, we recommend checking out the [list of how-to guides]"
+"(https://netplan.readthedocs.io/en/stable/howto/) in their documentation."
+msgstr ""

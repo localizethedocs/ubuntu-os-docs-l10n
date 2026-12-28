@@ -1,0 +1,1167 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/system-management/system-services/auditd.md:0
+msgid ""
+"Install auditd on Ubuntu Server, find where audit events are logged, and "
+"monitor user, group, password, and AppArmor events."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:8
+msgid "Audit system events with auditd"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:10
+msgid ""
+"The Linux kernel includes an audit subsystem that records security-relevant "
+"events, such as {term}`AppArmor` denials, logins, and changes to user "
+"accounts. The {manpage}`auditd(8)` daemon collects these events and "
+"processes them, and the `auditd` package provides tools to define what is "
+"recorded and to search the results."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:12
+msgid ""
+"This guide shows how to install `auditd`, where audit events are logged, and "
+"how to monitor some common account and security events."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:14
+msgid "Install auditd"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:16
+msgid "Install the `auditd` package:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:26
+msgid "The `auditd` service starts automatically."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:29
+msgid ""
+"Expect a large increase in logged events as soon as you install `auditd`, "
+"even though it is configured with zero rules to begin with. When it starts, "
+"`auditd` enables kernel auditing, and from then on the system records audit "
+"events. For example, every login, `sudo` command, and cron job (through "
+"{term}`PAM`), and every systemd service start and stop."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:31
+msgid ""
+"Many of these events are hardwired: they're generated regardless of the "
+"audit rules you load, so an empty rule set doesn't prevent them. To stop "
+"recording specific types of events, see {ref}`auditd-exclude-events`."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:34
+msgid "Where audit events are logged"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:36
+msgid ""
+"Audit events are generated once auditing is enabled in the kernel. Where "
+"they end up after that varies. If there is nothing specifically consuming "
+"these events, they get sent to the kernel log where they are subject to rate "
+"limiting, which means some events can get lost."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:38
+msgid ""
+"Examples of audit event consumers are `systemd-journald`, via the `systemd-"
+"journald-audit.socket` unit, and the `auditd` daemon. If either, or both, "
+"are running, they will receive a copy of the audit events and process them."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid "Kernel audit status"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid "Consumers"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid "Audit messages destination"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid "disabled"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid "None"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid "Kernel log: just normal kernel events, including AppArmor messages"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid "enabled"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid ""
+"Kernel log: `dmesg`, `journalctl -k`, and `/var/log/kern.log` (rate-limited: "
+"messages can be lost)"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid "`systemd-journald-audit.socket`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid "Kernel log *and* systemd journal: `journalctl _TRANSPORT=audit`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid "`auditd`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:28
+msgid "Kernel log: None; `/var/log/audit/audit.log`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:48
+msgid ""
+"The kernel log stops receiving audit events when `auditd` is running because "
+"`auditd` registers itself as the primary (unicast) consumer, whereas "
+"`systemd-journald` registers as a multicast consumer."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:51
+msgid ""
+"The kernel limits how many audit messages it writes to the kernel log, and "
+"drops the rest. When this happens, the kernel log shows a message such as "
+"`kauditd_printk_skb: 85 callbacks suppressed`. Don't rely on the kernel log "
+"for a complete record of audit events."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:53
+msgid ""
+"If you enable the `systemd-journald-audit.socket` unit, `systemd-journald` "
+"also enables kernel auditing when it (re)starts, even if `auditd` isn't "
+"installed. This produces the same increase in logged events as installing "
+"`auditd`."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:56
+msgid "Basic concepts"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:58
+msgid ""
+"The following concepts help you understand when events are recorded, and how "
+"to read the output of `ausearch` and the audit log."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:61
+msgid "Audit states"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:63
+msgid ""
+"Kernel auditing is in one of three states, which `sudo auditctl -s` shows in "
+"the `enabled` field:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:65
+msgid "`enabled 0`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:66
+msgid ""
+"Disabled. The kernel still generates some of its own events, such as "
+"AppArmor events, and doesn't apply any audit rules that might be loaded. "
+"This is the kernel default, and it can be overridden with `audit=1` in the "
+"kernel command line. A userspace program like `auditd` can enable it later "
+"during boot, though."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:68
+msgid "`enabled 1`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:69
+msgid ""
+"Enabled. Audit events are generated normally, and subject to the loaded "
+"rules (note that rules can also be used to exclude events). `auditd` enables "
+"auditing when it starts. You can switch between `0` and `1` at any time with "
+"`sudo auditctl -e 0` and `sudo auditctl -e 1`, and loaded rules stay in "
+"place while auditing is disabled."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:71
+msgid "`enabled 2`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:72
+msgid ""
+"Enabled and immutable. Auditing can't be disabled, and the audit rules can't "
+"be changed, until the system reboots. Attempts to change the configuration "
+"are denied and recorded. To use this state, see {ref}`auditd-lock`."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:75
+msgid "Events and records"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:77
+msgid ""
+"A single audit event is often logged as several lines, called records. Each "
+"record has a type, and an audit event ID in `msg=audit(<timestamp>:<id>)` "
+"that identifies the event that the record belongs to. The event ID starts "
+"from 1 again after each reboot, so only the combination of timestamp and "
+"event ID is unique. All records with the same timestamp and event ID belong "
+"to the same event."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:79
+msgid ""
+"For example, these records in `/var/log/audit/audit.log`, shortened here, "
+"all belong to the event ID `558`, which is an AppArmor denial:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:81
+msgid ""
+"type=AVC msg=audit(1796059637.028:558): apparmor=\"DENIED\" "
+"operation=\"mknod\" class=\"file\" profile=\"/usr/sbin/chronyd\" name=\"/"
+"auditdemo-denied\" pid=7601 comm=\"touch\" ...\n"
+"type=SYSCALL msg=audit(1796059637.028:558): arch=c000003e syscall=257 "
+"success=no exit=-13 ... auid=1000 uid=0 ... ses=1 comm=\"touch\" exe=\"/usr/"
+"lib/cargo/bin/coreutils/touch\" ...\n"
+"type=CWD msg=audit(1796059637.028:558): cwd=\"/home/ubuntu\"\n"
+"type=PATH msg=audit(1796059637.028:558): item=0 name=\"/\" inode=2 dev=08:01 "
+"mode=040755 ... nametype=PARENT ...\n"
+"type=PROCTITLE msg=audit(1796059637.028:558): "
+"proctitle=746F756368002F617564697464656D6F2D64656E696564\n"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:89
+msgid ""
+"The `AVC` record describes the AppArmor decision, and the other records "
+"describe what triggered it: the system call (`SYSCALL`), the working "
+"directory (`CWD`), the file path involved (`PATH`), and the full command "
+"line, encoded in hexadecimal (`PROCTITLE`)."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:91
+msgid ""
+"`ausearch` shows all the records of each matching event together, and "
+"separates events with a `----` line. To show a single event, pass its event "
+"ID to the `-a` option:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:102
+msgid "Login user ID"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:104
+msgid ""
+"Each process has a login user ID, recorded in the `auid` field. It's set "
+"when a user logs in, for example through SSH or on the console, by the "
+"{manpage}`pam_loginuid(8)` module, and all processes started from that login "
+"inherit it. Unlike the `uid` field, the login user ID doesn't change when "
+"the user switches to another user with `sudo` or `su`. This lets you trace "
+"an action back to the user who logged in."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:106
+msgid ""
+"In the previous example, the user with ID `1000` ran `touch` with `sudo`: "
+"`uid=0` shows that the command ran as `root`, and `auid=1000` shows who ran "
+"it. The `ses` field identifies the login session, so you can group the "
+"events from the same login."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:108
+msgid ""
+"Processes that don't come from a login, such as services started by systemd, "
+"have no login user ID. Their `auid` is `4294967295`, which `ausearch -i` "
+"shows as `unset`."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:110
+msgid "Rules"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:112
+msgid ""
+"The next section will introduce rules, which control what events are "
+"recorded. The rules are loaded into the kernel, and the kernel applies them "
+"to each event it generates. The rules can also be used to exclude events "
+"from being recorded, as described in {ref}`auditd-exclude-events`."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:114
+msgid ""
+"Of particular importance is rule ordering: first match wins. Therefore the "
+"rules files should be prefixed by a number, so that the files are loaded in "
+"a predictable order. The upstream audit documentation suggests this grouping:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:116
+msgid "10 - Kernel and `auditctl` configuration"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:117
+msgid ""
+"20 - Rules that could match general rules - but we want a different match "
+"(override)"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:118
+msgid "30 - Main rules"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:119
+msgid "40 - Optional rules"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:120
+msgid "50 - Server Specific rules"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:121
+msgid "70 - System local rules"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:122
+msgid "90 - Finalize (immutable)"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:124
+msgid ""
+"For our examples, we will use the 50- prefix for rules that are specific to "
+"our server, 20- for the exclusions, and the 99- prefix for the rule that "
+"locks the configuration."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:127
+msgid "Examples"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:129
+msgid ""
+"The following examples show how to record and search for some common account "
+"and security events."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:131
+msgid "Monitor user and group changes"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:133
+msgid ""
+"The user management tools, such as {manpage}`useradd(8)`, {manpage}"
+"`usermod(8)` and {manpage}`passwd(1)`, report their changes to the audit "
+"system directly, so you don't need any rules to record them. To search for "
+"these events, pass the event type to `ausearch` with the `-m` option. The `-"
+"i` option translates numeric values, such as user IDs, into names."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:135
+msgid "To find users being added:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:-1
+msgid ""
+"----\n"
+"type=ADD_USER msg=audit(11/30/26 17:27:16.844:511) : pid=7567 uid=root "
+"auid=ubuntu ses=1 subj=unconfined msg='op=add-user acct=auditdemo exe=/usr/"
+"sbin/useradd hostname=? addr=? terminal=? res=success'"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:148
+msgid ""
+"Here, `uid=root` and `auid=ubuntu` show that the user `ubuntu` ran `useradd` "
+"with `sudo`, as described in {ref}`auditd-login-uid`."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:150
+msgid ""
+"To find changes to group membership, such as `usermod -aG` or `gpasswd -a`, "
+"search for `USER_MGMT` events, whose `op` field shows the change made (for "
+"example, `op=add-user-to-group`):"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:-1
+msgid ""
+"----\n"
+"type=USER_MGMT msg=audit(11/30/26 17:27:16.931:535) : pid=7580 uid=root "
+"auid=ubuntu ses=1 subj=unconfined msg='op=add-user-to-group grp=auditgrp "
+"acct=auditdemo exe=/usr/sbin/usermod hostname=? addr=? terminal=? "
+"res=success'\n"
+"----\n"
+"type=USER_MGMT msg=audit(11/30/26 17:27:16.969:547) : pid=7587 uid=root "
+"auid=ubuntu ses=1 subj=unconfined msg='op=delete-user-from-group "
+"grp=auditgrp acct=auditdemo exe=/usr/bin/gpasswd hostname=? addr=? "
+"terminal=? res=success'"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:165
+msgid "To find local password changes:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:175
+msgid ""
+"You can limit any search to a time period with the `-ts` option, for example "
+"`-ts today`, `-ts boot` or `-ts recent` (the last ten minutes)."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:177
+msgid "Watch the account files"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:179
+msgid ""
+"The events in the previous section are only generated when the account files "
+"are changed through the user management tools. To also record changes made "
+"by other means, such as a text editor, add watch rules for the account files."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:181
+msgid ""
+"Create the file `/etc/audit/rules.d/50-identity.rules` with the following "
+"content:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:183
+msgid ""
+"-w /etc/passwd -p wa -k identity\n"
+"-w /etc/shadow -p wa -k identity\n"
+"-w /etc/group -p wa -k identity\n"
+"-w /etc/gshadow -p wa -k identity\n"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:190
+msgid ""
+"Each line watches a file for writes (`w`) and attribute changes (`a`), and "
+"tags any matching events with the key `identity`. See {manpage}"
+"`audit.rules(7)` for the full rule syntax."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:192
+msgid ""
+"Load the rules with {manpage}`augenrules(8)`, and then list the active rules "
+"with {manpage}`auditctl(8)` to confirm they're loaded:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:202
+msgid ""
+"The command prints the status of the audit system, and might also print `Old "
+"style watch rules are slower`. This warning refers to the `-w` rule syntax, "
+"and doesn't prevent the rules from loading."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:-1
+msgid ""
+"-w /etc/passwd -p wa -k identity\n"
+"-w /etc/shadow -p wa -k identity\n"
+"-w /etc/group -p wa -k identity\n"
+"-w /etc/gshadow -p wa -k identity"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:217
+msgid ""
+"To search for events matching these rules, use the `-k` option with the key:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:227
+msgid "Track changes to sudoers"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:229
+msgid ""
+"The `/etc/sudoers` file and the files in `/etc/sudoers.d` control who can "
+"run commands as `root` with `sudo`. A user who can already become `root` can "
+"change these files directly, instead of using the `visudo` command ({manpage}"
+"`visudo-rs(8)`). To find out who changed them and how, add watch rules for "
+"them."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:231
+msgid ""
+"Create the file `/etc/audit/rules.d/50-sudoers.rules` with the following "
+"content:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:233
+msgid ""
+"-w /etc/sudoers -p wa -k sudoers\n"
+"-w /etc/sudoers.d/ -p wa -k sudoers\n"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:238
+msgid ""
+"The second rule watches the directory, so it records changes to any file in "
+"it. Load the rules:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:248
+msgid ""
+"For example, suppose that the user `alice` logs in through SSH, runs `sudo "
+"-i` to become `root`, and then appends a line to `/etc/sudoers`. The "
+"following steps show how to trace this."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:250
+msgid ""
+"First, find out whether someone changed `/etc/sudoers`, and who it was. The "
+"`--format text` option prints a one-line summary of each event:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:-1
+msgid ""
+"At 18:04:57 11/30/26 alice, acting as root, successfully opened-file /etc/"
+"sudoers using bash"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:262
+msgid ""
+"This shows that `alice` opened `/etc/sudoers` for writing while acting as "
+"`root`: the summary shows the login user ID first, followed by the user ID "
+"that the command ran as. The audit system records that the file was written, "
+"not what changed in it."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:264
+msgid ""
+"To see the details of the change, search for the same key without `--format "
+"text`. In the `SYSCALL` record of the event, shortened here, the `ses` field "
+"shows the login session that the change was made in:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:-1
+msgid ""
+"...\n"
+"type=SYSCALL msg=audit(11/30/26 18:04:57.462:460) : arch=x86_64 "
+"syscall=openat success=yes exit=3 ... auid=alice uid=root ... tty=pts5 ses=5 "
+"comm=bash exe=/usr/bin/bash subj=unconfined key=sudoers"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:277
+msgid ""
+"Next, find out how `alice` got there, by listing all events from that login "
+"session:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:-1
+msgid ""
+"At 18:04:51 11/30/26 alice, acting as root, successfully triggered-unknown-"
+"audit-rule using /usr/lib/openssh/sshd-session\n"
+"At 18:04:51 11/30/26 alice, acting as root, successfully started-session ssh "
+"using /usr/lib/openssh/sshd-session\n"
+"At 18:04:51 11/30/26 alice, acting as root, successfully acquired-"
+"credentials alice using /usr/lib/openssh/sshd-session\n"
+"At 18:04:51 11/30/26 alice successfully logged-in /dev/pts/4 using /usr/lib/"
+"openssh/sshd-session\n"
+"At 18:04:55 11/30/26 alice successfully authenticated alice using /usr/lib/"
+"cargo/bin/sudo\n"
+"At 18:04:55 11/30/26 alice successfully was-authorized alice using /usr/lib/"
+"cargo/bin/sudo\n"
+"At 18:04:55 11/30/26 alice successfully refreshed-credentials root using /"
+"usr/lib/cargo/bin/sudo\n"
+"At 18:04:55 11/30/26 alice successfully started-session /dev/pts/4 using /"
+"usr/lib/cargo/bin/sudo\n"
+"At 18:04:57 11/30/26 alice, acting as root, successfully opened-file /etc/"
+"sudoers using bash\n"
+"At 18:04:58 11/30/26 alice successfully ended-session /dev/pts/4\n"
+"At 18:04:59 11/30/26 alice, acting as root, successfully ended-session ssh\n"
+"At 18:04:59 11/30/26 alice, acting as root, successfully disposed-"
+"credentials alice using /usr/lib/openssh/sshd-session"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:300
+msgid ""
+"The output shows the whole sequence: `alice` logged in through SSH, `sudo` "
+"authenticated her and started a session as `root`, she changed `/etc/"
+"sudoers`, and then she logged out."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:302
+msgid ""
+"Session IDs start from 1 again after each reboot. If the audit logs cover "
+"more than one boot, limit the search to the time of the change with the `-"
+"ts` and `-te` options."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:304
+msgid ""
+"Finally, to find where `alice` logged in from, search the session for the "
+"`USER_LOGIN` event, whose `addr` field shows the address of the SSH client:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:-1
+msgid ""
+"----\n"
+"type=USER_LOGIN msg=audit(11/30/26 18:04:51.732:455) : pid=3520 uid=root "
+"auid=alice ses=5 subj=unconfined msg='op=login id=alice exe=/usr/lib/openssh/"
+"sshd-session hostname=10.0.10.200 addr=10.0.10.200 terminal=/dev/pts/4 "
+"res=success'"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:317
+msgid "Monitor AppArmor events"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:319
+msgid ""
+"AppArmor reports its decisions to the audit system as `AVC` events, so you "
+"don't need any rules to record them. To find AppArmor events:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:329
+msgid "To show only denials, filter the output for `apparmor=DENIED`:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:-1
+msgid ""
+"type=AVC msg=audit(11/30/26 17:27:17.028:558) : apparmor=DENIED "
+"operation=mknod class=\"file\" profile=/usr/sbin/chronyd name=/auditdemo-"
+"denied pid=7601 comm=touch requested_mask=c denied_mask=c fsuid=root "
+"ouid=root"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:341
+msgid "For more information about AppArmor, see {ref}`apparmor`."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:344
+msgid "Exclude events from the logs"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:346
+msgid ""
+"Some types of events are recorded in large numbers, and you might not need "
+"them. To stop recording them, add rules to the exclude filter. This also "
+"works for the hardwired events that are recorded even without any rules. The "
+"kernel discards excluded events before it sends them anywhere, so they don't "
+"appear in the audit log, the journal, or the kernel log."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:349
+msgid ""
+"Only exclude events that you're sure you don't need. Excluded events are "
+"never recorded, so they can't be recovered later. Some security standards "
+"require you to keep certain events, such as logins."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:352
+msgid ""
+"For example, on a server with many cron jobs, cron can fill the logs. Every "
+"time cron runs a job, it opens a session for it through PAM, and each job "
+"run produces several events. To list the events from cron:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:-1
+msgid ""
+"At 18:32:01 11/30/26 system, acting as root, successfully was-authorized "
+"root using /usr/sbin/cron\n"
+"At 18:32:01 11/30/26 system, acting as root, successfully acquired-"
+"credentials root using /usr/sbin/cron\n"
+"At 18:32:01 11/30/26 root successfully triggered-unknown-audit-rule using /"
+"usr/sbin/cron\n"
+"At 18:32:01 11/30/26 root successfully started-session cron using /usr/sbin/"
+"cron\n"
+"At 18:32:01 11/30/26 root successfully refreshed-credentials root using /usr/"
+"sbin/cron\n"
+"At 18:32:01 11/30/26 root successfully disposed-credentials root using /usr/"
+"sbin/cron\n"
+"At 18:32:01 11/30/26 root successfully ended-session cron\n"
+"..."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:371
+msgid ""
+"These seven events come from a single run of one job. To find out which "
+"programs produce the most events on your system, run `sudo aureport -x --"
+"summary -i`."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:373
+msgid ""
+"To exclude all events from cron, create the file `/etc/audit/rules.d/20-"
+"exclude-cron.rules` with the following content:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:375
+msgid "-a always,exclude -F exe=/usr/sbin/cron\n"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:379
+msgid ""
+"The `exe` field matches the program that generates the event, so this rule "
+"excludes all the events that are directly emitted by cron, whatever their "
+"type. The commands that the jobs run aren't affected: events from them are "
+"still recorded."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:381
+msgid "Load the rules:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:391
+msgid ""
+"To exclude only some types of events, add the `msgtype` field. A rule only "
+"matches when all of its `-F` fields match, so use a separate rule for each "
+"type. For example, the following rules exclude only the account and "
+"credential events from cron, and keep the session events:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:393
+msgid ""
+"-a always,exclude -F msgtype=USER_ACCT -F exe=/usr/sbin/cron\n"
+"-a always,exclude -F msgtype=CRED_ACQ -F exe=/usr/sbin/cron\n"
+"-a always,exclude -F msgtype=CRED_REFR -F exe=/usr/sbin/cron\n"
+"-a always,exclude -F msgtype=CRED_DISP -F exe=/usr/sbin/cron\n"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:400
+msgid ""
+"See {manpage}`auditctl(8)` for the other fields that you can use in exclude "
+"rules."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:403
+msgid "Useful ausearch and aureport commands"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:405
+msgid ""
+"Use `ausearch` to find individual events, and `aureport` to summarize them. "
+"Both read the current and rotated audit logs. Add the `-i` option to show "
+"names instead of numeric values, such as user names instead of user IDs."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:407
+msgid "The following `ausearch` options select which events to show:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "Option"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "Shows events"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "`-ts today`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid ""
+"From midnight onwards. Other keywords include `recent` (the last ten "
+"minutes), `boot`, `yesterday`, `this-week` and `this-month`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "`-ts 11/30/26 18:00:00 -te 11/30/26 18:10:00`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid ""
+"Between two times. The date format depends on your locale: run `date '+%x'` "
+"to check it"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "`-m USER_LOGIN,USER_AUTH`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "Of the given types"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "`-k sudoers`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "That match the audit rules with the given key"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "`-f /etc/shadow`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "That involve the given file"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "`-x /usr/sbin/useradd`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "From the given program"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "`-ul alice`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "With the given login user ID, which doesn't change with `sudo` or `su`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "`-ua alice`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "Where the login user ID, the user ID, or the effective user ID matches"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "`--session 5`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "From the given login session"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "`-a 558`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "With the given event ID"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "`--success no`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:383
+msgid "That failed, such as denied file access or failed authentication"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:423
+msgid ""
+"User names only work for users that still exist. To search for a user that "
+"has been deleted, use their user ID, for example `-ua 1001`."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:425
+msgid ""
+"Options can be combined, and an event must match all of them. For example, "
+"to find the failed authentication attempts of today:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:435
+msgid ""
+"To show a one-line summary of each event instead of its records, add `--"
+"format text`. To export events for use in other tools, use `--format csv`."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:437
+msgid ""
+"The following `aureport` commands show reports. They also accept the `-ts` "
+"and `-te` options to limit the report to a time range:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "Command"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "Shows"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "`aureport`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid ""
+"A summary of the audit logs, such as the number of logins, failed "
+"authentications, and account changes"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "`aureport -l`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "Logins"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "`aureport -au --failed`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "Failed authentication attempts"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "`aureport -m`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "Changes to user accounts, groups, and passwords"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "`aureport -f`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "File access events, such as those recorded by watch rules"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "`aureport --avc`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "AppArmor events"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "`aureport --event --summary`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "The number of events of each type"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "`aureport -x --summary`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "The number of events from each program"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "`aureport -k --summary`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "The number of events for each rule key"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "`aureport -u --summary`"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:427
+msgid "The number of events for each login user ID"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:452
+msgid ""
+"To create a report from the results of a search, pass the raw output of "
+"`ausearch` to `aureport`. For example, to list the file access events "
+"recorded by the `sudoers` rules:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:462
+msgid ""
+"See {manpage}`ausearch(8)` and {manpage}`aureport(8)` for all the options."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:465
+msgid "Configure audit log rotation"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:467
+msgid ""
+"Unlike most log files on Ubuntu, the audit logs aren't rotated by {manpage}"
+"`logrotate(8)`, and there's no `logrotate` configuration for them in `/etc/"
+"logrotate.d`. Instead, `auditd` rotates its own logs, following the settings "
+"in `/etc/audit/auditd.conf`. To change how the audit logs are rotated, edit "
+"these settings rather than adding a `logrotate` configuration."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:469
+msgid ""
+"By default, `auditd` rotates the log based on its size, with the following "
+"settings:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:471
+msgid ""
+"max_log_file = 8\n"
+"max_log_file_action = ROTATE\n"
+"num_logs = 5\n"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:477
+msgid ""
+"When `/var/log/audit/audit.log` reaches `max_log_file` MiB, `auditd` renames "
+"it to `audit.log.1`, renames any older logs to `audit.log.2`, `audit.log.3`, "
+"and so on, and starts a new log. It keeps `num_logs` files, including the "
+"current one, and deletes the oldest, so with a setting of `5`, the oldest "
+"file will be `audit.log.4`. The rotated logs aren't compressed, and "
+"`ausearch` searches them as well as the current log."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:479
+msgid ""
+"If you make changes to `/etc/audit/auditd.conf`, tell `auditd` to reload its "
+"configuration:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:489
+msgid "To rotate the log immediately, regardless of its size:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:500
+msgid ""
+"In Ubuntu 22.04 LTS, `auditctl` doesn't accept the `reload` and `rotate` "
+"keywords. Use the signal names instead: `sudo auditctl --signal HUP` to "
+"reload the configuration, and `sudo auditctl --signal USR1` to rotate the "
+"log."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:504
+msgid "Lock the audit configuration"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:506
+msgid ""
+"To prevent anyone, including `root`, from disabling auditing or changing the "
+"audit rules while the system is running, lock the audit configuration. This "
+"sets the immutable state described in {ref}`auditd-audit-states`, and any "
+"further changes require a reboot."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:509
+msgid ""
+"Load and test your rules before you lock the configuration. Once it's "
+"locked, you can only fix an incorrect rule by rebooting after applying the "
+"fix."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:512
+msgid ""
+"Create the file `/etc/audit/rules.d/99-finalize.rules` with the following "
+"content:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:514
+msgid "-e 2\n"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:518
+msgid ""
+"`augenrules` always places the `-e` option at the end of the rules it "
+"generates, so the lock applies after all other rules are loaded. Load the "
+"rules:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:528
+msgid "Confirm that the configuration is locked:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:-1
+msgid "enabled 2"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:540
+msgid ""
+"From now on, attempts to change the rules fail with errors such as `Error "
+"deleting rule (Operation not permitted)`. The lock is applied again at every "
+"boot, when the rules are loaded. You can still stop the `auditd` service, "
+"but kernel auditing stays enabled, and events go to the kernel log until "
+"`auditd` starts again."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:542
+msgid ""
+"To remove the lock, delete `/etc/audit/rules.d/99-finalize.rules`, and then "
+"reboot the system."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:544
+msgid "Uninstall auditd"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:546
+msgid ""
+"Removing `auditd` doesn't disable kernel auditing or unload any rules that "
+"are already loaded. Because `auditctl` is removed together with `auditd`, "
+"delete the rules and disable kernel auditing before you remove the package."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:548
+msgid "Delete all loaded rules:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:558
+msgid "Disable kernel auditing:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:568
+msgid ""
+"If the audit configuration is locked, as described in {ref}`auditd-lock`, "
+"these commands fail, and the rules and auditing stay active until you reboot "
+"the system."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:570
+msgid "To remove `auditd` but keep its configuration and logs:"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:580
+msgid ""
+"To also remove the configuration in `/etc/audit`, except the extra rules "
+"files you added, run the following command instead."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:583
+msgid ""
+"Purging the package also deletes `/var/log/audit` and all the audit logs it "
+"contains."
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:594
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:596
+msgid ""
+"[Linux Audit userspace project](https://github.com/linux-audit/audit-"
+"userspace)"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:597
+msgid ""
+"[Linux Audit documentation wiki](https://github.com/linux-audit/audit-"
+"documentation/wiki)"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:598
+msgid ""
+"[Ubuntu Security Guide](https://documentation.ubuntu.com/security/compliance/"
+"usg/), which can apply audit rules from compliance profiles such as the CIS "
+"Benchmarks"
+msgstr ""
+
+#: ../../../how-to/system-management/system-services/auditd.md:599
+msgid ""
+"Manual pages: {manpage}`auditd(8)`, {manpage}`auditd.conf(5)`, {manpage}"
+"`auditctl(8)`, {manpage}`audit.rules(7)`, {manpage}`augenrules(8)`, {manpage}"
+"`ausearch(8)`, {manpage}`aureport(8)`"
+msgstr ""

@@ -1,0 +1,238 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:0
+msgid ""
+"Learn about the RID IDMap backend for deterministic UID/GID allocation for "
+"Linux systems joined to Active Directory environments."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:7
+msgid "Topics: Explanation Windows"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:13
+msgid "The RID IDMap backend"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:15
+msgid ""
+"The {manpage}`idmap_rid(8)` IDMap backend provides an algorithmic mapping "
+"between Linux UIDs/{term}`GIDs <GID>` and Active Directory SIDs. That means "
+"that a given SID will always map to the same UID/GID, and vice-versa, within "
+"the same domain."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:17
+msgid "To use this backend, we have to choose two or more ID ranges:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:19
+msgid "A range for the domain we are joining"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:20
+msgid ""
+"Another range to serve as a \"catch all\", which will store mappings for "
+"users and groups that might come from other domains, as well as the default "
+"built-in entries"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:22
+msgid "Let's analyze an example configuration:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:24
+msgid ""
+"[global]\n"
+"    ...\n"
+"    security = ads\n"
+"    realm = EXAMPLE.INTERNAL\n"
+"    workgroup = EXAMPLE\n"
+"    ...\n"
+"    idmap config * : backend       = tdb\n"
+"    idmap config * : range         = 100000 - 199999\n"
+"\n"
+"    idmap config EXAMPLE : backend = rid\n"
+"    idmap config EXAMPLE : range   = 1000000 - 1999999\n"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:39
+msgid ""
+"This is not yet a complete configuration file, and is just illustrating the "
+"IDMap configuration. More is needed to join an Active Directory domain."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:42
+msgid ""
+"This configuration is using two IDMap backends, and carving out two ranges:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:44
+msgid ""
+"`*` domain, or \"default domain\": any SID that is not mapped via another "
+"more specific IDMap configuration will use this backend. Since this mapping "
+"is not deterministic, a database is needed to keep a record, hence the `tdb` "
+"backend is used."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:45
+msgid ""
+"`EXAMPLE` domain: uses the RID IDMap backend, and users from the `EXAMPLE` "
+"domain will be allocated IDs in the range of 1,000,000 to 1,999,999, that "
+"is, there is space for 1 million IDs. Since the mapping is deterministic, "
+"there is no need for a database."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:47
+msgid ""
+"![simple-rid-ranges|794x315, 75%](/images/87c43d5d-simple-rid-ranges.png)"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:47
+msgid "simple-rid-ranges|794x315, 75%"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:50
+msgid ""
+"Planning a range of IDs to be used for the mapping critically important. "
+"Such a range can never be reduced, just expanded (carefully!), and it must "
+"**NEVER** overlap with another allocated range."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:53
+msgid ""
+"Once this system is joined to the `EXAMPLE.INTERNAL` domain, users from that "
+"domain will be allocated corresponding Linux UIDs and GIDs from the "
+"specified range in a deterministic way, following a formula. As long as the "
+"above configuration is used in all Ubuntu systems joined to the domain, the "
+"same Active Directory user will always get the same Linux IDs in all those "
+"systems."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:55
+msgid ""
+"Things start to get more complicated if the `EXAMPLE.INTERNAL` domain "
+"establishes a trust relationship with another Active Directory domain. The "
+"correct way to handle this is to, *before*, add a new IDMap configuration "
+"for that domain. For example:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:57
+msgid ""
+"[global]\n"
+"    ...\n"
+"    security = ads\n"
+"    realm = EXAMPLE.INTERNAL\n"
+"    workgroup = EXAMPLE\n"
+"    ...\n"
+"    idmap config * : backend       = tdb\n"
+"    idmap config * : range         = 100000 - 199999\n"
+"\n"
+"    idmap config EXAMPLE : backend = rid\n"
+"    idmap config EXAMPLE : range   = 1000000 - 1999999\n"
+"\n"
+"    idmap config COMPANY : backend = rid\n"
+"    idmap config COMPANY : range   = 2000000 - 2999999\n"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:74
+msgid ""
+"This change is allocating a new range for the new `COMPANY` domain. Then, "
+"when the domain trust relationship is established between the Active "
+"Directory domains, the Ubuntu systems with this extra IDMap configuration "
+"will know that users from the `COMPANY` belong to the range `2000000 - "
+"2999999`."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:76
+msgid ""
+"If, however, the domain trust relationship is established between `EXAMPLE` "
+"and `COMPANY` before the new IDMap range is configured, then the users and "
+"groups from `COMPANY` will have their ID allocations taken from the default "
+"domain \"`*`\", which is NOT deterministic and is done on a first come, "
+"first serve, basis. This means that the **same** Active Directory user from "
+"domain `COMPANY` connecting to different Ubuntu systems will likely get a "
+"**different** Linux ID."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:78
+msgid "Pros and cons of the RID backend"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:80
+msgid ""
+"We now have enough information to understand the pros and cons of the "
+"*`idmap_rid`* backend, and which scenarios are a better fit for it."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:82
+msgid "Pros:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:84
+msgid ""
+"Stable mapping of SIDs to IDs within a single domain: all Ubuntu systems "
+"sharing the same configuration will arrive at the same mapping for Active "
+"Directory users."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:86
+msgid "Cons:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:88
+msgid ""
+"Extra config for trusted domains: you must add *IDMap config* entries for "
+"all trusted domains, and deploy these changes to all joined systems before "
+"the domains establish a new trust relationship, or else you risk having "
+"users of the new trusted domain be allocated IDs from the default backend "
+"(\"`*`\") range."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:90
+msgid ""
+"With that in mind, *`idmap_rid`* is best used in the following scenarios:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:92
+msgid "Single domain with no trust relationships"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:93
+msgid ""
+"If there are trust relationships, they are fairly static, and well planned "
+"in advance, and there is a configuration file management system in place to "
+"easily update the `smb.conf` config file with the new IDMap config lines "
+"across all joined systems."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:94
+msgid ""
+"Stability of Linux IDs across multiple joined systems is important. For "
+"example, NFSv3 is being used."
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:96
+msgid "Next:"
+msgstr ""
+
+#: ../../../explanation/windows-integration/active-directory/the-rid-idmap-backend.md:98
+msgid "{ref}`The autorid IDMap backend <the-autorid-idmap-backend>`"
+msgstr ""

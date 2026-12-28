@@ -1,0 +1,207 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:0
+msgid ""
+"Install enterprise root CA certificates in Ubuntu's trust store to enable "
+"secure communication with internal infrastructure."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:7
+msgid "Topics: How-to Server Security Cryptography"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:16
+msgid "Install a root CA certificate in the trust store"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:18
+msgid ""
+"Enterprise environments sometimes have a local Certificate Authority (CA) "
+"that issues certificates for use within the organization. For an Ubuntu "
+"server to be functional, and to trust the hosts in this environment, this CA "
+"must be installed in Ubuntu's trust store."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:20
+msgid "Certificate formats"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:22
+msgid "There are two encoding formats for certificates:"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:24
+msgid ""
+"**Privacy Enhanced Mail (PEM)**: These are human-readable and in Base64-"
+"encoded **ASCII** format."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:25
+msgid ""
+"**Distinguished Encoding Rules** ({term}`DER`): These are encoded in a more "
+"compact **binary** format, and not human readable."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:27
+msgid ""
+"To install a certificate in the trust store it must be in PEM format. A PEM "
+"certificate starts with the line `----BEGIN CERTIFICATE----`. If you see "
+"this, you're ready to install. If not, it is probably a DER certificate and "
+"needs to be converted before you can install it in the trust store."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:29
+msgid "Install a PEM-format certificate"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:31
+msgid ""
+"Assuming your PEM-formatted root CA certificate is in `local-ca.crt`, run "
+"the following commands to install it:"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:33
+msgid "Generate a random certificate"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:35
+msgid ""
+"Answer the questions asked after executing the command. When asked to input "
+"a `commonName` (`CN`), it should match the hostname of the server."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:45
+msgid "Install the CA certificate package"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:55
+msgid "Copy your certificate to the local CA certificates directory"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:65
+msgid "Add the certificate to your trust store"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:75
+msgid "Verify that your certificate is in PEM format"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:-1
+msgid "local-ca.pem"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:87
+msgid ""
+"You can also verify that your certificate is available in the trust store by "
+"selecting a few texts from your certificate and comparing them with the "
+"certificate at the end of the trust store file to see if it matches yours."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:-1
+msgid ""
+"...\n"
+"L4zOd3b41xJtYldofPve\n"
+"-----END CERTIFICATE-----"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:-1
+msgid "L4zOd3b41xJtYldofPve"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:111
+msgid ""
+"It is important that the certificate file has the `.crt` extension, "
+"otherwise it will not be processed."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:114
+msgid ""
+"After this point, you can use tools like `curl` and `wget` to connect to "
+"local sites."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:117
+msgid ""
+"This procedure updates the system trust store and affects applications that "
+"rely on the host system’s OpenSSL configuration, such as `curl` and `wget`."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:119
+msgid ""
+"Snap applications, including snap-packaged browsers, are unlikely to "
+"automatically trust certificates installed in the system trust store due to "
+"snap confinement."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:122
+msgid "Uninstall a PEM-format certificate"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:124
+msgid "Verify that the certificate you'd like to uninstall exists."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:-1
+msgid "/usr/local/share/ca-certificates/local-ca.crt"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:136
+msgid "Delete the certificate"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:146
+msgid "The certificate still exists in the trust store."
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:158
+msgid "Update the trust store"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:168
+msgid "Verify that the certificate has been uninstalled"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:178
+msgid "Convert from DER to PEM format"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:180
+msgid ""
+"You can convert a DER-formatted certificate called `local-ca.der` to PEM "
+"form like this:"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:190
+msgid "The CA trust store location"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:192
+msgid ""
+"The CA trust store (as generated by `update-ca-certificates`) is available "
+"at the following locations:"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:194
+msgid "As a single file (PEM bundle) in `/etc/ssl/certs/ca-certificates.crt`"
+msgstr ""
+
+#: ../../../how-to/security/certificates/install-a-root-ca-certificate-in-the-trust-store.md:195
+msgid "As an OpenSSL-compatible certificate directory in `/etc/ssl/certs`"
+msgstr ""

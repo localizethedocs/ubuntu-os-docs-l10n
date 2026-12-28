@@ -1,0 +1,73 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/sssd/index.md:24
+msgid "SSSD with Active Directory"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/index.md:24
+msgid "SSSD with LDAP"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/index.md:24
+msgid "SSSD with LDAP and Kerberos"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/index.md:34
+msgid "Troubleshooting SSSD"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/index.md:0
+msgid ""
+"Configure network user authentication with SSSD on Ubuntu Server for Active "
+"Directory, LDAP, and Kerberos integration."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/index.md:7
+msgid "Topics: Index Server Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/index.md:14
+msgid "Network user authentication with SSSD"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/index.md:16
+msgid ""
+"The System Security Services Daemon (SSSD) is a set of daemons that handle "
+"authentication, authorisation, and user and group information from a variety "
+"of network sources."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/index.md:18
+msgid "Introduction"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/index.md:20
+msgid "Understand what SSSD is, what it does, and how it works."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/index.md:22
+msgid ""
+"These guides will show you how to set up network user authentication with "
+"SSSD with..."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/index.md:32
+msgid "If you run into difficulties, refer to our troubleshooting guide."
+msgstr ""

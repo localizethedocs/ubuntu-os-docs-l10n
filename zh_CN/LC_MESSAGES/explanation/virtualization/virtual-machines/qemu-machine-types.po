@@ -1,0 +1,327 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:0
+msgid ""
+"Understand QEMU machine types on Ubuntu, and how to upgrade the machine type "
+"of an existing guest."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:7
+msgid "Topics: Explanation Virtualization"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:13
+msgid "QEMU Machine types"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:15
+msgid ""
+"The QEMU machine type defines the exact virtual hardware blueprint (chipset, "
+"bus architecture, and version-locked features) of a virtual machine. This "
+"allows QEMU to offer VMs a well-defined and stable environment they can run "
+"without being impacted by changes that happen \"under the hood\", such as "
+"software upgrades or migrations to other systems."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:17
+msgid ""
+"However, when the QEMU software is upgraded, it might get new features and "
+"behavior that would be incompatible with the current definition of a given "
+"virtual machine. Since the purpose of these machine types is to lock the "
+"feature set, they can't be changed - so the solution is to version the "
+"machine types. The following is the list of Q35 machine types available in "
+"QEMU 10.2:"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:19
+msgid ""
+"...\n"
+"pc-q35-8.0           Standard PC (Q35 + ICH9, 2009)\n"
+"pc-q35-8.1           Standard PC (Q35 + ICH9, 2009)\n"
+"pc-q35-8.2           Standard PC (Q35 + ICH9, 2009)\n"
+"pc-q35-9.0           Standard PC (Q35 + ICH9, 2009)\n"
+"pc-q35-9.1           Standard PC (Q35 + ICH9, 2009)\n"
+"pc-q35-9.2           Standard PC (Q35 + ICH9, 2009)\n"
+"pc-q35-10.0          Standard PC (Q35 + ICH9, 2009)\n"
+"pc-q35-10.1          Standard PC (Q35 + ICH9, 2009)\n"
+"pc-q35-10.2          Standard PC (Q35 + ICH9, 2009)\n"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:32
+msgid "Ubuntu-specific machine types"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:34
+msgid ""
+"For each release, Ubuntu-specific machine types are added and point to the "
+"corresponding upstream machine types (see [Launchpad bug](https://"
+"bugs.launchpad.net/ubuntu/+source/qemu/+bug/1294823)). On Ubuntu Resolute "
+"26.04 LTS, for the x86 platforms, two new Ubuntu machine types are forked "
+"from the corresponding `i440fx` and `q35` upstream latest machine types:"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:48
+msgid ""
+"`pc-q35-resolute` and `pc-i440fx-resolute` are forked respectively from `pc-"
+"q35-10.2` and `pc-i440fx-10.2`, which are the latest x86 upstream machine "
+"types, since QEMU 10.2 is the version for Ubuntu Resolute LTS. `pc-i440fx-"
+"resolute` is defined as the default machine type for every virtual machine "
+"and the `ubuntu` alias now points to it."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:50
+msgid ""
+"These distro-specific machine types allow Ubuntu to support users who have "
+"deployed VMs on Ubuntu LTS releases to be able to live migrate their VMs to "
+"the next LTS dealing with whatever changes that might have been introduced "
+"through the SRU process. Whenever we need to make a change that modifies an "
+"existing machine type, we can make a \"point-release\" element in the Ubuntu "
+"names. This is not tied to a usual Ubuntu LTS point release, but to anything "
+"introducing a delta to the machine type / `vmstate`. The format generally "
+"follows:"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:53
+msgid "$MACHINE_TYPE-$DISTRO-RELEASE[-v*]\n"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:57
+msgid ""
+"The following is an example of an update that required machine types "
+"versioning to track a change in behavior when addressing a bug in handling "
+"[arch-capabilities bug](https://bugs.launchpad.net/bugs/2131822) in Noble:"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:59
+msgid ""
+"pc-i440fx-questing-v2 Ubuntu 25.10 PC v2 (i440FX + PIIX, + 10.1 machine, "
+"1996)\n"
+"pc-i440fx-noble-v2   Ubuntu 24.04 PC v2 (i440FX + PIIX, arch-caps fix, "
+"1996)\n"
+"pc-q35-noble-v2      Ubuntu 24.04 PC v2 (Q35 + ICH9, arch-caps fix, 2009)\n"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:65
+msgid "Machine type availability"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:67
+msgid "Machine types are handled by:"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:69
+msgid ""
+"Adding a distribution-release-specific suffix to the default type(s) of each "
+"major architecture. Examples for Resolute:"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:71
+msgid "x86: `pc-i440fx-resolute` and `pc-q35-resolute`"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:72
+msgid "s390x: `s390-ccw-virtio-resolute`"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:73
+msgid "ppc64el: `pseries-resolute`"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:74
+msgid "arm64: `virt-resolute`"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:75
+msgid "Feature backports add a `-v%d` suffix to the affected types."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:76
+msgid ""
+"To avoid a proliferation of these types, such changes should be done "
+"carefully."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:77
+msgid ""
+"We do not drop upstream types; they are provided as-is without further "
+"guarantees."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:79
+msgid ""
+"Cross-vendor/downstream migrations might work for upstream types, but are "
+"considered unsupported."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:81
+msgid "Cleanup matches the usual supported distribution upgrade paths."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:82
+msgid "Drop former non-LTS release definitions after the next LTS."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:83
+msgid "Drop former LTS release definitions when out of support."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:85
+msgid "Upgrading the machine type of your VM"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:87
+msgid "Think about upgrading a physical machine:"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:88
+msgid ""
+"You might buy more CPUs and RAM, or increased storage - for a virtual "
+"machine you can to that by a change to its configuration."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:89
+msgid ""
+"But you'd usually also buy a newer generation of board, chipset and so on - "
+"in a virtual machine the equivalent to that is using a newer machine type"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:91
+msgid "How does this work?"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:93
+msgid ""
+"It is generally recommended to update machine types when upgrading QEMU/KVM "
+"to a new major version. However, this can likely never be an automated task "
+"as the change is \"guest visible\"; the guest devices might change in "
+"appearance, new features will be announced to the guest, and so on."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:95
+msgid ""
+"Linux is usually very good at tolerating such changes -- but, it depends so "
+"heavily on the setup and workload of the guest that this has to be evaluated "
+"by the owner/admin of the system."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:97
+msgid ""
+"Other operating systems were known to often be severely impacted by changing "
+"the hardware. Consider a machine type change as similar to replacing all "
+"devices and firmware of a physical machine to the latest revision. **All** "
+"of the considerations that apply to firmware upgrades apply to evaluating a "
+"machine type upgrade as well."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:99
+msgid "Backing up guest definitions"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:101
+msgid ""
+"As usual, with major configuration changes it is wise to back up your guest "
+"definition and disk state to be able to do a rollback -- just in case "
+"something goes wrong."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:103
+msgid "Upgrade the machine type"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:105
+msgid ""
+"There is no integrated single command to update the machine type via `virsh` "
+"or similar tools. It is a normal part of your machine definition, and "
+"therefore updated the same way as most others."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:107
+msgid "Shut down the VM"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:109
+msgid "First, shut down your machine and wait until it has reached that state:"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:119
+msgid "You can check the status of the machine with the following command:"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:129
+msgid "Edit the guest definition"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:131
+msgid ""
+"Once the machine is listed as \"shut off\", you can then edit the machine "
+"definition and find the type in the `type` tag given at the machine "
+"attribute."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:141
+msgid "Here is an example of the tag `type` you should look for:"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:143
+msgid ""
+"...\n"
+"<type arch='x86_64' machine='pc-i440fx-resolute'>hvm</type>\n"
+"...\n"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:149
+msgid ""
+"Change this to the value you want. If you need to check what machine types "
+"are available via the `kvm -M ?` command first, then note that while "
+"upstream types are provided for convenience, only Ubuntu types are "
+"supported. There you can also see what the current default would be, as in "
+"this example:"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:-1
+msgid ""
+"pc-i440fx-resolute   Ubuntu 26.04 PC (i440FX + PIIX, 1996)\n"
+"...\n"
+"pc-i440fx-stonking   Ubuntu 26.10 PC (i440FX + PIIX, 1996) (default)\n"
+"..."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:164
+msgid ""
+"We strongly recommend that you change to newer types (if possible), not only "
+"to take advantage of newer features, but also to benefit from bug fixes that "
+"only apply to the newer device virtualisation."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:166
+msgid "Restart the guest"
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:168
+msgid ""
+"After this you can start your guest again. You can check the current machine "
+"type from guest and host depending on your needs."
+msgstr ""
+
+#: ../../../explanation/virtualization/virtual-machines/qemu-machine-types.md:184
+msgid ""
+"If you keep non-live definitions around -- such as `.xml` files -- remember "
+"to update those as well."
+msgstr ""

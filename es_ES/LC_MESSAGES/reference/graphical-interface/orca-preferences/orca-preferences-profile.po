@@ -1,0 +1,155 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:0
+msgid ""
+"Manage multiple Orca configurations with profiles, and choose how progress "
+"bar updates are spoken, shown in Braille or beeped."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:7
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:13
+msgid "Profiles"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:15
+msgid "The **Profiles** section lets you manage multiple Orca configurations."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:17
+msgid "**Active Profile**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:18
+msgid "combo box to select the current profile."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:20
+msgid "**Load**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:21
+msgid "loads the selected profile."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:23
+msgid "**Save As**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:24
+msgid "saves current settings to a named profile."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:26
+msgid "**Start-up Profile**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:27
+msgid "combo box to set the default profile at Orca launch."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:29
+msgid "Progress bar updates"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:31
+msgid "Speak updates"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:33
+msgid "If enabled, Orca periodically speaks the status of progress bars."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:35
+msgid "**Default value:** Checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:37
+msgid "Braille updates"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:39
+msgid "If enabled, progress bar status is displayed on a braille display."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:41
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:47
+msgid "**Default value:** Not checked"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:43
+msgid "Beep updates"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:45
+msgid ""
+"If enabled, Orca emits beeps that increase in pitch as the progress bar "
+"value increases."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:49
+msgid "Frequency (secs)"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:51
+msgid "Determines how often updates are presented."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:53
+msgid "**Default value:** 10"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:55
+msgid "Applies to"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:57
+msgid "Choose which progress bars to monitor."
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:59
+msgid "**All**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:60
+msgid "all progress bars"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:62
+msgid "**Application**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:63
+msgid "progress bars in the active application"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:65
+msgid "**Window**"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:66
+msgid "progress bars in the active window"
+msgstr ""
+
+#: ../../../reference/graphical-interface/orca-preferences/orca-preferences-profile.md:68
+msgid "**Default value:** Application"
+msgstr ""

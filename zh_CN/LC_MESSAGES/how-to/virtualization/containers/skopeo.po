@@ -1,0 +1,429 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/containers/skopeo.md:0
+msgid ""
+"Inspect, copy, and delete container images between registries and local "
+"storage with Skopeo on Ubuntu Server."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:8
+msgid "Skopeo for system admins"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:10
+msgid ""
+"[Skopeo](https://github.com/containers/skopeo) works with container images "
+"and image registries. It needs no daemon and no root privileges. You can "
+"inspect a remote image before you deploy it, copy images between registries "
+"or into local storage, mirror whole repositories, and delete images from a "
+"registry."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:12
+msgid "Install Skopeo"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:14
+msgid "{manpage}`skopeo(1)` is available in Ubuntu:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:24
+msgid "Image names"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:26
+msgid ""
+"Many Skopeo commands take an image name prefixed by a transport, which "
+"specifies where the image lives:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:28
+msgid "`docker://`"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:29
+msgid ""
+"An image in a remote registry, for example `docker://docker.io/ubuntu:26.04`."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:31
+msgid "`docker-daemon:`"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:32
+msgid "An image in the local Docker daemon storage."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:34
+msgid "`containers-storage:`"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:35
+msgid ""
+"An image in the local storage used by [Podman](https://podman.io/) and "
+"[Buildah](https://buildah.io/)."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:37
+msgid "`dir:`"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:38
+msgid "An image unpacked into a local directory."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:40
+msgid "`oci:` and `oci-archive:`"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:41
+msgid "An image in an {term}`OCI` layout directory or `tar` archive."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:43
+msgid ""
+"See {manpage}`containers-transports(5)` for the full list and the exact "
+"syntax of each transport."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:45
+msgid "Inspect a remote image"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:47
+msgid ""
+"{manpage}`skopeo-inspect(1)` downloads only the image metadata, not its "
+"layers, so you can check what an image contains before you pull it:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:-1
+msgid ""
+"{\n"
+"    \"Name\": \"docker.io/library/ubuntu\",\n"
+"    \"Digest\": "
+"\"sha256:2260313b31c8c011cd2eebe728008efac1b3982be73eb71348ea2648d2c0e09b\",\n"
+"    \"RepoTags\": [\n"
+"        \"24.04\",\n"
+"        \"25.10\",\n"
+"        \"26.04\",\n"
+"        \"latest\"\n"
+"    ],\n"
+"    \"Created\": \"2026-08-17T09:00:47.315779976Z\",\n"
+"    \"DockerVersion\": \"\",\n"
+"    \"Labels\": {\n"
+"        \"org.opencontainers.image.created\": "
+"\"2026-08-17T09:02:45.677319+00:00\",\n"
+"        \"org.opencontainers.image.title\": \"ubuntu\",\n"
+"        \"org.opencontainers.image.version\": \"26.04\"\n"
+"    },\n"
+"    \"Architecture\": \"amd64\",\n"
+"    \"Os\": \"linux\",\n"
+"    \"Layers\": [\n"
+"        \"sha256:06e9d71331fb2b620a4f6c8064e0f84b284bb69a42c7c57b1c962bd4a4cdee76\",\n"
+"        \"sha256:f3db1cd940786339b09d8a60e47c66fea9502d788e6fab5bec91a4a77d4ced1c\"\n"
+"    ],\n"
+"    \"LayersData\": [\n"
+"        {\n"
+"            \"MIMEType\": \"application/vnd.oci.image.layer.v1.tar+gzip\",\n"
+"            \"Digest\": "
+"\"sha256:06e9d71331fb2b620a4f6c8064e0f84b284bb69a42c7c57b1c962bd4a4cdee76\",\n"
+"            \"Size\": 41569203,\n"
+"            \"Annotations\": {\n"
+"                \"ci.umo.uncompressed_blob_size\": \"111523840\"\n"
+"            }\n"
+"        },\n"
+"        {\n"
+"            \"MIMEType\": \"application/vnd.oci.image.layer.v1.tar+gzip\",\n"
+"            \"Digest\": "
+"\"sha256:f3db1cd940786339b09d8a60e47c66fea9502d788e6fab5bec91a4a77d4ced1c\",\n"
+"            \"Size\": 393,\n"
+"            \"Annotations\": {\n"
+"                \"ci.umo.uncompressed_blob_size\": \"10240\"\n"
+"            }\n"
+"        }\n"
+"    ],\n"
+"    \"Env\": [\n"
+"        \"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/"
+"bin\"\n"
+"    ]\n"
+"}"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:102
+msgid ""
+"You can use {manpage}`skopeo-list-tags(1)` to list the available tags in a "
+"repository."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:-1
+msgid ""
+"{\n"
+"    \"Repository\": \"docker.io/library/ubuntu\",\n"
+"    \"Tags\": [\n"
+"        \"22.04\",\n"
+"        \"24.04\",\n"
+"        \"26.04\",\n"
+"        \"latest\"\n"
+"    ]\n"
+"}"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:122
+msgid "Authenticate to a registry"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:124
+msgid ""
+"Public images need no credentials. For a private registry, log in with "
+"{manpage}`skopeo-login(1)`. Skopeo stores the credentials in `$"
+"{XDG_RUNTIME_DIR}/containers/auth.json` (see {manpage}`containers-"
+"auth.json(5)`):"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:-1
+msgid ""
+"Username: myuser\n"
+"Password:\n"
+"Login Succeeded!"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:138
+msgid ""
+"Alternatively, pass credentials per command with `--creds user:password` "
+"(for `inspect` and `delete`), or `--src-creds` and `--dest-creds` (for "
+"`copy`)."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:140
+msgid ""
+"Skopeo can also automatically use authentication credentials set by `docker "
+"login`, `podman login` or `buildah login`."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:142
+msgid "Copy images"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:144
+msgid "Between registries"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:146
+msgid ""
+"Copying an image into an internal registry with {manpage}`skopeo-copy(1)` "
+"doesn't require a local daemon, and the image is never unpacked while "
+"copying:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:-1
+msgid ""
+"Getting image source signatures\n"
+"Copying blob 06e9d71331fb done\n"
+"Copying blob f3db1cd94078 done\n"
+"Copying config af52039db3 done\n"
+"Writing manifest to image destination"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:164
+msgid ""
+"By default, Skopeo only copies the image that matches the architecture of "
+"your machine. Add `--all` to copy every architecture of a multi-architecture "
+"image."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:166
+msgid ""
+"Both `copy` and `sync` can sign the images they write with `--sign-by` or `--"
+"sign-by-sigstore`, but the signatures are only checked if you configure a "
+"trust policy. Refer to {manpage}`containers-policy.json(5)` and {manpage}"
+"`containers-registries.d(5)` for more details."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:168
+msgid "To and from local storage"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:170
+msgid "Copy a remote image into the local Docker daemon:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:180
+msgid "Or save it as an OCI archive:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:190
+msgid ""
+"The same command works in reverse, with the archive as the source and a "
+"registry as the destination."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:192
+msgid "Mirror multiple images"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:194
+msgid ""
+"`copy` handles one image at a time, while {manpage}`skopeo-sync(1)` copies a "
+"set of images in a single run and leaves out anything the destination "
+"already has. When using `sync`, specify the transports with `--src` and `--"
+"dest` instead of prefixing the image names."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:196
+msgid ""
+"To sync a single image, or a whole repository, into an internal registry:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:-1
+msgid ""
+"INFO[0000] Tag presence check                            "
+"imagename=\"docker.io/ubuntu:26.04\" tagged=true\n"
+"INFO[0000] Copying image ref 1/1                         from=\"docker://"
+"ubuntu:26.04\" to=\"docker://registry.example.com/mirror/ubuntu:26.04\"\n"
+"Getting image source signatures\n"
+"Copying blob 06e9d71331fb done\n"
+"Copying blob f3db1cd94078 done\n"
+"Copying config af52039db3 done\n"
+"Writing manifest to image destination\n"
+"INFO[0005] Synced 1 images from 1 sources"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:215
+msgid "A source repository without a tag syncs every tag in it."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:217
+msgid ""
+"You can also sync to a directory. The `--scoped` option keeps the source "
+"registry name in the path so that images from different registries cannot "
+"collide:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:227
+msgid ""
+"This writes the image to `/media/usb/docker.io/library/ubuntu:26.04`. To "
+"sync it back into a registry, use `--src dir --dest docker`."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:229
+msgid "Syncing from a YAML file"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:231
+msgid ""
+"When you run the same mirror repeatedly, list the images in a {term}`YAML` "
+"file and pass `--src yaml`. You can name tags one by one, or match them with "
+"a regular expression:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:233
+msgid ""
+"docker.io:\n"
+"  images:\n"
+"    ubuntu:\n"
+"      - \"24.04\"\n"
+"      - \"26.04\"\n"
+"  images-by-tag-regex:\n"
+"    nginx: ^1\\.2[0-9]-alpine$\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:243
+msgid "Check what a sync would do before you run it with `--dry-run`:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:-1
+msgid ""
+"INFO[0000] Processing repo                               registry=docker.io "
+"repo=ubuntu\n"
+"INFO[0000] Processing repo                               registry=docker.io "
+"repo=nginx\n"
+"INFO[0000] Querying registry for image tags              registry=docker.io "
+"repo=nginx\n"
+"INFO[0000] Getting tags                                  image=docker.io/"
+"library/nginx\n"
+"WARN[0001] Running in dry-run mode\n"
+"INFO[0001] Would have copied image ref 1/2               from=\"docker://"
+"ubuntu:24.04\" to=\"docker://registry.example.com/mirror/ubuntu:24.04\"\n"
+"INFO[0001] Would have copied image ref 2/2               from=\"docker://"
+"ubuntu:26.04\" to=\"docker://registry.example.com/mirror/ubuntu:26.04\"\n"
+"INFO[0001] Would have copied image ref 1/10              from=\"docker://"
+"nginx:1.20-alpine\" to=\"docker://registry.example.com/mirror/nginx:1.20-"
+"alpine\"\n"
+"INFO[0001] Would have copied image ref 2/10              from=\"docker://"
+"nginx:1.21-alpine\" to=\"docker://registry.example.com/mirror/nginx:1.21-"
+"alpine\"\n"
+"INFO[0001] Would have copied image ref 3/10              from=\"docker://"
+"nginx:1.22-alpine\" to=\"docker://registry.example.com/mirror/nginx:1.22-"
+"alpine\"\n"
+"INFO[0001] Would have copied image ref 4/10              from=\"docker://"
+"nginx:1.23-alpine\" to=\"docker://registry.example.com/mirror/nginx:1.23-"
+"alpine\"\n"
+"INFO[0001] Would have copied image ref 5/10              from=\"docker://"
+"nginx:1.24-alpine\" to=\"docker://registry.example.com/mirror/nginx:1.24-"
+"alpine\"\n"
+"INFO[0001] Would have copied image ref 6/10              from=\"docker://"
+"nginx:1.25-alpine\" to=\"docker://registry.example.com/mirror/nginx:1.25-"
+"alpine\"\n"
+"INFO[0001] Would have copied image ref 7/10              from=\"docker://"
+"nginx:1.26-alpine\" to=\"docker://registry.example.com/mirror/nginx:1.26-"
+"alpine\"\n"
+"INFO[0001] Would have copied image ref 8/10              from=\"docker://"
+"nginx:1.27-alpine\" to=\"docker://registry.example.com/mirror/nginx:1.27-"
+"alpine\"\n"
+"INFO[0001] Would have copied image ref 9/10              from=\"docker://"
+"nginx:1.28-alpine\" to=\"docker://registry.example.com/mirror/nginx:1.28-"
+"alpine\"\n"
+"INFO[0001] Would have copied image ref 10/10             from=\"docker://"
+"nginx:1.29-alpine\" to=\"docker://registry.example.com/mirror/nginx:1.29-"
+"alpine\"\n"
+"INFO[0001] Would have synced 12 images from 2 sources"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:272
+msgid ""
+"Add `--keep-going` if you want the sync to carry on when one image fails "
+"instead of stopping."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:274
+msgid "Delete an image from a registry"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:276
+msgid "Use {manpage}`skopeo-delete(1)` to remove an image:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:286
+msgid ""
+"This deletes the manifest, so the tag stops resolving. The registry only "
+"reclaims the layers when it runs garbage collection."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:288
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:290
+msgid "[Skopeo upstream documentation](https://github.com/containers/skopeo)"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/skopeo.md:291
+msgid "{ref}`container-tools-in-the-ubuntu-space`"
+msgstr ""

@@ -1,0 +1,488 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/software/updates/snapshot-service.md:0
+msgid ""
+"Use the Ubuntu snapshot service to install historical package versions, "
+"ensure reproducible deployments, and manage structured update workflows."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "Topics: How-to Desktop Server Software"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:15
+msgid "How to use the Ubuntu snapshot service"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:17
+msgid ""
+"The Ubuntu snapshot service allows you to access old packages in the Ubuntu "
+"archive based on past dates. Some of the use cases for this service include:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:20
+msgid ""
+"Installing a superseded version of a package as it existed at a particular "
+"date and time, which is useful to troubleshoot bugs or regressions, or to "
+"allow reproducibility."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:23
+msgid ""
+"Setting upgrades to known states, which can be useful to ensure homogeneity "
+"for a fleet of Ubuntu installations and to ensure predictability upon "
+"package upgrades (including unattended upgrades)."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:26
+msgid ""
+"Support a structured update workflow by validating snapshots in different "
+"environments or by rolling out package upgrades in stages for a large set of "
+"machines."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:30
+msgid "Here we show how to set up and use the snapshot service."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:32
+msgid "Prerequisites"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:34
+msgid ""
+"Snapshots are supported in Ubuntu 23.10 onward and on updated installations "
+"of Ubuntu 20.04 LTS (starting from `apt` 2.0.10) and Ubuntu 22.04 LTS "
+"(starting from `apt` 2.4.11)."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:38
+msgid ""
+"In Ubuntu 24.04 LTS and later, `apt` will automatically detect whether a "
+"repository supports snapshots. Therefore, there is no need for additional "
+"configuration before you can start using the Ubuntu snapshot service. For "
+"Ubuntu versions lower than 24.04, you need to set a `snapshot` option in the "
+"relevant entries of the `/etc/apt/sources.list` file. For instance:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:44
+msgid "If you have the following contents in the `/etc/apt/sources.list` file:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:46
+msgid ""
+"deb http://archive.ubuntu.com/ubuntu jammy main universe restricted "
+"multiverse\n"
+"deb http://archive.ubuntu.com/ubuntu jammy-updates main universe restricted "
+"multiverse\n"
+"deb http://archive.ubuntu.com/ubuntu jammy-backports main restricted "
+"universe multiverse\n"
+"deb http://security.ubuntu.com/ubuntu jammy-security main restricted "
+"universe multiverse\n"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:53
+msgid ""
+"you can enable the snapshot service for [all components in all pockets]"
+"(https://documentation.ubuntu.com/project/how-ubuntu-is-made/concepts/"
+"package-archive/#pockets) by changing it to"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:57
+msgid ""
+"deb [snapshot=yes] http://archive.ubuntu.com/ubuntu jammy main universe "
+"restricted multiverse\n"
+"deb [snapshot=yes] http://archive.ubuntu.com/ubuntu jammy-updates main "
+"universe restricted multiverse\n"
+"deb [snapshot=yes] http://archive.ubuntu.com/ubuntu jammy-backports main "
+"restricted universe multiverse\n"
+"deb [snapshot=yes] http://security.ubuntu.com/ubuntu jammy-security main "
+"restricted universe multiverse\n"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:64
+msgid ""
+"Without the setup shown above, `apt` will simply ignore snapshot related "
+"command line options in Ubuntu releases lower than 24.04."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:67
+msgid ""
+"The following table describes whether the snapshot service can be used with "
+"each supported Ubuntu release, and whether or not it is necessary to "
+"configure the `snapshot` option in your sources configuration."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "Ubuntu Release"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "Supports Snapshot Service?"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "Need to configure sources?"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "Next Ubuntu releases"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "Yes"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "No"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "Ubuntu 24.04 LTS"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "Ubuntu 22.04 LTS"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "Yes (with `apt` >= `2.4.11`)"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "Ubuntu 20.04 LTS"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:7
+msgid "Yes (with `apt` >= `2.0.10`)"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:78
+msgid "Quick start"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:80
+msgid ""
+"You can start using the snapshot service right away by passing the `--"
+"snapshot` option to `apt` followed by a timestamp in the format shown below."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:91
+msgid ""
+"The `--snapshot` option and the the timestamp format are discussed with more "
+"details in the next sections."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:94
+msgid "Using the snapshot service"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:96
+msgid ""
+"There are several options when it comes to setting up Ubuntu snapshot "
+"services. Here we present the most relevant, supported ones."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:99
+msgid ""
+"Below, we refer to the snapshot ID as `$SNAPSHOT_ID`. This is a UTC date and "
+"time formatted as `YYYYMMDDTHHMMSSZ`, e.g., `20240430T214500Z`, which refers "
+"to the snapshot that represents the state of the Ubuntu archive on April "
+"30th, 2024, at 21:45:00 UTC."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:104
+msgid ""
+"Currently, the Ubuntu snapshot service provides snapshots for any date and "
+"time **after 1 March 2023**."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:107
+msgid "The `--snapshot` CLI option"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:109
+msgid ""
+"The snapshot service can be used through the `--snapshot` (or `-S`) CLI "
+"option for `apt`, which receives a snapshot ID argument."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:127
+msgid ""
+"You can also use the short, atomic version to merge the two actions above in "
+"a single command, which will download the package information from the "
+"repository, then download and install the package:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:139
+msgid "or using the short version of the snapshot option:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:149
+msgid ""
+"For instance, if you want to install Docker as it was released when Ubuntu "
+"24.04 LTS first came out, you could try a snapshot from May 2025:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:160
+msgid ""
+"Note that you will need to keep using the snapshot option to let `apt` "
+"operate over the snapshot repositories. For example, if you want to check "
+"what versions of Docker are available with the snapshot:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:-1
+msgid ""
+"docker.io:\n"
+"  Installed: (none)\n"
+"  Candidate: 24.0.7-0ubuntu4\n"
+"  Version table:\n"
+"     24.0.7-0ubuntu4 500\n"
+"        500 https://snapshot.ubuntu.com/ubuntu/20240501T120000Z noble/"
+"universe amd64 Packages"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:179
+msgid ""
+"If you forget to use the snapshot option, `apt` will operate over the "
+"regular archive:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:-1
+msgid ""
+"docker.io:\n"
+"  Installed: (none)\n"
+"  Candidate: 28.2.2-0ubuntu1~24.04.1\n"
+"  Version table:\n"
+"     28.2.2-0ubuntu1~24.04.1 500\n"
+"        500 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 "
+"Packages\n"
+"     27.5.1-0ubuntu3~24.04.2 500\n"
+"        500 http://security.ubuntu.com/ubuntu noble-security/universe amd64 "
+"Packages\n"
+"     24.0.7-0ubuntu4 500\n"
+"        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:200
+msgid "Then, you can install Docker from that snapshot:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:-1
+msgid "..."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:-1
+msgid "Docker version 24.0.7, build 24.0.7-0ubuntu4"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:221
+msgid ""
+"Now, let's say you checked the [Docker package publishing history in "
+"Launchpad](https://launchpad.net/ubuntu/+source/docker.io-app/"
+"+publishinghistory) and (for some reason) decided you want to install "
+"version `26.1.3-0ubuntu1~24.04.1`, which, as inferred from the publishing "
+"history, superseded `docker.io` `24.0.7-0ubuntu4.1` in `noble-updates` on "
+"`2024-11-25`. Then, `24.0.7-0ubuntu4.1` was removed from the `-updates` "
+"pocket on `2024-11-26`."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:228
+msgid ""
+"You could then use `20241126T230000Z` as the snapshot ID to get the target "
+"package (`26.1.3-0ubuntu1~24.04.1`):"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:-1
+msgid "Docker version 26.1.3, build 26.1.3-0ubuntu1~24.04.1"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:251
+msgid ""
+"Note that, at the time of writing, the version of docker.io in the `noble-"
+"security` pocket is `27.5.1-0ubuntu3~24.04.2`, i.e., the version used in the "
+"example above may be affected by known vulnerabilities. When using the "
+"snapshot service, do make sure to check the latest version available in your "
+"Ubuntu release's `-security` pocket to make sure you are not installing a "
+"vulnerable package."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:259
+msgid "Configuring the snapshot service for specific repositories"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:261
+msgid ""
+"In your `apt` repositories configuration files, it is possible to specify "
+"snapshots to be used for each specific repository. In the deb822 format, add "
+"a `Snapshot` option to the relevant stanza in your `.sources` file:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:265
+msgid "Snapshot: $SNAPSHOT_ID\n"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:269
+msgid ""
+"If you are using the one-line format in `/etc/apt/sources.list` (Ubuntu "
+"22.04 LTS and earlier), replace the `yes` value with the snapshot ID:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:271
+msgid "deb [snapshot=$SNAPSHOT_ID] http://archive.ubuntu.com/ubuntu ...\n"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:275
+msgid ""
+"Let's say you want to pin a specific snapshot for all the pockets in your "
+"Ubuntu 24.04 LTS server. Then, you add the `Snapshot` options to `/etc/apt/"
+"sources.list.d/ubuntu.sources`:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:279
+msgid ""
+"Types: deb\n"
+"URIs: http://archive.ubuntu.com/ubuntu\n"
+"Suites: noble noble-updates noble-backports\n"
+"Components: main universe restricted multiverse\n"
+"Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n"
+"Snapshot: 20250530T223000Z\n"
+"\n"
+"Types: deb\n"
+"URIs: http://security.ubuntu.com/ubuntu\n"
+"Suites: noble-security\n"
+"Components: main universe restricted multiverse\n"
+"Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n"
+"Snapshot: 20250530T223000Z\n"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:295
+msgid ""
+"Afterwards, you can run the following commands to install the Docker version "
+"present in that snapshot:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:306
+msgid "to install the Docker version present in that snapshot."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:-1
+msgid "Docker version 27.5.1, build 27.5.1-0ubuntu3~24.04.1"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:318
+msgid ""
+"Note that, when you configure a repository to use a snapshot using the "
+"method described above, `apt` will always ignore the `--snapshot` option:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:-1
+msgid ""
+"...\n"
+"Hit:5 https://snapshot.ubuntu.com/ubuntu/20250530T223000Z noble InRelease\n"
+"Hit:6 https://snapshot.ubuntu.com/ubuntu/20250530T223000Z noble-updates "
+"InRelease\n"
+"Hit:7 https://snapshot.ubuntu.com/ubuntu/20250530T223000Z noble-backports "
+"InRelease\n"
+"Hit:8 https://snapshot.ubuntu.com/ubuntu/20250530T223000Z noble-security "
+"InRelease\n"
+"...\n"
+"docker.io is already the newest version (27.5.1-0ubuntu3~24.04.1).\n"
+"0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:338
+msgid ""
+"As you can see from the logs above, `apt` is still using the snapshot "
+"configured in `/etc/apt/sources.list.d/ubuntu.sources`, ignoring the `--"
+"snapshot` CLI option."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:342
+msgid "Configuring the snapshot service globally"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:344
+msgid ""
+"As an alternative to configuring a specific snapshot for each individual "
+"repository, as described in the previous section, you can configure a "
+"snapshot globally for all repositories that have snapshots enabled."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:349
+msgid ""
+"If you are following these examples until here, make sure to revert the "
+"changes to the sources configuration file made in the previous section."
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:353
+msgid ""
+"Let's configure `apt` to default to a specific snapshot by setting the "
+"`APT::Snapshot` option:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:364
+msgid ""
+"The system will now default to fetching packages from the configured "
+"snapshot:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:-1
+msgid "Docker version 27.5.1, build 27.5.1-0ubuntu3~24.04.2"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:385
+msgid ""
+"Note that, in contrast to repositories with snapshots configured in the "
+"sources file as shown in the previous section, configuring a snapshot "
+"globally will not make `apt` ignore the `--snapshot` CLI option:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:-1
+msgid "Docker version 28.2.2, build 28.2.2-0ubuntu1~24.04.1"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:406
+msgid ""
+"You can revert the global configuration by removing the file which added it:"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:416
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:418
+msgid ""
+"[The Ubuntu snapshot service official page and documentation](https://"
+"snapshot.ubuntu.com/)"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:419
+msgid ""
+"[Securing multiple Ubuntu instances while maximising uptime](https://"
+"ubuntu.com/blog/securing-multiple-ubuntu-instances-while-maximising-uptime)"
+msgstr ""
+
+#: ../../../how-to/software/updates/snapshot-service.md:420
+msgid ""
+"[Integrating the Ubuntu Snapshot Service into systems management and update "
+"tools](https://ubuntu.com/blog/integrating-the-ubuntu-snapshot-service-into-"
+"systems-management-and-update-tools)"
+msgstr ""

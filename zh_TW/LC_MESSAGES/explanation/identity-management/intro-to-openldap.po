@@ -1,0 +1,242 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:0
+msgid ""
+"Introduction to OpenLDAP directory services including LDAP concepts, "
+"schemas, entries, and hierarchical data organization."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:7
+msgid "Topics: Explanation Authentication"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:13
+msgid "Introduction to OpenLDAP"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:15
+msgid ""
+"[Lightweight Directory Access Protocol](https://ldap.com/) (LDAP) is a "
+"protocol used for managing hierarchical data. OpenLDAP is the open-source "
+"implementation of LDAP used in Ubuntu."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:18
+msgid ""
+"It offers an LDAP server that provides directory services, a client for "
+"managing them, and client libraries used by hundreds of applications. "
+"OpenLDAP contains some terminology and concepts that new users may want to "
+"familiarise themselves with before attempting to set it up. Thanks to its "
+"high configurability and flexibility, OpenLDAP can be tailored to suit "
+"various needs and is a pertinent choice for those with specific requirements."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:22
+msgid ""
+"LDAP is a protocol for querying and modifying an X.500-based directory "
+"service running over TCP/IP. The current LDAP version is LDAPv3, as defined "
+"in [RFC 4510](https://datatracker.ietf.org/doc/html/rfc4510)."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:25
+msgid ""
+"The LDAP protocol *accesses* directories. It's common to refer to a "
+"directory as an *LDAP directory* or *LDAP database* as a shorthand -- "
+"although technically incorrect, this shorthand is so widely used that it's "
+"understood as such."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:28
+msgid "Key concepts and terms"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:30
+msgid ""
+"A **directory** is a tree of data **entries** that is hierarchical in "
+"nature; it is called the Directory Information Tree ({term}`DIT`)."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:32
+msgid "An **entry** consists of a set of **attributes**."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:34
+msgid ""
+"An **attribute** has a **key** (a name or description) and one or more "
+"**values**. Every attribute must be defined in at least one "
+"**`objectClass`**."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:36
+msgid ""
+"Attributes and `objectClasses` are defined in **schemas** (an `objectClass` "
+"is considered a special kind of attribute)."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:38
+msgid ""
+"Each entry has a unique identifier: its **Distinguished Name** ({term}`DN`). "
+"This, in turn, consists of a **Relative Distinguished Name** (RDN) followed "
+"by the parent entry's DN."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:40
+msgid ""
+"The entry's DN is not an attribute. It is not considered part of the entry "
+"itself."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:43
+msgid ""
+"The terms **object**, **container**, and **node** have certain connotations "
+"but they all essentially mean the same thing as **entry** (the technically "
+"correct term)."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:46
+msgid ""
+"For example, below we have a single entry consisting of 11 attributes where "
+"the following is true:"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:48
+msgid "DN is `cn=John Doe,dc=example,dc=com`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:50
+msgid "RDN is `cn=John Doe`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:52
+msgid "Parent DN is `dc=example,dc=com`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:54
+msgid ""
+" dn: cn=John Doe,dc=example,dc=com\n"
+" cn: John Doe\n"
+" givenName: John\n"
+" sn: Doe\n"
+" telephoneNumber: +1 888 555 6789\n"
+" telephoneNumber: +1 888 555 1232\n"
+" mail: john@example.com\n"
+" manager: cn=Larry Smith,dc=example,dc=com\n"
+" objectClass: inetOrgPerson\n"
+" objectClass: organizationalPerson\n"
+" objectClass: person\n"
+" objectClass: top\n"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:69
+msgid ""
+"The above entry is in **LDAP Data Interchange Format** format (LDIF). Any "
+"information that you feed into your DIT must also be in such a format. It is "
+"defined in [RFC 2849](https://datatracker.ietf.org/doc/html/rfc2849)."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:71
+msgid ""
+"A directory accessed via LDAP is good for anything that involves a large "
+"number of access requests to a mostly-read, attribute-based (name:value) "
+"backend, and that can benefit from a hierarchical structure. Examples "
+"include an address book, company directory, a list of email addresses, and a "
+"mail server's configuration."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:73
+msgid "Our OpenLDAP guide"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:75
+msgid ""
+"For users who want to set up OpenLDAP, we recommend following our series of "
+"guides in this order:"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:77
+msgid "{ref}`Install and configure LDAP <install-openldap>`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:78
+msgid "{ref}`LDAP Access Control <ldap-access-control>`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:79
+msgid "{ref}`LDAP users and groups <ldap-users-and-groups>`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:80
+msgid "{ref}`SSL/TLS <ldap-and-tls>`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:81
+msgid "{ref}`Replication <ldap-replication>`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:82
+msgid "{ref}`Backup and restore <ldap-backup-and-restore>`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:84
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:86
+msgid "The [OpenLDAP administrators guide](https://openldap.org/doc/admin25/)"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:87
+msgid ""
+"[RFC 4515: LDAP string representation of search filters](https://www.rfc-"
+"editor.org/rfc/rfc4515.txt)"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:88
+msgid ""
+"{spellexception}`Zytrax's` [LDAP for Rocket Scientists](https://"
+"www.zytrax.com/books/ldap/); a less pedantic but comprehensive treatment of "
+"LDAP Older references that might still be useful:"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:42
+msgid "<spellexception>Zytrax's</spellexception>"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:90
+msgid ""
+"{spellexception}`O'Reilly's` [LDAP System Administration](https://"
+"www.oreilly.com/library/view/ldap-system-administration/1565924916/) "
+"(textbook; 2003)"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:42
+msgid "<spellexception>O'Reilly's</spellexception>"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:91
+msgid ""
+"{spellexception}`Packt's` [Mastering OpenLDAP](https://www.packtpub.com/en-"
+"us/product/mastering-openldap-configuring-securing-and-integrating-directory-"
+"services-9781847191038) (textbook; 2007)"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-openldap.md:42
+msgid "<spellexception>Packt's</spellexception>"
+msgstr ""

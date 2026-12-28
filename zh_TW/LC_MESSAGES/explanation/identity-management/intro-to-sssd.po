@@ -1,0 +1,89 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:0
+msgid ""
+"Introduction to SSSD (System Security Services Daemon) for centralized "
+"authentication and identity management from network sources."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:7
+msgid "Topics: Explanation Server Authentication"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:14
+msgid "Introduction to network user authentication with SSSD"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:16
+msgid ""
+"The [System Security Services Daemon (SSSD)](https://sssd.io/) is a "
+"collection of daemons that handle authentication, authorisation, and user "
+"and group information from a variety of network sources. It's a useful tool "
+"for administrators of Linux and UNIX-based systems, particularly if "
+"enterprise systems need to integrate with other directory, access control "
+"and authentication services."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:18
+msgid "Common deployment scenarios"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:20
+msgid ""
+"The SSSD supports a variety of authorization and identity services, such as "
+"Active Directory, LDAP, and Kerberos. The following guides will help you set "
+"up SSSD for:"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:22
+msgid "{ref}`Active Directory <sssd-with-active-directory>`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:23
+msgid "{ref}`LDAP <sssd-with-ldap>`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:24
+msgid "{ref}`LDAP and Kerberos <sssd-with-ldap-and-kerberos>`"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:26
+msgid "Integration with PAM and NSS"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:28
+msgid ""
+"If you need to integrate remote sources into your system, SSSD's Pluggable "
+"Authentication Modules (PAM) and Name Service Switch (NSS) modules allow you "
+"to recognize remote users as valid users and identify them as members in "
+"user groups. In the event of network failure or other related problems, SSSD "
+"also can also cache this information, so that users can continue to login to "
+"the system."
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:30
+msgid "Troubleshooting"
+msgstr ""
+
+#: ../../../explanation/identity-management/intro-to-sssd.md:32
+msgid ""
+"Canonical's {ref}`SSSD troubleshooting guide <troubleshooting-sssd>` can "
+"provide you with information on managing problems with SSSD."
+msgstr ""

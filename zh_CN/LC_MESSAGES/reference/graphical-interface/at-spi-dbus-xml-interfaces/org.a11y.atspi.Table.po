@@ -1,0 +1,430 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:1
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:7
+msgid "org.a11y.atspi.Table"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:9
+msgid "Description"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:11
+msgid "Properties"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:13
+msgid "org.a11y.atspi.Table:NRows"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:17
+msgid "NRows readable i\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:19
+msgid "org.a11y.atspi.Table:NColumns"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:23
+msgid "NColumns readable i\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:25
+msgid "org.a11y.atspi.Table:Caption"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:29
+msgid "Caption readable (so)\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:31
+msgid "org.a11y.atspi.Table:Summary"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:35
+msgid "Summary readable (so)\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:37
+msgid "org.a11y.atspi.Table:NSelectedRows"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:41
+msgid "NSelectedRows readable i\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:43
+msgid "org.a11y.atspi.Table:NSelectedColumns"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:47
+msgid "NSelectedColumns readable i\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:49
+msgid "Methods"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:51
+msgid "org.a11y.atspi.Table.GetAccessibleAt"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:55
+msgid ""
+"GetAccessibleAt (\n"
+"  IN row i,\n"
+"  IN column i,\n"
+"  OUT unnamed_arg2 (so)\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:61
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:77
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:118
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:145
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:159
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:172
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:210
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:233
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:246
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:268
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:299
+msgid "row"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:63
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:79
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:131
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:147
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:161
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:183
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:221
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:235
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:257
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:279
+msgid "column"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:65
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:81
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:149
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:163
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:237
+msgid "unnamed_arg2"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:67
+msgid "org.a11y.atspi.Table.GetIndexAt"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:71
+msgid ""
+"GetIndexAt (\n"
+"  IN row i,\n"
+"  IN column i,\n"
+"  OUT unnamed_arg2 i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:83
+msgid "org.a11y.atspi.Table.GetRowAtIndex"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:87
+msgid ""
+"GetRowAtIndex (\n"
+"  IN index i,\n"
+"  OUT unnamed_arg1 i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:92
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:105
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:295
+msgid "index"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:94
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:107
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:120
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:133
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:174
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:185
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:212
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:223
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:248
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:259
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:270
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:281
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:297
+msgid "unnamed_arg1"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:96
+msgid "org.a11y.atspi.Table.GetColumnAtIndex"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:100
+msgid ""
+"GetColumnAtIndex (\n"
+"  IN index i,\n"
+"  OUT unnamed_arg1 i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:109
+msgid "org.a11y.atspi.Table.GetRowDescription"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:113
+msgid ""
+"GetRowDescription (\n"
+"  IN row i,\n"
+"  OUT unnamed_arg1 s\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:122
+msgid "org.a11y.atspi.Table.GetColumnDescription"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:126
+msgid ""
+"GetColumnDescription (\n"
+"  IN column i,\n"
+"  OUT unnamed_arg1 s\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:135
+msgid "org.a11y.atspi.Table.GetRowExtentAt"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:139
+msgid ""
+"GetRowExtentAt (\n"
+"  IN row i,\n"
+"  IN column i,\n"
+"  OUT unnamed_arg2 i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:151
+msgid ""
+"org.a11y.atspi.Table.GetColumnExtentAt "
+"{#org.a11y.atspi.Table.GetColumnExtentAt}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:153
+msgid ""
+"GetColumnExtentAt (\n"
+"  IN row i,\n"
+"  IN column i,\n"
+"  OUT unnamed_arg2 i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:165
+msgid "org.a11y.atspi.Table.GetRowHeader {#org.a11y.atspi.Table.GetRowHeader}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:167
+msgid ""
+"GetRowHeader (\n"
+"  IN row i,\n"
+"  OUT unnamed_arg1 (so)\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:176
+msgid ""
+"org.a11y.atspi.Table.GetColumnHeader {#org.a11y.atspi.Table.GetColumnHeader}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:178
+msgid ""
+"GetColumnHeader (\n"
+"  IN column i,\n"
+"  OUT unnamed_arg1 (so)\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:187
+msgid ""
+"org.a11y.atspi.Table.GetSelectedRows {#org.a11y.atspi.Table.GetSelectedRows}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:189
+msgid ""
+"GetSelectedRows (\n"
+"  OUT unnamed_arg0 ai\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:193
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:201
+msgid "unnamed_arg0"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:195
+msgid ""
+"org.a11y.atspi.Table.GetSelectedColumns "
+"{#org.a11y.atspi.Table.GetSelectedColumns}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:197
+msgid ""
+"GetSelectedColumns (\n"
+"  OUT unnamed_arg0 ai\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:203
+msgid ""
+"org.a11y.atspi.Table.IsRowSelected {#org.a11y.atspi.Table.IsRowSelected}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:205
+msgid ""
+"IsRowSelected (\n"
+"  IN row i,\n"
+"  OUT unnamed_arg1 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:214
+msgid ""
+"org.a11y.atspi.Table.IsColumnSelected "
+"{#org.a11y.atspi.Table.IsColumnSelected}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:216
+msgid ""
+"IsColumnSelected (\n"
+"  IN column i,\n"
+"  OUT unnamed_arg1 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:225
+msgid "org.a11y.atspi.Table.IsSelected {#org.a11y.atspi.Table.IsSelected}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:227
+msgid ""
+"IsSelected (\n"
+"  IN row i,\n"
+"  IN column i,\n"
+"  OUT unnamed_arg2 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:239
+msgid ""
+"org.a11y.atspi.Table.AddRowSelection {#org.a11y.atspi.Table.AddRowSelection}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:241
+msgid ""
+"AddRowSelection (\n"
+"  IN row i,\n"
+"  OUT unnamed_arg1 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:250
+msgid ""
+"org.a11y.atspi.Table.AddColumnSelection "
+"{#org.a11y.atspi.Table.AddColumnSelection}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:252
+msgid ""
+"AddColumnSelection (\n"
+"  IN column i,\n"
+"  OUT unnamed_arg1 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:261
+msgid ""
+"org.a11y.atspi.Table.RemoveRowSelection "
+"{#org.a11y.atspi.Table.RemoveRowSelection}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:263
+msgid ""
+"RemoveRowSelection (\n"
+"  IN row i,\n"
+"  OUT unnamed_arg1 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:272
+msgid ""
+"org.a11y.atspi.Table.RemoveColumnSelection "
+"{#org.a11y.atspi.Table.RemoveColumnSelection}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:274
+msgid ""
+"RemoveColumnSelection (\n"
+"  IN column i,\n"
+"  OUT unnamed_arg1 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:283
+msgid ""
+"org.a11y.atspi.Table.GetRowColumnExtentsAtIndex "
+"{#org.a11y.atspi.Table.GetRowColumnExtentsAtIndex}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:285
+msgid ""
+"GetRowColumnExtentsAtIndex (\n"
+"  IN index i,\n"
+"  OUT unnamed_arg1 b,\n"
+"  OUT row i,\n"
+"  OUT col i,\n"
+"  OUT row_extents i,\n"
+"  OUT col_extents i,\n"
+"  OUT is_selected b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:301
+msgid "col"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:303
+msgid "row_extents"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:305
+msgid "col_extents"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Table.md:307
+msgid "is_selected"
+msgstr ""

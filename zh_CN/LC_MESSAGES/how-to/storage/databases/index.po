@@ -1,0 +1,64 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/storage/databases/index.md:0
+msgid ""
+"Introduction to database systems on Ubuntu comparing MySQL and PostgreSQL "
+"features, use cases, and configuration options."
+msgstr ""
+
+#: ../../../how-to/storage/databases/index.md:7
+msgid "Topics: Index Storage"
+msgstr ""
+
+#: ../../../how-to/storage/databases/index.md:13
+msgid "Databases"
+msgstr ""
+
+#: ../../../how-to/storage/databases/index.md:15
+msgid ""
+"Ubuntu provides two popular database servers. They are [MySQL](https://"
+"www.mysql.com/) and [PostgreSQL](https://www.postgresql.org/)."
+msgstr ""
+
+#: ../../../how-to/storage/databases/index.md:18
+msgid ""
+"Both are popular choices among developers, with similar feature sets and "
+"performance capabilities. Historically, PostgreSQL tended to be a preferred "
+"choice for its attention to standards conformance, features, and "
+"extensibility, whereas MySQL may be more preferred for higher performance "
+"requirements. However, over time each has made good strides catching up with "
+"the other. Specialised needs may make one a better option for a certain "
+"application, but in general both are good, strong options."
+msgstr ""
+
+#: ../../../how-to/storage/databases/index.md:20
+msgid ""
+"They are available in the Main repository and equally supported by Ubuntu. "
+"In our {ref}`how-to section <how-to>` we have guides that explain how to "
+"install and configure these database servers."
+msgstr ""
+
+#: ../../../how-to/storage/databases/index.md:24
+msgid "{ref}`How to install and configure MySQL <install-mysql>`"
+msgstr ""
+
+#: ../../../how-to/storage/databases/index.md:25
+msgid "{ref}`How to install and configure PostgreSQL <install-postgresql>`"
+msgstr ""

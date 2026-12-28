@@ -1,0 +1,138 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:0
+msgid ""
+"Troubleshoot SSSD issues by adjusting debug levels, checking configuration, "
+"and using diagnostic tools like sssctl for problem resolution."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:7
+msgid "Topics: How-to Server Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:14
+msgid "Troubleshooting SSSD"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:17
+msgid "Here are some tips to help troubleshoot SSSD."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:19
+msgid "`debug_level`"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:21
+msgid ""
+"The debug level of SSSD can be changed on-the-fly via `sssctl`, from the "
+"`sssd-tools` package:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:38
+msgid "Or add it to the config file and restart SSSD:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:40
+msgid ""
+"[sssd]\n"
+"config_file_version = 2\n"
+"domains = example.com\n"
+"\n"
+"[domain/example.com]\n"
+"debug_level = 6\n"
+"...\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:50
+msgid ""
+"Either approach will yield more logs in `/var/log/sssd/*.log` and can help "
+"identify what is happening. The `sssctl` approach has the clear advantage of "
+"not having to restart the service."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:52
+msgid "Caching"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:54
+msgid ""
+"Caching is useful to speed things up, but it can get in the way big time "
+"when troubleshooting. It's useful to be able to remove the cache while "
+"chasing down a problem. This can also be done with the `sssctl` tool from "
+"the `sssd-tools` package."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:56
+msgid "You can either remove the whole cache:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:-1
+msgid ""
+"Creating backup of local data...\n"
+"SSSD backup of local data already exists, override? (yes/no) [no] yes\n"
+"Removing cache files...\n"
+"SSSD= needs to be running. Start SSSD now? (yes/no) [yes] yes"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:71
+msgid "Or just one element:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:81
+msgid "Or expire everything:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:91
+msgid "DNS"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:93
+msgid ""
+"Kerberos is quite sensitive to {term}`DNS` issues. If you suspect something "
+"related to DNS, here are two suggestions:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:95
+msgid "FQDN hostname"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:97
+msgid ""
+"Make sure `hostname -f` returns a {term}`fully qualified domain name (FQDN) "
+"<FQDN>`. Set it in `/etc/hostname` if necessary, and use `sudo hostnamectl "
+"set-hostname <fqdn>` to set it at runtime."
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:99
+msgid "Reverse name lookup"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:101
+msgid ""
+"You can try disabling a default reverse name lookup, which the `krb5` "
+"libraries do, by editing (or creating) `/etc/krb5.conf` and setting `rdns = "
+"false` in the `[libdefaults]` section:"
+msgstr ""
+
+#: ../../../how-to/identity-management/sssd/troubleshooting.md:103
+msgid ""
+"[libdefaults]\n"
+"rdns = false\n"
+msgstr ""

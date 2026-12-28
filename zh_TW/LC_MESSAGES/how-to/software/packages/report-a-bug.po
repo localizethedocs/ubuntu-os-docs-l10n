@@ -1,0 +1,296 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/software/packages/report-a-bug.md:0
+msgid ""
+"Report bugs in Ubuntu Server using apport-cli to file detailed bug reports "
+"on Launchpad with system information."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:7
+msgid "Topics: How-to Server Software"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:14
+msgid "How to report a bug in Ubuntu Server"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:16
+msgid ""
+"The Ubuntu project, including Ubuntu Server, [uses Launchpad](https://"
+"launchpad.net/) as its bug tracker. To file a bug, you will first need to "
+"create a Launchpad account."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:18
+msgid "Report bugs with `apport-cli`"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:20
+msgid ""
+"The preferred way to report a bug is with the `apport-cli` command. This "
+"command collects information from the machine on which it is run and "
+"publishes it to the bug report on Launchpad."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:22
+msgid ""
+"Getting this information to Launchpad can be a challenge if the system is "
+"not running a desktop environment with a browser (a common scenario with "
+"servers) or if it does not have Internet access. The steps to take in these "
+"situations are described below."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:25
+msgid ""
+"The commands `apport-cli` and `ubuntu-bug` should give the same results on a "
+"command-line interface (CLI) server. The latter is actually a symlink to "
+"`apport-bug`, which is intelligent enough to know whether a desktop "
+"environment is in use, and will choose `apport-cli` if not. Since server "
+"systems tend to be CLI-only, `apport-cli` was chosen from the outset in this "
+"guide."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:28
+msgid ""
+"Bug reports in Ubuntu need to be filed against a specific software package, "
+"so the name of the package (source package or program name/path) affected by "
+"the bug needs to be supplied to `apport-cli`:"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:38
+msgid ""
+"Once `apport-cli` has finished gathering information you will be asked what "
+"to do with it. For instance, to report a bug against vim using `apport-cli "
+"vim` produces output like this:"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:-1
+msgid ""
+"*** Collecting problem information\n"
+"    \n"
+"The collected information can be sent to the developers to improve the\n"
+"application. This might take a few minutes.\n"
+"...\n"
+"    \n"
+"*** Send problem report to the developers?\n"
+"    \n"
+"After the problem report has been sent, please fill out the form in the\n"
+"automatically opened web browser.\n"
+"   \n"
+"What would you like to do? Your options are:\n"
+"  S: Send report (2.8 KB)\n"
+"  V: View report\n"
+"  K: Keep report file for sending later or copying to somewhere else\n"
+"  I: Cancel and ignore future crashes of this program version\n"
+"  C: Cancel\n"
+"Please choose (S/V/K/I/C):"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:62
+msgid "The first three options are described below."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:64
+msgid "S: Send report"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:66
+msgid ""
+"Submits the collected information to Launchpad as part of the process of "
+"filing a new bug report. You will be given the opportunity to describe the "
+"bug in your own words."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:-1
+msgid ""
+"*** Uploading problem information\n"
+"    \n"
+"The collected information is being sent to the bug tracking system.\n"
+"This might take a few minutes.\n"
+"94%\n"
+"    \n"
+"*** To continue, you must visit the following URL:\n"
+"    \n"
+"  https://bugs.launchpad.net/ubuntu/+source/vim/+filebug/09b2495a-"
+"e2ab-11e3-879b-68b5996a96c8?\n"
+"    \n"
+"You can launch a browser now, or copy this URL into a browser on another "
+"computer.\n"
+"    \n"
+"    \n"
+"Choices:\n"
+"  1: Launch a browser now\n"
+"  C: Cancel\n"
+"Please choose (1/C):  1"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:89
+msgid ""
+"The browser that will be used when choosing '1' will be the one known on the "
+"system as `www-browser` via the {manpage}`Debian alternatives system <update-"
+"alternatives(1)>`. Examples of text-based browsers to install include "
+"`links`, `ELinks`, `lynx`, and `w3m`. You can also manually point an "
+"existing browser at the given URL."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:91
+msgid "V: View"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:93
+msgid ""
+"This displays the collected information on the screen for review. This can "
+"be a lot of information! Press {kbd}`Enter` to scroll through the screens. "
+"Press {kbd}`q` to quit and return to the choice menu."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:95
+msgid "K: Keep"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:97
+msgid ""
+"This writes the collected information to disk. The resulting file can be "
+"later used to file the bug report, typically after transferring it to "
+"another Ubuntu system."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:-1
+msgid ""
+"What would you like to do? Your options are:\n"
+"  S: Send report (2.8 KB)\n"
+"  V: View report\n"
+"  K: Keep report file for sending later or copying to somewhere else\n"
+"  I: Cancel and ignore future crashes of this program version\n"
+"  C: Cancel\n"
+"Please choose (S/V/K/I/C): k\n"
+"Problem report file: /tmp/apport.vim.1pg92p02.apport"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:111
+msgid ""
+"To report the bug, get the file onto an Internet-enabled Ubuntu system and "
+"apply `apport-cli` to it. This will cause the menu to appear immediately "
+"(since the information is already collected). You should then press {kbd}`s` "
+"to send:"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:121
+msgid "To directly save a report to disk (without menus) you can run:"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:131
+msgid "Report names should end in `.apport`."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:134
+msgid ""
+"If this Internet-enabled system is non-Ubuntu/Debian, `apport-cli` is not "
+"available so the bug will need to be created manually. An `apport` report is "
+"also not to be included as an attachment to a bug either so it is completely "
+"useless in this scenario."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:137
+msgid "Reporting application crashes"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:139
+msgid ""
+"The software package that provides the `apport-cli` utility, `apport`, can "
+"be configured to automatically capture the state of a crashed application. "
+"This is enabled by default in `/etc/default/apport`."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:141
+msgid ""
+"After an application crashes, if enabled, `apport` will store a crash report "
+"under `/var/crash`:"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:-1
+msgid ""
+"-rw-r----- 1 peter    whoopsie 150K Jul 24 16:17 _usr_lib_x86_64-linux-"
+"gnu_libmenu-cache2_libexec_menu-cached.1000.crash"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:148
+msgid ""
+"Use the `apport-cli` command with no arguments to process any pending crash "
+"reports. It will offer to report them one by one, as in the following "
+"example:"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:-1
+msgid ""
+"*** Send problem report to the developers?\n"
+"    \n"
+"After the problem report has been sent, please fill out the form in the\n"
+"automatically opened web browser.\n"
+"    \n"
+"What would you like to do? Your options are:\n"
+"  S: Send report (153.0 KB)\n"
+"  V: View report\n"
+"  K: Keep report file for sending later or copying to somewhere else\n"
+"  I: Cancel and ignore future crashes of this program version\n"
+"  C: Cancel\n"
+"Please choose (S/V/K/I/C): s"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:171
+msgid ""
+"If you send the report, as was done above, the prompt will be returned "
+"immediately and the `/var/crash` directory will then contain 2 extra files:"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:-1
+msgid ""
+"-rw-r----- 1 peter    whoopsie 150K Jul 24 16:17 _usr_lib_x86_64-linux-"
+"gnu_libmenu-cache2_libexec_menu-cached.1000.crash\n"
+"-rw-rw-r-- 1 peter    whoopsie    0 Jul 24 16:37 _usr_lib_x86_64-linux-"
+"gnu_libmenu-cache2_libexec_menu-cached.1000.upload\n"
+"-rw------- 1 whoopsie whoopsie    0 Jul 24 16:37 _usr_lib_x86_64-linux-"
+"gnu_libmenu-cache2_libexec_menu-cached.1000.uploaded"
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:180
+msgid ""
+"Sending in a crash report like this will not immediately result in the "
+"creation of a new public bug. The report will be made private on Launchpad, "
+"meaning that it will be visible to only a limited set of bug triagers. These "
+"triagers will then scan the report for possible private data before creating "
+"a public bug."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:182
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../how-to/software/packages/report-a-bug.md:184
+msgid ""
+"See the [Reporting Bugs](https://help.ubuntu.com/community/ReportingBugs) "
+"Ubuntu wiki page."
+msgstr ""
+
+#: ../../../how-to/software/packages/report-a-bug.md:185
+msgid ""
+"Also, [the Apport page](https://wiki.ubuntu.com/Apport) has some useful "
+"information. Though some of it pertains to using a {term}`GUI`."
+msgstr ""

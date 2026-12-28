@@ -1,0 +1,629 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:0
+msgid ""
+"Troubleshoot DNSSEC issues in BIND9 or systemd-resolved with test domains, "
+"log analysis, and validation tools to diagnose DNS security extension "
+"failures."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:7
+msgid "Topics: How-to Security Networking"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:14
+msgid "Basic DNSSEC troubleshooting"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:16
+msgid ""
+"Some of the troubleshooting tips that will be shown here are focused on the "
+"BIND9 {term}`DNS` server and its tools, but the general principle applies to "
+"{term}`DNSSEC` in all implementations."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:18
+msgid "Handy \"bad\" and \"good\" DNSSEC domains"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:20
+msgid ""
+"It helps to have some good known domains with broken and working DNSSEC "
+"available for testing, so we can be sure our tooling is catching those, and "
+"not just failing everywhere. There is no guarantee that these domains will "
+"be up forever, and certainly there are more out there, but this list is a "
+"good first choice:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:22
+msgid "These should fail DNSSEC validation:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:23
+msgid "*dnssec-failed.org*"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:24
+msgid "*sigfail.ippacket.stream*"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:25
+msgid "These should pass DNSSEC validation:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:26
+msgid "*isc.org*"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:27
+msgid "*sigok.ippacket.stream*"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:29
+msgid "Logs"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:31
+msgid ""
+"By default, the {ref}`BIND9 server <install-dnssec>` will log certain DNSSEC "
+"failures, and the journal log should be the first place to check."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:33
+msgid ""
+"For example, if we ask a BIND9 Validating Resolver for the IP address of the "
+"`www.dnssec-failed.org` name, we get a failure:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+"; <<>> DiG 9.20.11-Ubuntu <<>> @127.0.0.1 -t A www.dnssec-failed.org\n"
+"; (1 server found)\n"
+";; global options: +cmd\n"
+";; Got answer:\n"
+";; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 26260\n"
+";; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n"
+"\n"
+";; OPT PSEUDOSECTION:\n"
+"; EDNS: version: 0, flags:; udp: 1232\n"
+"; COOKIE: 6339d7228b8587f401000000671bc2eb2fe25bdf099ef1af (good)\n"
+";; QUESTION SECTION:\n"
+";www.dnssec-failed.org.         IN      A\n"
+"\n"
+";; Query time: 460 msec\n"
+";; SERVER: 127.0.0.1#53(127.0.0.1) (UDP)\n"
+";; WHEN: Fri Oct 25 16:10:19 UTC 2024\n"
+";; MSG SIZE  rcvd: 78"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:61
+msgid ""
+"That's a very generic failure: it just says `SERVFAIL`, and gives us no IP: "
+"`IN A` is empty. The BIND9 logs, however, tell a more detailed story:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+"(...)\n"
+"named[286]: validating dnssec-failed.org/DNSKEY: no valid signature found "
+"(DS)\n"
+"named[286]: no valid RRSIG resolving 'dnssec-failed.org/DNSKEY/IN': "
+"68.87.85.132#53\n"
+"named[286]: validating dnssec-failed.org/DNSKEY: no valid signature found "
+"(DS)\n"
+"named[286]: no valid RRSIG resolving 'dnssec-failed.org/DNSKEY/IN': "
+"68.87.68.244#53\n"
+"named[286]: validating dnssec-failed.org/DNSKEY: no valid signature found "
+"(DS)\n"
+"named[286]: no valid RRSIG resolving 'dnssec-failed.org/DNSKEY/IN': "
+"68.87.76.228#53\n"
+"named[286]: validating dnssec-failed.org/DNSKEY: no valid signature found "
+"(DS)\n"
+"named[286]: no valid RRSIG resolving 'dnssec-failed.org/DNSKEY/IN': "
+"68.87.72.244#53\n"
+"named[286]: validating dnssec-failed.org/DNSKEY: no valid signature found "
+"(DS)\n"
+"named[286]: no valid RRSIG resolving 'dnssec-failed.org/DNSKEY/IN': "
+"69.252.250.103#53\n"
+"named[286]: broken trust chain resolving 'www.dnssec-failed.org/A/IN': "
+"68.87.72.244#53"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:84
+msgid "Client-side tooling: dig"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:86
+msgid ""
+"One of the more versatile DNS troubleshooting tools is `dig`, generally used "
+"for interrogating DNS name servers to lookup and display domain information, "
+"but its broad functionality makes it a flexible aid for DNS troubleshooting. "
+"It provides direct control over setting most of the DNS flags in queries, "
+"and displays detailed responses for inspection."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:88
+msgid ""
+"For DNSSEC troubleshooting purposes, we are interested in the following "
+"features:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:90
+msgid ""
+"`+dnssec`: Set the \"DNSSEC OK\" bit in the queries, which tells the "
+"resolver to include in its responses the DNSSEC RRSIG records. This is also "
+"shown as a `do` flag in queries."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:91
+msgid ""
+"`+cd`: This means *check disabled* and tells the resolver we can accept "
+"unauthenticated data in the DNS responses."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:92
+msgid ""
+"`ad`: When included in a response, this flag means *authenticated data*, and "
+"tells us that the resolver who provided this answer has performed DNSSEC "
+"validation."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:93
+msgid ""
+"`@<IP>`: This parameter lets us direct the query to a specific DNS server "
+"running at the provided IP address."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:95
+msgid ""
+"For example, let's query the local systemd-resolved DNS stub resolver "
+"(running at **127.0.0.53**) for the *isc.org* type *A* record, and request "
+"DNSSEC data:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:98
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:317
+msgid ""
+"We need to (temporarily) enable DNSSEC validation and potentially set DNSSEC "
+"capable upstream servers (e.g. Cloudflare's `1.1.1.1`, in case your upstream "
+"DNS server cannot properly handle it) in systemd-resolved, as shown below. "
+"After our experiments, we might want to restore the default settings, using: "
+"`resolvectl revert eth0`"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+"; <<>> DiG 9.20.11-Ubuntu <<>> @127.0.0.53 -t A +dnssec +multiline isc.org\n"
+"; (1 server found)\n"
+";; global options: +cmd\n"
+";; Got answer:\n"
+";; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 23376\n"
+";; flags: qr rd ra ad; QUERY: 1, ANSWER: 5, AUTHORITY: 0, ADDITIONAL: 1\n"
+"\n"
+";; OPT PSEUDOSECTION:\n"
+"; EDNS: version: 0, flags: do; udp: 65494\n"
+";; QUESTION SECTION:\n"
+";isc.org.\t\tIN A\n"
+"\n"
+";; ANSWER SECTION:\n"
+"isc.org.\t\t299 IN A 151.101.2.217\n"
+"isc.org.\t\t299 IN A 151.101.66.217\n"
+"isc.org.\t\t299 IN A 151.101.130.217\n"
+"isc.org.\t\t299 IN A 151.101.194.217\n"
+"isc.org.\t\t299 IN RRSIG A 13 2 300 (\n"
+"                20260130043603 20260116034316 27566 isc.org.\n"
+"                kp+MQSlXw7xOqU072l4g3/Fq815ucOv5rN77kxizdxnL\n"
+"                EMwYbgtcvI+AgDIwhm9qgLhc2GO6pUUF+puJCokxNA== )\n"
+"\n"
+";; Query time: 26 msec\n"
+";; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)\n"
+";; WHEN: Thu Jan 22 13:56:58 UTC 2026\n"
+";; MSG SIZE  rcvd: 203"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:150
+msgid "Let's unpack this answer for the important troubleshooting parts:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:152
+msgid ""
+"The answer has the `ad` flag set, meaning this data was authenticated. In "
+"other words, DNSSEC validation was successful."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:153
+msgid ""
+"The status of the query is `NOERROR`, and we have 5 records in the answer "
+"section."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:154
+msgid ""
+"An RRSIG record for the \"A\" Resource Record was returned as requested by "
+"the `+dnssec` command-line parameter. This is also confirmed by the presence "
+"of the \"do\" flag in the \"OPT PSEUDOSECTION\"."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:156
+msgid ""
+"If we repeat this query with a domain that we know fails DNSSEC validation, "
+"we get the following reply:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+"; <<>> DiG 9.20.11-Ubuntu <<>> @127.0.0.53 -t A +dnssec +multiline dnssec-"
+"failed.org\n"
+"; (1 server found)\n"
+";; global options: +cmd\n"
+";; Got answer:\n"
+";; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 2028\n"
+";; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n"
+"\n"
+";; OPT PSEUDOSECTION:\n"
+"; EDNS: version: 0, flags: do; udp: 65494\n"
+"; EDE: 9 (DNSKEY Missing): (no SEP matching the DS found for dnssec-"
+"failed.org.)\n"
+";; QUESTION SECTION:\n"
+";dnssec-failed.org.\tIN A\n"
+"\n"
+";; Query time: 219 msec\n"
+";; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)\n"
+";; WHEN: Thu Jan 22 13:57:33 UTC 2026\n"
+";; MSG SIZE  rcvd: 103"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:184
+msgid "This time:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:186
+msgid "There is no `ad` flag set in the answer."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:187
+msgid ""
+"The status of the query is a generic `SERVFAIL`, and zero answers were "
+"provided."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:188
+msgid "An error logged in `journalctl`"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+"(...)\n"
+"systemd-resolved[9203]: [🡕] DNSSEC validation failed for question dnssec-"
+"failed.org IN A: no-signature"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:201
+msgid ""
+"We can tell the local stub resolver (systemd-resolved running at "
+"`@127.0.0.53` address) that we don't want it to perform DNSSEC validation. "
+"We do that by setting the `+cd` (check disabled) flag. Then things change in "
+"our answer:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+"; <<>> DiG 9.20.11-Ubuntu <<>> @127.0.0.53 -t A +dnssec +cd +multiline "
+"dnssec-failed.org\n"
+"; (1 server found)\n"
+";; global options: +cmd\n"
+";; Got answer:\n"
+";; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 32064\n"
+";; flags: qr rd ra cd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n"
+"\n"
+";; OPT PSEUDOSECTION:\n"
+"; EDNS: version: 0, flags: do; udp: 65494\n"
+"; EDE: 9 (DNSKEY Missing): (no SEP matching the DS found for dnssec-"
+"failed.org.)\n"
+";; QUESTION SECTION:\n"
+";dnssec-failed.org.\tIN A\n"
+"\n"
+";; ANSWER SECTION:\n"
+"dnssec-failed.org.\t299 IN A 96.99.227.255\n"
+"dnssec-failed.org.\t299 IN RRSIG A 5 2 300 (\n"
+"                20260204145120 20260118144620 44973 dnssec-failed.org.\n"
+"                U8NkuyOJBdX6vA/f+o4DclA0x5YrCVOpMCGyCnXqaTTv\n"
+"                8+QhDuwRGsAhXYtAZTx4k6q7B2NbqPFsavHKbbsEY46J\n"
+"                SLpA1MIYydHTnUPHnu+foH4Dq/QctoXbUejMySdyZwPp\n"
+"                MU5hm5IkwN8LgKjoE0YL89mr4ueu01DtESG6P+I= )\n"
+"\n"
+";; Query time: 119 msec\n"
+";; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)\n"
+";; WHEN: Thu Jan 22 13:58:49 UTC 2026\n"
+";; MSG SIZE  rcvd: 296"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:238
+msgid "Looks like we have some sort of answer, but:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:240
+msgid ""
+"There is no `ad` flag in the answer, so this data was not authenticated."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:241
+msgid "The status is `NOERROR`, and we got two answers."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:242
+msgid ""
+"Note there is a `cd` flag in the answer, meaning \"check disabled\". No "
+"attempt at validating the answer was done by the resolver, as requested."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:244
+msgid ""
+"In none of these cases, though, did `dig` perform DNSSEC validation: it just "
+"presented the results provided by the resolver, which in some cases was no "
+"validation at all (via the `+cd` flag). To perform the validation ourselves, "
+"we have to use a different tool."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:246
+msgid "Digging a bit deeper: `delv`"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:248
+msgid ""
+"The `delv` tool is very similar to `dig`, and can perform the same DNS "
+"queries, but with a crucial difference: it can also validate DNSSEC. This is "
+"very useful in troubleshooting, because rather than returning a generic "
+"`SERVFAIL` error when something goes wrong with DNSSEC validation, it can "
+"tell us what was wrong in more detail."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:250
+msgid ""
+"But to bring the responsibility of doing DNSSEC validation to the tool "
+"itself, we use the `+cd` flag in our queries, to tell the resolver to not "
+"attempt that validation. Otherwise we will just get back a generic "
+"`SERVFAIL` error:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ";; resolution failed: SERVFAIL"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:262
+msgid ""
+"With the `+cd` flag present, however, `delv` itself will do the validation. "
+"It will fail again, but now with a DNSSEC-specific error:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+";; validating dnssec-failed.org/DNSKEY: no valid signature found (DS)\n"
+";; no valid RRSIG resolving 'dnssec-failed.org/DNSKEY/IN': 127.0.0.1#53\n"
+";; broken trust chain resolving 'dnssec-failed.org/A/IN': 127.0.0.1#53\n"
+";; resolution failed: broken trust chain"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:277
+msgid ""
+"If needed, `delv` can be told to not perform DNSSEC validation at all, by "
+"passing the `-i` flag. Together with the `+cd` flag, which instructs the "
+"Validating Resolver to not perform validation either, we get this result:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+"; answer not validated\n"
+"dnssec-failed.org.      100 IN A 96.99.227.255"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:290
+msgid "For a good DNSSEC domain, `delv` will return a validated answer:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+"; fully validated\n"
+"isc.org.\t\t299 IN A 151.101.2.217\n"
+"isc.org.\t\t299 IN A 151.101.66.217\n"
+"isc.org.\t\t299 IN A 151.101.130.217\n"
+"isc.org.\t\t299 IN A 151.101.194.217\n"
+"isc.org.\t\t299 IN RRSIG A 13 2 300 (\n"
+"                20250908112301 20250825104017 27566 isc.org.\n"
+"                9oclTno0Ub2NmUEXdyLv0zqwPBbbUVmT3RX4aP4BQQ+h\n"
+"                4g839JXuCKHufXSPkWh/GJe/MveP83dDvJkrMmEIzg== )"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:310
+msgid ""
+"Given that above we used the `+cd` flag, this means that the validation was "
+"done by `delv` itself. We will get the same result without that flag if the "
+"resolver also succeeds in the DNSSEC validation, and provides an answer."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:312
+msgid "Client-side tooling: resolvectl"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:314
+msgid ""
+"The local stub resolver *systemd-resolved* can perform DNSSEC validation "
+"locally using its high-level `resolvectl` tool. The local cache and state "
+"about DNS servers should be reset in systemd-resolved, to get reliable "
+"results."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:320
+msgid "Flush systemd-resolved caches & state and confirm DNSSEC is enabled:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+"Global: no\n"
+"Link 44 (eth0): yes"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:361
+msgid ""
+"Query a DNSSEC enabled domain and confirm the data was fetched from the "
+"network and authenticated, as displayed by the `Data is authenticated` and "
+"`Data from` fields:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+"isc.org IN MX 5 mx.pao1.isc.org                             -- link: eth0\n"
+"isc.org IN MX 10 mx.ams1.isc.org                            -- link: eth0\n"
+"\n"
+"-- Information acquired via protocol DNS in 3.0ms.\n"
+"-- Data is authenticated: yes; Data was acquired via local or encrypted "
+"transport: no\n"
+"-- Data from: network"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:378
+msgid "Incorrect time"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:380
+msgid ""
+"As with everything related to cryptography, having an accurate measurement "
+"of time is of crucial importance. In a nutshell, digital signatures and keys "
+"have expiration dates."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:382
+msgid ""
+"An RRSIG record (a digital signature of a Resource Record) has a validity. "
+"For example, this record:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:384
+msgid ""
+"noble.example.internal. 86400 IN RRSIG A 13 3 86400 (\n"
+"                                20241106131533 20241023195023 48112 "
+"example.internal.\n"
+"                                5fL4apIwCD9kt4XbzzlLxMXY3mj8Li1WZu3qzlcBpERp\n"
+"                                lXPgLODbRrWyp7L81xEFnfhecKtEYv+6Y0Xa5iVRug== )\n"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:389
+msgid "Has this validity range:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:391
+msgid "valid until: 20241106131533 (2024-11-06 13:15:33 UTC)"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:392
+msgid "valid since: 20241023195023 (2024-10-23 19:50:23 UTC)"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:394
+msgid ""
+"If the DNSSEC validator has an incorrect clock, outside of the validity "
+"range, the DNSSEC validation will fail. For example, with the clock "
+"incorrectly set to before the beginning of the validity period, `delv` will "
+"complain like this:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid "Tue Oct 10 10:10:19 UTC 2000"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:-1
+msgid ""
+";; validating example.internal/DNSKEY: verify failed due to bad signature "
+"(keyid=48112): RRSIG validity period has not begun\n"
+";; validating example.internal/DNSKEY: no valid signature found (DS)\n"
+";; no valid RRSIG resolving 'example.internal/DNSKEY/IN': 10.10.17.229#53\n"
+";; broken trust chain resolving 'noble.example.internal/A/IN': "
+"10.10.17.229#53\n"
+";; resolution failed: broken trust chain"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:419
+msgid ""
+"Any other Validating Resolver will fail in a similar way, and should "
+"indicate this error in its logs."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:421
+msgid ""
+"BIND9 will complain loudly if it's running on a system with an incorrect "
+"clock, as the root zones will fail validation:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:423
+msgid ""
+"named[3593]: managed-keys-zone: DNSKEY set for zone '.' could not be "
+"verified with current keys\n"
+"named[3593]:   validating ./DNSKEY: verify failed due to bad signature "
+"(keyid=20326): RRSIG validity period has not begun\n"
+"named[3593]:   validating ./DNSKEY: no valid signature found (DS)\n"
+"named[3593]: broken trust chain resolving './NS/IN': 199.7.83.42#53\n"
+"named[3593]: resolver priming query complete: broken trust chain\n"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:429
+msgid "Third-party web-based diagnostics"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:431
+msgid ""
+"There are some public third-party web-based tools that will check the status "
+"of DNSSEC of a public domain. Here are some:"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:433
+msgid ""
+"<https://dnsviz.net>: Returns a graphical diagram showing the chain of trust "
+"and where it breaks down, if that's the case."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:434
+msgid ""
+"<https://dnssec-debugger.verisignlabs.com>: A DNSSEC debugger which also "
+"shows the chain of trust and where it breaks down, in a table format."
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:436
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:438
+msgid ""
+"[bind9's guide to DNSSEC troubleshooting](https://bind9.readthedocs.io/en/"
+"latest/dnssec-guide.html#basic-dnssec-troubleshooting)"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:439
+msgid ""
+"[How to validate DNSSEC using the command line](https://www.cyberciti.biz/"
+"faq/unix-linux-test-and-validate-dnssec-using-dig-command-line/)"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:440
+msgid "{manpage}`delv(1)` manual page"
+msgstr ""
+
+#: ../../../how-to/security/dnssec/dnssec-troubleshooting.md:441
+msgid "{manpage}`dig(1)` manual page"
+msgstr ""

@@ -1,0 +1,289 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:0
+msgid "Secure OpenLDAP connections with Transport Layer Security (TLS)."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:7
+msgid "Topics: How-to Authentication"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:13
+msgid "LDAP and Transport Layer Security (TLS)"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:15
+msgid ""
+"When authenticating to an OpenLDAP server it is best to do so using an "
+"encrypted session. This can be accomplished using Transport Layer Security "
+"(TLS)."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:17
+msgid ""
+"Here, we will act as our Certificate Authority (CA) and create and sign the "
+"LDAP server certificate as that CA. This guide will use the `certtool` "
+"utility to complete these tasks. For simplicity, this is being done on the "
+"OpenLDAP server itself, but your real internal CA should be elsewhere."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:20
+msgid ""
+"For general information on managing certificates in Ubuntu, see {ref}"
+"`certificates`. For installing a custom root CA, see {ref}`install-a-root-ca-"
+"certificate-in-the-trust-store`."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:23
+msgid "Install the `gnutls-bin` and `ssl-cert` packages:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:33
+msgid "Create a private key for the Certificate Authority:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:43
+msgid "Create the template/file `/etc/ssl/ca.info` to define the CA:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:45
+msgid ""
+"cn = Example Company\n"
+"ca\n"
+"cert_signing_key\n"
+"expiration_days = 3650\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:52
+msgid "Create the self-signed CA certificate:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:66
+msgid ""
+"The `--outfile` path is correct. We are writing the CA certificate to `/usr/"
+"local/share/ca-certificates`. This is where `update-ca-certificates` picks "
+"up trusted local CAs from. To selectively enable CAs from `/usr/share/ca-"
+"certificates`, you can run `dpkg-reconfigure ca-certificates`."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:69
+msgid ""
+"Run `update-ca-certificates` to add the new CA certificate to the list of "
+"trusted CAs. Note the one added CA:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:-1
+msgid ""
+"Updating certificates in /etc/ssl/certs...\n"
+"1 added, 0 removed; done.\n"
+"Running hooks in /etc/ca-certificates/update.d...\n"
+"done."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:84
+msgid ""
+"This also creates a `/etc/ssl/certs/mycacert.pem` symlink pointing to the "
+"real file in `/usr/local/share/ca-certificates`."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:86
+msgid "Make a private key for the server:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:99
+msgid ""
+"Replace `ldap01` in the filename with your server's {term}`hostname`. Naming "
+"the certificate and key for the host and service that will be using them "
+"will help keep things clear."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:102
+msgid "Create the `/etc/ssl/ldap01.info` info file containing:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:104
+msgid ""
+"organization = Example Company\n"
+"cn = ldap01.example.com\n"
+"tls_www_server\n"
+"encryption_key\n"
+"signing_key\n"
+"expiration_days = 365\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:113
+msgid ""
+"The above certificate is good for 1 year, and it's valid only for the "
+"`ldap01.example.com` hostname. You can adjust this according to your needs."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:115
+msgid "Create the server's certificate:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:130
+msgid "Adjust permissions and ownership:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:147
+msgid "Your server is now ready to accept the new TLS configuration."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:149
+msgid ""
+"Create the file `certinfo.ldif` with the following contents (adjust paths "
+"and filenames accordingly):"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:151
+msgid ""
+"dn: cn=config\n"
+"add: olcTLSCACertificateFile\n"
+"olcTLSCACertificateFile: /etc/ssl/certs/mycacert.pem\n"
+"-\n"
+"add: olcTLSCertificateFile\n"
+"olcTLSCertificateFile: /etc/ldap/ldap01_slapd_cert.pem\n"
+"-\n"
+"add: olcTLSCertificateKeyFile\n"
+"olcTLSCertificateKeyFile: /etc/ldap/ldap01_slapd_key.pem\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:163
+msgid ""
+"Use the `ldapmodify` command to tell `slapd` about our TLS work via the "
+"`slapd-config` database:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:173
+msgid ""
+"If you need access to **LDAPS** (LDAP over SSL), then you need to edit `/etc/"
+"default/slapd` and include `ldaps:///` in `SLAPD_SERVICES` like below:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:175
+msgid "SLAPD_SERVICES=\"ldap:/// ldapi:/// ldaps:///\"\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:179
+msgid "And restart `slapd` with:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:189
+msgid ""
+"Note that *StartTLS* will be available without the change above, and does "
+"NOT need a `slapd` restart."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:191
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:323
+msgid "Test *StartTLS*:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:-1
+msgid "anonymous"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:203
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:335
+msgid "Test LDAPS:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:216
+msgid "Certificate for an OpenLDAP replica"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:218
+msgid ""
+"To generate a certificate pair for an OpenLDAP replica (consumer), create a "
+"holding directory (which will be used for the eventual transfer) and run the "
+"following:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:232
+msgid ""
+"Create an info file, `ldap02.info`, for the Consumer server, adjusting its "
+"values according to your requirements:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:234
+msgid ""
+"organization = Example Company\n"
+"cn = ldap02.example.com\n"
+"tls_www_server\n"
+"encryption_key\n"
+"signing_key\n"
+"expiration_days = 365\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:243
+msgid "Create the Consumer's certificate:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:259
+msgid ""
+"We had to use `sudo` to get access to the CA's private key. This means the "
+"generated certificate file is owned by root. You should change that "
+"ownership back to your regular user before copying these files over to the "
+"Consumer."
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:262
+msgid "Get a copy of the CA certificate:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:272
+msgid ""
+"We're done. Now transfer the `ldap02-ssl` directory to the Consumer. Here we "
+"use `scp` (adjust accordingly):"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:283
+msgid ""
+"On the Consumer side, install the certificate files you just transferred:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:297
+msgid ""
+"Create the file `certinfo.ldif` with the following contents (adjust "
+"accordingly regarding paths and filenames, if needed):"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:299
+msgid ""
+"dn: cn=config\n"
+"add: olcTLSCACertificateFile\n"
+"olcTLSCACertificateFile: /etc/ssl/certs/mycacert.pem\n"
+"-\n"
+"add: olcTLSCertificateFile\n"
+"olcTLSCertificateFile: /etc/ldap/ldap02_slapd_cert.pem\n"
+"-\n"
+"add: olcTLSCertificateKeyFile\n"
+"olcTLSCertificateKeyFile: /etc/ldap/ldap02_slapd_key.pem\n"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:311
+msgid "Configure the `slapd-config` database:"
+msgstr ""
+
+#: ../../../how-to/identity-management/openldap/ldap-and-tls.md:321
+msgid ""
+"Like before, if you want to enable LDAPS, edit `/etc/default/slapd` and add "
+"`ldaps:///` to `SLAPD_SERVICES`, and then restart `slapd`."
+msgstr ""

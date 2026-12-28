@@ -1,0 +1,385 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/time/chrony-client.md:0
+msgid ""
+"Learn how to synchronize time on Ubuntu using chrony, check client status "
+"with timedatectl and chronyc, and query time accuracy."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:7
+msgid "Topics: How-to Networking"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:13
+msgid "Synchronize time using chrony"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:15
+msgid ""
+"Ubuntu uses `chrony` for synchronizing time, which is installed by default "
+"as of Ubuntu 25.10. You can optionally use `timedatectl`/`timesyncd` to {ref}"
+"`synchronize time using systemd <timedatectl-and-timesyncd>`."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:17
+msgid "Check status of `chrony` client"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:19
+msgid ""
+"The current status of time synchronization can be checked with the "
+"`timedatectl status` command, which is available via `systemd` and will "
+"produce output like this:"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:-1
+msgid ""
+"               Local time: Mo 2025-06-16 15:21:46 CEST\n"
+"           Universal time: Mo 2025-06-16 13:21:46 UTC\n"
+"                 RTC time: Mo 2025-06-16 13:21:46\n"
+"                Time zone: Europe/Berlin (CEST, +0200)\n"
+"System clock synchronized: yes\n"
+"              NTP service: active\n"
+"          RTC in local TZ: no"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:32
+msgid ""
+"For more details on time accuracy, `chrony` can be queried directly, using "
+"the `chronyc -N tracking` command, producing output like this:"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:-1
+msgid ""
+"Reference ID    : B97DBE7B (2.ntp.ubuntu.com)\n"
+"Stratum         : 3\n"
+"Ref time (UTC)  : Mon Jun 16 13:06:04 2025\n"
+"System time     : 0.000000004 seconds slow of NTP time\n"
+"Last offset     : +0.001758954 seconds\n"
+"RMS offset      : 0.017604901 seconds\n"
+"Frequency       : 3.889 ppm slow\n"
+"Residual freq   : +0.202 ppm\n"
+"Skew            : 1.458 ppm\n"
+"Root delay      : 0.022837413 seconds\n"
+"Root dispersion : 0.003050051 seconds\n"
+"Update interval : 1032.5 seconds\n"
+"Leap status     : Normal"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:51
+msgid "Network Time Security (NTS)"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:53
+msgid ""
+"`chrony` supports \"Network Time Security\" (NTS) and enables it by default "
+"using the Ubuntu NTS pools. The Ubuntu pools are specified in the file `/etc/"
+"chrony/sources.d/ubuntu-ntp-pools.sources`. Here is the default "
+"configuration used by Ubuntu:"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:57
+msgid ""
+"pool 1.ntp.ubuntu.com iburst maxsources 1 nts prefer\n"
+"pool 2.ntp.ubuntu.com iburst maxsources 1 nts prefer\n"
+"pool 3.ntp.ubuntu.com iburst maxsources 1 nts prefer\n"
+"pool 4.ntp.ubuntu.com iburst maxsources 1 nts prefer\n"
+"pool ntp-bootstrap.ubuntu.com iburst maxsources 1 nts certset 1\n"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:65
+msgid ""
+"The `nts` flag forces the use of `NTS`, and `prefer` marks that source as "
+"the preferred time source when selecting among multiple valid servers."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:68
+msgid "The line:"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:70
+msgid "pool ntp-bootstrap.ubuntu.com iburst maxsources 1 nts certset 1\n"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:74
+msgid ""
+"adds the `ntp-bootstrap.ubuntu.com` source, which allows systems with a "
+"large clock offset to still securely adjust their clocks."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:77
+msgid ""
+"One important detail is the use of a private CA-signed certificate chain for "
+"the bootstrap server instead of a public CA-signed certificate like the one "
+"used for servers such as `1.ntp.ubuntu.com`."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:82
+msgid ""
+"The following command returns the certificate of the server "
+"`1.ntp.ubuntu.com`, and in that certificate we can see who issued it (the "
+"CA):"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:-1
+msgid ""
+"Server certificate\n"
+"...\n"
+"subject=CN=ntp.ubuntu.com\n"
+"issuer=C=US, O=Let's Encrypt, CN=R13\n"
+"---"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:99
+msgid "By contrast, the certificate of `ntp-bootstrap.ubuntu.com` is:"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:-1
+msgid ""
+"Server certificate\n"
+"...\n"
+"subject=CN=ntp-bootstrap.ubuntu.com\n"
+"issuer=CN=ubuntu"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:109
+msgid ""
+"This shows the issuer as `ubuntu`, which is not a publicly recognized "
+"Certificate Authority, unlike `Let's Encrypt`."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:111
+msgid ""
+"This certificate is shipped in the file `/etc/chrony/nts-bootstrap-"
+"ubuntu.crt`, and `chrony` is configured to trust it in `/etc/chrony/conf.d/"
+"ubuntu-nts.conf`:"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:114
+msgid "ntstrustedcerts 1 /etc/chrony/nts-bootstrap-ubuntu.crt\n"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:118
+msgid ""
+"For **validation of NTS enablement**, one can list the time sources in use "
+"by executing the `chronyc -N sources` command, to find the timeserver in "
+"use, as indicated by the `^*` symbol in the first column. Then check the "
+"`authdata` of that connection using `sudo chronyc -N authdata`. If the "
+"client was able to successfully establish a NTS connection, it will show the "
+"`Mode: NTS` field and non-zero values for `KeyID`, `Type` and `KLen`:"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:-1
+msgid ""
+"Name/IP address             Mode KeyID Type KLen Last Atmp  NAK Cook CLen\n"
+"=========================================================================\n"
+"1.ntp.ubuntu.com             NTS     6   30  128  14d    0    0    8   64\n"
+"2.ntp.ubuntu.com             NTS     6   30  128  14d    0    0    8   64\n"
+"3.ntp.ubuntu.com             NTS     1   30  128  27d    0    0    8   64\n"
+"4.ntp.ubuntu.com             NTS     2   30  128  20d    0    0    5   64\n"
+"ntp-bootstrap.ubuntu.com     NTS     3   30  128   7d    0    0    8   64"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:136
+msgid "NTS related constraints"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:138
+msgid ""
+"**Key Exchange port:** NTS/KE uses a separate port (4460/tcp)** to negotiate "
+"security parameters, which are then used via the normal NTP port (123/udp). "
+"This is a new deployment, running on different IP addresses than the "
+"traditional Ubuntu NTP pool."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:144
+msgid ""
+"If the network does not allow access to the Ubuntu NTS servers and required "
+"ports, with the default configuration is in place, `chrony` will not be able "
+"to adjust the system's clock. To revert to NTP, edit the configuration file "
+"in `/etc/chrony/sources.d/ubuntu-ntp-pools.sources` and revert to using the "
+"listed NTP servers in favor of the NTS ones."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:151
+msgid ""
+"**Bad Clocks and secure time syncing:** NTS is based on TLS, and TLS needs a "
+"reasonably correct clock. Due to that, an NTS-based sync might fail if the "
+"clock is too far off. On hardware affected by this problem, one can consider "
+"using the `nocerttimecheck` option, which allows to set the number of times "
+"that the time can be synced without checking validation and expiration."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:158
+msgid ""
+"The certificate for `ntp-bootstrap.ubuntu.com` is installed in `/etc/chrony/"
+"nts-bootstrap-ubuntu.crt` and is used specifically for the Ubuntu NTS "
+"bootstrap server, needed for when the clock is too far off. This is added to "
+"certificate set ID \"1\", and defined via `/etc/chrony/conf.d/ubuntu-"
+"nts.conf`."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:163
+msgid "Configure chrony"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:165
+msgid ""
+"An admin can control the timezone and how the system clock should relate to "
+"the `hwclock` using the common `timedatectl [set-timezone/set-local-rtc]` "
+"commands, provided by `systemd`. For more specific actions, like adding of "
+"time-sources, the `chronyc` command can be used. See `man chronyc` for more "
+"details."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:167
+msgid ""
+"One can edit configuration in `/etc/chrony/sources.d/` to add/remove server "
+"lines. By default these servers are configured:"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:169
+msgid ""
+"# Use NTS by default\n"
+"# NTS uses an additional port to negotiate security: 4460/tcp\n"
+"# The normal NTP port remains in use: 123/udp\n"
+"pool 1.ntp.ubuntu.com iburst maxsources 1 nts prefer\n"
+"pool 2.ntp.ubuntu.com iburst maxsources 1 nts prefer\n"
+"pool 3.ntp.ubuntu.com iburst maxsources 1 nts prefer\n"
+"pool 4.ntp.ubuntu.com iburst maxsources 1 nts prefer\n"
+"# The bootstrap server is needed by systems without a hardware clock, or a "
+"very\n"
+"# large initial clock offset. The specified certificate set is defined in\n"
+"# /etc/chrony/conf.d/ubuntu-nts.conf.\n"
+"pool ntp-bootstrap.ubuntu.com iburst maxsources 1 nts certset 1\n"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:183
+msgid ""
+"After adding or removing sources, they can be reloaded using `sudo chronyc "
+"reload sources`."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:185
+msgid ""
+"Of the pool, `2.ubuntu.pool.ntp.org` and `ntp.ubuntu.com` also support IPv6, "
+"if needed. If you need to force IPv6, there is also `ipv6.ntp.ubuntu.com` "
+"which is not configured by default."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:187
+msgid "Time sources provided by DHCP (option 42)"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:189
+msgid ""
+"`chrony` consumes time sources provided by DHCP (option 42). Those could be "
+"traditional, non-authenticated NTP sources. Should one want to avoid this "
+"behavior, overruling the choices made by a local DHCP administrator, it can "
+"be disabled in `/etc/chrony/chrony.conf`. To do that one would comment out "
+"the corresponding setting:"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:191
+msgid ""
+"# Use time sources from DHCP.\n"
+"# sourcedir /run/chrony-dhcp\n"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:196
+msgid "Chrony time-daemon"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:198
+msgid ""
+"`chronyd` itself is a normal service, so you can check its status in more "
+"detail using:"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:-1
+msgid ""
+"● chrony.service - chrony, an NTP client/server\n"
+"     Loaded: loaded (/usr/lib/systemd/system/chrony.service; enabled; "
+"preset: enabled)\n"
+"     Active: active (running) since Mon 2025-06-02 11:27:09 CEST; 2 weeks 0 "
+"days ago\n"
+"       Docs: man:chronyd(8)\n"
+"             man:chronyc(1)\n"
+"             man:chrony.conf(5)\n"
+"   Main PID: 36027 (chronyd)\n"
+"      Tasks: 2 (limit: 28388)\n"
+"     Memory: 5.8M (peak: 6.8M swap: 604.0K swap peak: 4.5M)\n"
+"        CPU: 5.038s\n"
+"     CGroup: /system.slice/chrony.service\n"
+"             ├─36027 /usr/sbin/chronyd -F 1\n"
+"             └─36028 /usr/sbin/chronyd -F 1\n"
+"\n"
+"    Jun 02 11:27:09 questing chronyd[36027]: Using right/UTC timezone to "
+"obtain leap second data\n"
+"    Jun 02 11:27:09 questing chronyd[36027]: Loaded seccomp filter (level "
+"1)\n"
+"    Jun 02 11:27:09 questing chronyd[36027]: Added pool 1.ntp.ubuntu.com\n"
+"    Jun 02 11:27:09 questing chronyd[36027]: Added pool 2.ntp.ubuntu.com\n"
+"    Jun 02 11:27:09 questing chronyd[36027]: Added pool 3.ntp.ubuntu.com\n"
+"    Jun 02 11:27:09 questing chronyd[36027]: Added pool 4.ntp.ubuntu.com\n"
+"    Jun 02 11:27:09 questing chronyd[36027]: Added pool ntp-"
+"bootstrap.ubuntu.com\n"
+"    Jun 02 11:27:09 questing systemd[1]: Started chrony.service - chrony, an "
+"NTP client/server."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:231
+msgid ""
+"Default configuration such as `sourcedir`, `ntsdumpdir` or `rtcsync` is "
+"provided in `/etc/chrony/chrony.conf` and additional config files can be "
+"stored in `/etc/chrony/conf.d/`. The NTS servers from which to fetch time "
+"for `chrony` are in defined in `/etc/chrony/sources.d/ubuntu-ntp-"
+"pools.sources`. There are more advanced options documented in the {manpage}"
+"`chrony.conf(5)` manual page. Common use cases are specifying an explicit "
+"trusted certificate. After changing any part of the config file you need to "
+"restart `chrony`, as follows:"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:241
+msgid "Next steps"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:243
+msgid ""
+"If you would now like to also serve the Network Time Protocol via `chrony`, "
+"this guide will walk you through {ref}`how to configure your chrony setup "
+"<serve-ntp-with-chrony>`."
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:245
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../how-to/networking/time/chrony-client.md:247
+msgid "{manpage}`chronyc(1)` manual page"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:249
+msgid "{manpage}`chronyd(8)` manual page"
+msgstr ""
+
+#: ../../../how-to/networking/time/chrony-client.md:251
+msgid "{manpage}`chrony.conf(5)` manual page"
+msgstr ""

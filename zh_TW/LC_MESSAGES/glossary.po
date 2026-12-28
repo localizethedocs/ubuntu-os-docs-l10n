@@ -1,0 +1,5996 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../glossary.md:0
+msgid ""
+"Comprehensive glossary of Ubuntu Server terminology, including definitions "
+"for common technical terms and concepts."
+msgstr ""
+
+#: ../../../glossary.md:7
+msgid "Topics: Reference Server"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "Glossary"
+msgstr ""
+
+#: ../../../glossary.md:15
+msgid ""
+"We are currently compiling and defining terms for this glossary. If you "
+"would like to help, please visit our {ref}`contributions page <contribute>` "
+"for details on how to get involved."
+msgstr ""
+
+#: ../../../glossary.md:19
+msgid "**Jump to:**"
+msgstr ""
+
+#: ../../../glossary.md:21
+msgid ""
+"{ref}`A <terms_A>` -- {ref}`B <terms_B>` -- {ref}`C <terms_C>` -- {ref}`D "
+"<terms_D>` -- {ref}`E <terms_E>` -- {ref}`F <terms_F>` -- {ref}`G <terms_G>` "
+"-- {ref}`H <terms_H>` -- {ref}`I <terms_I>` -- {ref}`J <terms_J>` -- {ref}`K "
+"<terms_K>` -- {ref}`L <terms_L>` -- {ref}`M <terms_M>` -- {ref}`N <terms_N>` "
+"-- {ref}`O <terms_O>` -- {ref}`P <terms_P>` -- {ref}`Q <terms_Q>` -- {ref}`R "
+"<terms_R>` -- {ref}`S <terms_S>` -- {ref}`T <terms_T>` -- {ref}`U <terms_U>` "
+"-- {ref}`V <terms_V>` -- {ref}`W <terms_W>` -- {ref}`X <terms_X>` -- {ref}`Y "
+"<terms_Y>` -- {ref}`Z <terms_Z>`"
+msgstr ""
+
+#: ../../../glossary.md:33
+msgid "A"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "ABI"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Application Binary Interface"
+msgstr ""
+
+#: ../../../glossary.md:38
+msgid ""
+"An ABI is an interface that defines how two modules interact with each other "
+"at the machine code level. Most often, these modules are applications using "
+"external libraries. An ABI defines a low-level and hardware-dependent "
+"interface compared to an {term}`API`, which is considered high-level and "
+"hardware-independent."
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "ACL"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "Access Control List"
+msgstr ""
+
+#: ../../../glossary.md:46
+msgid ""
+"An ACL is a list of access permissions that defines entities and their "
+"access rights to resources. ACLs can specify access with varying levels of "
+"granularity, ranging from full access to a resource, to permission for a "
+"specific operation."
+msgstr ""
+
+#: ../../../glossary.md:51 ../../../glossary.md:67 ../../../glossary.md:89
+#: ../../../glossary.md:164 ../../../glossary.md:184 ../../../glossary.md:206
+#: ../../../glossary.md:221 ../../../glossary.md:233 ../../../glossary.md:313
+#: ../../../glossary.md:336 ../../../glossary.md:349 ../../../glossary.md:363
+#: ../../../glossary.md:551 ../../../glossary.md:599 ../../../glossary.md:720
+#: ../../../glossary.md:731 ../../../glossary.md:897 ../../../glossary.md:962
+#: ../../../glossary.md:1345 ../../../glossary.md:1355
+#: ../../../glossary.md:1410 ../../../glossary.md:1453
+#: ../../../glossary.md:1467 ../../../glossary.md:1575
+#: ../../../glossary.md:1729 ../../../glossary.md:1988
+#: ../../../glossary.md:2178 ../../../glossary.md:2201
+#: ../../../glossary.md:2208 ../../../glossary.md:2250
+#: ../../../glossary.md:2277
+msgid "See also:"
+msgstr ""
+
+#: ../../../glossary.md:52
+msgid "{manpage}`the ACL manual page <acl(5)>`"
+msgstr ""
+
+#: ../../../glossary.md:54 ../../../glossary.md:70 ../../../glossary.md:79
+#: ../../../glossary.md:92 ../../../glossary.md:104 ../../../glossary.md:117
+#: ../../../glossary.md:126 ../../../glossary.md:136 ../../../glossary.md:146
+#: ../../../glossary.md:156 ../../../glossary.md:167 ../../../glossary.md:187
+#: ../../../glossary.md:209 ../../../glossary.md:224 ../../../glossary.md:243
+#: ../../../glossary.md:251 ../../../glossary.md:268 ../../../glossary.md:298
+#: ../../../glossary.md:316 ../../../glossary.md:327 ../../../glossary.md:339
+#: ../../../glossary.md:352 ../../../glossary.md:366 ../../../glossary.md:534
+#: ../../../glossary.md:562 ../../../glossary.md:570 ../../../glossary.md:578
+#: ../../../glossary.md:593 ../../../glossary.md:616 ../../../glossary.md:646
+#: ../../../glossary.md:654 ../../../glossary.md:689 ../../../glossary.md:700
+#: ../../../glossary.md:709 ../../../glossary.md:723 ../../../glossary.md:734
+#: ../../../glossary.md:750 ../../../glossary.md:759 ../../../glossary.md:873
+#: ../../../glossary.md:880 ../../../glossary.md:888 ../../../glossary.md:904
+#: ../../../glossary.md:912 ../../../glossary.md:922 ../../../glossary.md:943
+#: ../../../glossary.md:951 ../../../glossary.md:965 ../../../glossary.md:990
+#: ../../../glossary.md:997 ../../../glossary.md:1005 ../../../glossary.md:1019
+#: ../../../glossary.md:1029 ../../../glossary.md:1041
+#: ../../../glossary.md:1049 ../../../glossary.md:1061
+#: ../../../glossary.md:1074 ../../../glossary.md:1082
+#: ../../../glossary.md:1092 ../../../glossary.md:1101
+#: ../../../glossary.md:1113 ../../../glossary.md:1120
+#: ../../../glossary.md:1128 ../../../glossary.md:1143
+#: ../../../glossary.md:1152 ../../../glossary.md:1173
+#: ../../../glossary.md:1190 ../../../glossary.md:1197
+#: ../../../glossary.md:1208 ../../../glossary.md:1220
+#: ../../../glossary.md:1324 ../../../glossary.md:1348
+#: ../../../glossary.md:1358 ../../../glossary.md:1413
+#: ../../../glossary.md:1440 ../../../glossary.md:1457
+#: ../../../glossary.md:1548 ../../../glossary.md:1879
+#: ../../../glossary.md:2036 ../../../glossary.md:2144
+#: ../../../glossary.md:2223 ../../../glossary.md:2258
+msgid "Related topic(s):"
+msgstr "相關話題："
+
+#: ../../../glossary.md:55
+msgid "Security, {term}`OpenLDAP`, and {term}`Kerberos`"
+msgstr ""
+
+#: ../../../glossary.md:21
+msgid "AD"
+msgstr ""
+
+#: ../../../glossary.md:22
+msgid "Active Directory"
+msgstr ""
+
+#: ../../../glossary.md:59
+msgid ""
+"An AD is a Microsoft service that acts as a central database storing and "
+"managing information about network objects (user accounts, groups, computers "
+"and shared resources) and their security in a Windows-based network."
+msgstr ""
+
+#: ../../../glossary.md:25
+msgid "ADSys"
+msgstr ""
+
+#: ../../../glossary.md:62
+msgid ""
+"ADSys is an Ubuntu-specific Active Directory ({term}`AD`) client developed "
+"by Canonical. ADSys complements System Security Services Daemon ({term}"
+"`SSSD`) by adding native Group Policy Object support, privilege management, "
+"and custom scripts execution."
+msgstr ""
+
+#: ../../../glossary.md:68
+msgid ""
+"[the ADSys documentation](https://documentation.ubuntu.com/adsys/stable/)"
+msgstr ""
+
+#: ../../../glossary.md:71
+msgid "{term}`Group Policy Object` and {term}`SSSD`"
+msgstr ""
+
+#: ../../../glossary.md:37
+msgid "AES"
+msgstr ""
+
+#: ../../../glossary.md:38
+msgid "Advanced Encryption Standard"
+msgstr ""
+
+#: ../../../glossary.md:75
+msgid ""
+"An AES is a symmetric encryption algorithm designed to encrypt data securely "
+"into an unreadable format that can only be decrypted with the same key used "
+"for encryption."
+msgstr ""
+
+#: ../../../glossary.md:80 ../../../glossary.md:210 ../../../glossary.md:535
+#: ../../../glossary.md:617 ../../../glossary.md:701 ../../../glossary.md:725
+#: ../../../glossary.md:736
+msgid "Security"
+msgstr ""
+
+#: ../../../glossary.md:46
+msgid "Alertmanager"
+msgstr ""
+
+#: ../../../glossary.md:83
+msgid ""
+"Alertmanager is an open-source monitoring system developed by the Prometheus "
+"project to monitor and handle alerts. It offers several key features, "
+"including *Grouping* to combine alerts, *Inhibition* to suppress certain "
+"alerts when others are already firing, and *Silencing* to temporarily mute "
+"specific alerts."
+msgstr ""
+
+#: ../../../glossary.md:90
+msgid ""
+"[the Alertmanager documentation](https://prometheus.io/docs/alerting/latest/"
+"alertmanager/)"
+msgstr ""
+
+#: ../../../glossary.md:93
+msgid "Observability and {term}`Prometheus`"
+msgstr ""
+
+#: ../../../glossary.md:59
+msgid "ALUA"
+msgstr ""
+
+#: ../../../glossary.md:60
+msgid "Asymmetric Logical Unit Access"
+msgstr ""
+
+#: ../../../glossary.md:97
+msgid ""
+"It is a storage concept used in Small Computer System Interface (SCSI) "
+"environments, particularly in Multi-Path Input/Output (MPIO) setups for "
+"shared storage systems like Storage Area Networks (SANs). ALUA informs a "
+"system about which paths to a storage device are optimal and which are non-"
+"optimal, enabling it to make smarter decisions about accessing shared disks."
+msgstr ""
+
+#: ../../../glossary.md:105
+msgid "{term}`MPIO` {term}`SCSI`, {term}`SAN`"
+msgstr ""
+
+#: ../../../glossary.md:71
+msgid "AMD"
+msgstr ""
+
+#: ../../../glossary.md:72
+msgid "Advanced Micro Devices"
+msgstr ""
+
+#: ../../../glossary.md:109
+msgid "AMD can refer to:"
+msgstr ""
+
+#: ../../../glossary.md:111
+msgid ""
+"The (AMD) company: semiconductor company that designs computer components"
+msgstr "AMD 公司：設計電腦組件的半導體公司"
+
+#: ../../../glossary.md:112
+msgid ""
+"An AMD processor: a microprocessor designed and produced by the AMD company"
+msgstr "AMD 處理器：由 AMD 公司設計及製造的微處理器"
+
+#: ../../../glossary.md:113
+msgid ""
+"All Intel/AMD 64-bit processors: the term \"amd64\" is commonly used to "
+"refer to 64-bit processors due to the company's role in developing this "
+"architecture."
+msgstr ""
+
+#: ../../../glossary.md:118 ../../../glossary.md:252 ../../../glossary.md:571
+#: ../../../glossary.md:594 ../../../glossary.md:690 ../../../glossary.md:724
+#: ../../../glossary.md:735 ../../../glossary.md:760 ../../../glossary.md:913
+#: ../../../glossary.md:1093 ../../../glossary.md:1102
+#: ../../../glossary.md:1349 ../../../glossary.md:1359
+#: ../../../glossary.md:1414 ../../../glossary.md:1441
+#: ../../../glossary.md:1549 ../../../glossary.md:1880
+#: ../../../glossary.md:2037 ../../../glossary.md:2145
+msgid "Networking"
+msgstr ""
+
+#: ../../../glossary.md:84
+msgid "AMD-SME"
+msgstr ""
+
+#: ../../../glossary.md:85
+msgid "AMD Secure Memory Encryption"
+msgstr "AMD 安全記憶體加密"
+
+#: ../../../glossary.md:122
+msgid ""
+"AMD-SME is a security technology that transparently encrypts all system "
+"memory to protect data at rest. It encrypts the entire memory address space "
+"of the system using a key derived from the processor, protecting against "
+"physical attacks on memory."
+msgstr ""
+
+#: ../../../glossary.md:127 ../../../glossary.md:1209
+msgid "Cryptography, Security"
+msgstr ""
+
+#: ../../../glossary.md:93
+msgid "AMD-SEV"
+msgstr ""
+
+#: ../../../glossary.md:94
+msgid "AMD Secure Encrypted Virtualization"
+msgstr "AMD 安全加密虛擬化"
+
+#: ../../../glossary.md:131
+msgid ""
+"AMD-SEV is a security technology that encrypts the memory of virtual "
+"machines (guests) independently from the host system. It uses a dedicated "
+"memory encryption key for each guest VM, preventing the hypervisor from "
+"reading or modifying guest memory. This protects guest confidentiality even "
+"when the hypervisor is compromised."
+msgstr ""
+
+#: ../../../glossary.md:137 ../../../glossary.md:147 ../../../glossary.md:157
+#: ../../../glossary.md:1325
+msgid "Cryptography, Security, Virtualization"
+msgstr ""
+
+#: ../../../glossary.md:103
+msgid "AMD-SEV-ES"
+msgstr ""
+
+#: ../../../glossary.md:104
+msgid "AMD Secure Encrypted Virtualization - Encrypted State"
+msgstr ""
+
+#: ../../../glossary.md:141
+msgid ""
+"AMD-SEV-ES extends {term}`AMD-SEV` by encrypting the entire VM state, "
+"including CPU register contents, in addition to guest memory. This provides "
+"enhanced protection against hypervisor-based attacks by preventing the "
+"hypervisor from reading or modifying sensitive VM state during execution."
+msgstr ""
+
+#: ../../../glossary.md:113
+msgid "AMD-SEV-SNP"
+msgstr ""
+
+#: ../../../glossary.md:114
+msgid "AMD Secure Encrypted Virtualization - Secure Nested Paging"
+msgstr ""
+
+#: ../../../glossary.md:151
+msgid ""
+"AMD-SEV-SNP is an extension of {term}`AMD-SEV-ES` that adds integrity "
+"protection for guest memory using Secure Nested Paging. It prevents the "
+"hypervisor from modifying guest memory contents and provides cryptographic "
+"attestation of the VM's launch state, ensuring the integrity and "
+"confidentiality of guest data."
+msgstr ""
+
+#: ../../../glossary.md:123
+msgid "Ansible"
+msgstr ""
+
+#: ../../../glossary.md:160
+msgid ""
+"Ansible is an open-source IT automation tool developed by Red Hat. It offers "
+"several automation features, enabling developers and organizations to "
+"automate provisioning, configuration management, and application deployment."
+msgstr ""
+
+#: ../../../glossary.md:165
+msgid "[The Ansible website](https://docs.ansible.com/)"
+msgstr ""
+
+#: ../../../glossary.md:168
+msgid "Automation"
+msgstr ""
+
+#: ../../../glossary.md:134
+msgid "Apache2"
+msgstr ""
+
+#: ../../../glossary.md:171
+msgid ""
+"A robust, open-source {term}`HTTP` server software designed for the "
+"deployment and delivery of web-based applications and content. Functioning "
+"as a request-response service, Apache 2 processes HTTP requests from client "
+"applications, facilitating the transmission of static and dynamic web "
+"resources. It has a modular architecture, supporting a wide array of "
+"extensions, enabling customizable functionality including security protocols "
+"(e.g., {term}`SSL`/{term}`TLS`), server-side scripting, and content "
+"management."
+msgstr ""
+
+#: ../../../glossary.md:180
+msgid ""
+"Widely deployed in server environments, Apache 2 is a foundational component "
+"of numerous web infrastructure stacks, underpinning a substantial portion of "
+"internet-accessible services."
+msgstr ""
+
+#: ../../../glossary.md:185
+msgid "[The Apache project documentation](https://httpd.apache.org/docs/2.4/)"
+msgstr ""
+
+#: ../../../glossary.md:188
+msgid "Web services"
+msgstr ""
+
+#: ../../../glossary.md:154
+msgid "API"
+msgstr ""
+
+#: ../../../glossary.md:155
+msgid "Application Programming Interface"
+msgstr ""
+
+#: ../../../glossary.md:192
+msgid ""
+"An API is a type of software interface that acts as a connection between "
+"different software programs, allowing them to communicate and exchange data. "
+"APIs exist on multiple layers of abstraction, from low-level APIs closest to "
+"system hardware to high-level web APIs that enable clients and remote "
+"servers to communicate."
+msgstr ""
+
+#: ../../../glossary.md:162
+msgid "AppArmor"
+msgstr ""
+
+#: ../../../glossary.md:199
+msgid ""
+"AppArmor is a Linux security module that provides {term}`Mandatory Access "
+"Control (MAC) <MAC>` for programs. AppArmor restricts what applications can "
+"do, even when they are compromised. It enforces a set of security policies "
+"(called profiles) that define what files, capabilities, and system resources "
+"a given program is allowed to access."
+msgstr ""
+
+#: ../../../glossary.md:207
+msgid "[The AppArmor website](https://apparmor.net/)"
+msgstr ""
+
+#: ../../../glossary.md:176
+msgid "Apport"
+msgstr ""
+
+#: ../../../glossary.md:213
+msgid ""
+"Apport is a debugging tool and crash reporting system used in Ubuntu and "
+"Debian-based Linux distributions. It can automatically detect crashes in "
+"programs and system services, collect detailed diagnostic data, generate "
+"crash reports, and prompt the user to send the report to developers via "
+"systems like Launchpad. It is typically disabled by default on production "
+"systems because it can expose sensitive information in logs, but is used "
+"during development or testing."
+msgstr ""
+
+#: ../../../glossary.md:222
+msgid "[The Apport Wiki Page](https://wiki.ubuntu.com/Apport)"
+msgstr ""
+
+#: ../../../glossary.md:225 ../../../glossary.md:1006
+msgid "Debugging"
+msgstr ""
+
+#: ../../../glossary.md:191
+msgid "APT"
+msgstr ""
+
+#: ../../../glossary.md:192
+msgid "Advanced Package Tool"
+msgstr ""
+
+#: ../../../glossary.md:229
+msgid ""
+"APT is a package management system used by Debian and Debian-based Linux "
+"distributions like Ubuntu. APT helps install, update, upgrade, and remove "
+"software packages from the command line."
+msgstr ""
+
+#: ../../../glossary.md:234
+msgid "{ref}`package-management`"
+msgstr ""
+
+#: ../../../glossary.md:200
+msgid "armhf"
+msgstr ""
+
+#: ../../../glossary.md:201
+msgid "ARM hard-float"
+msgstr ""
+
+#: ../../../glossary.md:238
+msgid ""
+"armhf is a designation used in Linux distributions to describe a 32-bit "
+"variant of the ARM architecture that has hardware-based floating-point "
+"support. armhf is typically used for lightweight systems or backward "
+"compatibility, especially in embedded environments."
+msgstr ""
+
+#: ../../../glossary.md:244
+msgid "arm32, arm64"
+msgstr ""
+
+#: ../../../glossary.md:210
+msgid "ARP"
+msgstr ""
+
+#: ../../../glossary.md:211
+msgid "Address Resolution Protocol"
+msgstr ""
+
+#: ../../../glossary.md:248
+msgid ""
+"ARP is a network protocol used to map an IP address to a physical machine "
+"({term}`MAC address`) on a local area network (LAN)."
+msgstr ""
+
+#: ../../../glossary.md:218
+msgid "ASCII"
+msgstr ""
+
+#: ../../../glossary.md:219
+msgid "American Standard Code for Information Interchange"
+msgstr ""
+
+#: ../../../glossary.md:256
+msgid "A character encoding standard."
+msgstr ""
+
+#: ../../../glossary.md:222
+msgid "async"
+msgstr ""
+
+#: ../../../glossary.md:223
+msgid "asynchronous"
+msgstr ""
+
+#: ../../../glossary.md:260
+msgid ""
+"A term commonly used in programming to describe operations that take place "
+"without blocking the main execution thread. Instead of waiting for a "
+"particular operation to finish (such as reading a file or making a network "
+"request), \"async\" programs can keep running other operations in the "
+"meantime. These operations are often dispatched to the background, allowing "
+"them to run in parallel. If needed, however, the program can still wait for "
+"the result of an asynchronous operation."
+msgstr ""
+
+#: ../../../glossary.md:269
+msgid "Concurrency, parallelism, and threading"
+msgstr ""
+
+#: ../../../glossary.md:235
+msgid "attestation"
+msgstr ""
+
+#: ../../../glossary.md:272
+msgid ""
+"In Confidential or Trusted Computing contexts, attestation refers both to "
+"the process of generating verifiable evidence about the trustworthiness of a "
+"system, and to the artifact produced by that process (commonly called an "
+"attestation report or quote)."
+msgstr ""
+
+#: ../../../glossary.md:277
+msgid ""
+"As a process: A TEE or TPM measures critical system components (firmware, "
+"boot chain, enclave/VM code) and cryptographically signs these measurements "
+"with keys rooted in hardware trust. The evidence is then checked by a "
+"verifier against reference values or policies."
+msgstr ""
+
+#: ../../../glossary.md:282
+msgid ""
+"As a document: The signed report (attestation) is the concrete proof "
+"presented to a verifier. It contains the measurements and cryptographic "
+"signatures used to establish trust."
+msgstr ""
+
+#: ../../../glossary.md:286
+msgid ""
+"Attestation may be local (between components on the same host) or remote (to "
+"an external verifier). It underpins measured boot, secure provisioning, and "
+"Confidential Computing workloads."
+msgstr ""
+
+#: ../../../glossary.md:254
+msgid "Authenticator"
+msgstr ""
+
+#: ../../../glossary.md:291
+msgid ""
+"An authenticator is any system, method, or mechanism used to verify a user's "
+"identity during the authentication process. It can range from something as "
+"simple as a password field (e.g., LDAP {term}`bind`) to more advanced tools "
+"like biometric scanners or one-time code generators. Authenticators are "
+"essential components of authentication protocols and can be used in both "
+"single-factor and multi-factor authentication setups."
+msgstr ""
+
+#: ../../../glossary.md:299
+msgid "OpenLDAP, authentication"
+msgstr ""
+
+#: ../../../glossary.md:265
+msgid "autocommit"
+msgstr ""
+
+#: ../../../glossary.md:302
+msgid ""
+"autocommit is a database feature that automatically commits every individual "
+"SQL statement as soon as it is executed. When autocommit is enabled, every "
+"SQL statement is treated as its own transaction and is applied immediately "
+"and permanently."
+msgstr ""
+
+#: ../../../glossary.md:307
+msgid ""
+"This means it is impossible to undo or roll back a statement executed with "
+"autocommit enabled. While autocommit is a common default in many systems, "
+"behavior can vary depending on the database or language bindings. For "
+"example, in Python's `sqlite3` module, Python 3.12 introduces changes to "
+"transaction control, allowing explicit control over autocommit mode."
+msgstr ""
+
+#: ../../../glossary.md:314
+msgid ""
+"[autocommit behavior in Python's `sqlite3` module](https://docs.python.org/3/"
+"library/sqlite3.html#transaction-control)"
+msgstr ""
+
+#: ../../../glossary.md:317 ../../../glossary.md:579 ../../../glossary.md:966
+msgid "Databases"
+msgstr ""
+
+#: ../../../glossary.md:283
+msgid "autodetect"
+msgstr ""
+
+#: ../../../glossary.md:320
+msgid ""
+"autodetect is the ability of a system to automatically detect and configure "
+"hardware or settings without user input. In Ubuntu Server and other Linux "
+"systems, this is used during boot or installation to identify devices like "
+"disks, network interfaces, or keyboard layouts. The kernel, installers, and "
+"configuration tools rely on autodetection to simplify setup by loading the "
+"right drivers and defaults based on the system's hardware and environment."
+msgstr ""
+
+#: ../../../glossary.md:328
+msgid "Kernel modules"
+msgstr ""
+
+#: ../../../glossary.md:294
+msgid "autoinstall"
+msgstr ""
+
+#: ../../../glossary.md:331
+msgid ""
+"Autoinstall is a feature in Ubuntu Desktop and Ubuntu Server that provides "
+"fully automated installations using a pre-defined configuration file. This "
+"file describes how the system should be installed, including disk "
+"partitioning, user accounts, package selection, and network settings."
+msgstr ""
+
+#: ../../../glossary.md:337
+msgid ""
+"[The Autoinstall documentation](https://canonical-subiquity.readthedocs-"
+"hosted.com/en/latest/intro-to-autoinstall.html)"
+msgstr ""
+
+#: ../../../glossary.md:340
+msgid "cloud-init"
+msgstr ""
+
+#: ../../../glossary.md:306
+msgid "autorid"
+msgstr ""
+
+#: ../../../glossary.md:343
+msgid ""
+"autorid is a Samba ID mapping backend that automatically assigns {term}`UID` "
+"and {term}`GID` values to security identifiers (SIDs) when integrating with "
+"Active Directory (AD). It ensures consistent and persistent Unix ID mapping "
+"without requiring manual configuration for each domain or user/group."
+msgstr ""
+
+#: ../../../glossary.md:350
+msgid ""
+"[The autorid Samba Wiki](https://wiki.samba.org/index.php/"
+"Idmap_config_autorid)"
+msgstr ""
+
+#: ../../../glossary.md:353
+msgid "Samba, Active Directory"
+msgstr ""
+
+#: ../../../glossary.md:319
+msgid "AWS"
+msgstr ""
+
+#: ../../../glossary.md:320
+msgid "Amazon Web Services"
+msgstr ""
+
+#: ../../../glossary.md:357
+msgid ""
+"AWS is a cloud computing platform that offers a wide range of on-demand "
+"services such as compute, storage, networking, machine learning, analytics "
+"and much more. It allows individuals and companies to run applications "
+"without owning physical hardware, to scale resources up or down as needed, "
+"and to pay only for what they use."
+msgstr ""
+
+#: ../../../glossary.md:364
+msgid "[The AWS documentation](https://docs.aws.amazon.com/)"
+msgstr ""
+
+#: ../../../glossary.md:367
+msgid "Clouds"
+msgstr ""
+
+#: ../../../glossary.md:374
+msgid "B"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "backend"
+msgstr ""
+
+#: ../../../glossary.md:378 ../../../glossary.md:381 ../../../glossary.md:384
+#: ../../../glossary.md:391 ../../../glossary.md:412 ../../../glossary.md:416
+#: ../../../glossary.md:428 ../../../glossary.md:432 ../../../glossary.md:436
+#: ../../../glossary.md:440 ../../../glossary.md:444 ../../../glossary.md:448
+#: ../../../glossary.md:452 ../../../glossary.md:455 ../../../glossary.md:458
+#: ../../../glossary.md:461 ../../../glossary.md:465 ../../../glossary.md:469
+#: ../../../glossary.md:473 ../../../glossary.md:477 ../../../glossary.md:481
+#: ../../../glossary.md:485 ../../../glossary.md:488 ../../../glossary.md:491
+#: ../../../glossary.md:494 ../../../glossary.md:497 ../../../glossary.md:500
+#: ../../../glossary.md:504 ../../../glossary.md:508 ../../../glossary.md:512
+#: ../../../glossary.md:516 ../../../glossary.md:520 ../../../glossary.md:1250
+#: ../../../glossary.md:1254 ../../../glossary.md:1282
+#: ../../../glossary.md:1294 ../../../glossary.md:1298
+#: ../../../glossary.md:1302 ../../../glossary.md:1306
+#: ../../../glossary.md:1310 ../../../glossary.md:1329
+#: ../../../glossary.md:1333 ../../../glossary.md:1337
+#: ../../../glossary.md:1363 ../../../glossary.md:1367
+#: ../../../glossary.md:1371 ../../../glossary.md:1375
+#: ../../../glossary.md:1379 ../../../glossary.md:1383
+#: ../../../glossary.md:1387 ../../../glossary.md:1391
+#: ../../../glossary.md:1402 ../../../glossary.md:1419
+#: ../../../glossary.md:1423 ../../../glossary.md:1480
+#: ../../../glossary.md:1483 ../../../glossary.md:1489
+#: ../../../glossary.md:1492 ../../../glossary.md:1495
+#: ../../../glossary.md:1498 ../../../glossary.md:1501
+#: ../../../glossary.md:1504 ../../../glossary.md:1507
+#: ../../../glossary.md:1511 ../../../glossary.md:1523
+#: ../../../glossary.md:1527 ../../../glossary.md:1531
+#: ../../../glossary.md:1534 ../../../glossary.md:1540
+#: ../../../glossary.md:1552 ../../../glossary.md:1555
+#: ../../../glossary.md:1558 ../../../glossary.md:1562
+#: ../../../glossary.md:1566 ../../../glossary.md:1580
+#: ../../../glossary.md:1584 ../../../glossary.md:1593
+#: ../../../glossary.md:1597 ../../../glossary.md:1608
+#: ../../../glossary.md:1612 ../../../glossary.md:1624
+#: ../../../glossary.md:1633 ../../../glossary.md:1637
+#: ../../../glossary.md:1645 ../../../glossary.md:1653
+#: ../../../glossary.md:1657 ../../../glossary.md:1660
+#: ../../../glossary.md:1664 ../../../glossary.md:1667
+#: ../../../glossary.md:1670 ../../../glossary.md:1674
+#: ../../../glossary.md:1677 ../../../glossary.md:1681
+#: ../../../glossary.md:1685 ../../../glossary.md:1689
+#: ../../../glossary.md:1693 ../../../glossary.md:1697
+#: ../../../glossary.md:1700 ../../../glossary.md:1703
+#: ../../../glossary.md:1706 ../../../glossary.md:1709
+#: ../../../glossary.md:1720 ../../../glossary.md:1723
+#: ../../../glossary.md:1735 ../../../glossary.md:1738
+#: ../../../glossary.md:1741 ../../../glossary.md:1744
+#: ../../../glossary.md:1748 ../../../glossary.md:1752
+#: ../../../glossary.md:1755 ../../../glossary.md:1759
+#: ../../../glossary.md:1763 ../../../glossary.md:1767
+#: ../../../glossary.md:1771 ../../../glossary.md:1775
+#: ../../../glossary.md:1779 ../../../glossary.md:1783
+#: ../../../glossary.md:1787 ../../../glossary.md:1797
+#: ../../../glossary.md:1801 ../../../glossary.md:1805
+#: ../../../glossary.md:1809 ../../../glossary.md:1821
+#: ../../../glossary.md:1825 ../../../glossary.md:1829
+#: ../../../glossary.md:1833 ../../../glossary.md:1836
+#: ../../../glossary.md:1840 ../../../glossary.md:1843
+#: ../../../glossary.md:1846 ../../../glossary.md:1849
+#: ../../../glossary.md:1852 ../../../glossary.md:1855
+#: ../../../glossary.md:1858 ../../../glossary.md:1861
+#: ../../../glossary.md:1865 ../../../glossary.md:1869
+#: ../../../glossary.md:1873 ../../../glossary.md:1884
+#: ../../../glossary.md:1888 ../../../glossary.md:1892
+#: ../../../glossary.md:1895 ../../../glossary.md:1899
+#: ../../../glossary.md:1911 ../../../glossary.md:1923
+#: ../../../glossary.md:1931 ../../../glossary.md:1935
+#: ../../../glossary.md:1939 ../../../glossary.md:1943
+#: ../../../glossary.md:1947 ../../../glossary.md:1950
+#: ../../../glossary.md:1953 ../../../glossary.md:1957
+#: ../../../glossary.md:1961 ../../../glossary.md:1964
+#: ../../../glossary.md:1968 ../../../glossary.md:1972
+#: ../../../glossary.md:1976 ../../../glossary.md:1979
+#: ../../../glossary.md:1983 ../../../glossary.md:1993
+#: ../../../glossary.md:2000 ../../../glossary.md:2003
+#: ../../../glossary.md:2006 ../../../glossary.md:2009
+#: ../../../glossary.md:2016 ../../../glossary.md:2020
+#: ../../../glossary.md:2024 ../../../glossary.md:2028
+#: ../../../glossary.md:2041 ../../../glossary.md:2044
+#: ../../../glossary.md:2047 ../../../glossary.md:2050
+#: ../../../glossary.md:2053 ../../../glossary.md:2057
+#: ../../../glossary.md:2061 ../../../glossary.md:2065
+#: ../../../glossary.md:2069 ../../../glossary.md:2081
+#: ../../../glossary.md:2085 ../../../glossary.md:2089
+#: ../../../glossary.md:2093 ../../../glossary.md:2096
+#: ../../../glossary.md:2108 ../../../glossary.md:2111
+#: ../../../glossary.md:2115 ../../../glossary.md:2119
+#: ../../../glossary.md:2123 ../../../glossary.md:2126
+#: ../../../glossary.md:2130 ../../../glossary.md:2134
+#: ../../../glossary.md:2138 ../../../glossary.md:2149
+#: ../../../glossary.md:2152 ../../../glossary.md:2156
+#: ../../../glossary.md:2160 ../../../glossary.md:2164
+#: ../../../glossary.md:2167 ../../../glossary.md:2185
+#: ../../../glossary.md:2188 ../../../glossary.md:2267
+#: ../../../glossary.md:2271 ../../../glossary.md:2284
+#: ../../../glossary.md:2288 ../../../glossary.md:2291
+#: ../../../glossary.md:2294 ../../../glossary.md:2298
+#: ../../../glossary.md:2302 ../../../glossary.md:2306
+#: ../../../glossary.md:2310 ../../../glossary.md:2314
+#: ../../../glossary.md:2321 ../../../glossary.md:2325
+#: ../../../glossary.md:2329 ../../../glossary.md:2333
+#: ../../../glossary.md:2337 ../../../glossary.md:2340
+#: ../../../glossary.md:2343 ../../../glossary.md:2346
+#: ../../../glossary.md:2349 ../../../glossary.md:2353
+#: ../../../glossary.md:2357 ../../../glossary.md:2360
+#: ../../../glossary.md:2364 ../../../glossary.md:2367
+#: ../../../glossary.md:2371 ../../../glossary.md:2375
+#: ../../../glossary.md:2379 ../../../glossary.md:2391
+#: ../../../glossary.md:2395 ../../../glossary.md:2399
+#: ../../../glossary.md:2403 ../../../glossary.md:2406
+#: ../../../glossary.md:2410 ../../../glossary.md:2414
+#: ../../../glossary.md:2418 ../../../glossary.md:2422
+#: ../../../glossary.md:2425 ../../../glossary.md:2428
+#: ../../../glossary.md:2431 ../../../glossary.md:2435
+#: ../../../glossary.md:2438 ../../../glossary.md:2441
+#: ../../../glossary.md:2445 ../../../glossary.md:2448
+#: ../../../glossary.md:2451 ../../../glossary.md:2454
+#: ../../../glossary.md:2457 ../../../glossary.md:2460
+#: ../../../glossary.md:2654
+msgid "*Work in Progress*"
+msgstr ""
+
+#: ../../../glossary.md:3
+msgid "Backports"
+msgstr ""
+
+#: ../../../glossary.md:6
+msgid "Backtrace"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "BDC"
+msgstr ""
+
+#: ../../../glossary.md:10
+msgid "Backup Domain Controller"
+msgstr ""
+
+#: ../../../glossary.md:388
+msgid ""
+"Backup Domain Controller (BDC) is a (legacy) Windows NT4 domain controller "
+"that authenticates network users using a read-only copy of the Security "
+"Account Manager database (SAM). A BDC acts as a backup for a Primary Domain "
+"Controller ({term}`PDC`) and can authenticate users locally in a large "
+"network. A {ref}`Samba server <introduction-to-samba>` may be deployed as a "
+"BDC in the deprecated Windows NT4 domain controller mode."
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "bind"
+msgstr ""
+
+#: ../../../glossary.md:16
+msgid "bindDN"
+msgstr ""
+
+#: ../../../glossary.md:394
+msgid ""
+"bindDN is a distinguished name ({term}`DN`) that specifies the client or "
+"connection to authenticate to an LDAP directory server. A bindDN is supplied "
+"during a {term}`bind` operation that authenticates and authorizes the client "
+"for subsequent operations."
+msgstr ""
+
+#: ../../../glossary.md:19
+msgid "BIOS"
+msgstr ""
+
+#: ../../../glossary.md:20
+msgid "Basic Input/Output System"
+msgstr ""
+
+#: ../../../glossary.md:398
+msgid ""
+"Basic Input/Output System (BIOS) is the firmware that tests and initializes "
+"a system's hardware when you power on the system. The BIOS also finds and "
+"triggers the bootloader that launches the operating system (OS). BIOS has "
+"been succeeded by {term}`UEFI`."
+msgstr ""
+
+#: ../../../glossary.md:23
+msgid "BMC"
+msgstr ""
+
+#: ../../../glossary.md:24
+msgid "Baseboard Management Controller"
+msgstr ""
+
+#: ../../../glossary.md:402
+msgid ""
+"A Baseboard Management Controller (BMC) is a specialized microcontroller "
+"embedded in the server's motherboard. The BMC allows administrators to "
+"monitor and control server hardware even when the server OS is shut down, "
+"not installed or not accessible. An administrator can monitor system health, "
+"control power states, update firmware and troubleshoot a server using the "
+"BMC's remote—out-of-band—access."
+msgstr ""
+
+#: ../../../glossary.md:27
+msgid "bootloader"
+msgstr ""
+
+#: ../../../glossary.md:405
+msgid ""
+"The bootloader is a small program that launches an OS. It is itself launched "
+"by device firmware (typically {term}`BIOS` or {term}`UEFI`)."
+msgstr ""
+
+#: ../../../glossary.md:30
+msgid "BOOTP"
+msgstr ""
+
+#: ../../../glossary.md:31
+msgid "Bootstrap Protocol"
+msgstr ""
+
+#: ../../../glossary.md:409
+msgid ""
+"A network protocol that assigns IP addresses and boot information to a disk-"
+"less system."
+msgstr ""
+
+#: ../../../glossary.md:34
+msgid "bootstrap"
+msgstr ""
+
+#: ../../../glossary.md:37
+msgid "btrfs"
+msgstr ""
+
+#: ../../../glossary.md:38
+msgid "B-tree File System"
+msgstr ""
+
+#: ../../../glossary.md:423
+msgid "C"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "CA"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Certificate Authority"
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "CAC"
+msgstr ""
+
+#: ../../../glossary.md:5
+msgid "Common Access Card"
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "CARP"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "Cache Array Routing Protocol"
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "CCID"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "Chip Card Interface Device"
+msgstr ""
+
+#: ../../../glossary.md:16
+msgid "CDB"
+msgstr ""
+
+#: ../../../glossary.md:17
+msgid "Command Descriptor Block"
+msgstr ""
+
+#: ../../../glossary.md:20
+msgid "CGNAT"
+msgstr ""
+
+#: ../../../glossary.md:21
+msgid "Carrier-Grade Network Address Translation"
+msgstr ""
+
+#: ../../../glossary.md:24
+msgid "CGI"
+msgstr ""
+
+#: ../../../glossary.md:25
+msgid "Common Gateway Interface"
+msgstr ""
+
+#: ../../../glossary.md:28
+msgid "checksums"
+msgstr ""
+
+#: ../../../glossary.md:31
+msgid "chrony"
+msgstr ""
+
+#: ../../../glossary.md:34
+msgid "chroot"
+msgstr ""
+
+#: ../../../glossary.md:37
+msgid "CIDR"
+msgstr ""
+
+#: ../../../glossary.md:38
+msgid "Classless Inter-Domain Routing"
+msgstr ""
+
+#: ../../../glossary.md:41
+msgid "CIFS"
+msgstr ""
+
+#: ../../../glossary.md:42
+msgid "Common Internet File System"
+msgstr ""
+
+#: ../../../glossary.md:45
+msgid "CIS"
+msgstr ""
+
+#: ../../../glossary.md:46
+msgid "Center for Internet Security"
+msgstr ""
+
+#: ../../../glossary.md:49
+msgid "CLVM"
+msgstr ""
+
+#: ../../../glossary.md:50
+msgid "Clustered Logical Volume Manager"
+msgstr ""
+
+#: ../../../glossary.md:53
+msgid "CMS"
+msgstr ""
+
+#: ../../../glossary.md:54
+msgid "Configuration Management System"
+msgstr ""
+
+#: ../../../glossary.md:57
+msgid "CN"
+msgstr ""
+
+#: ../../../glossary.md:58
+msgid "Common Name"
+msgstr ""
+
+#: ../../../glossary.md:61
+msgid "colocation"
+msgstr ""
+
+#: ../../../glossary.md:64
+msgid "conffile"
+msgstr ""
+
+#: ../../../glossary.md:67
+msgid "config"
+msgstr ""
+
+#: ../../../glossary.md:70
+msgid "connectionless"
+msgstr ""
+
+#: ../../../glossary.md:73
+msgid "containerization"
+msgstr ""
+
+#: ../../../glossary.md:76
+msgid "CPU"
+msgstr ""
+
+#: ../../../glossary.md:77
+msgid "Central Processing Unit"
+msgstr ""
+
+#: ../../../glossary.md:80
+msgid "CRL"
+msgstr ""
+
+#: ../../../glossary.md:81
+msgid "Certificate Revocation List"
+msgstr ""
+
+#: ../../../glossary.md:84
+msgid "crypto"
+msgstr ""
+
+#: ../../../glossary.md:85
+msgid "cryptographic"
+msgstr ""
+
+#: ../../../glossary.md:88
+msgid "CSR"
+msgstr ""
+
+#: ../../../glossary.md:89
+msgid "Certificate Signing Request"
+msgstr ""
+
+#: ../../../glossary.md:92
+msgid "CVE"
+msgstr ""
+
+#: ../../../glossary.md:93
+msgid "Common Vulnerabilities and Exposures"
+msgstr ""
+
+#: ../../../glossary.md:526
+msgid "D"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "DAC"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Discretionary access control"
+msgstr ""
+
+#: ../../../glossary.md:531
+msgid ""
+"A form of access control where the owner of a resource can grant/revoke "
+"permissions to other users."
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "daemonize"
+msgstr ""
+
+#: ../../../glossary.md:538
+msgid ""
+"The process of converting a program to run in the background as a service, "
+"independent of user sessions."
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "DARPA"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "Defense Advanced Research Projects Agency"
+msgstr ""
+
+#: ../../../glossary.md:543
+msgid ""
+"A research and development agency of the United States Department of Defense "
+"responsible for the development of emerging technologies for use in the "
+"military."
+msgstr ""
+
+#: ../../../glossary.md:18
+msgid "DAS"
+msgstr ""
+
+#: ../../../glossary.md:19
+msgid "Direct Attached Storage"
+msgstr ""
+
+#: ../../../glossary.md:549
+msgid ""
+"DAS is storage that is physically and directly connected to one computer. "
+"DAS is not shared over a network and it is accessible ONLY to the host it is "
+"connected to."
+msgstr ""
+
+#: ../../../glossary.md:552 ../../../glossary.md:2209
+msgid "{term}`NAS`"
+msgstr ""
+
+#: ../../../glossary.md:553 ../../../glossary.md:1731
+msgid "{term}`SAN`"
+msgstr ""
+
+#: ../../../glossary.md:27
+msgid "DASD"
+msgstr ""
+
+#: ../../../glossary.md:28
+msgid "Direct Access Storage Device"
+msgstr ""
+
+#: ../../../glossary.md:558
+msgid ""
+"This term was coined by IBM to refer to a type of storage that allows random "
+"access to storage (hard-drives, optical discs, etc). It contrasts with "
+"sequential access storage such as magnetic tape or punched cards."
+msgstr ""
+
+#: ../../../glossary.md:563 ../../../glossary.md:751 ../../../glossary.md:874
+#: ../../../glossary.md:881 ../../../glossary.md:952 ../../../glossary.md:1415
+msgid "Storage"
+msgstr ""
+
+#: ../../../glossary.md:36
+msgid "Datagram"
+msgstr ""
+
+#: ../../../glossary.md:566
+msgid ""
+"In networking, a self contained, independent packet sent over a network. It "
+"can be routed from source to destination without relying on earlier or "
+"subsequent transfers."
+msgstr ""
+
+#: ../../../glossary.md:44
+msgid "dblink"
+msgstr ""
+
+#: ../../../glossary.md:45
+msgid "Database link"
+msgstr ""
+
+#: ../../../glossary.md:575
+msgid ""
+"A connection between two databases (mainly Oracle and PostgreSQL), allowing "
+"one database to query data from the other."
+msgstr ""
+
+#: ../../../glossary.md:52
+msgid "D-Bus"
+msgstr ""
+
+#: ../../../glossary.md:582 ../../../glossary.md:586 ../../../glossary.md:1133
+#: ../../../glossary.md:2318
+msgid "*Work in progress*"
+msgstr ""
+
+#: ../../../glossary.md:55
+msgid "DC"
+msgstr ""
+
+#: ../../../glossary.md:56
+msgid "Domain Component"
+msgstr ""
+
+#: ../../../glossary.md:59
+msgid "DDNS"
+msgstr ""
+
+#: ../../../glossary.md:60
+msgid "Dynamic Domain Name System"
+msgstr ""
+
+#: ../../../glossary.md:590
+msgid ""
+"A service that automatically updates DNS records when the underlying IP "
+"address changes (aka, dynamic IP)."
+msgstr ""
+
+#: ../../../glossary.md:67
+msgid "deb822"
+msgstr ""
+
+#: ../../../glossary.md:597
+msgid "A structured configuration format based on RFC822."
+msgstr ""
+
+#: ../../../glossary.md:600
+msgid "[RFC 822](https://datatracker.ietf.org/doc/html/rfc822)"
+msgstr ""
+
+#: ../../../glossary.md:601
+msgid "The {manpage}`deb822(5)` manual page"
+msgstr ""
+
+#: ../../../glossary.md:74
+msgid "debconf"
+msgstr ""
+
+#: ../../../glossary.md:604
+msgid ""
+"A {term}`configuration management system <CMS>` handling the configuration "
+"of software packages during installation or upgrades by prompting users for "
+"necessary settings and storing them for subsequent installations or updates."
+msgstr ""
+
+#: ../../../glossary.md:79
+msgid "deduplication"
+msgstr ""
+
+#: ../../../glossary.md:609
+msgid ""
+"Process of removing duplicate copies of data in storage spaces. The "
+"redundant data is then replaced with a reference to the original."
+msgstr ""
+
+#: ../../../glossary.md:83
+msgid "denylist"
+msgstr ""
+
+#: ../../../glossary.md:613
+msgid ""
+"In cyber-security, a denylist is a list of entities (IP, domains, emails, "
+"etc), that are explicitly denied access to a system or service."
+msgstr ""
+
+#: ../../../glossary.md:90
+msgid "DER"
+msgstr ""
+
+#: ../../../glossary.md:91
+msgid "Distinguished Encoding Rules"
+msgstr ""
+
+#: ../../../glossary.md:621
+msgid ""
+"A standardized encoding format for data (mostly cryptographic certificates "
+"and keys) for transmission and storage."
+msgstr ""
+
+#: ../../../glossary.md:95
+msgid "DGC"
+msgstr ""
+
+#: ../../../glossary.md:96
+msgid "Distributed Garbage Collection"
+msgstr ""
+
+#: ../../../glossary.md:626
+msgid ""
+"A process used in distributed systems to manage memory across multiple "
+"interconnected computers allowing identification and reclaiming of unused "
+"memory across nodes."
+msgstr ""
+
+#: ../../../glossary.md:101
+msgid "DHCP"
+msgstr ""
+
+#: ../../../glossary.md:102
+msgid "Dynamic Host Configuration Protocol"
+msgstr ""
+
+#: ../../../glossary.md:632
+msgid ""
+"A network protocol used to automatically assign network configuration "
+"details (IP, DNS, gateway, etc) to devices allowing for easy network "
+"management and connections within the network."
+msgstr ""
+
+#: ../../../glossary.md:107
+msgid "DHCPD"
+msgstr ""
+
+#: ../../../glossary.md:108
+msgid "Dynamic Host Configuration Protocol Daemon"
+msgstr ""
+
+#: ../../../glossary.md:638
+msgid ""
+"Server software responsible for assigning the network configuration via DHCP."
+msgstr ""
+
+#: ../../../glossary.md:112
+msgid "DIT"
+msgstr ""
+
+#: ../../../glossary.md:113
+msgid "Directory Information Tree"
+msgstr ""
+
+#: ../../../glossary.md:643
+msgid ""
+"In directory services (LDAP) this is a hierarchical tree-like structure used "
+"to organize and store information."
+msgstr ""
+
+#: ../../../glossary.md:16 ../../../glossary.md:647
+msgid "OpenLDAP"
+msgstr ""
+
+#: ../../../glossary.md:120
+msgid "DKMS"
+msgstr ""
+
+#: ../../../glossary.md:121
+msgid "Dynamic Kernel Module Support"
+msgstr ""
+
+#: ../../../glossary.md:651
+msgid ""
+"A framework used in Linux systems to automatically rebuild and install "
+"kernel modules when the kernel is updated."
+msgstr ""
+
+#: ../../../glossary.md:655
+msgid "Kernel"
+msgstr ""
+
+#: ../../../glossary.md:128
+msgid "DMA"
+msgstr ""
+
+#: ../../../glossary.md:129
+msgid "Direct Memory Access"
+msgstr ""
+
+#: ../../../glossary.md:659
+msgid ""
+"DMA is a technology that allows peripheral devices (hard drives, network "
+"cards, etc) to access the system's memory directly, bypassing the CPU and "
+"thus improving performance."
+msgstr ""
+
+#: ../../../glossary.md:134
+msgid "DMAR"
+msgstr ""
+
+#: ../../../glossary.md:135
+msgid "Direct Memory Access Remapping"
+msgstr ""
+
+#: ../../../glossary.md:665
+msgid ""
+"DMAR is a technology used to control and secure {term}`Direct Memory Access "
+"<DMA>` operations and ensure that devices can only access memory regions "
+"they are authorized to. This helps to prevent unauthorized access, memory "
+"corruption, or security vulnerabilities. It is often used in virtualized "
+"environments to isolate devices between {term}`virtual machines (VMs) <VM>` "
+"and the host system."
+msgstr ""
+
+#: ../../../glossary.md:143
+msgid "dmesg"
+msgstr ""
+
+#: ../../../glossary.md:673
+msgid ""
+"A command in Linux systems that displays system logs related to hardware, "
+"drivers, and kernel events, such as system startup, device detection, and "
+"errors. It is commonly used for troubleshooting hardware issues and system "
+"diagnostics."
+msgstr ""
+
+#: ../../../glossary.md:149
+msgid "DN"
+msgstr ""
+
+#: ../../../glossary.md:150
+msgid "Distinguished Name"
+msgstr ""
+
+#: ../../../glossary.md:680
+msgid ""
+"In directory services (LDAP), this is a unique identifier used to represent "
+"an entry in a directory, such as a user or a group. It's often composed of "
+"sub-components like {term}`CN`, {term}`OU`, or {term}`DC`."
+msgstr ""
+
+#: ../../../glossary.md:155
+msgid "DNS"
+msgstr ""
+
+#: ../../../glossary.md:156
+msgid "Domain Name System"
+msgstr ""
+
+#: ../../../glossary.md:686
+msgid ""
+"A system that translates human-readable domain names (e.g. `ubuntu.com`) to "
+"their IP addresses (`185.125.190.20`)."
+msgstr ""
+
+#: ../../../glossary.md:163
+msgid "dnsmasq"
+msgstr ""
+
+#: ../../../glossary.md:693
+msgid ""
+"A lightweight, open-source {term}`DNS` and {term}`DHCP` server software."
+msgstr ""
+
+#: ../../../glossary.md:166
+msgid "DNSSEC"
+msgstr ""
+
+#: ../../../glossary.md:167
+msgid "Domain Name System Security Extensions"
+msgstr ""
+
+#: ../../../glossary.md:697
+msgid ""
+"DNSSEC is a set of security extensions to {term}`DNS` which allow DNS data "
+"to be verified for authenticity and integrity."
+msgstr ""
+
+#: ../../../glossary.md:174
+msgid "Docker"
+msgstr ""
+
+#: ../../../glossary.md:704
+msgid ""
+"One of the most popular containerization platforms, which allows developers "
+"to package applications -- together with their dependencies -- into "
+"lightweight containers. This provides a consistently reproducible "
+"environment for deploying applications."
+msgstr ""
+
+#: ../../../glossary.md:710 ../../../glossary.md:1121
+msgid "Containers"
+msgstr ""
+
+#: ../../../glossary.md:183
+msgid "DocumentRoot"
+msgstr ""
+
+#: ../../../glossary.md:713
+msgid ""
+"A directive in web server configuration files that specifies the directory "
+"on the server where web files are stored (root location)."
+msgstr ""
+
+#: ../../../glossary.md:187
+msgid "DoT"
+msgstr ""
+
+#: ../../../glossary.md:188
+msgid "DNS over TLS"
+msgstr ""
+
+#: ../../../glossary.md:718
+msgid ""
+"DNS over TLS utilizes {term}`Transport Layer Security (TLS) <TLS>` to "
+"encrypt the entire DNS connection, rather than just the payload. DoT servers "
+"listen on TCP port 853."
+msgstr ""
+
+#: ../../../glossary.md:721
+msgid "[RFC 7858](https://datatracker.ietf.org/doc/html/rfc7858)"
+msgstr ""
+
+#: ../../../glossary.md:198
+msgid "DoH"
+msgstr ""
+
+#: ../../../glossary.md:199
+msgid "DNS over HTTPS"
+msgstr ""
+
+#: ../../../glossary.md:729
+msgid ""
+"DNS over HTTPS is tunneling DNS query data over encrypted {term}`HTTPS "
+"<HTTPS>` connections. It uses TCP port 443, and thus looks similar to web "
+"traffic."
+msgstr ""
+
+#: ../../../glossary.md:732
+msgid "[RFC 8484](https://datatracker.ietf.org/doc/html/rfc8484)"
+msgstr ""
+
+#: ../../../glossary.md:209
+msgid "dpkg"
+msgstr ""
+
+#: ../../../glossary.md:739
+msgid ""
+"`dpkg` is a package manager for Debian-based systems. It can install, "
+"remove, and build packages, but unlike other package management systems, it "
+"cannot automatically download and install packages -– or their dependencies."
+msgstr ""
+
+#: ../../../glossary.md:214
+msgid "DRBD"
+msgstr ""
+
+#: ../../../glossary.md:215
+msgid "Distributed Replicated Block Device"
+msgstr ""
+
+#: ../../../glossary.md:745
+msgid ""
+"A software-based storage solution for Linux that allows for the mirroring of "
+"block devices between multiple hosts. The replication is transparent to "
+"other applications on the host systems. Any block device hard disks, "
+"partitions, RAID devices, logical volumes, etc can be mirrored."
+msgstr ""
+
+#: ../../../glossary.md:224
+msgid "DSCP"
+msgstr ""
+
+#: ../../../glossary.md:225
+msgid "Differentiated Services Code Point"
+msgstr ""
+
+#: ../../../glossary.md:755
+msgid ""
+"DSCP is a 6-bit field in the IP header used to classify and prioritize "
+"network traffic, allowing different packets to receive different forwarding "
+"treatment for quality-of-service purposes."
+msgstr ""
+
+#: ../../../glossary.md:233
+msgid "DTLS"
+msgstr ""
+
+#: ../../../glossary.md:234
+msgid "Datagram Transport Layer Security"
+msgstr ""
+
+#: ../../../glossary.md:764
+msgid ""
+"A protocol that provides security for datagram-based communication, such as "
+"{term}`UDP`. It is designed to offer similar security features as {term}"
+"`TLS` but adapted for the connectionless nature of datagram protocols."
+msgstr ""
+
+#: ../../../glossary.md:773
+msgid "E"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "EAL"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Environment Abstraction Layer"
+msgstr ""
+
+#: ../../../glossary.md:778
+msgid ""
+"A software layer that provides a standardized interface between an operating "
+"system and the underlying hardware. It abstracts hardware-specific details, "
+"allowing software to run on different hardware platforms without "
+"modification."
+msgstr ""
+
+#: ../../../glossary.md:7
+msgid "ECKD"
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "Extended Count Key Data"
+msgstr ""
+
+#: ../../../glossary.md:785
+msgid ""
+"A disk storage format used by IBM mainframe systems, which provides advanced "
+"features such as better error detection and correction, as well as enhanced "
+"management of data records."
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "EFI"
+msgstr ""
+
+#: ../../../glossary.md:14
+msgid "Extensible Firmware Interface"
+msgstr ""
+
+#: ../../../glossary.md:791
+msgid ""
+"A type of firmware interface designed to initialize hardware and load the "
+"operating system during the boot process of a computer. Replacement for the "
+"older {term}`BIOS` and ancestor of the {term}`UEFI`."
+msgstr ""
+
+#: ../../../glossary.md:19
+msgid "ELinks"
+msgstr ""
+
+#: ../../../glossary.md:796
+msgid ""
+"A text-based web browser for Unix-like operating systems. It allows users to "
+"browse the web in a terminal, making it ideal for environments without a "
+"{term}`GUI`."
+msgstr ""
+
+#: ../../../glossary.md:24
+msgid "Engenio"
+msgstr ""
+
+#: ../../../glossary.md:801
+msgid ""
+"A company that developed and manufactured storage systems including {term}"
+"`SAN` and {term}`NAS`. Later acquired by LSI Corporation and then by Seagate "
+"Technology."
+msgstr ""
+
+#: ../../../glossary.md:29
+msgid "EOL"
+msgstr ""
+
+#: ../../../glossary.md:30
+msgid "End of life"
+msgstr ""
+
+#: ../../../glossary.md:807
+msgid "When a product, service, software is no longer supported or maintained."
+msgstr ""
+
+#: ../../../glossary.md:33
+msgid "ERD"
+msgstr ""
+
+#: ../../../glossary.md:34
+msgid "Enterprise Ready Drivers"
+msgstr ""
+
+#: ../../../glossary.md:811
+msgid ""
+"Drivers that are specifically designed and optimized for use in enterprise "
+"environments, where stability, performance, and reliability are critical."
+msgstr ""
+
+#: ../../../glossary.md:38
+msgid "ESM"
+msgstr ""
+
+#: ../../../glossary.md:39
+msgid "Expanded Security Maintenance"
+msgstr ""
+
+#: ../../../glossary.md:816
+msgid ""
+"A service provided by Canonical to extend security updates and patches for "
+"older {term}`LTS` releases of the Ubuntu operating system after the LTS "
+"standard support period has ended."
+msgstr ""
+
+#: ../../../glossary.md:44
+msgid "ESP"
+msgstr ""
+
+#: ../../../glossary.md:45
+msgid "EFI System Partition"
+msgstr ""
+
+#: ../../../glossary.md:822
+msgid ""
+"Stores the system bootloader started by the computer's firmware during the "
+"boot procedure."
+msgstr ""
+
+#: ../../../glossary.md:48
+msgid "ESXi"
+msgstr ""
+
+#: ../../../glossary.md:825
+msgid ""
+"A bare-metal virtualization platform created by VMWare that enables multiple "
+"virtual machines to operate on a single physical server."
+msgstr ""
+
+#: ../../../glossary.md:832
+msgid "F"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "failover"
+msgstr ""
+
+#: ../../../glossary.md:836
+msgid ""
+"In a {term}`Storage Area Network (SAN) <SAN>` environment, this occurs when "
+"data flows into an alternative I/O path because a cable, switch, or "
+"controller in the current path failed."
+msgstr ""
+
+#: ../../../glossary.md:840
+msgid ""
+"It is a common feature in high availability environments and is handled "
+"(usually automatically) by multipathing software."
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "fallbacks"
+msgstr ""
+
+#: ../../../glossary.md:844
+msgid ""
+"This is a manual or automatic switch to an alternative method, when the "
+"primary option fails or is less preferred."
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "FastCGI"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "Fast Common Gateway Interface"
+msgstr ""
+
+#: ../../../glossary.md:849
+msgid ""
+"FastCGI is an extension of the {term}`CGI` protocol that starts a persistent "
+"FastCGI application process, allowing it to handle multiple requests instead "
+"of starting a new process for each request as a traditional CGI does."
+msgstr ""
+
+#: ../../../glossary.md:18
+msgid "FC"
+msgstr ""
+
+#: ../../../glossary.md:19
+msgid "Fiber Channel"
+msgstr ""
+
+#: ../../../glossary.md:855
+msgid ""
+"FC is a storage networking protocol used for low-latency communication "
+"between a storage device and a node in a {term}`Storage Area Network (SAN) "
+"<SAN>`."
+msgstr ""
+
+#: ../../../glossary.md:24
+msgid "FDE"
+msgstr ""
+
+#: ../../../glossary.md:25
+msgid "Full-Disk Encryption"
+msgstr ""
+
+#: ../../../glossary.md:861
+msgid ""
+"FDE is a security method that encrypts data at rest on an entire storage "
+"device or volume."
+msgstr ""
+
+#: ../../../glossary.md:29
+msgid "FHS"
+msgstr ""
+
+#: ../../../glossary.md:30
+msgid "Filesystem Hierarchy Standard"
+msgstr ""
+
+#: ../../../glossary.md:866
+msgid ""
+"FHS is a standard that defines the directory structure and contents in Linux "
+"and Unix-like operating systems."
+msgstr ""
+
+#: ../../../glossary.md:34
+msgid "Fileset"
+msgstr ""
+
+#: ../../../glossary.md:870
+msgid ""
+"A fileset defines a group of directories that will be included when "
+"performing a backup job using Bacula."
+msgstr ""
+
+#: ../../../glossary.md:41
+msgid "filesystem"
+msgstr ""
+
+#: ../../../glossary.md:877
+msgid ""
+"A filesystem defines how data is organized, stored, and accessed on a "
+"storage device."
+msgstr ""
+
+#: ../../../glossary.md:48
+msgid "FTP"
+msgstr ""
+
+#: ../../../glossary.md:49
+msgid "File Transfer Protocol"
+msgstr ""
+
+#: ../../../glossary.md:885
+msgid ""
+"It is one of the tools used to move files between computers. FTP was created "
+"in 1970s. It is not secure as it transfers files, usernames, and passwords "
+"in plain text. It uses port 21. Use only with legacy systems. Avoid unless "
+"wrapped in a secure network."
+msgstr ""
+
+#: ../../../glossary.md:889 ../../../glossary.md:2181 ../../../glossary.md:2252
+msgid "{term}`SFTP`"
+msgstr ""
+
+#: ../../../glossary.md:890 ../../../glossary.md:2253 ../../../glossary.md:2280
+msgid "{term}`rsync`"
+msgstr ""
+
+#: ../../../glossary.md:891 ../../../glossary.md:2180 ../../../glossary.md:2279
+msgid "{term}`SCP`"
+msgstr ""
+
+#: ../../../glossary.md:58
+msgid "FIPS"
+msgstr ""
+
+#: ../../../glossary.md:59
+msgid "Federal Information Processing Standard"
+msgstr ""
+
+#: ../../../glossary.md:895
+msgid ""
+"A set of publicly-announced US government standards for codes, data security "
+"and encryption."
+msgstr ""
+
+#: ../../../glossary.md:898
+msgid ""
+"[NIST](https://en.wikipedia.org/wiki/"
+"National_Institute_of_Standards_and_Technology)"
+msgstr ""
+
+#: ../../../glossary.md:65
+msgid "Fluentd"
+msgstr ""
+
+#: ../../../glossary.md:901
+msgid ""
+"Fluentd is a data collection platform that gathers events from a container "
+"for later analysis on other platforms."
+msgstr ""
+
+#: ../../../glossary.md:905
+msgid "Observability, Containers"
+msgstr ""
+
+#: ../../../glossary.md:72
+msgid "FQDN"
+msgstr ""
+
+#: ../../../glossary.md:73
+msgid "Fully Qualified Domain Name"
+msgstr ""
+
+#: ../../../glossary.md:909
+msgid ""
+"A FQDN represents a complete name that specifies the exact location of a "
+"host within the {term}`DNS` hierarchy."
+msgstr ""
+
+#: ../../../glossary.md:80
+msgid "FreeIPA"
+msgstr ""
+
+#: ../../../glossary.md:81
+msgid "Free Identity, Policy, and Audit"
+msgstr ""
+
+#: ../../../glossary.md:917
+msgid ""
+"FreeIPA is an open-source security solution for Linux/Unix-like systems that "
+"stores user identities in an {term}`LDAP` directory, manages a {term}`CA`, "
+"and enables authentication, policy enforcement, and auditing through "
+"integrations with {term}`SSSD` and {term}`Kerberos`."
+msgstr ""
+
+#: ../../../glossary.md:923
+msgid "Security, OpenLDAP"
+msgstr ""
+
+#: ../../../glossary.md:90
+msgid "Freenode"
+msgstr ""
+
+#: ../../../glossary.md:926
+msgid ""
+"Freenode is an open-source {term}`Internet Relay Chat (IRC) <IRC>` platform "
+"used by many open-source communities for real-time discussions."
+msgstr ""
+
+#: ../../../glossary.md:94
+msgid "frontend"
+msgstr ""
+
+#: ../../../glossary.md:930
+msgid "A frontend is a user-friendly interface for managing a complex system."
+msgstr ""
+
+#: ../../../glossary.md:932
+msgid ""
+"In firewall management, a frontend like `ufw` simplifies configuring "
+"`iptables`."
+msgstr ""
+
+#: ../../../glossary.md:934
+msgid ""
+"In QEMU/KVM graphics, a frontend is the virtual graphic adapter presented to "
+"the guest {term}`OS`, allowing it to process and store graphical output in "
+"memory. The guest OS treats it like a {term}`GPU`, while the host determines "
+"how to display the output using the {term}`backend`."
+msgstr ""
+
+#: ../../../glossary.md:938
+msgid ""
+"In LDAP, the frontend is a unique database that defines global default "
+"settings, such as who the admin user is, who can access database entries, or "
+"the limit on the number of search results. These settings apply to all LDAP "
+"databases inside {term}`slapd`, unless overridden."
+msgstr ""
+
+#: ../../../glossary.md:944
+msgid "Virtualization and containers, Security, OpenLDAP"
+msgstr ""
+
+#: ../../../glossary.md:111
+msgid "fsck"
+msgstr ""
+
+#: ../../../glossary.md:112
+msgid "File System Check"
+msgstr ""
+
+#: ../../../glossary.md:948
+msgid ""
+"fsck is a Linux/Unix-like system utility tool that checks for, and repairs, "
+"any {term}`filesystem` errors."
+msgstr ""
+
+#: ../../../glossary.md:119
+msgid "FULLTEXT"
+msgstr ""
+
+#: ../../../glossary.md:955
+msgid ""
+"FULLTEXT is an index type that allows for fast indexing and searching large "
+"quantities of text. It takes a sentence, splits it into words, and links "
+"them to row IDs. When a search query for a word is made, MySQL quickly looks "
+"up the row the word appear in, and retrieves all matching row IDs, rather "
+"than scanning the entire table. It can also find similar words using natural "
+"language processing."
+msgstr ""
+
+#: ../../../glossary.md:963
+msgid ""
+"[Full-Text Search Functions](https://dev.mysql.com/doc/refman/8.4/en/"
+"fulltext-search.html)"
+msgstr ""
+
+#: ../../../glossary.md:133
+msgid "FW"
+msgstr ""
+
+#: ../../../glossary.md:134
+msgid "Firmware"
+msgstr ""
+
+#: ../../../glossary.md:970
+msgid "Firmware is a software that runs before an operating system (OS) boots."
+msgstr ""
+
+#: ../../../glossary.md:972
+msgid ""
+"When a QEMU microvm starts, the firmware initializes minimal virtual "
+"hardware like allocating {term}`RAM` to the OS, and then loads the Linux "
+"kernel into memory."
+msgstr ""
+
+#: ../../../glossary.md:976
+msgid ""
+"In a physical device, firmware configures {term}`PCIe` devices like {term}"
+"`GPUs <GPU>` or network cards."
+msgstr ""
+
+#: ../../../glossary.md:983
+msgid "G"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "gcplogs"
+msgstr ""
+
+#: ../../../glossary.md:987
+msgid ""
+"A logging driver that allows logs to be forwarded from a Docker container "
+"running in Google Cloud to the Google Cloud Logging service."
+msgstr ""
+
+#: ../../../glossary.md:991
+msgid "Cloud, Containers, Observability"
+msgstr ""
+
+#: ../../../glossary.md:7
+msgid "gcrypt"
+msgstr ""
+
+#: ../../../glossary.md:994
+msgid ""
+"A cryptographic library that supports encryption, hashing, etc. for "
+"applications."
+msgstr ""
+
+#: ../../../glossary.md:998
+msgid "Cryptographic libraries"
+msgstr ""
+
+#: ../../../glossary.md:14
+msgid "GDB"
+msgstr ""
+
+#: ../../../glossary.md:15
+msgid "GNU Debugger"
+msgstr ""
+
+#: ../../../glossary.md:1002
+msgid ""
+"GDB traces the current execution of a program, with the aim of identifying "
+"any issues."
+msgstr ""
+
+#: ../../../glossary.md:22
+msgid "GDM3"
+msgstr ""
+
+#: ../../../glossary.md:23
+msgid "GNOME Display Manager"
+msgstr ""
+
+#: ../../../glossary.md:1010
+msgid ""
+"During the boot process, GDM3 starts the display server (Wayland or X.Org) "
+"to handle graphics, and renders the graphical login screen that the user "
+"interacts with."
+msgstr ""
+
+#: ../../../glossary.md:26
+msgid "GELF"
+msgstr ""
+
+#: ../../../glossary.md:27
+msgid "Graylog Extended Log Format"
+msgstr ""
+
+#: ../../../glossary.md:1014
+msgid ""
+"GELF is a logging driver that allow logs to be forwarded in {term}`JSON` "
+"format, but with extra unique fields. These logs are sent from a Docker "
+"container to a data collector platform like {term}`Graylog`, {term}"
+"`Logstash`, and {term}`Fluentd`."
+msgstr ""
+
+#: ../../../glossary.md:1020
+msgid "Containers, Observability"
+msgstr ""
+
+#: ../../../glossary.md:36
+msgid "GFS2"
+msgstr ""
+
+#: ../../../glossary.md:1023
+msgid ""
+"A shared-disk {term}`filesystem` that allows multiple servers to access a "
+"single disk. It uses a locking system to ensure that no two servers modify "
+"the same data simultaneously, thus preventing data corruption if one server "
+"fails. Additionally, fencing is used to isolate failed nodes, ensuring that "
+"their locks can be safely recovered."
+msgstr ""
+
+#: ../../../glossary.md:1030
+msgid "High availability, Storage"
+msgstr ""
+
+#: ../../../glossary.md:46
+msgid "GB"
+msgstr ""
+
+#: ../../../glossary.md:1033
+msgid "Gigabyte (unit of measurement) 1 GB = 1,000,000,000 bytes"
+msgstr ""
+
+#: ../../../glossary.md:50
+msgid "GID"
+msgstr ""
+
+#: ../../../glossary.md:51
+msgid "Group ID"
+msgstr ""
+
+#: ../../../glossary.md:1038
+msgid ""
+"A GID is an identifier for a collection of users. It helps administrators "
+"enforce system or file access permissions on multiple users at once."
+msgstr ""
+
+#: ../../../glossary.md:1042
+msgid "Active Directory integration, Samba, Security, SSSD"
+msgstr ""
+
+#: ../../../glossary.md:58
+msgid "gitolite"
+msgstr ""
+
+#: ../../../glossary.md:1045
+msgid ""
+"{ref}`Gitolite <install-gitolite>` is a tool installed on a central server "
+"for managing git repositories and controlling access to them, all via the "
+"command line. The central server becomes a git server."
+msgstr ""
+
+#: ../../../glossary.md:1050 ../../../glossary.md:1174
+msgid "Backups and version control"
+msgstr ""
+
+#: ../../../glossary.md:66
+msgid "GKE"
+msgstr ""
+
+#: ../../../glossary.md:67
+msgid "Google Kubernetes Engine"
+msgstr ""
+
+#: ../../../glossary.md:1054
+msgid "GKE is a managed Kubernetes service provided by Google cloud."
+msgstr ""
+
+#: ../../../glossary.md:70
+msgid "GL"
+msgstr ""
+
+#: ../../../glossary.md:71
+msgid "Graphics Library"
+msgstr ""
+
+#: ../../../glossary.md:1058
+msgid ""
+"A GL is an {term}`API` for interacting with a graphics card, enabling it to "
+"perform better rendering."
+msgstr ""
+
+#: ../../../glossary.md:1062
+msgid "Graphics"
+msgstr ""
+
+#: ../../../glossary.md:78
+msgid "GNU"
+msgstr ""
+
+#: ../../../glossary.md:79
+msgid "GNU's Not Unix"
+msgstr ""
+
+#: ../../../glossary.md:1066
+msgid ""
+"A recursive acronym, GNU, is an operating system containing several free "
+"software packages. It can be used in combination with the Linux kernel."
+msgstr ""
+
+#: ../../../glossary.md:83
+msgid "GnuTLS"
+msgstr ""
+
+#: ../../../glossary.md:84
+msgid "GNU's Not Unix Transport Layer Security"
+msgstr ""
+
+#: ../../../glossary.md:1071
+msgid ""
+"GnuTLS is a GNU software package that secures data-in-transit by "
+"implementing the {term}`SSL`, {term}`TLS` and {term}`DTLS` protocol."
+msgstr ""
+
+#: ../../../glossary.md:1075
+msgid "Cryptography, Web services, OpenLDAP"
+msgstr ""
+
+#: ../../../glossary.md:91
+msgid "GPG"
+msgstr ""
+
+#: ../../../glossary.md:92
+msgid "GNU Privacy Guard"
+msgstr ""
+
+#: ../../../glossary.md:1079
+msgid ""
+"GPG is a GNU software package that secures data-at-rest before sending it to "
+"a recipient."
+msgstr ""
+
+#: ../../../glossary.md:1083
+msgid "Security, Cryptography"
+msgstr ""
+
+#: ../../../glossary.md:99
+msgid "GPS"
+msgstr ""
+
+#: ../../../glossary.md:100
+msgid "Global Positioning System"
+msgstr ""
+
+#: ../../../glossary.md:1087
+msgid ""
+"GPS is a collection of satellites that provides accurate time using radio "
+"signals from their atomic clocks. A GPS receiver plugged into a computer can "
+"sync with these satellites and generate {term}`PPS` signal, which delivers "
+"ultra-accurate time that applications can use as a time source."
+msgstr ""
+
+#: ../../../glossary.md:109
+msgid "GPSD"
+msgstr ""
+
+#: ../../../glossary.md:110
+msgid "GPS daemon"
+msgstr ""
+
+#: ../../../glossary.md:1097
+msgid ""
+"This reads data from a GPS receiver and makes it available as a shared "
+"resource to multiple applications (e.g., {term}`Chrony`) to use for precise "
+"time synchronization."
+msgstr ""
+
+#: ../../../glossary.md:118
+msgid "GPT"
+msgstr ""
+
+#: ../../../glossary.md:119
+msgid "GUID Partition Table"
+msgstr ""
+
+#: ../../../glossary.md:1106
+msgid ""
+"A data structure used to describe partitioning of a block storage device."
+msgstr ""
+
+#: ../../../glossary.md:122
+msgid "GPU"
+msgstr ""
+
+#: ../../../glossary.md:123
+msgid "Graphics Processing Unit"
+msgstr ""
+
+#: ../../../glossary.md:1110
+msgid ""
+"A GPU enhances graphics rendering for a computer and any virtual machines "
+"running inside of it."
+msgstr ""
+
+#: ../../../glossary.md:1114
+msgid "Graphics, Virtualisation and containers"
+msgstr ""
+
+#: ../../../glossary.md:130
+msgid "Graylog"
+msgstr ""
+
+#: ../../../glossary.md:1117
+msgid ""
+"A data collector platform for storing, analysing, and interpreting logs. "
+"These logs are received from a {term}`gelf` logging driver in Docker."
+msgstr ""
+
+#: ../../../glossary.md:137
+msgid "GPO"
+msgstr ""
+
+#: ../../../glossary.md:138
+msgid "Group Policy Object"
+msgstr ""
+
+#: ../../../glossary.md:1125
+msgid ""
+"A set of configuration rules used to manage and enforce security and system "
+"behaviours across users or computers within an Active Directory (AD) object."
+msgstr ""
+
+#: ../../../glossary.md:1129
+msgid "Active Directory integration"
+msgstr ""
+
+#: ../../../glossary.md:145
+msgid "GRUB"
+msgstr ""
+
+#: ../../../glossary.md:146
+msgid "GRand Unified Bootloader"
+msgstr ""
+
+#: ../../../glossary.md:149
+msgid "GSSAPI"
+msgstr ""
+
+#: ../../../glossary.md:150
+msgid "Generic Security Services Application Program Interface"
+msgstr ""
+
+#: ../../../glossary.md:1137
+msgid ""
+"GSSAPI is a vendor-agnostic {term}`API` that uses an existing communication "
+"protocol to establish a secure communication between applications. It does "
+"this securely by verifying user credentials, ensuring that data being "
+"transmitted remains unchanged, preventing unauthorized access, and securely "
+"negotiating encryption keys."
+msgstr ""
+
+#: ../../../glossary.md:1144
+msgid "Cryptography"
+msgstr ""
+
+#: ../../../glossary.md:160
+msgid "GTK"
+msgstr ""
+
+#: ../../../glossary.md:161
+msgid "GIMP Toolkit"
+msgstr ""
+
+#: ../../../glossary.md:1148
+msgid ""
+"GTK is a library used to create {term}`graphical user interfaces (GUIs) "
+"<GUI>`. It provides a visual interface for interacting with the Bacula "
+"Director when managing backup-related operations."
+msgstr ""
+
+#: ../../../glossary.md:1153
+msgid "Graphics, Backups and version control"
+msgstr ""
+
+#: ../../../glossary.md:169
+msgid "GUI"
+msgstr ""
+
+#: ../../../glossary.md:170
+msgid "Graphical User Interface"
+msgstr ""
+
+#: ../../../glossary.md:1157
+msgid ""
+"A GUI is a visual representation of operations within a computer. It is "
+"usually represented as icons rather than text only."
+msgstr ""
+
+#: ../../../glossary.md:174
+msgid "GZIP"
+msgstr ""
+
+#: ../../../glossary.md:175
+msgid "GNU Zip"
+msgstr ""
+
+#: ../../../glossary.md:1162
+msgid ""
+"GZIP is a {term}`GNU` software package used to reduce the file size of a "
+"backup."
+msgstr ""
+
+#: ../../../glossary.md:1165
+msgid ""
+"When applied directly to files, it replaces the original file type with a "
+"`.gz` type."
+msgstr ""
+
+#: ../../../glossary.md:1167
+msgid ""
+"When used in Bacula's {term}`fileset`, it reduces the storage size of backed-"
+"up directories within Bacula's storage volumes."
+msgstr ""
+
+#: ../../../glossary.md:1169
+msgid ""
+"When used to reduce the size of a folder, it works in combination with a "
+"`tar` tool which first combines multiple files into a single archive, before "
+"applying GZIP's size-reduction technique."
+msgstr ""
+
+#: ../../../glossary.md:1181
+msgid "H"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "HA"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "High Availability"
+msgstr ""
+
+#: ../../../glossary.md:1186
+msgid ""
+"HA is the process of ensuring that a system is always up. To achieve this, a "
+"redundant system is set up that either takes over when the main system is "
+"down or runs alongside the main system to load-balance the workload."
+msgstr ""
+
+#: ../../../glossary.md:1191
+msgid "High availability"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "HBA"
+msgstr ""
+
+#: ../../../glossary.md:10
+msgid "Host Bus Adapter"
+msgstr ""
+
+#: ../../../glossary.md:1195
+msgid "HBAs are interface cards that connect a server to a storage device."
+msgstr ""
+
+#: ../../../glossary.md:1198
+msgid "Device mapper multipathing"
+msgstr ""
+
+#: ../../../glossary.md:16
+msgid "HMAC"
+msgstr ""
+
+#: ../../../glossary.md:17
+msgid "Hash-based Message Authentication Code"
+msgstr ""
+
+#: ../../../glossary.md:1202
+msgid ""
+"A HMAC is a type of {term}`Message Authentication Code <MAC>`. While a "
+"general MAC may use various techniques during combination, HMAC follows a "
+"structured way. When a message and its HMAC are sent, the receiver verifies "
+"the integrity by computing the HMAC again -- if the message is altered, the "
+"value will differ."
+msgstr ""
+
+#: ../../../glossary.md:27
+msgid "HMC"
+msgstr ""
+
+#: ../../../glossary.md:28
+msgid "Hardware Management Console"
+msgstr ""
+
+#: ../../../glossary.md:1213
+msgid ""
+"A HMC is used to manage IBM servers. It can handle tasks like configuring "
+"network settings, loading Ubuntu installation files and installing the {term}"
+"`OS`."
+msgstr ""
+
+#: ../../../glossary.md:33
+msgid "hostgroup"
+msgstr ""
+
+#: ../../../glossary.md:1218
+msgid "A group of backend web or database servers with similar configurations."
+msgstr ""
+
+#: ../../../glossary.md:1221
+msgid "Observability"
+msgstr ""
+
+#: ../../../glossary.md:39
+msgid "hostname"
+msgstr ""
+
+#: ../../../glossary.md:1224
+msgid ""
+"A hostname identifies a server using a word rather than an {term}`IP "
+"address`. This makes it easier to remember."
+msgstr ""
+
+#: ../../../glossary.md:43
+msgid "HOTP"
+msgstr ""
+
+#: ../../../glossary.md:44
+msgid "HMAC-based One-Time Password"
+msgstr ""
+
+#: ../../../glossary.md:1229
+msgid ""
+"HOTP generates a one-time password by using the {term}`HMAC` algorithm in "
+"combination with a counter. When a client presents the {term}`OTP`, the "
+"server compares it with OTPs generated within a specific counter window to "
+"find a match."
+msgstr ""
+
+#: ../../../glossary.md:50
+msgid "hotplug"
+msgstr ""
+
+#: ../../../glossary.md:1235
+msgid ""
+"The process of adding or removing a device (USB, disks, etc.) while a "
+"virtual machine is running."
+msgstr ""
+
+#: ../../../glossary.md:54
+msgid "HPB"
+msgstr ""
+
+#: ../../../glossary.md:55
+msgid "Host Physical Bits"
+msgstr ""
+
+#: ../../../glossary.md:1240
+msgid ""
+"HPB are appended to the name of an Ubuntu machine type. It signifies that a "
+"virtual machine will use the same number of bits the host {term}`CPU` uses "
+"to point to physical memory."
+msgstr ""
+
+#: ../../../glossary.md:60
+msgid "HPC"
+msgstr ""
+
+#: ../../../glossary.md:61
+msgid "High Performance Computing"
+msgstr ""
+
+#: ../../../glossary.md:1246
+msgid ""
+"HPC is the use of multiple servers to improve the performance of a task."
+msgstr ""
+
+#: ../../../glossary.md:64
+msgid "HSG"
+msgstr ""
+
+#: ../../../glossary.md:65
+msgid "High-availability Storage Group"
+msgstr ""
+
+#: ../../../glossary.md:68
+msgid "HSV"
+msgstr ""
+
+#: ../../../glossary.md:69
+msgid "Highly-available Storage Virtualization"
+msgstr ""
+
+#: ../../../glossary.md:72
+msgid "HTCP"
+msgstr ""
+
+#: ../../../glossary.md:73
+msgid "Hyper Text Caching Protocol"
+msgstr ""
+
+#: ../../../glossary.md:1258
+msgid ""
+"A protocol for querying, monitoring and managing {term}`HTTP` caches. It is "
+"described in detail in [RFC2756](https://www.rfc-editor.org/info/rfc2756/)"
+msgstr ""
+
+#: ../../../glossary.md:76
+msgid "HTML"
+msgstr ""
+
+#: ../../../glossary.md:77
+msgid "HyperText Markup Language"
+msgstr ""
+
+#: ../../../glossary.md:1262
+msgid ""
+"A language for adding display and formatting information to text that is "
+"intended for display in web browsers. It is standardized by the Web "
+"Hypertext Application Technology Working Group (WHATWG) at [HTML Living "
+"Standard](https://html.spec.whatwg.org/multipage/)."
+msgstr ""
+
+#: ../../../glossary.md:81
+msgid "HTTP"
+msgstr ""
+
+#: ../../../glossary.md:82
+msgid "HyperText Transfer Protocol"
+msgstr ""
+
+#: ../../../glossary.md:1267
+msgid ""
+"A protocol for transferring {term}`HyperText Markup Language (HTML) <HTML>` "
+"documents between web servers and web clients (typically web browsers). It "
+"defined by a number of {term}`IETF Request for Comment (RFC) <RFC>` "
+"documents, available at [HTTP Documentation](https://httpwg.org/specs/)."
+msgstr ""
+
+#: ../../../glossary.md:85
+msgid "HTTPD"
+msgstr ""
+
+#: ../../../glossary.md:86
+msgid "HyperText Transfer Protocol Daemon"
+msgstr ""
+
+#: ../../../glossary.md:1271
+msgid ""
+"A server process that serves {term}`HTML` documents to client applications "
+"(typically web browsers) according to the {term}`HTTP` protocol."
+msgstr ""
+
+#: ../../../glossary.md:89
+msgid "HTTPS"
+msgstr ""
+
+#: ../../../glossary.md:90
+msgid "HyperText Transfer Protocol Secure"
+msgstr ""
+
+#: ../../../glossary.md:1275
+msgid ""
+"An extension to the {term}`HTTP` protocol to implement encryption between "
+"web servers and clients. It is implemented using {term}`TLS`."
+msgstr ""
+
+#: ../../../glossary.md:93
+msgid "hugepage"
+msgstr ""
+
+#: ../../../glossary.md:1278
+msgid ""
+"A hugepage increases the page size on a host, and as a result, when virtual "
+"memory is allocated to an application, there are fewer page table entries "
+"required to map the virtual memory to physical memory. The page table "
+"entries are stored in Random Access Memory (RAM) and cached in the {term}"
+"`Translation Lookaside Buffer (TLB) <TLB>`."
+msgstr ""
+
+#: ../../../glossary.md:96
+msgid "HWE"
+msgstr ""
+
+#: ../../../glossary.md:97
+msgid "Hardware Enablement"
+msgstr ""
+
+#: ../../../glossary.md:1289
+msgid "I"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "ICMP"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Internet Control Message Protocol"
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "ICP"
+msgstr ""
+
+#: ../../../glossary.md:5
+msgid "Internet Cache Protocol"
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "IDENT"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "Identification Protocol"
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "IMAP"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "Internet Messages Access Protocol"
+msgstr ""
+
+#: ../../../glossary.md:16
+msgid "init"
+msgstr ""
+
+#: ../../../glossary.md:17
+msgid "initialization"
+msgstr ""
+
+#: ../../../glossary.md:20
+msgid "initramfs"
+msgstr ""
+
+#: ../../../glossary.md:21
+msgid "Initial RAM Filesystem"
+msgstr ""
+
+#: ../../../glossary.md:1314
+msgid "Ephemeral filesystem used by the kernel during the boot process."
+msgstr ""
+
+#: ../../../glossary.md:24
+msgid "Intel-TDX"
+msgstr ""
+
+#: ../../../glossary.md:25
+msgid "Intel Trust Domain Extensions"
+msgstr ""
+
+#: ../../../glossary.md:1318
+msgid ""
+"Intel-TDX is a hardware-based confidential computing technology that creates "
+"isolated execution environments called Trust Domains (TDs) for virtual "
+"machines. It provides memory encryption, CPU state protection, and integrity "
+"verification to protect guest VMs from unauthorized access by the host and "
+"hypervisor. TDX is available on 4th generation Intel Xeon Scalable "
+"processors and later."
+msgstr ""
+
+#: ../../../glossary.md:35
+msgid "I/O"
+msgstr ""
+
+#: ../../../glossary.md:36
+msgid "Input/Output"
+msgstr ""
+
+#: ../../../glossary.md:39
+msgid "IOMMU"
+msgstr ""
+
+#: ../../../glossary.md:40
+msgid "Input-Output Memory Management Unit"
+msgstr ""
+
+#: ../../../glossary.md:43
+msgid "IoT"
+msgstr ""
+
+#: ../../../glossary.md:44
+msgid "Internet of Things"
+msgstr ""
+
+#: ../../../glossary.md:47
+msgid "IP"
+msgstr ""
+
+#: ../../../glossary.md:48
+msgid "Internet Protocol"
+msgstr ""
+
+#: ../../../glossary.md:1341
+msgid ""
+"IP is a connectionless network protocol responsible for routing packets "
+"across networks. It uses the IP {term}`datagram <Datagram>` as its basic "
+"unit of network information."
+msgstr ""
+
+#: ../../../glossary.md:1346 ../../../glossary.md:1356
+msgid "{ref}`networking-key-concepts`"
+msgstr ""
+
+#: ../../../glossary.md:59
+msgid "IP address"
+msgstr ""
+
+#: ../../../glossary.md:1352
+msgid ""
+"An IP address is a unique numerical identifier for a device on a network. "
+"Common versions include IPv4 (32-bit, i.e. 192.168.1.1) and IPv6 (128-bit)."
+msgstr ""
+
+#: ../../../glossary.md:69
+msgid "IPC"
+msgstr ""
+
+#: ../../../glossary.md:70
+msgid "Inter-Process Communication"
+msgstr ""
+
+#: ../../../glossary.md:73
+msgid "IPL"
+msgstr ""
+
+#: ../../../glossary.md:74
+msgid "Initial Program Load"
+msgstr ""
+
+#: ../../../glossary.md:77
+msgid "IPMI"
+msgstr ""
+
+#: ../../../glossary.md:78
+msgid "Intelligent Platform Management Interface"
+msgstr ""
+
+#: ../../../glossary.md:81
+msgid "IPP"
+msgstr ""
+
+#: ../../../glossary.md:82
+msgid "Internet Printing Protocol"
+msgstr ""
+
+#: ../../../glossary.md:85
+msgid "IPSec"
+msgstr ""
+
+#: ../../../glossary.md:86
+msgid "Internet Protocol Security"
+msgstr ""
+
+#: ../../../glossary.md:89
+msgid "IPVS"
+msgstr ""
+
+#: ../../../glossary.md:90
+msgid "IP Virtual Server"
+msgstr ""
+
+#: ../../../glossary.md:93
+msgid "IQN"
+msgstr ""
+
+#: ../../../glossary.md:94
+msgid "iSCSI Qualified Name"
+msgstr ""
+
+#: ../../../glossary.md:97
+msgid "IRC"
+msgstr ""
+
+#: ../../../glossary.md:98
+msgid "Internet Relay Chat"
+msgstr ""
+
+#: ../../../glossary.md:101
+msgid "IRQ"
+msgstr ""
+
+#: ../../../glossary.md:102
+msgid "Interrupt Request"
+msgstr ""
+
+#: ../../../glossary.md:1395
+msgid ""
+"A hardware signal sent to the processor that temporarily stops a running "
+"program and allows a special program, an interrupt handler, to run instead. "
+"Hardware interrupts are used to handle events such as receiving data from a "
+"network card, key presses, or mouse movements."
+msgstr ""
+
+#: ../../../glossary.md:108
+msgid "ISC"
+msgstr ""
+
+#: ../../../glossary.md:109
+msgid "Internet Systems Consortium"
+msgstr ""
+
+#: ../../../glossary.md:112
+msgid "iSCSI"
+msgstr ""
+
+#: ../../../glossary.md:113
+msgid "Internet Small Computer System Interface"
+msgstr ""
+
+#: ../../../glossary.md:1406
+msgid ""
+"iSCSI is a storage protocol that carries {term}`SCSI` commands over a TCP/IP "
+"network, providing access to remote storage devices as if they were locally "
+"attached."
+msgstr ""
+
+#: ../../../glossary.md:1411
+msgid "{ref}`iscsi-initiator-or-client`"
+msgstr ""
+
+#: ../../../glossary.md:125
+msgid "ISO"
+msgstr ""
+
+#: ../../../glossary.md:126
+msgid "International Organization for Standardization"
+msgstr ""
+
+#: ../../../glossary.md:129
+msgid "ISP"
+msgstr ""
+
+#: ../../../glossary.md:130
+msgid "Internet Service Provider"
+msgstr ""
+
+#: ../../../glossary.md:1430
+msgid "J"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "jitter"
+msgstr ""
+
+#: ../../../glossary.md:1434
+msgid ""
+"Jitter is the variation in delay or latency between when data packets are "
+"sent and when they are received over a network, causing irregular arrival "
+"times at the destination. This variation is often caused by network "
+"congestion, packet loss, poor hardware performance or differences in the "
+"path packets take."
+msgstr ""
+
+#: ../../../glossary.md:10
+msgid "journald"
+msgstr ""
+
+#: ../../../glossary.md:1444
+msgid ""
+"journald, also known as systemd-journald, is a logging service developed by "
+"the {term}`systemd` project as part of the systemd suite. It collects and "
+"stores log messages from various sources, including systemd services, kernel "
+"messages, system logs, and application logs. journald stores logs in a "
+"binary format offering advantages, such as storage efficiency, "
+"searchability, and most especially structured logging. In containerized "
+"systems like Docker, it functions as a logging driver for containers."
+msgstr ""
+
+#: ../../../glossary.md:1454
+msgid "The {manpage}`journald.conf(5)` manual page"
+msgstr ""
+
+#: ../../../glossary.md:1455
+msgid ""
+"[Docker journald documentation](https://docs.docker.com/engine/logging/"
+"drivers/journald/) for details on using journald as a logging driver"
+msgstr ""
+
+#: ../../../glossary.md:1458
+msgid "Logging, Observability"
+msgstr ""
+
+#: ../../../glossary.md:27
+msgid "JSON"
+msgstr ""
+
+#: ../../../glossary.md:28
+msgid "JavaScript Object Notation"
+msgstr ""
+
+#: ../../../glossary.md:1462
+msgid ""
+"This is a language-independent text format that uses conventions familiar to "
+"programmers of the C-family of languages, including C, C++, C#, Java, "
+"JavaScript, Perl, Python, and many others. Due to its simplicity, it is an "
+"ideal lightweight data interchange language."
+msgstr ""
+
+#: ../../../glossary.md:1468
+msgid "[The JSON website](https://www.json.org/json-en.html)"
+msgstr ""
+
+#: ../../../glossary.md:1475
+msgid "K"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "KDC"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Key Distribution Center"
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "keepalive"
+msgstr ""
+
+#: ../../../glossary.md:7
+msgid "kernel ring buffer"
+msgstr ""
+
+#: ../../../glossary.md:1486
+msgid ""
+"The kernel ring buffer is maintained by the kernel and stores information "
+"about kernel events. It can be used for troubleshooting by a system "
+"administrator, using a tool like `dmesg` to view the contents."
+msgstr ""
+
+#: ../../../glossary.md:10
+msgid "Kerberos"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "keypair"
+msgstr ""
+
+#: ../../../glossary.md:16
+msgid "keyring"
+msgstr ""
+
+#: ../../../glossary.md:19
+msgid "keysalt"
+msgstr ""
+
+#: ../../../glossary.md:22
+msgid "keyservers"
+msgstr ""
+
+#: ../../../glossary.md:25
+msgid "keytab"
+msgstr ""
+
+#: ../../../glossary.md:28
+msgid "keytool"
+msgstr ""
+
+#: ../../../glossary.md:31
+msgid "KVM"
+msgstr ""
+
+#: ../../../glossary.md:32
+msgid "Kernel-based Virtual Machine"
+msgstr ""
+
+#: ../../../glossary.md:1518
+msgid "L"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "LAN"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Local Area Network"
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "LDAP"
+msgstr ""
+
+#: ../../../glossary.md:5
+msgid "Lightweight Directory Access Protocol"
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "LDIF"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "LDAP Data Interchange Format"
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "lightervisor"
+msgstr ""
+
+#: ../../../glossary.md:15
+msgid "LinuxONE"
+msgstr ""
+
+#: ../../../glossary.md:1537
+msgid "IBM Linux-only enterprise server platform."
+msgstr ""
+
+#: ../../../glossary.md:18
+msgid "Load-balancing"
+msgstr ""
+
+#: ../../../glossary.md:21
+msgid "localhost"
+msgstr ""
+
+#: ../../../glossary.md:1543
+msgid ""
+"localhost is a {term}`hostname` that points back to the machine itself using "
+"the loopback network interface. It is used to access services running "
+"locally without the need for an external network. The reserved {term}`IP "
+"address` for this is 127.0.0.1 (IPv4)."
+msgstr ""
+
+#: ../../../glossary.md:30
+msgid "Log files"
+msgstr ""
+
+#: ../../../glossary.md:33
+msgid "Logstash"
+msgstr ""
+
+#: ../../../glossary.md:36
+msgid "Logwatch"
+msgstr ""
+
+#: ../../../glossary.md:39
+msgid "LPAR"
+msgstr ""
+
+#: ../../../glossary.md:40
+msgid "Logical Partition"
+msgstr ""
+
+#: ../../../glossary.md:43
+msgid "LSI"
+msgstr ""
+
+#: ../../../glossary.md:44
+msgid "Logic Systems Incorporated"
+msgstr ""
+
+#: ../../../glossary.md:47
+msgid "LTS"
+msgstr ""
+
+#: ../../../glossary.md:48
+msgid "Long-Term Support"
+msgstr ""
+
+#: ../../../glossary.md:1570
+msgid ""
+"LTS is a release policy that provides a stable version of a product for an "
+"extended period of time. For example, Ubuntu LTS releases receive 5 years of "
+"standard support, including security patches, bug fixes and hardware "
+"compatibility updates, prioritizing stability over newer package versions."
+msgstr ""
+
+#: ../../../glossary.md:1576
+msgid ""
+"[Ubuntu Releases](https://documentation.ubuntu.com/project/release-team/"
+"ubuntu-releases/)"
+msgstr ""
+
+#: ../../../glossary.md:57
+msgid "LU"
+msgstr ""
+
+#: ../../../glossary.md:58
+msgid "Logical Unit"
+msgstr ""
+
+#: ../../../glossary.md:61
+msgid "LUA"
+msgstr ""
+
+#: ../../../glossary.md:62
+msgid "Lua Scripting Language"
+msgstr ""
+
+#: ../../../glossary.md:65
+msgid "LUKS"
+msgstr ""
+
+#: ../../../glossary.md:66
+msgid "Linux Unified Key Setup"
+msgstr ""
+
+#: ../../../glossary.md:1588
+msgid ""
+"LUKS is an open specification for Linux block-device encryption. It defines "
+"how encrypted volumes store metadata and keyslots."
+msgstr ""
+
+#: ../../../glossary.md:70
+msgid "LUN"
+msgstr ""
+
+#: ../../../glossary.md:71
+msgid "Logical Unit Number"
+msgstr ""
+
+#: ../../../glossary.md:74
+msgid "LV"
+msgstr ""
+
+#: ../../../glossary.md:75
+msgid "Logical Volume"
+msgstr ""
+
+#: ../../../glossary.md:78
+msgid "LVM"
+msgstr ""
+
+#: ../../../glossary.md:79
+msgid "Logical Volume Manager"
+msgstr ""
+
+#: ../../../glossary.md:1601
+msgid ""
+"A storage management framework in Linux that provides a layer of abstraction "
+"over physical storage devices. It allows disks or partitions to be pooled "
+"into a single storage space, enabling the creation of flexible logical "
+"volumes that can be easily resized or moved."
+msgstr ""
+
+#: ../../../glossary.md:85
+msgid "LXC"
+msgstr ""
+
+#: ../../../glossary.md:86
+msgid "Linux Containers"
+msgstr ""
+
+#: ../../../glossary.md:89
+msgid "LXD"
+msgstr ""
+
+#: ../../../glossary.md:90
+msgid "Linux Container Daemon"
+msgstr ""
+
+#: ../../../glossary.md:1619
+msgid "M"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "MAAS"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Metal as a Service"
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "MAC"
+msgstr ""
+
+#: ../../../glossary.md:5
+msgid "Message Authentication Code"
+msgstr ""
+
+#: ../../../glossary.md:1628
+msgid ""
+"A MAC verifies that a message hasn't been modified during transmission by "
+"combining a shared secret key between the sender and receiver, and a hash "
+"function."
+msgstr ""
+
+#: ../../../glossary.md:10
+msgid "MAC address"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "{spellexception}`manpage`"
+msgstr ""
+
+#: ../../../glossary.md:14
+msgid "manual page"
+msgstr ""
+
+#: ../../../glossary.md:17
+msgid "MBR"
+msgstr ""
+
+#: ../../../glossary.md:18
+msgid "{spellexception}`Master` Boot Record"
+msgstr ""
+
+#: ../../../glossary.md:1641
+msgid ""
+"In older, BIOS-based systems, the MBR stores the initial bootloader code."
+msgstr ""
+
+#: ../../../glossary.md:21
+msgid "MCE"
+msgstr ""
+
+#: ../../../glossary.md:22
+msgid "Machine Check Exception"
+msgstr ""
+
+#: ../../../glossary.md:25
+msgid "MD5"
+msgstr ""
+
+#: ../../../glossary.md:26
+msgid "Message Digest Algorithm 5"
+msgstr ""
+
+#: ../../../glossary.md:1649
+msgid "A cryptographic hash function producing a 128-bit checksum."
+msgstr ""
+
+#: ../../../glossary.md:29
+msgid "MDA"
+msgstr ""
+
+#: ../../../glossary.md:30
+msgid "Mail Delivery Agent"
+msgstr ""
+
+#: ../../../glossary.md:33
+msgid "`mdev`"
+msgstr ""
+
+#: ../../../glossary.md:34
+msgid "Minimal Device Manager"
+msgstr ""
+
+#: ../../../glossary.md:37
+msgid "metapackage"
+msgstr ""
+
+#: ../../../glossary.md:40
+msgid "METAR"
+msgstr ""
+
+#: ../../../glossary.md:41
+msgid "Meteorological Aerodrome Report"
+msgstr ""
+
+#: ../../../glossary.md:44
+msgid "microservices"
+msgstr ""
+
+#: ../../../glossary.md:47
+msgid "microVMs"
+msgstr ""
+
+#: ../../../glossary.md:50
+msgid "MOTD"
+msgstr ""
+
+#: ../../../glossary.md:51
+msgid "Message of the Day"
+msgstr ""
+
+#: ../../../glossary.md:54
+msgid "mount points"
+msgstr ""
+
+#: ../../../glossary.md:57
+msgid "MPIO"
+msgstr ""
+
+#: ../../../glossary.md:58
+msgid "Multipath Input/Output"
+msgstr ""
+
+#: ../../../glossary.md:61
+msgid "MSA"
+msgstr ""
+
+#: ../../../glossary.md:62
+msgid "Modular Smart Array"
+msgstr ""
+
+#: ../../../glossary.md:65
+msgid "MTA"
+msgstr ""
+
+#: ../../../glossary.md:66
+msgid "Mail Transfer Agent"
+msgstr ""
+
+#: ../../../glossary.md:69
+msgid "MTU"
+msgstr ""
+
+#: ../../../glossary.md:70
+msgid "Maximum Transmission Unit"
+msgstr ""
+
+#: ../../../glossary.md:73
+msgid "MUA"
+msgstr ""
+
+#: ../../../glossary.md:74
+msgid "Mail User Agent"
+msgstr ""
+
+#: ../../../glossary.md:77
+msgid "Multipass"
+msgstr ""
+
+#: ../../../glossary.md:80
+msgid "Multipath"
+msgstr ""
+
+#: ../../../glossary.md:83
+msgid "Multiview"
+msgstr ""
+
+#: ../../../glossary.md:86
+msgid "MySQL"
+msgstr ""
+
+#: ../../../glossary.md:1716
+msgid "N"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "nameserver"
+msgstr ""
+
+#: ../../../glossary.md:3
+msgid "namespace"
+msgstr ""
+
+#: ../../../glossary.md:6
+msgid "NAS"
+msgstr ""
+
+#: ../../../glossary.md:7
+msgid "Network Attached Storage"
+msgstr ""
+
+#: ../../../glossary.md:1727
+msgid ""
+"NAS is a file-level computer data storage server connected to a computer "
+"network providing data access to a heterogeneous group of clients. In this "
+"context, the term \"NAS\" can refer to both the technology and systems "
+"involved, and a specialized computer appliance device unit built for such "
+"functionality, a NAS appliance or NAS box."
+msgstr ""
+
+#: ../../../glossary.md:1730
+msgid "{term}`DAS`"
+msgstr ""
+
+#: ../../../glossary.md:14
+msgid "NAT"
+msgstr ""
+
+#: ../../../glossary.md:15
+msgid "Network Address Translation"
+msgstr ""
+
+#: ../../../glossary.md:18
+msgid "Netboot"
+msgstr ""
+
+#: ../../../glossary.md:21
+msgid "Netfilter"
+msgstr ""
+
+#: ../../../glossary.md:24
+msgid "Netplan"
+msgstr ""
+
+#: ../../../glossary.md:27
+msgid "NFS"
+msgstr ""
+
+#: ../../../glossary.md:28
+msgid "Network File System"
+msgstr ""
+
+#: ../../../glossary.md:31
+msgid "NFV"
+msgstr ""
+
+#: ../../../glossary.md:32
+msgid "Network Functions Virtualization"
+msgstr ""
+
+#: ../../../glossary.md:35
+msgid "nginx"
+msgstr ""
+
+#: ../../../glossary.md:38
+msgid "NIC"
+msgstr ""
+
+#: ../../../glossary.md:39
+msgid "Network Interface Card"
+msgstr ""
+
+#: ../../../glossary.md:42
+msgid "NIS"
+msgstr ""
+
+#: ../../../glossary.md:43
+msgid "Network Information Service"
+msgstr ""
+
+#: ../../../glossary.md:46
+msgid "NMI"
+msgstr ""
+
+#: ../../../glossary.md:47
+msgid "Non-Maskable Interrupt"
+msgstr ""
+
+#: ../../../glossary.md:50
+msgid "NRPE"
+msgstr ""
+
+#: ../../../glossary.md:51
+msgid "Nagios Remote Plugin Executor"
+msgstr ""
+
+#: ../../../glossary.md:54
+msgid "NSCQ"
+msgstr ""
+
+#: ../../../glossary.md:55
+msgid "Network System Configuration Queue"
+msgstr ""
+
+#: ../../../glossary.md:58
+msgid "NSS"
+msgstr ""
+
+#: ../../../glossary.md:59
+msgid "Name Service Switch"
+msgstr ""
+
+#: ../../../glossary.md:62
+msgid "NTP"
+msgstr ""
+
+#: ../../../glossary.md:63
+msgid "Network Time Protocol"
+msgstr ""
+
+#: ../../../glossary.md:66
+msgid "NTS"
+msgstr ""
+
+#: ../../../glossary.md:67
+msgid "Network Time Security"
+msgstr ""
+
+#: ../../../glossary.md:70
+msgid "NUMA"
+msgstr ""
+
+#: ../../../glossary.md:71
+msgid "Non-Uniform Memory Access"
+msgstr ""
+
+#: ../../../glossary.md:1791
+msgid ""
+"A memory architecture where processors and system memory are grouped into "
+"nodes. A CPU can access memory on remote nodes, but at higher latency than "
+"local memory. See {ref}`perf-tune-affinity-numa` for tools that inspect and "
+"configure this placement."
+msgstr ""
+
+#: ../../../glossary.md:77
+msgid "Nvidia"
+msgstr ""
+
+#: ../../../glossary.md:80
+msgid "NVMe"
+msgstr ""
+
+#: ../../../glossary.md:81
+msgid "Non-Volatile Memory Express"
+msgstr ""
+
+#: ../../../glossary.md:84
+msgid "NVRAM"
+msgstr ""
+
+#: ../../../glossary.md:85
+msgid "Non-Volative Random Access Memory"
+msgstr ""
+
+#: ../../../glossary.md:88
+msgid "NVSwitch"
+msgstr ""
+
+#: ../../../glossary.md:89
+msgid "NVIDIA NVLink Switch"
+msgstr ""
+
+#: ../../../glossary.md:1816
+msgid "O"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "OCF"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Open Cluster Framework"
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "OCFS"
+msgstr ""
+
+#: ../../../glossary.md:5
+msgid "Oracle Cluster File System"
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "OCI"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "Open Container Initiative"
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "OCSP"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "Online Certificate Status Protocol"
+msgstr ""
+
+#: ../../../glossary.md:19
+msgid "OpenSC"
+msgstr ""
+
+#: ../../../glossary.md:20
+msgid "Open Smart Card"
+msgstr ""
+
+#: ../../../glossary.md:23
+msgid "OpenSSH"
+msgstr ""
+
+#: ../../../glossary.md:26
+msgid "OpenSSL"
+msgstr ""
+
+#: ../../../glossary.md:29
+msgid "OpenStack"
+msgstr ""
+
+#: ../../../glossary.md:32
+msgid "OpenSUSE"
+msgstr ""
+
+#: ../../../glossary.md:35
+msgid "OpenVPN"
+msgstr ""
+
+#: ../../../glossary.md:38
+msgid "OpenVZ"
+msgstr ""
+
+#: ../../../glossary.md:41
+msgid "OpenWRT"
+msgstr ""
+
+#: ../../../glossary.md:44
+msgid "OS"
+msgstr ""
+
+#: ../../../glossary.md:45
+msgid "Operating System"
+msgstr ""
+
+#: ../../../glossary.md:48
+msgid "OSA"
+msgstr ""
+
+#: ../../../glossary.md:49
+msgid "Open Systems Adapter"
+msgstr ""
+
+#: ../../../glossary.md:52
+msgid "OSI"
+msgstr ""
+
+#: ../../../glossary.md:53
+msgid "Open Systems Interconnection"
+msgstr ""
+
+#: ../../../glossary.md:56
+msgid "OSPF"
+msgstr ""
+
+#: ../../../glossary.md:57
+msgid "Open Shortest Path First"
+msgstr ""
+
+#: ../../../glossary.md:1877
+msgid ""
+"Open Shortest Path First (OSPF) is a widely used Interior Gateway Protocol "
+"(IGP) for IP networks, classifying as a link-state protocol that helps "
+"routers find the most efficient paths within a single Autonomous System "
+"(AS). It works by each router building a complete map (Link-State Database) "
+"of the network topology and using Dijkstra's algorithm to calculate the "
+"shortest path to all destinations, ensuring fast convergence and "
+"scalability, especially in large enterprise network."
+msgstr ""
+
+#: ../../../glossary.md:63
+msgid "OTE"
+msgstr ""
+
+#: ../../../glossary.md:64
+msgid "Operational Test and Evaluation"
+msgstr ""
+
+#: ../../../glossary.md:67
+msgid "OTP"
+msgstr ""
+
+#: ../../../glossary.md:68
+msgid "One-Time Password"
+msgstr ""
+
+#: ../../../glossary.md:71
+msgid "OU"
+msgstr ""
+
+#: ../../../glossary.md:72
+msgid "Organizational Unit"
+msgstr ""
+
+#: ../../../glossary.md:75
+msgid "OverlayFS"
+msgstr ""
+
+#: ../../../glossary.md:78
+msgid "OVS"
+msgstr ""
+
+#: ../../../glossary.md:79
+msgid "Open vSwitch"
+msgstr ""
+
+#: ../../../glossary.md:1906
+msgid "P"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "PAM"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Pluggable Authentication Module"
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "page fault"
+msgstr ""
+
+#: ../../../glossary.md:5
+msgid "page faults"
+msgstr ""
+
+#: ../../../glossary.md:1915
+msgid ""
+"An event raised by the memory management unit when a process accesses a "
+"virtual memory page not currently mapped to physical RAM. The kernel handles "
+"the fault by allocating a physical page frame, loading data from storage, or "
+"terminating an invalid access. See the [Linux kernel memory management "
+"documentation](https://docs.kernel.org/admin-guide/mm/index.html) for "
+"details."
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "passthrough"
+msgstr ""
+
+#: ../../../glossary.md:16
+msgid "PB"
+msgstr ""
+
+#: ../../../glossary.md:1926
+msgid "Petabyte (unit of measurement) 1 PB = 1024 {term}`TB`"
+msgstr ""
+
+#: ../../../glossary.md:20
+msgid "PCI"
+msgstr ""
+
+#: ../../../glossary.md:21
+msgid "Peripheral Component Interconnect"
+msgstr ""
+
+#: ../../../glossary.md:24
+msgid "PCIe"
+msgstr ""
+
+#: ../../../glossary.md:25
+msgid "Peripheral Component Interconnect Express"
+msgstr ""
+
+#: ../../../glossary.md:28
+msgid "PCS"
+msgstr ""
+
+#: ../../../glossary.md:29
+msgid "Pacemaker/Corosync Stack"
+msgstr ""
+
+#: ../../../glossary.md:32
+msgid "PDC"
+msgstr ""
+
+#: ../../../glossary.md:33
+msgid "Primary Domain Controller"
+msgstr ""
+
+#: ../../../glossary.md:36
+msgid "PEM"
+msgstr ""
+
+#: ../../../glossary.md:37
+msgid "Privacy Enhanced Mail"
+msgstr ""
+
+#: ../../../glossary.md:40
+msgid "Petitboot"
+msgstr ""
+
+#: ../../../glossary.md:43
+msgid "PgSQL"
+msgstr ""
+
+#: ../../../glossary.md:46
+msgid "PHP"
+msgstr ""
+
+#: ../../../glossary.md:47
+msgid "PHP: HyperText Preprocessor"
+msgstr ""
+
+#: ../../../glossary.md:50
+msgid "PID"
+msgstr ""
+
+#: ../../../glossary.md:51
+msgid "Process Identifier"
+msgstr ""
+
+#: ../../../glossary.md:54
+msgid "pingable"
+msgstr ""
+
+#: ../../../glossary.md:57
+msgid "PIV"
+msgstr ""
+
+#: ../../../glossary.md:58
+msgid "Personal Identity Verification"
+msgstr ""
+
+#: ../../../glossary.md:61
+msgid "PKCS"
+msgstr ""
+
+#: ../../../glossary.md:62
+msgid "Public-Key Cryptography Standards"
+msgstr ""
+
+#: ../../../glossary.md:65
+msgid "PKI"
+msgstr ""
+
+#: ../../../glossary.md:66
+msgid "Public Key Infrastructure"
+msgstr ""
+
+#: ../../../glossary.md:69
+msgid "pluggable"
+msgstr ""
+
+#: ../../../glossary.md:72
+msgid "PMD"
+msgstr ""
+
+#: ../../../glossary.md:73
+msgid "Poll Mode Driver"
+msgstr ""
+
+#: ../../../glossary.md:76
+msgid "pockets"
+msgstr ""
+
+#: ../../../glossary.md:1986
+msgid "Sub-repositories within the Ubuntu Package Archive."
+msgstr ""
+
+#: ../../../glossary.md:1989
+msgid ""
+"[Ubuntu Project: pockets](https://documentation.ubuntu.com/project/how-"
+"ubuntu-is-made/concepts/package-archive/#pockets)"
+msgstr ""
+
+#: ../../../glossary.md:82
+msgid "POSIX"
+msgstr ""
+
+#: ../../../glossary.md:83
+msgid "Portable Operating System Interface (for UNIX)"
+msgstr ""
+
+#: ../../../glossary.md:86
+msgid "POST"
+msgstr ""
+
+#: ../../../glossary.md:87
+msgid "Power-On Self-Test"
+msgstr ""
+
+#: ../../../glossary.md:1997
+msgid ""
+"A hardware check performed, by the system firmware, after the system has "
+"been powered on."
+msgstr ""
+
+#: ../../../glossary.md:90
+msgid "Postcopy"
+msgstr ""
+
+#: ../../../glossary.md:93
+msgid "Postfix"
+msgstr ""
+
+#: ../../../glossary.md:96
+msgid "PostgreSQL"
+msgstr ""
+
+#: ../../../glossary.md:99
+msgid "PostScript"
+msgstr ""
+
+#: ../../../glossary.md:102
+msgid "Power 8"
+msgstr ""
+
+#: ../../../glossary.md:103
+msgid "Power 9"
+msgstr ""
+
+#: ../../../glossary.md:2013
+msgid "IMB POWER processor architectures used in enterprise servers."
+msgstr ""
+
+#: ../../../glossary.md:106
+msgid "PowerShell"
+msgstr ""
+
+#: ../../../glossary.md:109
+msgid "PPA"
+msgstr ""
+
+#: ../../../glossary.md:110
+msgid "Personal Package Archive"
+msgstr ""
+
+#: ../../../glossary.md:113
+msgid "ppc"
+msgstr ""
+
+#: ../../../glossary.md:114
+msgid "PowerPC"
+msgstr ""
+
+#: ../../../glossary.md:117
+msgid "PPD"
+msgstr ""
+
+#: ../../../glossary.md:118
+msgid "PostScript Printer Description"
+msgstr ""
+
+#: ../../../glossary.md:121
+msgid "PPPoE"
+msgstr ""
+
+#: ../../../glossary.md:122
+msgid "Point-to-Point Protocol over Ethernet"
+msgstr ""
+
+#: ../../../glossary.md:2032
+msgid ""
+"PPPoE is a network protocol that encapsulates Point-to-Point Protocol (PPP) "
+"frames inside Ethernet frames. It is commonly used by Internet service "
+"providers to manage and authenticate broadband connections such as DSL."
+msgstr ""
+
+#: ../../../glossary.md:130
+msgid "PPS"
+msgstr ""
+
+#: ../../../glossary.md:131
+msgid "Pulse Per Second"
+msgstr ""
+
+#: ../../../glossary.md:134
+msgid "Preboot"
+msgstr ""
+
+#: ../../../glossary.md:137
+msgid "preseed"
+msgstr ""
+
+#: ../../../glossary.md:140
+msgid "Prometheus"
+msgstr ""
+
+#: ../../../glossary.md:143
+msgid "proxy"
+msgstr ""
+
+#: ../../../glossary.md:146
+msgid "PTP"
+msgstr ""
+
+#: ../../../glossary.md:147
+msgid "Precision Time Protocol"
+msgstr ""
+
+#: ../../../glossary.md:150
+msgid "PTR"
+msgstr ""
+
+#: ../../../glossary.md:151
+msgid "Pointer Record"
+msgstr ""
+
+#: ../../../glossary.md:154
+msgid "PXE"
+msgstr ""
+
+#: ../../../glossary.md:155
+msgid "Preboot Execution Environment"
+msgstr ""
+
+#: ../../../glossary.md:158
+msgid "PXELINUX"
+msgstr ""
+
+#: ../../../glossary.md:159
+msgid "PXE Linux Loader"
+msgstr ""
+
+#: ../../../glossary.md:2076
+msgid "Q"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "QA"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Quality Assurance"
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "QDevice"
+msgstr ""
+
+#: ../../../glossary.md:5
+msgid "Quorum Device"
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "QEMU"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "Quick Emulator"
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "QETH"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "QDIO Ethernet"
+msgstr ""
+
+#: ../../../glossary.md:16
+msgid "quickstart"
+msgstr ""
+
+#: ../../../glossary.md:2103
+msgid "R"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "RAM"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Random Access Memory"
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "RangeSize"
+msgstr ""
+
+#: ../../../glossary.md:7
+msgid "RDAC"
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "Redundant Disk Array Controller"
+msgstr ""
+
+#: ../../../glossary.md:11
+msgid "RDBMS"
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "Relational Database Management System"
+msgstr ""
+
+#: ../../../glossary.md:15
+msgid "RDN"
+msgstr ""
+
+#: ../../../glossary.md:16
+msgid "Relative Distinguished Name"
+msgstr ""
+
+#: ../../../glossary.md:19
+msgid "renderer"
+msgstr ""
+
+#: ../../../glossary.md:22
+msgid "REXX"
+msgstr ""
+
+#: ../../../glossary.md:23
+msgid "Restructured Extended Executor"
+msgstr ""
+
+#: ../../../glossary.md:26
+msgid "RFC"
+msgstr ""
+
+#: ../../../glossary.md:27
+msgid "Request For Comments"
+msgstr ""
+
+#: ../../../glossary.md:30
+msgid "rid"
+msgstr ""
+
+#: ../../../glossary.md:31
+msgid "Relative Identifier"
+msgstr ""
+
+#: ../../../glossary.md:34
+msgid "RIP"
+msgstr ""
+
+#: ../../../glossary.md:35
+msgid "Router Information Protocol"
+msgstr ""
+
+#: ../../../glossary.md:2142
+msgid ""
+"Routing Information Protocol (RIP) is an older, simple distance-vector "
+"routing protocol that helps routers find the best path in small networks by "
+"counting \"hops\" (routers passed), using the Bellman-Ford algorithm, and "
+"periodically sending full routing tables to neighbors, though its 15-hop "
+"limit and bandwidth usage make it outdated for large networks, with OSPF or "
+"IS-IS being modern alternatives."
+msgstr ""
+
+#: ../../../glossary.md:41
+msgid "RISC-V"
+msgstr ""
+
+#: ../../../glossary.md:42
+msgid "Reduced Instruction Set Computing - Version Five"
+msgstr ""
+
+#: ../../../glossary.md:45
+msgid "Rocks"
+msgstr ""
+
+#: ../../../glossary.md:48
+msgid "ROM"
+msgstr ""
+
+#: ../../../glossary.md:49
+msgid "Read-Only Memory"
+msgstr ""
+
+#: ../../../glossary.md:52
+msgid "rootDN"
+msgstr ""
+
+#: ../../../glossary.md:53
+msgid "Root Distinguished Name"
+msgstr ""
+
+#: ../../../glossary.md:56
+msgid "rootfs"
+msgstr ""
+
+#: ../../../glossary.md:57
+msgid "Root File System"
+msgstr ""
+
+#: ../../../glossary.md:60
+msgid "routable"
+msgstr ""
+
+#: ../../../glossary.md:63
+msgid "RSA"
+msgstr ""
+
+#: ../../../glossary.md:64
+msgid "Rivest–Shamir–Adleman"
+msgstr ""
+
+#: ../../../glossary.md:2171
+msgid "RSA is an asymmetric encryption algorithm. *Work in Progress*"
+msgstr ""
+
+#: ../../../glossary.md:68
+msgid "rsync"
+msgstr ""
+
+#: ../../../glossary.md:69
+msgid "Remote Sync"
+msgstr ""
+
+#: ../../../glossary.md:2176
+msgid ""
+"Rsync is not strictly a protocol. Rsync is a file synchronization and "
+"transfer tool. It uses port 22, when over SSH, or 873 for rsync daemon. "
+"Rsync is the most efficient tool to synchronise backup tasks because it uses "
+"the Delta Transfer Algorithm method."
+msgstr ""
+
+#: ../../../glossary.md:2179 ../../../glossary.md:2251
+#: ../../../glossary.md:2278
+msgid "{term}`FTP`"
+msgstr ""
+
+#: ../../../glossary.md:77
+msgid "RTC"
+msgstr ""
+
+#: ../../../glossary.md:78
+msgid "Real-Time Clock"
+msgstr ""
+
+#: ../../../glossary.md:81
+msgid "runtime"
+msgstr ""
+
+#: ../../../glossary.md:2195
+msgid "S"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "Samba"
+msgstr ""
+
+#: ../../../glossary.md:2199
+msgid ""
+"Open source software that implements the SMB/CIFS protocol for file and "
+"printer sharing with Windows systems."
+msgstr ""
+
+#: ../../../glossary.md:2202
+msgid "{ref}`introduction-to-samba`"
+msgstr ""
+
+#: ../../../glossary.md:6
+msgid "SAN"
+msgstr ""
+
+#: ../../../glossary.md:7
+msgid "Storage Area Network"
+msgstr ""
+
+#: ../../../glossary.md:2206
+msgid ""
+"A SAN is a dedicated network that connects servers to storage devices such "
+"as disk arrays and tape libraries. It is a specialized high-speed network "
+"that provides access to consolidated block-level data storage. It makes "
+"storage devices appear as locally attached to the operating system, even "
+"though they are on a separate network."
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "sandboxed"
+msgstr ""
+
+#: ../../../glossary.md:2212
+msgid ""
+"Sandboxed means running software in an isolated environment where it cannot "
+"affect anything outside the sandbox. Sandboxing does two things:"
+msgstr ""
+
+#: ../../../glossary.md:2215
+msgid "Isolates: The sandboxed program cannot access:"
+msgstr ""
+
+#: ../../../glossary.md:2216
+msgid "Your files (unless explicitly allowed)"
+msgstr ""
+
+#: ../../../glossary.md:2217
+msgid "Other running programs"
+msgstr ""
+
+#: ../../../glossary.md:2218
+msgid "System settings"
+msgstr ""
+
+#: ../../../glossary.md:2219
+msgid "Network resources (in some cases)"
+msgstr ""
+
+#: ../../../glossary.md:2221
+msgid ""
+"Secures: If the sandboxed program is malicious or gets compromised, the "
+"damage is contained. It cannot spread to your whole system."
+msgstr ""
+
+#: ../../../glossary.md:2224
+msgid "Virtualization and containers"
+msgstr "虛擬化與容器"
+
+#: ../../../glossary.md:28
+msgid "SANLOCK"
+msgstr ""
+
+#: ../../../glossary.md:29
+msgid "Storage Area Network Locking Daemon"
+msgstr ""
+
+#: ../../../glossary.md:2228
+msgid ""
+"SAN Locking Daemon is a lock manager designed for shared storage in {term}"
+"`SAN` environments."
+msgstr ""
+
+#: ../../../glossary.md:32
+msgid "SASL"
+msgstr ""
+
+#: ../../../glossary.md:33
+msgid "Simple Authentication and Security Layer"
+msgstr ""
+
+#: ../../../glossary.md:2232
+msgid ""
+"SASL is a framework that adds authentication and security to network "
+"protocols. SASL itself does not define how to authenticate. It defines how "
+"to negotiate and use authentication mechanisms."
+msgstr ""
+
+#: ../../../glossary.md:36
+msgid "SBD"
+msgstr ""
+
+#: ../../../glossary.md:37
+msgid "Storage-Based Death"
+msgstr ""
+
+#: ../../../glossary.md:2236
+msgid ""
+"SBD is a fencing mechanism used in high-availability (HA) Linux clusters to "
+"prevent split-brain scenarios and data corruption. SBD uses shared storage "
+"as a communication channel to coordinate cluster nodes and forcibly reboot "
+"(\"fence\") problematic nodes that might cause issues."
+msgstr ""
+
+#: ../../../glossary.md:40
+msgid "sbin"
+msgstr ""
+
+#: ../../../glossary.md:41
+msgid "System Binaries"
+msgstr ""
+
+#: ../../../glossary.md:2240
+msgid ""
+"`sbin/` is a directory in Unix/Linux systems that contains essential system "
+"administration commands and executables. It holds programs needed for system "
+"administration, booting, and repair. On many modern Linux distributions, `/"
+"sbin` is often symlinked to `/usr/sbin`, and both directories are merged as "
+"part of filesystem simplification efforts. The distinction is becoming less "
+"strict, but historically `/sbin` was for boot-essential tools."
+msgstr ""
+
+#: ../../../glossary.md:45
+msgid "schema"
+msgstr ""
+
+#: ../../../glossary.md:2244
+msgid ""
+"Schema (plural: schemas or schemata) refers to a structured framework or "
+"blueprint that defines how data is organized. The meaning varies slightly "
+"depending on context."
+msgstr ""
+
+#: ../../../glossary.md:48
+msgid "SCP"
+msgstr ""
+
+#: ../../../glossary.md:49
+msgid "Secure Copy Protocol"
+msgstr ""
+
+#: ../../../glossary.md:2248
+msgid ""
+"SCP is a network protocol for securely transferring files between computers "
+"over {term}`SSH`. SCP allows you to copy files between a local and remote "
+"host, or between two remote hosts, with encryption to protect the data "
+"during transfer."
+msgstr ""
+
+#: ../../../glossary.md:57
+msgid "Scrollback"
+msgstr ""
+
+#: ../../../glossary.md:2256
+msgid ""
+"Scrollback refers to the ability to scroll back through previous content in "
+"a terminal or console window. Scrollback is the buffer that stores older "
+"content so you can scroll up to see it. Limitations are lost on close, not "
+"infinite, and the performance may suffer if the buffer is very large."
+msgstr ""
+
+#: ../../../glossary.md:2259
+msgid "Command history"
+msgstr ""
+
+#: ../../../glossary.md:63
+msgid "SCSI"
+msgstr ""
+
+#: ../../../glossary.md:64
+msgid "Small Computer System Interface"
+msgstr ""
+
+#: ../../../glossary.md:2263
+msgid ""
+"SCSI (pronounced \"scuzzy\") is both a physical interface (cables and "
+"connectors) and a command protocol (set of standards) for communicating with "
+"storage and peripheral devices like hard drives, tape drives, and scanners. "
+"Each device gets a unique ID number (0-7 or 0-15 depending on version). The "
+"last device in a SCSI chain needs a terminator to prevent signal reflection."
+msgstr ""
+
+#: ../../../glossary.md:67
+msgid "SDN"
+msgstr ""
+
+#: ../../../glossary.md:68
+msgid "Software-Defined Networking"
+msgstr ""
+
+#: ../../../glossary.md:71
+msgid "seccomp"
+msgstr ""
+
+#: ../../../glossary.md:72
+msgid "Secure computing mode"
+msgstr ""
+
+#: ../../../glossary.md:75
+msgid "SFTP"
+msgstr ""
+
+#: ../../../glossary.md:76
+msgid "SSH File Transfer Protocol"
+msgstr ""
+
+#: ../../../glossary.md:2275
+msgid ""
+"SFTP is a secure file transfer protocol that runs over {term}`SSH`. SFTP is "
+"fully encrypted. The port used is 22."
+msgstr ""
+
+#: ../../../glossary.md:84
+msgid "SGI"
+msgstr ""
+
+#: ../../../glossary.md:85
+msgid "Silicon Graphics Inc."
+msgstr ""
+
+#: ../../../glossary.md:88
+msgid "SHA"
+msgstr ""
+
+#: ../../../glossary.md:89
+msgid "Secure Hash Algorithm"
+msgstr ""
+
+#: ../../../glossary.md:92
+msgid "sharding"
+msgstr ""
+
+#: ../../../glossary.md:95
+msgid "Shell"
+msgstr ""
+
+#: ../../../glossary.md:98
+msgid "SHM"
+msgstr ""
+
+#: ../../../glossary.md:99
+msgid "Shared Memory"
+msgstr ""
+
+#: ../../../glossary.md:102
+msgid "Shorewall"
+msgstr ""
+
+#: ../../../glossary.md:103
+msgid "Shoreline Firewall"
+msgstr ""
+
+#: ../../../glossary.md:106
+msgid "SIDs"
+msgstr ""
+
+#: ../../../glossary.md:107
+msgid "Security Identifiers"
+msgstr ""
+
+#: ../../../glossary.md:110
+msgid "SIMD"
+msgstr ""
+
+#: ../../../glossary.md:111
+msgid "Single Instruction, Multiple Data"
+msgstr ""
+
+#: ../../../glossary.md:114
+msgid "slapd"
+msgstr ""
+
+#: ../../../glossary.md:115
+msgid "Standalone LDAP Daemon"
+msgstr ""
+
+#: ../../../glossary.md:118
+msgid "SLAT"
+msgstr ""
+
+#: ../../../glossary.md:119
+msgid "Second Level Address Translation"
+msgstr ""
+
+#: ../../../glossary.md:122
+msgid "smart card"
+msgstr ""
+
+#: ../../../glossary.md:125
+msgid "SMB"
+msgstr ""
+
+#: ../../../glossary.md:126
+msgid "Server Message Block"
+msgstr ""
+
+#: ../../../glossary.md:129
+msgid "SMS"
+msgstr ""
+
+#: ../../../glossary.md:130
+msgid "Short Message Service"
+msgstr ""
+
+#: ../../../glossary.md:133
+msgid "SMTP"
+msgstr ""
+
+#: ../../../glossary.md:134
+msgid "Simple Mail Transfer Protocol"
+msgstr ""
+
+#: ../../../glossary.md:137
+msgid "SMTPS"
+msgstr ""
+
+#: ../../../glossary.md:138
+msgid "SMTP Secure"
+msgstr ""
+
+#: ../../../glossary.md:141
+msgid "Snap"
+msgstr ""
+
+#: ../../../glossary.md:144
+msgid "snapd"
+msgstr ""
+
+#: ../../../glossary.md:147
+msgid "snapshot"
+msgstr ""
+
+#: ../../../glossary.md:150
+msgid "Snap store"
+msgstr ""
+
+#: ../../../glossary.md:153
+msgid "SNMP"
+msgstr ""
+
+#: ../../../glossary.md:154
+msgid "Simple Network Management Protocol"
+msgstr ""
+
+#: ../../../glossary.md:157
+msgid "SOA"
+msgstr ""
+
+#: ../../../glossary.md:158
+msgid "Start of Authority"
+msgstr ""
+
+#: ../../../glossary.md:161
+msgid "Solaris"
+msgstr ""
+
+#: ../../../glossary.md:164
+msgid "SPC"
+msgstr ""
+
+#: ../../../glossary.md:165
+msgid "SCSI Primary Commands"
+msgstr ""
+
+#: ../../../glossary.md:168
+msgid "Splunk"
+msgstr ""
+
+#: ../../../glossary.md:171
+msgid "SRU"
+msgstr ""
+
+#: ../../../glossary.md:172
+msgid "Stable Release Update"
+msgstr ""
+
+#: ../../../glossary.md:175
+msgid "SSD"
+msgstr ""
+
+#: ../../../glossary.md:176
+msgid "Solid State Drive"
+msgstr ""
+
+#: ../../../glossary.md:179
+msgid "SSH"
+msgstr ""
+
+#: ../../../glossary.md:180
+msgid "Secure Shell"
+msgstr ""
+
+#: ../../../glossary.md:183
+msgid "SSH-key"
+msgstr ""
+
+#: ../../../glossary.md:184
+msgid "Secure Shell Key"
+msgstr ""
+
+#: ../../../glossary.md:2383
+msgid ""
+"A cryptographic encryption key pair for {term}`SSH`, usually used and "
+"created with {term}`OpenSSH`. It's split in two parts: a _public_ and a "
+"_private_ key files. The private key is secret and belongs to the owning "
+"user, and it's used to prove possession of that secret. The public key is "
+"not secret and is used to securely identify only the private key holder. "
+"That way, entering a public key on a server for {term}`SSH` access, only the "
+"private key holder can log in."
+msgstr ""
+
+#: ../../../glossary.md:191
+msgid "SSI"
+msgstr ""
+
+#: ../../../glossary.md:192
+msgid "Server-Side Includes"
+msgstr ""
+
+#: ../../../glossary.md:195
+msgid "SSL"
+msgstr ""
+
+#: ../../../glossary.md:196
+msgid "Secure Sockets Layer"
+msgstr ""
+
+#: ../../../glossary.md:199
+msgid "SSO"
+msgstr ""
+
+#: ../../../glossary.md:200
+msgid "Single Sign-On"
+msgstr ""
+
+#: ../../../glossary.md:203
+msgid "SSSD"
+msgstr ""
+
+#: ../../../glossary.md:204
+msgid "System Security Services Daemon"
+msgstr ""
+
+#: ../../../glossary.md:207
+msgid "stateful"
+msgstr ""
+
+#: ../../../glossary.md:210
+msgid "STDIN"
+msgstr ""
+
+#: ../../../glossary.md:211
+msgid "Standard Input"
+msgstr ""
+
+#: ../../../glossary.md:214
+msgid "STDOUT"
+msgstr ""
+
+#: ../../../glossary.md:215
+msgid "Standard Output"
+msgstr ""
+
+#: ../../../glossary.md:218
+msgid "STDERR"
+msgstr ""
+
+#: ../../../glossary.md:219
+msgid "Standard Error"
+msgstr ""
+
+#: ../../../glossary.md:222
+msgid "STK"
+msgstr ""
+
+#: ../../../glossary.md:223
+msgid "StorageTek"
+msgstr ""
+
+#: ../../../glossary.md:226
+msgid "storage"
+msgstr ""
+
+#: ../../../glossary.md:229
+msgid "subcommand"
+msgstr ""
+
+#: ../../../glossary.md:232
+msgid "Subiquity"
+msgstr ""
+
+#: ../../../glossary.md:235
+msgid "subnet"
+msgstr ""
+
+#: ../../../glossary.md:236
+msgid "subnetwork"
+msgstr ""
+
+#: ../../../glossary.md:239
+msgid "substring"
+msgstr ""
+
+#: ../../../glossary.md:242
+msgid "subvolume"
+msgstr ""
+
+#: ../../../glossary.md:245
+msgid "sudo"
+msgstr ""
+
+#: ../../../glossary.md:246
+msgid "superuser do"
+msgstr ""
+
+#: ../../../glossary.md:249
+msgid "superblock"
+msgstr ""
+
+#: ../../../glossary.md:252
+msgid "symlink"
+msgstr ""
+
+#: ../../../glossary.md:255
+msgid "syslog"
+msgstr ""
+
+#: ../../../glossary.md:258
+msgid "systemctl"
+msgstr ""
+
+#: ../../../glossary.md:261
+msgid "Systemd"
+msgstr ""
+
+#: ../../../glossary.md:2467
+msgid "T"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "tasksel"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Task selector"
+msgstr ""
+
+#: ../../../glossary.md:2472
+msgid ""
+"Tasksel is a Debian/Ubuntu tool that simplifies the installation of "
+"collections of related packages (called \"tasks\") for specific purposes, "
+"like setting up a mail server, LAMP stack, or desktop environment. Instead "
+"of manually installing dozens of packages, tasksel lets you install entire "
+"pre-configured software bundles with a single command."
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "TB"
+msgstr ""
+
+#: ../../../glossary.md:2475
+msgid "Terabyte (unit of measurement) 1 TB = 1024 {term}`GB`"
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "TCP"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "Transmission Control Protocol"
+msgstr ""
+
+#: ../../../glossary.md:2480
+msgid ""
+"TCP is one of the core protocols of the Internet Protocol Suite, providing "
+"reliable, ordered, and error-checked delivery of data between applications "
+"over a network. It is the \"reliable\" protocol that most internet "
+"applications depend on. You use {term}`TCP` whenever you need to be sure "
+"your data arrives intact and in order."
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "TDX"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "Trust domain extensions"
+msgstr ""
+
+#: ../../../glossary.md:2484
+msgid ""
+"It is security technology from Intel that creates isolated, encrypted "
+"virtual machines called \"Trust Domains\". TDX:"
+msgstr ""
+
+#: ../../../glossary.md:2486
+msgid "Protects confidential workloads in cloud environments"
+msgstr ""
+
+#: ../../../glossary.md:2487
+msgid "Encrypts VM memory to protect it from the host system or hypervisor"
+msgstr ""
+
+#: ../../../glossary.md:19
+msgid "TEE"
+msgstr ""
+
+#: ../../../glossary.md:20
+msgid "Trusted Execution Environment"
+msgstr ""
+
+#: ../../../glossary.md:2491
+msgid ""
+"A secure processor enclave that isolates code and data to ensure "
+"confidentiality, integrity, and verifiable trust, forming the foundation of "
+"Confidential Computing."
+msgstr ""
+
+#: ../../../glossary.md:25
+msgid "TFTP"
+msgstr ""
+
+#: ../../../glossary.md:26
+msgid "Trivial File Transfer Protocol"
+msgstr ""
+
+#: ../../../glossary.md:2497
+msgid ""
+"TFTP is a very simple, lightweight file transfer protocol that uses {term}"
+"`UDP` instead of {term}`TCP`, designed for basic file transfers where "
+"simplicity is more important than features or security. It is \"trivial\" "
+"because it has minimal functionality - no authentication, no encryption, no "
+"directory listing, just basic reading and writing of files."
+msgstr ""
+
+#: ../../../glossary.md:29
+msgid "TGS"
+msgstr ""
+
+#: ../../../glossary.md:30
+msgid "Ticket Granting Service"
+msgstr ""
+
+#: ../../../glossary.md:2501
+msgid ""
+"TGS is a credential issued by Kerberos used in the Kerberos authentication "
+"protocol, a key component of the Key Distribution Center (KDC) that issues "
+"service tickets to clients after initial authentication."
+msgstr ""
+
+#: ../../../glossary.md:33
+msgid "TGT"
+msgstr ""
+
+#: ../../../glossary.md:34
+msgid "Ticket Granting Ticket"
+msgstr ""
+
+#: ../../../glossary.md:2505
+msgid ""
+"TGT is a credential issued by Kerberos authentication systems. TGT allows "
+"users to request service tickets without re-entering their password."
+msgstr ""
+
+#: ../../../glossary.md:37
+msgid "TLB"
+msgstr ""
+
+#: ../../../glossary.md:38
+msgid "Translation Lookaside Buffer"
+msgstr ""
+
+#: ../../../glossary.md:2509
+msgid ""
+"TLB is a specialized cache in the {term}`CPU` that stores recent virtual-to-"
+"physical address translations, dramatically speeding up memory access by "
+"avoiding repeated page table lookups. It is a critical component of virtual "
+"memory systems that makes address translation fast enough to be practical. "
+"When the CPU translates a virtual address, it first checks the TLB. If the "
+"mapping is found, the translation is fast. If it is missing, the CPU "
+"retrieves the mapping from the page table in memory, which takes longer."
+msgstr ""
+
+#: ../../../glossary.md:41
+msgid "TLS"
+msgstr ""
+
+#: ../../../glossary.md:42
+msgid "Transport Layer Security"
+msgstr ""
+
+#: ../../../glossary.md:2513
+msgid ""
+"TLS is a cryptographic protocol that provides secure communication over a "
+"network by encrypting data transmitted between clients and servers. It is "
+"the successor to SSL (Secure Sockets Layer) and is what makes {term}`HTTPS` "
+"secure (the padlock icon in your browser)."
+msgstr ""
+
+#: ../../../glossary.md:45
+msgid "tmpfs"
+msgstr ""
+
+#: ../../../glossary.md:46
+msgid "Temporary Filesystem"
+msgstr ""
+
+#: ../../../glossary.md:2517
+msgid ""
+"tmpfs is a filesystem that stores all files in virtual memory (RAM) instead "
+"of on a physical disk, making it fast but also volatile - data disappears "
+"when the system reboots or loses power."
+msgstr ""
+
+#: ../../../glossary.md:49
+msgid "tmux"
+msgstr ""
+
+#: ../../../glossary.md:50
+msgid "Terminal Multiplexer"
+msgstr ""
+
+#: ../../../glossary.md:2521
+msgid ""
+"tmux is a powerful command-line tool that allows you to manage multiple "
+"terminal sessions from a single window, with the ability to detach and "
+"reattach sessions. It is a way to have multiple terminal windows and split-"
+"screen layouts, all within a single terminal, with sessions that persist "
+"even when you disconnect."
+msgstr ""
+
+#: ../../../glossary.md:53
+msgid "topologies"
+msgstr ""
+
+#: ../../../glossary.md:2524
+msgid ""
+"Topologies (in a networking context) refer to the physical or logical "
+"arrangement of devices and connections in a network - essentially how "
+"computers, switches, routers, and other devices are interconnected."
+msgstr ""
+
+#: ../../../glossary.md:56
+msgid "TOTP"
+msgstr ""
+
+#: ../../../glossary.md:57
+msgid "Time-based One-Time Password"
+msgstr ""
+
+#: ../../../glossary.md:2528
+msgid ""
+"TOTP is an algorithm that generates temporary, single-use passwords based on "
+"the current time and a shared secret key. It is one of the most common forms "
+"of two-factor authentication (2FA) used by apps like Google Authenticator, "
+"Microsoft Authenticator, and many others."
+msgstr ""
+
+#: ../../../glossary.md:60
+msgid "TPM"
+msgstr ""
+
+#: ../../../glossary.md:61
+msgid "Trusted Platform Module"
+msgstr ""
+
+#: ../../../glossary.md:2532
+msgid ""
+"A hardware security chip that securely stores cryptographic keys, measures "
+"system integrity during boot, and enables features such as secure storage, "
+"encryption, and attestation."
+msgstr ""
+
+#: ../../../glossary.md:65
+msgid "Traceback"
+msgstr ""
+
+#: ../../../glossary.md:2536
+msgid ""
+"traceback is a term used in Python. Traceback is a report of the function "
+"call stack printed when an exception occurs. It shows the sequence of calls "
+"leading to the error, including file names, line numbers, and the exception "
+"type. It helps developers identify and debug issues by tracing execution "
+"backward from the failure point."
+msgstr ""
+
+#: ../../../glossary.md:68
+msgid "Traceroute"
+msgstr ""
+
+#: ../../../glossary.md:2539
+msgid ""
+"Traceroute is a network diagnostic tool that shows the path packets take "
+"from your computer to a destination across the internet, revealing each hop "
+"(router) along the way."
+msgstr ""
+
+#: ../../../glossary.md:71
+msgid "TTYS"
+msgstr ""
+
+#: ../../../glossary.md:72
+msgid "Teletype Terminals"
+msgstr ""
+
+#: ../../../glossary.md:2543
+msgid ""
+"TTYS were electromechanical typewriter-like devices used as input/output "
+"terminals for telegraph networks and early computers. They sent and received "
+"text over serial lines, printing characters on paper instead of displaying "
+"them on a screen. Even though the physical machines are mostly gone, the "
+"term TTY still exists in Unix/Linux systems to represent:"
+msgstr ""
+
+#: ../../../glossary.md:2544
+msgid "A text-based input/output device"
+msgstr ""
+
+#: ../../../glossary.md:2545
+msgid "A terminal session"
+msgstr ""
+
+#: ../../../glossary.md:2546
+msgid "A console connection"
+msgstr ""
+
+#: ../../../glossary.md:78
+msgid "TXT"
+msgstr ""
+
+#: ../../../glossary.md:79
+msgid "Trusted Execution Technology"
+msgstr ""
+
+#: ../../../glossary.md:2550
+msgid ""
+"TXT is Intel's hardware-based security technology that creates a trusted "
+"execution environment to protect systems from software-based attacks. In "
+"other words, TXT was designed to make sure that a computer boots into a "
+"trusted and verified state before loading the operating system or "
+"applications. It protects against:"
+msgstr ""
+
+#: ../../../glossary.md:2552
+msgid "Rootkits"
+msgstr ""
+
+#: ../../../glossary.md:2553
+msgid "Boot-level malware"
+msgstr ""
+
+#: ../../../glossary.md:2554
+msgid "Unauthorized changes to firmware or system software"
+msgstr ""
+
+#: ../../../glossary.md:2560
+msgid "U"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "UDA"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Unified Data Architecture"
+msgstr ""
+
+#: ../../../glossary.md:2565
+msgid ""
+"UDA is an approach that provides a unified framework for integrating and "
+"managing data across an organization in a cohesive, standardized manner."
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "UDP"
+msgstr ""
+
+#: ../../../glossary.md:5
+msgid "User Datagram Protocol"
+msgstr ""
+
+#: ../../../glossary.md:2569
+msgid ""
+"UDP is a network protocol used to send data between devices without creating "
+"or maintaining a connection. In other words, UDP is a connectionless "
+"transport layer protocol used for fast, low-overhead data transmission in "
+"iptables rules."
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "UEFI"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "Unified Extensible Firmware Interface"
+msgstr ""
+
+#: ../../../glossary.md:2573
+msgid ""
+"UEFI is the modern replacement for BIOS (Basic Input/Output System). UEFI is "
+"the firmware interface between a computer's hardware and its operating "
+"system. UEFI initializes hardware during boot and hands control over to the "
+"operating system."
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "UFW"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "Uncomplicated Firewall"
+msgstr ""
+
+#: ../../../glossary.md:2577
+msgid ""
+"UFW is a user-friendly command-line tool for managing netfilter firewalls on "
+"Linux systems, simplifying complex iptables commands."
+msgstr ""
+
+#: ../../../glossary.md:16
+msgid "UID"
+msgstr ""
+
+#: ../../../glossary.md:17
+msgid "User Identifier"
+msgstr ""
+
+#: ../../../glossary.md:2581
+msgid ""
+"UID known as User Identifier (in Unix/Linux contexts) or Unique Identifier "
+"(in general computing). In Unix-like systems, a UID is a numeric value "
+"assigned to each user account to uniquely identify them to the operating "
+"system."
+msgstr ""
+
+#: ../../../glossary.md:20
+msgid "UI"
+msgstr ""
+
+#: ../../../glossary.md:21
+msgid "User Interface"
+msgstr ""
+
+#: ../../../glossary.md:2585
+msgid ""
+"UI is the point of interaction between a user and a digital product, system, "
+"or application - essentially everything the user sees, touches, or interacts "
+"with when using software or hardware."
+msgstr ""
+
+#: ../../../glossary.md:24
+msgid "unicast"
+msgstr ""
+
+#: ../../../glossary.md:2588
+msgid ""
+"Unicast is a one-to-one network communication method where data is sent from "
+"a single sender to a single specific receiver."
+msgstr ""
+
+#: ../../../glossary.md:27
+msgid "unmount"
+msgstr ""
+
+#: ../../../glossary.md:2591
+msgid ""
+"Unmount is the process of safely detaching a filesystem from the system's "
+"directory tree, making it inaccessible until it is mounted again. Unmount is "
+"the opposite of mounting. Unmount is important for data integrity, file "
+"system consistency, and the safe removal of USB drives or SD cards."
+msgstr ""
+
+#: ../../../glossary.md:30
+msgid "untrusted"
+msgstr ""
+
+#: ../../../glossary.md:2594
+msgid "Untrusted refers to:"
+msgstr ""
+
+#: ../../../glossary.md:2595
+msgid "data coming from outside the system, such as files uploaded by users"
+msgstr ""
+
+#: ../../../glossary.md:2596
+msgid ""
+"code coming from an external, unknown, or non-verified source, such as third-"
+"party plug-ins"
+msgstr ""
+
+#: ../../../glossary.md:2597
+msgid "network that cannot be assumed secure, such as public WI-FI"
+msgstr ""
+
+#: ../../../glossary.md:36
+msgid "uptime"
+msgstr ""
+
+#: ../../../glossary.md:2600
+msgid ""
+"Uptime is a measure of how long a system has been running continuously since "
+"its last boot, crash, or restart. Uptime indicates system stability and "
+"availability."
+msgstr ""
+
+#: ../../../glossary.md:39
+msgid "URI"
+msgstr ""
+
+#: ../../../glossary.md:40
+msgid "Uniform Resource Identifier"
+msgstr ""
+
+#: ../../../glossary.md:2604
+msgid ""
+"URI is a compact string of characters that uniquely identifies an abstract "
+"or physical resource, such as a webpage, file, email address, or concept, "
+"without specifying how to access it."
+msgstr ""
+
+#: ../../../glossary.md:43
+msgid "URL"
+msgstr ""
+
+#: ../../../glossary.md:44
+msgid "Uniform Resource Locator"
+msgstr ""
+
+#: ../../../glossary.md:2608
+msgid ""
+"URL is a standardized string that specifies the address of a web resource, "
+"such as webpages, image, or file, enabling browsers to locate and retrieve "
+"it over the internet."
+msgstr ""
+
+#: ../../../glossary.md:47
+msgid "userspace"
+msgstr ""
+
+#: ../../../glossary.md:2611
+msgid ""
+"userspace (also appears as \"user space\" or \"user-space\") is the memory "
+"area and execution environment where normal applications and user programs "
+"run, as opposed to kernel space where the operating system kernel runs."
+msgstr ""
+
+#: ../../../glossary.md:50
+msgid "USN"
+msgstr ""
+
+#: ../../../glossary.md:51
+msgid "Update Sequence Number"
+msgstr ""
+
+#: ../../../glossary.md:2615
+msgid ""
+"USN is a 64-bit monotonically increasing integer in Windows NTFS file system "
+"used by the change journal to log and track file/directory modifications "
+"like creations, deletions, renames, or data changes."
+msgstr ""
+
+#: ../../../glossary.md:54
+msgid "usr"
+msgstr ""
+
+#: ../../../glossary.md:2618
+msgid ""
+"Refers to the `/usr/` directory and stands for \"Unix System Resources\"."
+msgstr ""
+
+#: ../../../glossary.md:57
+msgid "UUIDs"
+msgstr ""
+
+#: ../../../glossary.md:58
+msgid "Universally Unique Identifiers"
+msgstr ""
+
+#: ../../../glossary.md:2622
+msgid ""
+"UUIDs are 128-bit numbers (typically represented as 32 hexadecimal digits in "
+"groups like 8-4-4-4-12) designed to uniquely identify objects, resources, or "
+"entities across systems without requiring a central authority."
+msgstr ""
+
+#: ../../../glossary.md:2629
+msgid "V"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "vCPU"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Virtual Central Processing Unit"
+msgstr ""
+
+#: ../../../glossary.md:2634
+msgid ""
+"vCPU is a virtualized processor core allocated to a virtual machine, "
+"representing the {term}`VM`'s share of the physical {term}`CPU` resources "
+"available on the host."
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "VCS"
+msgstr ""
+
+#: ../../../glossary.md:5
+msgid "Version Control System"
+msgstr ""
+
+#: ../../../glossary.md:2638
+msgid ""
+"VCS is a software tool that tracks, manages, and stores changes to files, "
+"over time, recording who made the modifications, when, and enabling "
+"reversion to prior versions."
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "veth"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "Virtual Ethernet"
+msgstr ""
+
+#: ../../../glossary.md:2642
+msgid ""
+"veth is a Linux networking feature that creates a pair of connected virtual "
+"network interfaces that act like a virtual cable - whatever goes into one "
+"end comes out of the other."
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "VFIO"
+msgstr ""
+
+#: ../../../glossary.md:13
+msgid "Virtual Function I/O"
+msgstr ""
+
+#: ../../../glossary.md:2646
+msgid ""
+"VFIO is a Linux kernel framework that allows safe, direct access to physical "
+"hardware devices (like GPUs, network cards, or storage controllers) from "
+"user space or {term}`VM`, using IOMMU ({term}`Input-Output Memory Management "
+"Unit`) hardware for security and isolation."
+msgstr ""
+
+#: ../../../glossary.md:16
+msgid "VFS"
+msgstr ""
+
+#: ../../../glossary.md:17
+msgid "Virtual File System"
+msgstr ""
+
+#: ../../../glossary.md:2650
+msgid ""
+"VFS is a kernel abstraction layer in operating systems like Linux that "
+"provides a uniform interface for applications to access diverse underlying "
+"file systems without needing to know their specifics."
+msgstr ""
+
+#: ../../../glossary.md:20
+msgid "VFs"
+msgstr ""
+
+#: ../../../glossary.md:21
+msgid "Virtual Functions"
+msgstr ""
+
+#: ../../../glossary.md:24
+msgid "VG"
+msgstr ""
+
+#: ../../../glossary.md:25
+msgid "Volume Group"
+msgstr ""
+
+#: ../../../glossary.md:2658
+msgid ""
+"VG is a key component of LVM ({term}`Logical Volume Manager`), which is a "
+"flexible storage management system for Linux. The VG is a pool created from "
+"one or more physical volumes (PVs)."
+msgstr ""
+
+#: ../../../glossary.md:28
+msgid "vGPU"
+msgstr ""
+
+#: ../../../glossary.md:29
+msgid "Virtual Graphics Processing Unit"
+msgstr ""
+
+#: ../../../glossary.md:2662
+msgid ""
+"vGPU is a technology that allows a physical {term}`GPU` to be shared among "
+"multiple virtual machines, with each {term}`VM` getting its own portion of "
+"GPU resources for graphics rendering, compute tasks, or AI/ML workloads."
+msgstr ""
+
+#: ../../../glossary.md:32
+msgid "virsh"
+msgstr ""
+
+#: ../../../glossary.md:33
+msgid "Virtual Shell"
+msgstr ""
+
+#: ../../../glossary.md:2666
+msgid ""
+"virsh refers to '/usr/bin/virsh'. It is a command-line program (from the "
+"libvirt-clients software package) that lets you create, start, stop, and "
+"manage virtual machines on Linux."
+msgstr ""
+
+#: ../../../glossary.md:36
+msgid "VirtIO"
+msgstr ""
+
+#: ../../../glossary.md:37
+msgid "Virtualization I/O"
+msgstr "虛擬化 I/O"
+
+#: ../../../glossary.md:2670
+msgid ""
+"VirtIO is a standardized, open-source framework for creating efficient "
+"virtual device drivers in virtualized environments. VirtIO is a "
+"specification that defines how virtual machines communicate with the "
+"hypervisor for I/O operations (disk, network, etc.) in a more efficient way "
+"than emulating real hardware."
+msgstr ""
+
+#: ../../../glossary.md:40
+msgid "virtual"
+msgstr ""
+
+#: ../../../glossary.md:2673
+msgid ""
+"Virtual refers to something implemented in software or by abstraction rather "
+"than being a single, dedicated physical object or device. It behaves as if "
+"it were physical (from the user's or system's point of view), but it is "
+"created and controlled by software."
+msgstr ""
+
+#: ../../../glossary.md:43
+msgid "virtualization"
+msgstr ""
+
+#: ../../../glossary.md:2676
+msgid ""
+"Virtualization is the technology that creates software-based ({term}"
+"`virtual`) representations of physical computing resources like servers, "
+"storage, networks, or operating systems. Virtualization is the fundamental "
+"concept of abstracting physical hardware to create multiple simulated "
+"environments or dedicated resources from a single physical system."
+msgstr ""
+
+#: ../../../glossary.md:46
+msgid "VLAN"
+msgstr ""
+
+#: ../../../glossary.md:47
+msgid "Virtual Local Area Network"
+msgstr ""
+
+#: ../../../glossary.md:2680
+msgid ""
+"VLAN is a way to split one physical network (like a switch or group of "
+"switches) into multiple, separate logical networks at Layer 2. Each VLAN is "
+"its own broadcast domain. In other words, devices in different VLANs are "
+"isolated unless a router or Layer 3 switch is used between them."
+msgstr ""
+
+#: ../../../glossary.md:50
+msgid "VM"
+msgstr ""
+
+#: ../../../glossary.md:51
+msgid "Virtual Machine"
+msgstr ""
+
+#: ../../../glossary.md:2684
+msgid ""
+"VM is a software-based emulation of a physical computer that runs an "
+"operating system and applications just like a real computer, but it exists "
+"as a file or set of files on a host system. A hypervisor creates and manages "
+"the VMs by allocating portions of the physical hardware ({term}`CPU`, {term}"
+"`RAM`, storage, network) to each virtual machine. Each VM is isolated and "
+"thinks it has its own dedicated hardware."
+msgstr ""
+
+#: ../../../glossary.md:54
+msgid "VNC"
+msgstr ""
+
+#: ../../../glossary.md:55
+msgid "Virtual Network Computing"
+msgstr ""
+
+#: ../../../glossary.md:2688
+msgid ""
+"VNC is a system for remotely viewing and controlling another computer's "
+"graphical desktop over a network. VNC uses the remote frame buffer (RFB) to "
+"send screen updates from the remote machine and to receive keyboard and "
+"mouse input from the local machine."
+msgstr ""
+
+#: ../../../glossary.md:58
+msgid "VPN"
+msgstr ""
+
+#: ../../../glossary.md:59
+msgid "Virtual Private Network"
+msgstr ""
+
+#: ../../../glossary.md:2692
+msgid ""
+"VPN is a technology that creates an encrypted \"tunnel\" over a public "
+"network, such as the internet, so that devices may communicate as if they "
+"were in a private network. It hides or masks your real {term}`IP` address "
+"and protects the data that travels between your device and the VPN end point."
+msgstr ""
+
+#: ../../../glossary.md:62
+msgid "VRRP"
+msgstr ""
+
+#: ../../../glossary.md:63
+msgid "Virtual Router Redundancy Protocol"
+msgstr ""
+
+#: ../../../glossary.md:2696
+msgid ""
+"VRRP is a standard first-hop redundancy protocol that keeps a LAN's default "
+"gateway highly available. In other words, the VRRP is a router that lets "
+"multiple routers on the same subnet work together as a single \"virtual\" "
+"router with one shared IP or MAC address, so if one fails another can take "
+"over with minimal disruption, without changing host settings."
+msgstr ""
+
+#: ../../../glossary.md:66
+msgid "vsftpd"
+msgstr ""
+
+#: ../../../glossary.md:67
+msgid "Very Secure FTP Daemon"
+msgstr ""
+
+#: ../../../glossary.md:2700
+msgid ""
+"vsftpd is an FTP (File Transfer Protocol) server software for Unix-like "
+"systems (Linux, BSD) that is designed with security, performance, and "
+"stability as top priorities."
+msgstr ""
+
+#: ../../../glossary.md:2707
+msgid "W"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "WAL"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "Write-Ahead Log"
+msgstr ""
+
+#: ../../../glossary.md:2712
+msgid ""
+"WAL is a fundamental technique used in databases and storage systems to "
+"ensure data durability and consistency. The basic principle is simple: Write "
+"what you are going to do before you do it, so if things go wrong you can "
+"always know what was happening. In other words, before any changes are made "
+"to the actual database files, the system first writes a record of what it is "
+"about to do to a sequential log file. If the system crashes mid-operation, "
+"it can replay the log during recovery to complete interrupted operations or "
+"roll them back."
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "WAN"
+msgstr ""
+
+#: ../../../glossary.md:5
+msgid "Wide Area Network"
+msgstr ""
+
+#: ../../../glossary.md:2716
+msgid ""
+"WAN is a telecommunications network that extends over a large geographical "
+"area, typically connecting multiple smaller networks (like LANs) across "
+"cities, countries, or even continents."
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "WCCP"
+msgstr ""
+
+#: ../../../glossary.md:9
+msgid "Web Cache Communication Protocol"
+msgstr ""
+
+#: ../../../glossary.md:2720
+msgid ""
+"WCCP is a Cisco-developed protocol used to transparently redirect network "
+"traffic (often web traffic) from routers or switches to caching or proxy "
+"devices. It is mainly used to improve performance, enable content filtering, "
+"and provide load balancing and fault tolerance for web or proxy services."
+msgstr ""
+
+#: ../../../glossary.md:12
+msgid "Web server"
+msgstr ""
+
+#: ../../../glossary.md:2723
+msgid ""
+"A web server is software (and sometimes the hardware it runs on) that serves "
+"web content to clients over the internet or an intranet using {term}`HTTP`/"
+"{term}`HTTPS` protocols."
+msgstr ""
+
+#: ../../../glossary.md:15
+msgid "winbind"
+msgstr ""
+
+#: ../../../glossary.md:16
+msgid "Windows Bind"
+msgstr ""
+
+#: ../../../glossary.md:2727
+msgid ""
+"winbind is a component of {term}`Samba` on Linux/UNIX systems that lets "
+"those systems use accounts from an {term}`AD` domain for logins and identity "
+"information. winbind makes a Linux machine \"look like\" a Windows client to "
+"AD, so the AD users and groups can log in to Linux and be resolved just like "
+"local Unix accounts."
+msgstr ""
+
+#: ../../../glossary.md:19
+msgid "WireGuard"
+msgstr ""
+
+#: ../../../glossary.md:2730
+msgid ""
+"WireGuard is a modern, open-source {term}`VPN` protocol designed to create "
+"fast, secure, and simple encrypted tunnels between devices. It is now built "
+"into the Linux kernel and widely used by VPN providers because of its "
+"performance and small codebase."
+msgstr ""
+
+#: ../../../glossary.md:22
+msgid "WLAN"
+msgstr ""
+
+#: ../../../glossary.md:23
+msgid "Wireless Local Area Network"
+msgstr ""
+
+#: ../../../glossary.md:2734
+msgid ""
+"WLAN is a local area network that uses wireless communication (typically Wi-"
+"Fi) instead of physical cables to connect devices within a limited area."
+msgstr ""
+
+#: ../../../glossary.md:26
+msgid "WSGI"
+msgstr ""
+
+#: ../../../glossary.md:27
+msgid "Web Server Gateway Interface"
+msgstr ""
+
+#: ../../../glossary.md:2738
+msgid ""
+"WSGI is a specification that defines a standard interface between web "
+"servers and Python web applications or frameworks, creating portability and "
+"flexibility. It is a universal translator that allows any WSGI-compliant web "
+"server to communicate with any WSGI-compliant Python application."
+msgstr ""
+
+#: ../../../glossary.md:31
+msgid "WWID"
+msgstr ""
+
+#: ../../../glossary.md:32
+msgid "World Wide Identifier"
+msgstr ""
+
+#: ../../../glossary.md:2743
+msgid ""
+"WWID is a globally unique ID, long numeric/hex value, burned into or "
+"associated with a storage device like a disk or {term}`LUN`, so the system "
+"can recognize that device reliably, regardless of which cable, port, or path "
+"it is attached through."
+msgstr ""
+
+#: ../../../glossary.md:2750
+msgid "X"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "X.509"
+msgstr ""
+
+#: ../../../glossary.md:2754
+msgid ""
+"X.509 is a standard format for public key certificates used in cryptography "
+"and network security. It is a digital certificate that binds a public key to "
+"an identity (like a website, person, or organization). X.509 is signed by a "
+"trusted {term}`Certificate Authority <CA>` to verify authenticity."
+msgstr ""
+
+#: ../../../glossary.md:3
+msgid "xhtml"
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "Extensible HyperText Markup Language"
+msgstr ""
+
+#: ../../../glossary.md:2758
+msgid ""
+"xhtml is a stricter {term}`HTML` language. It reformulates HTML as XML by "
+"combining HTML elements with {term}`XML`'s strict syntax rules, so documents "
+"are well-formed, more consistent across browsers, and easier to process with "
+"XML tools."
+msgstr ""
+
+#: ../../../glossary.md:7
+msgid "XML"
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "Extensible Markup Language"
+msgstr ""
+
+#: ../../../glossary.md:2762
+msgid ""
+"XML is a markup language designed to store and transport data in a format "
+"that is both human and machine readable. Unlike HTML which focuses on "
+"displaying data, XML focuses on describing and structuring data."
+msgstr ""
+
+#: ../../../glossary.md:2769
+msgid "Y"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "YAML"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "YAML Ain't Markup Language"
+msgstr ""
+
+#: ../../../glossary.md:2774
+msgid ""
+"YAML is a data serialization language used mainly for configuration files "
+"and structured data exchange between programmes. YAML represents data as key-"
+"value pairs, lists, and nested structures, using indentation instead of "
+"brackets or tags, to show hierarchy."
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "Yubikey"
+msgstr ""
+
+#: ../../../glossary.md:2777
+msgid ""
+"A YubiKey is a physical security key made by Yubico that provides hardware-"
+"based authentication for securing access to computers, networks, and online "
+"services. It is a small USB device (about the size of a USB stick) that acts "
+"as a second factor for two-factor authentication (2FA) or multi-factor "
+"authentication (MFA)."
+msgstr ""
+
+#: ../../../glossary.md:2784
+msgid "Z"
+msgstr ""
+
+#: ../../../glossary.md:0
+msgid "zFCP"
+msgstr ""
+
+#: ../../../glossary.md:1
+msgid "zSeries Fibre Channel Protocol"
+msgstr ""
+
+#: ../../../glossary.md:2789
+msgid ""
+"zFCP is a Linux device driver that enables IBM Z mainframes (formerly System "
+"z) to access storage devices over a Fibre Channel network using the {term}"
+"`SCSI` protocol."
+msgstr ""
+
+#: ../../../glossary.md:4
+msgid "ZFS"
+msgstr ""
+
+#: ../../../glossary.md:5
+msgid "Zettabyte File System"
+msgstr ""
+
+#: ../../../glossary.md:2793
+msgid ""
+"ZFS is an advanced 64-bit file system that also includes its own built-in "
+"volume manager. It is designed for high-capacity and reliable storage. It is "
+"known for its strong data-integrity features, easy pooling of disks, and "
+"convenient features like snapshots, compression, and built in RAID (RAID-Z)."
+msgstr ""
+
+#: ../../../glossary.md:8
+msgid "z/VM"
+msgstr ""
+
+#: ../../../glossary.md:2796
+msgid ""
+"z/VM is IBM's virtualization operating system for their mainframe computers "
+"(IBM Z systems, formerly known as System z). z/VM is a hypervisor that "
+"allows multiple operating systems to run simultaneously on a single "
+"mainframe, effectively turning one physical machine into many virtual "
+"machines."
+msgstr ""

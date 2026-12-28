@@ -1,0 +1,62 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/networking/dhcp/index.md:23
+msgid "Install DHCP isc-kea"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/index.md:23
+msgid "Install DHCP isc-dhcp-server"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/index.md:0
+msgid ""
+"Ubuntu Server networking guides covering Netplan configuration, DNS/DNSSEC, "
+"FTP, DHCP, time synchronization, and network troubleshooting."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/index.md:7
+msgid "Topics: Index Networking"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/index.md:13
+msgid "DHCP"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/index.md:15
+msgid ""
+"The Dynamic Host Configuration Protocol (DHCP) handles automatic IP address "
+"assignment."
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/index.md:17
+msgid ""
+"{ref}`About DHCP <about-dhcp>` gives details about DHCP and how it works"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/index.md:19
+msgid "Set up DHCP"
+msgstr ""
+
+#: ../../../how-to/networking/dhcp/index.md:21
+msgid ""
+"Set up Dynamic Host Configuration Protocol (DHCP) for automatic IP address "
+"assignment for devices on your network. There are two DHCP servers available "
+"in Ubuntu: `isc-kea` is the most modern, and is available from 23.04 onward."
+msgstr ""

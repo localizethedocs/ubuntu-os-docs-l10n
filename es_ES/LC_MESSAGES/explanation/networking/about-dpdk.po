@@ -1,0 +1,473 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/networking/about-dpdk.md:0
+msgid ""
+"Understand the Data Plane Development Kit (DPDK), a framework for fast "
+"packet processing in user space on Ubuntu Server."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:7
+msgid "Topics: Explanation Networking"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:13
+msgid "About DPDK"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:16
+msgid ""
+"The Data Plane Development Kit (DPDK) is a set of libraries and drivers for "
+"fast packet processing, which runs mostly in Linux user-land. This set of "
+"libraries provides the so-called \"Environment Abstraction Layer\" ({term}"
+"`EAL`). The EAL hides the details of the environment and provides a standard "
+"programming interface. Common use cases are around special solutions, such "
+"as network function virtualisation and advanced high-throughput network "
+"switching."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:18
+msgid ""
+"The DPDK uses a run-to-completion model for fast data plane performance and "
+"accesses devices via polling to eliminate the latency of interrupt "
+"processing, albeit with the tradeoff of higher CPU consumption. It was "
+"designed to run on any processor. The first supported CPU was Intel x86 and "
+"it is now extended to IBM PPC64 and ARM64."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:20
+msgid ""
+"Ubuntu provides some additional infrastructure to increase DPDK's usability."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:22
+msgid "Prerequisites"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:24
+msgid ""
+"This package is currently compiled for the lowest possible CPU requirements "
+"allowed by upstream. Starting with [DPDK 17.08](https://git.dpdk.org/dpdk/"
+"commit/?id=f27769f796a0639368117ce22fb124b6030dbf73), that means it requires "
+"at least SSE4_2 and for anything else activated by -march=corei7 (in GCC) to "
+"be supported by the CPU."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:26
+msgid ""
+"The list of upstream DPDK-supported network cards can be found at [supported "
+"NICs](http://core.dpdk.org/supported/). However, a lot of those are disabled "
+"by default in the upstream project as they are not yet in a stable state. "
+"The subset of network cards that DPDK has enabled in the package (as "
+"available in Ubuntu 16.04 LTS) is:"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:28
+msgid ""
+"DPDK has \"userspace\" drivers for the cards called PMDs. The packages for "
+"these follow the pattern of `librte-pmd-<type>-<version>`. Therefore the "
+"example for an Intel e1000 in 18.11 would be `librte-pmd-e1000-18.11`."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:31
+msgid ""
+"The more commonly used, tested and fully supported drivers are installed as "
+"dependencies of `dpdk`. But there are [many more \"in-universe\"](https://"
+"documentation.ubuntu.com/project/how-ubuntu-is-made/concepts/package-archive/"
+"#components) that follow the same naming pattern."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:34
+msgid "Unassign the default kernel drivers"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:36
+msgid ""
+"Cards must be unassigned from their kernel driver and instead be assigned to "
+"`uio_pci_generic` of `vfio-pci`. `uio_pci_generic` is older and it's "
+"(usually) easier to get it to work. However, it also has fewer features and "
+"less isolation."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:38
+msgid ""
+"The newer VFIO-PCI requires that you activate the following kernel "
+"parameters to enable the input-output memory management unit (IOMMU):"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:40
+msgid "iommu=pt intel_iommu=on          \n"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:44
+msgid "Alternatively, on {term}`AMD`:"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:46
+msgid "amd_iommu=pt\n"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:50
+msgid ""
+"On top of VFIO-PCI, you must also configure and assign the IOMMU groups "
+"accordingly. This is mostly done in {term}`firmware <FW>` and by hardware "
+"layout -- you can check the group assignment the kernel probed in `/sys/"
+"kernel/iommu_groups/`."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:53
+msgid ""
+"VirtIO is special. DPDK can directly work on these devices without "
+"`vfio_pci`/`uio_pci_generic`. However, to avoid issues that might arise from "
+"the kernel and DPDK managing the device, you still need to unassign the "
+"kernel driver."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:56
+msgid ""
+"Manual configuration and status checks can be done via `sysfs`, or with the "
+"tool `dpdk_nic_bind`:"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:58
+msgid "dpdk_nic_bind.py --help\n"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:62
+msgid "Usage"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:64
+msgid ""
+"dpdk-devbind.py [options] DEVICE1 DEVICE2 ....\n"
+"\n"
+"where DEVICE1, DEVICE2 etc, are specified via PCI \"domain:bus:slot.func\" "
+"syntax\n"
+"or \"bus:slot.func\" syntax. For devices bound to Linux kernel drivers, they "
+"may\n"
+"also be referred to by Linux interface name e.g. eth0, eth1, em0, em1, etc.\n"
+"\n"
+"Options:\n"
+"--help, --usage:\n"
+"    Display usage information and quit\n"
+"\n"
+"-s, --status:\n"
+"    Print the current status of all known network, crypto, event\n"
+"    and mempool devices.\n"
+"    For each device, it displays the PCI domain, bus, slot and function,\n"
+"    along with a text description of the device. Depending upon whether the\n"
+"    device is being used by a kernel driver, the igb_uio driver, or no\n"
+"    driver, other relevant information will be displayed:\n"
+"    * the Linux interface name e.g. if=eth0\n"
+"    * the driver being used e.g. drv=igb_uio\n"
+"    * any suitable drivers not currently using that device\n"
+"        e.g. unused=igb_uio\n"
+"    NOTE: if this flag is passed along with a bind/unbind option, the\n"
+"    status display will always occur after the other operations have taken\n"
+"    place.\n"
+"\n"
+"--status-dev:\n"
+"    Print the status of given device group. Supported device groups are:\n"
+"    \"net\", \"crypto\", \"event\", \"mempool\" and \"compress\"\n"
+"\n"
+"-b driver, --bind=driver:\n"
+"    Select the driver to use or \"none\" to unbind the device\n"
+"\n"
+"-u, --unbind:\n"
+"    Unbind a device (Equivalent to \"-b none\")\n"
+"\n"
+"--force:\n"
+"    By default, network devices which are used by Linux - as indicated by\n"
+"    having routes in the routing table - cannot be modified. Using the\n"
+"    --force flag overrides this behavior, allowing active links to be\n"
+"    forcibly unbound.\n"
+"    WARNING: This can lead to loss of network connection and should be used\n"
+"    with caution.\n"
+"\n"
+"Examples:\n"
+"---------\n"
+"\n"
+"To display current device status:\n"
+"    dpdk-devbind.py --status\n"
+"\n"
+"To display current network device status:\n"
+"    dpdk-devbind.py --status-dev net\n"
+"\n"
+"To bind eth1 from the current driver and move to use igb_uio\n"
+"    dpdk-devbind.py --bind=igb_uio eth1\n"
+"\n"
+"To unbind 0000:01:00.0 from using any driver\n"
+"    dpdk-devbind.py -u 0000:01:00.0\n"
+"\n"
+"To bind 0000:02:00.0 and 0000:02:00.1 to the ixgbe kernel driver\n"
+"    dpdk-devbind.py -b ixgbe 02:00.0 02:00.1\n"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:128
+msgid "DPDK device configuration"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:130
+msgid ""
+"The package `dpdk` provides *init* scripts that ease configuration of device "
+"assignment and huge pages. It also makes them persistent across reboots."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:132
+msgid ""
+"The following is an example of the file `/etc/dpdk/interfaces` configuring "
+"two ports of a network card: one with `uio_pci_generic` and the other with "
+"`vfio-pci`."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:134
+msgid ""
+"# <bus>         Currently only \"pci\" is supported\n"
+"# <id>          Device ID on the specified bus\n"
+"# <driver>      Driver to bind against (vfio-pci or uio_pci_generic)\n"
+"#\n"
+"# Be aware that the two DPDK compatible drivers uio_pci_generic and vfio-pci "
+"are\n"
+"# part of linux-image-extra-<VERSION> package.\n"
+"# This package is not always installed by default - for example in cloud-"
+"images.\n"
+"# So please install it in case you run into missing module issues.\n"
+"#\n"
+"# <bus> <id>     <driver>\n"
+"pci 0000:04:00.0 uio_pci_generic\n"
+"pci 0000:04:00.1 vfio-pci     \n"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:149
+msgid ""
+"Cards are identified by their PCI-ID. If you are need to check, you can use "
+"the tool `dpdk_nic_bind.py` to show the currently available devices -- and "
+"the drivers they are assigned to. For example, running the command "
+"`dpdk_nic_bind.py --status` provides the following details:"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:151
+msgid ""
+"Network devices using DPDK-compatible driver\n"
+"============================================\n"
+"0000:04:00.0 'Ethernet Controller 10-Gigabit X540-AT2' drv=uio_pci_generic "
+"unused=ixgbe\n"
+"\n"
+"Network devices using kernel driver\n"
+"===================================\n"
+"0000:02:00.0 'NetXtreme BCM5719 Gigabit Ethernet PCIe' if=eth0 drv=tg3 "
+"unused=uio_pci_generic *Active*\n"
+"0000:02:00.1 'NetXtreme BCM5719 Gigabit Ethernet PCIe' if=eth1 drv=tg3 "
+"unused=uio_pci_generic\n"
+"0000:02:00.2 'NetXtreme BCM5719 Gigabit Ethernet PCIe' if=eth2 drv=tg3 "
+"unused=uio_pci_generic\n"
+"0000:02:00.3 'NetXtreme BCM5719 Gigabit Ethernet PCIe' if=eth3 drv=tg3 "
+"unused=uio_pci_generic\n"
+"0000:04:00.1 'Ethernet Controller 10-Gigabit X540-AT2' if=eth5 drv=ixgbe "
+"unused=uio_pci_generic\n"
+"\n"
+"Other network devices\n"
+"=====================\n"
+"<none>\n"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:169
+msgid "DPDK hugepage configuration"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:171
+msgid ""
+"DPDK makes heavy use of hugepages to eliminate pressure on the translation "
+"lookaside buffer (TLB). Therefore, hugepages need to be configured in your "
+"system. The `dpdk` package has a config file and scripts that try to ease "
+"hugepage configuration for DPDK in the form of `/etc/dpdk/dpdk.conf`."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:173
+msgid ""
+"If you have more consumers of hugepages than just DPDK in your system -- or "
+"very special requirements for how your hugepages will be set up -- you "
+"likely want to allocate/control them yourself. If not, this can be a great "
+"simplification to get DPDK configured for your needs."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:175
+msgid ""
+"As an example, we can specify a configuration of 1024 hugepages of 2M each "
+"and four 1G pages in `/etc/dpdk/dpdk.conf` by adding:"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:177
+msgid ""
+"NR_2M_PAGES=1024\n"
+"NR_1G_PAGES=4\n"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:182
+msgid ""
+"This supports configuring 2M and the larger 1G hugepages (or a mix of both). "
+"It will make sure there are proper `hugetlbfs` mount points for DPDK to find "
+"both sizes -- no matter what size your default hugepage is. The config file "
+"itself holds more details on certain corner cases and a few hints if you "
+"want to allocate hugepages manually via a kernel parameter."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:184
+msgid ""
+"The size you want depends on your needs: 1G pages are certainly more "
+"effective regarding TLB pressure, but there have been reports of them "
+"fragmenting inside the DPDK memory allocations. Also, it can be harder to "
+"find enough free space to set up a certain number of 1G pages later in the "
+"life-cycle of a system."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:186
+msgid "Compile DPDK applications"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:188
+msgid ""
+"Currently, there are not many consumers of the DPDK library that are stable "
+"and released. Open vSwitch DPDK is an exception to that (see below) and more "
+"are appearing, but in general it may be that you will want to compile an app "
+"against the library."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:190
+msgid ""
+"You will often find guides that tell you to fetch the DPDK sources, build "
+"them to your needs and eventually build your application based on DPDK by "
+"setting values `RTE_*` for the build system. Since Ubuntu provides an "
+"already-compiled DPDK for you can can skip all that."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:192
+msgid ""
+"DPDK provides a [valid pkg-config file](https://people.freedesktop.org/~dbn/"
+"pkg-config-guide.html) to simplify setting the proper variables and options:"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:209
+msgid ""
+"An example of a complex (auto-configure) user of pkg-config of DPDK "
+"including {term}`fallbacks` to older non pkg-config style can be seen in the "
+"[Open vSwitch build system](https://github.com/openvswitch/ovs/blob/master/"
+"acinclude.m4#L283)."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:211
+msgid ""
+"Depending on what you are building, it may be a good idea to install all "
+"DPDK build dependencies before the make. On Ubuntu, this can be done "
+"automatically with the following command:"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:221
+msgid "DPDK in KVM guests"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:223
+msgid ""
+"Even if you have no access to DPDK-supported network cards, you can still "
+"work with DPDK by using its support for VirtIO. To do so, you must create "
+"guests backed by hugepages (see above). In addition, you will also need to "
+"have *at least* Streaming SIMD Extensions 3 (SSE3)."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:225
+msgid ""
+"The default CPU model used by QEMU/libvirt is only up to SSE2. So, you will "
+"need to define a model that passes the proper feature flags (or use `host-"
+"passthrough`). As an example, you can add the following snippet to your "
+"`virsh` XML (or the equivalent `virsh` interface you use)."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:227
+msgid "<cpu mode='host-passthrough'>\n"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:231
+msgid ""
+"Nowadays, VirtIO supports multi-queue, which DPDK in turn can exploit for "
+"increased speed. To modify a normal VirtIO definition to have multiple "
+"queues, add the following snippet to your interface definition."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:233
+msgid "<driver name=\"vhost\" queues=\"4\"/>\n"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:237
+msgid ""
+"This will enhance a normal VirtIO NIC to have multiple queues, which can "
+"later be consumed by e.g., DPDK in the guest."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:239
+msgid "Use DPDK"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:241
+msgid ""
+"Since DPDK itself is only a (massive) library, you most likely will continue "
+"to {ref}`Open vSwitch DPDK <dpdk-with-open-vswitch>` as an example to put it "
+"to use."
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:243
+msgid "Further reading"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:245
+msgid "[DPDK documentation](http://core.dpdk.org/doc/)"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:247
+msgid ""
+"[Release Notes matching the version packages in Ubuntu 16.04 LTS](https://"
+"doc.dpdk.org/guides/rel_notes/release_2_2.html)"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:249
+msgid ""
+"[Linux DPDK user getting started](https://doc.dpdk.org/guides/linux_gsg/"
+"index.html)"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:251
+msgid ""
+"[EAL command-line options](https://doc.dpdk.org/guides/testpmd_app_ug/"
+"run_app.html)"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:253
+msgid "[DPDK API documentation](https://doc.dpdk.org/api/)"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:255
+msgid ""
+"[Open vSwitch DPDK installation](https://github.com/openvswitch/ovs/blob/"
+"branch-2.5/INSTALL.DPDK.md)"
+msgstr ""
+
+#: ../../../explanation/networking/about-dpdk.md:257
+msgid ""
+"[Wikipedia definition of DPDK](https://en.wikipedia.org/wiki/"
+"Data_Plane_Development_Kit)"
+msgstr ""

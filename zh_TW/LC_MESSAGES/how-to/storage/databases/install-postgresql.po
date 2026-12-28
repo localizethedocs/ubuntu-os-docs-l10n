@@ -1,0 +1,356 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/storage/databases/install-postgresql.md:0
+msgid ""
+"Install and configure PostgreSQL object-relational database system with peer "
+"and SCRAM-SHA-256 authentication on Ubuntu Server."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:7
+msgid "Topics: How-to Storage"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:13
+msgid "Install and configure PostgreSQL"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:15
+msgid ""
+"[PostgreSQL](https://www.postgresql.org/) (commonly referred to as "
+"\"{spellexception}`Postgres`\") is an object-relational database system that "
+"has all the features of traditional commercial database systems, but with "
+"enhancements to be found in next-generation database management systems "
+"(DBMS)."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:7
+msgid "<spellexception>Postgres</spellexception>"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:17
+msgid "Install PostgreSQL"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:19
+msgid "To install PostgreSQL, run the following command in the command prompt:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:29
+msgid ""
+"The database service is automatically configured with viable defaults, but "
+"can be customized based on your specific needs."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:31
+msgid "Configure PostgreSQL"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:33
+msgid ""
+"PostgreSQL supports multiple client authentication methods. In Ubuntu, "
+"`peer` is the default authentication method used for `local` connections, "
+"while `scram-sha-256` is the default for `host` connections (this used to be "
+"`md5` until Ubuntu 21.10). Please refer to the [PostgreSQL Administrator's "
+"Guide](https://www.postgresql.org/docs/current/admin.html) if you would like "
+"to configure alternatives like Kerberos."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:35
+msgid ""
+"The following discussion assumes that you wish to enable TCP/IP connections "
+"and use the `scram-sha-256` method for client authentication. PostgreSQL "
+"configuration files are stored in the `/etc/postgresql/<version>/main` "
+"directory. For example, if you install PostgreSQL 14, the configuration "
+"files are stored in the `/etc/postgresql/14/main` directory."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:38
+msgid ""
+"To configure *IDENT* authentication, add entries to the `/etc/postgresql/*/"
+"main/pg_ident.conf` file. There are detailed comments in the file to guide "
+"you."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:41
+msgid ""
+"By default, only connections from the local system are allowed. To enable "
+"all other computers to connect to your PostgreSQL server, edit the file `/"
+"etc/postgresql/*/main/postgresql.conf`. Locate the line: "
+"*\\#listen\\_addresses = 'localhost'* and change it to `*`:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:43
+msgid "listen_addresses = '*'\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:48
+msgid ""
+"To listen on all IPv4 interfaces, set `listen_addresses` to '`0.0.0.0`', "
+"while '`::`' will listen on all IPv6 interfaces. '`*`' will cause PostgreSQL "
+"to listen on all available network interfaces, both IPv4 and IPv6."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:51
+msgid ""
+"For details on other parameters, refer to the configuration file or to the "
+"[PostgreSQL documentation](https://www.postgresql.org/docs/) for information "
+"on how they can be edited."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:53
+msgid ""
+"Now that we can connect to our PostgreSQL server, the next step is to set a "
+"password for the `postgres` user. Run the following command at a terminal "
+"prompt to connect to the default PostgreSQL template database:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:63
+msgid ""
+"The above command connects to PostgreSQL database `template1` as user "
+"`postgres`. Once you connect to the PostgreSQL server, you will be at an SQL "
+"prompt. You can run the following SQL command at the `psql` prompt to "
+"configure the password for the user `postgres`:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:65
+msgid "ALTER USER postgres with encrypted password 'your_password';\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:69
+msgid ""
+"After configuring the password, edit the file `/etc/postgresql/*/main/"
+"pg_hba.conf` to use `scram-sha-256` authentication with the `postgres` user, "
+"allowed for the `template1` database, from any system in the local network "
+"(which in the example is `192.168.1.1/24`) :"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:71
+msgid ""
+"hostssl template1       postgres        192.168.1.1/24        scram-sha-256\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:76
+msgid ""
+"The config statement `hostssl` used here will reject TCP connections that "
+"would not use SSL. PostgreSQL in Ubuntu has the SSL feature built in and "
+"configured by default, so it works right away. On your PostgreSQL server "
+"this uses the certificate created by the `ssl-cert` package which is "
+"suitable for testing, but for production use you should replace it with a "
+"certificate from a trusted Certificate Authority (CA). See {ref}`obtain-tls-"
+"certificates` for how to get a certificate from Let's Encrypt or set up your "
+"own CA."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:79
+msgid ""
+"Finally, you should restart the PostgreSQL service to initialize the new "
+"configuration. From a terminal prompt enter the following to restart "
+"PostgreSQL:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:90
+msgid ""
+"The above configuration is not complete by any means. Please refer to the "
+"[PostgreSQL Administrator's Guide](https://www.postgresql.org/docs/current/"
+"admin.html) to configure more parameters."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:93
+msgid ""
+"You can test server connections from other machines by using the PostgreSQL "
+"client as follows, replacing the domain name with your actual server domain "
+"name or IP address:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:104
+msgid "Streaming replication"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:106
+msgid ""
+"PostgreSQL has a nice feature called **streaming replication** which "
+"provides the ability to continuously ship and apply the Write-Ahead Log "
+"[(WAL) XLOG](https://www.postgresql.org/docs/current/wal.html) records to "
+"some number of standby servers to keep them current. Here is a simple way to "
+"replicate a PostgreSQL server (main) to a standby server."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:108
+msgid ""
+"First, create a replication user in the main server, to be used from the "
+"standby server:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:118
+msgid ""
+"Let's configure the main server to turn on the streaming replication. Open "
+"the file `/etc/postgresql/*/main/postgresql.conf` and make sure you have the "
+"following lines:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:120
+msgid ""
+"listen_addresses = '*'\n"
+"wal_level = replica\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:125
+msgid ""
+"Also edit the file `/etc/postgresql/*/main/pg_hba.conf` to add an extra line "
+"to allow the standby server connection for replication (that is a special "
+"keyword) using the `replicator` user:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:127
+msgid ""
+"host  replication   replicator   <IP address of the standby>      scram-"
+"sha-256\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:131
+msgid "Restart the service to apply changes:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:141
+msgid "Now, in the standby server, let's stop the PostgreSQL service:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:151
+msgid ""
+"Edit the `/etc/postgresql/*/main/postgresql.conf` to set up hot standby:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:153
+msgid "hot_standby = on\n"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:157
+msgid ""
+"Back up the current state of the main server (those commands are still "
+"issued on the standby system):"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:172
+msgid ""
+"After this, a full single pass will have been completed, copying the content "
+"of the main database onto the local system being the standby. In the "
+"`pg_basebackup` command the flags represent the following:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:174
+msgid "`-h`: The {term}`hostname` or IP address of the main server"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:175
+msgid "`-D`: The data directory"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:176
+msgid "`-U`: The user to be used in the operation"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:177
+msgid "`-P`: Turns on progress reporting"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:178
+msgid "`-v`: Enables verbose mode"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:179
+msgid ""
+"`-R`: Creates a `standby.signal` file and appends connection settings to "
+"`postgresql.auto.conf`"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:181
+msgid "Finally, let's start the PostgreSQL service on standby server:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:191
+msgid ""
+"To make sure it is working, go to the main server and run the following "
+"command:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:201
+msgid ""
+"As mentioned, this is a very simple introduction, there are way more great "
+"details in the upstream documentation about the configuration of "
+"[replication](https://www.postgresql.org/docs/current/runtime-config-"
+"replication.html) as well as further [High Availability, Load Balancing, and "
+"Replication](https://www.postgresql.org/docs/current/high-availability.html)."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:203
+msgid ""
+"To test the replication you can now create a test database in the main "
+"server and check if it is replicated in the standby server:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:220
+msgid ""
+"You need to be able to see the `test` database, that was created on the main "
+"server, in the standby server."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:222
+msgid "Backups"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:224
+msgid ""
+"PostgreSQL databases should be backed up regularly. Refer to the [PostgreSQL "
+"Administrator's Guide](https://www.postgresql.org/docs/current/backup.html) "
+"for different approaches."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:226
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../how-to/storage/databases/install-postgresql.md:228
+msgid ""
+"As mentioned above, the [PostgreSQL Administrator's Guide](https://"
+"www.postgresql.org/docs/current/admin.html) is an excellent resource. The "
+"guide is also available in the `postgresql-doc` package. Execute the "
+"following in a terminal to install the package:"
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:238
+msgid ""
+"This package provides further manual pages on PostgreSQL {term}`dblink` and "
+"\"server programming interface\" as well as the upstream HTML guide. To view "
+"the guide enter `xdg-open /usr/share/doc/postgresql-doc-*/html/index.html` "
+"or point your browser at it."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:240
+msgid ""
+"For general SQL information see the O'Reilly books [Getting Started with "
+"SQL: A Hands-On Approach for Beginners](https://www.oreilly.com/library/view/"
+"getting-started-with/9781491938607/) by {spellexception}`Thomas Nield` as an "
+"entry point and [SQL in a Nutshell](https://www.oreilly.com/library/view/sql-"
+"in-a/9780596155322/) as a quick reference."
+msgstr ""
+
+#: ../../../how-to/storage/databases/install-postgresql.md:230
+msgid "<spellexception>Thomas Nield</spellexception>"
+msgstr ""

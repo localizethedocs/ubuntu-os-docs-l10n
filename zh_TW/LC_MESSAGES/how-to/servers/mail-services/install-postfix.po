@@ -1,0 +1,619 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:0
+msgid ""
+"Install and configure Postfix mail server on Ubuntu for SMTP email delivery, "
+"with dovecot SASL, without Virtual Domains or advanced configurations."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:7
+msgid "Topics: How-to Server"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:13
+msgid "Install and configure Postfix"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:16
+msgid ""
+"This guide does not cover setting up Postfix *Virtual Domains*. For "
+"information on Virtual Domains and other advanced configurations see the "
+"references list at the end of this page."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:19
+msgid "Install Postfix"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:21
+msgid ""
+"To install [Postfix](https://www.postfix.org/) run the following command:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:31
+msgid ""
+"It is OK to accept defaults initially by pressing return for each question. "
+"Some of the configuration options will be investigated in greater detail in "
+"the configuration stage."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:34
+msgid ""
+"The `mail-stack-delivery` metapackage has been deprecated in Focal. The "
+"package still exists for compatibility reasons, but won't setup a working "
+"email system."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:37
+msgid "Configure Postfix"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:39
+msgid "There are four things you should decide before configuring:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:41
+msgid ""
+"The `<Domain>` for which you'll accept email (we'll use "
+"**`mail.example.com`** in our example)"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:42
+msgid ""
+"The network and class range of your mail server (we'll use "
+"**`192.168.0.0/24`**)"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:43
+msgid "The username (we're using **`steve`**)"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:44
+msgid ""
+"Type of mailbox format (*`mbox`* is the default, but we'll use the "
+"alternative, **`Maildir`**)"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:46
+msgid "To configure postfix, run the following command:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:56
+msgid ""
+"The user interface will be displayed. On each screen, select the following "
+"values:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:58
+msgid "`Internet Site`"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:59
+msgid "**`mail.example.com`**"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:60
+msgid "**`steve`**"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:61
+msgid "**`mail.example.com`**, `localhost.localdomain`, `localhost`"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:62
+msgid "`No`"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:63
+msgid "`127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128` **`192.168.0.0/24`**"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:64
+msgid "`0`"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:65
+msgid "`+`"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:66
+msgid "`all`"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:68
+msgid ""
+"To set the mailbox format, you can either edit the configuration file "
+"directly, or use the `postconf` command.  In either case, the configuration "
+"parameters will be stored in `/etc/postfix/main.cf` file. Later if you wish "
+"to re-configure a particular parameter, you can either run the command or "
+"change it manually in the file."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:70
+msgid "Configure mailbox format"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:72
+msgid "To configure the mailbox format for **`Maildir`**:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:82
+msgid ""
+"This will place new mail in `/home/<username>/Maildir` so you will need to "
+"configure your Mail Delivery Agent (MDA) to use the same path."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:84
+msgid "SMTP authentication"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:86
+msgid ""
+"SMTP-AUTH allows a client to identify itself through the Simple "
+"Authentication and Security Layer (SASL) authentication mechanism, using "
+"Transport Layer Security (TLS) to encrypt the authentication process. Once "
+"it has been authenticated, the SMTP server will allow the client to relay "
+"mail."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:88
+msgid "Configure SMTP authentication"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:90
+msgid ""
+"To configure Postfix for SMTP-AUTH using SASL (Dovecot SASL), run these "
+"commands at a terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:108
+msgid ""
+"The `smtpd_sasl_path` config parameter is a path relative to the Postfix "
+"queue directory."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:111
+msgid ""
+"There are several SASL mechanism properties worth evaluating to improve the "
+"security of your deployment. The option \"`noanonymous`\" prevents the use "
+"of mechanisms that permit anonymous authentication."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:113
+msgid "Configure TLS"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:115
+msgid ""
+"Next, generate or obtain a digital certificate for TLS. MUAs connecting to "
+"your mail server via TLS will need to recognize the certificate used for "
+"TLS. This can be done using a certificate from Let's Encrypt, from a "
+"commercial CA, or with a self-signed certificate that users manually install "
+"and accept."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:117
+msgid ""
+"For MTA-to-MTA, TLS certificates are never validated without prior agreement "
+"from the affected organizations. For MTA-to-MTA TLS, there is no reason not "
+"to use a self-signed certificate unless local policy requires it. See {ref}"
+"`obtain-tls-certificates` for how to set up your own Certificate Authority "
+"(CA)."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:119
+msgid ""
+"Once you have a certificate, configure Postfix to provide TLS encryption for "
+"both incoming and outgoing mail:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:135
+msgid ""
+"If you are using your own Certificate Authority to sign the certificate, "
+"enter:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:145
+msgid ""
+"Again, for more details about certificates see {ref}`obtain-tls-"
+"certificates`."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:147
+msgid "Outcome of initial configuration"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:149
+msgid ""
+"After running all the above commands, Postfix will be configured for SMTP-"
+"AUTH with a self-signed certificate for TLS encryption."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:151
+msgid "Now, the file `/etc/postfix/main.cf` should look like this:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:153
+msgid ""
+"# See /usr/share/postfix/main.cf.dist for a commented, more complete\n"
+"# version\n"
+"    \n"
+"smtpd_banner = $myhostname ESMTP $mail_name (Ubuntu)\n"
+"biff = no\n"
+"    \n"
+"# appending .domain is the MUA's job.\n"
+"append_dot_mydomain = no\n"
+"    \n"
+"# Uncomment the next line to generate \"delayed mail\" warnings\n"
+"#delay_warning_time = 4h\n"
+"    \n"
+"myhostname = server1.example.com\n"
+"alias_maps = hash:/etc/aliases\n"
+"alias_database = hash:/etc/aliases\n"
+"myorigin = /etc/mailname\n"
+"mydestination = server1.example.com, localhost.example.com, localhost\n"
+"relayhost =\n"
+"mynetworks = 127.0.0.0/8\n"
+"mailbox_command = procmail -a \"$EXTENSION\"\n"
+"mailbox_size_limit = 0\n"
+"recipient_delimiter = +\n"
+"inet_interfaces = all\n"
+"smtpd_sasl_local_domain =\n"
+"smtpd_sasl_auth_enable = yes\n"
+"smtpd_sasl_security_options = noanonymous\n"
+"broken_sasl_auth_clients = yes\n"
+"smtpd_recipient_restrictions =\n"
+"permit_sasl_authenticated,permit_mynetworks,reject _unauth_destination\n"
+"smtpd_tls_auth_only = no\n"
+"smtp_tls_security_level = may\n"
+"smtpd_tls_security_level = may\n"
+"smtp_tls_note_starttls_offer = yes\n"
+"smtpd_tls_key_file = /etc/ssl/private/smtpd.key\n"
+"smtpd_tls_cert_file = /etc/ssl/certs/smtpd.crt\n"
+"smtpd_tls_CAfile = /etc/ssl/certs/cacert.pem\n"
+"smtpd_tls_loglevel = 1\n"
+"smtpd_tls_received_header = yes\n"
+"smtpd_tls_session_cache_timeout = 3600s\n"
+"tls_random_source = dev:/dev/urandom\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:196
+msgid ""
+"The Postfix initial configuration is now complete. Run the following command "
+"to restart the Postfix daemon:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:206
+msgid "SASL"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:208
+msgid ""
+"Postfix supports SMTP-AUTH as defined in [RFC2554](https://www.ietf.org/rfc/"
+"rfc2554.txt). It is based on [SASL](https://www.ietf.org/rfc/rfc2222.txt). "
+"However it is still necessary to set up SASL authentication before you can "
+"use SMTP-AUTH."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:210
+msgid ""
+"When using IPv6, the `mynetworks` parameter may need to be modified to allow "
+"IPv6 addresses, for example:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:212
+msgid "mynetworks = 127.0.0.0/8, [::1]/128\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:216
+msgid "Configure SASL"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:218
+msgid ""
+"Postfix supports two SASL implementations: **Cyrus SASL** and **Dovecot "
+"SASL**."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:220
+msgid ""
+"To enable Dovecot SASL the `dovecot-core` package will need to be installed:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:230
+msgid ""
+"Next, edit `/etc/dovecot/conf.d/10-master.conf` and change the following:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:232
+msgid ""
+"service auth {\n"
+"  # auth_socket_path points to this userdb socket by default. It's "
+"typically\n"
+"  # used by dovecot-lda, doveadm, possibly imap process, etc. Its default\n"
+"  # permissions make it readable only by root, but you may need to relax "
+"these\n"
+"  # permissions. Users that have access to this socket are able to get a "
+"list\n"
+"  # of all usernames and get results of everyone's userdb lookups.\n"
+"  unix_listener auth-userdb {\n"
+"    #mode = 0600\n"
+"    #user = \n"
+"    #group = \n"
+"  }\n"
+"    \n"
+"  # Postfix smtp-auth\n"
+"  unix_listener /var/spool/postfix/private/auth {\n"
+"    mode = 0660\n"
+"    user = postfix\n"
+"    group = postfix\n"
+"  }\n"
+" }\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:254
+msgid ""
+"To permit use of SMTP-AUTH by Outlook clients, change the following line in "
+"the **authentication mechanisms** section of `/etc/dovecot/conf.d/10-"
+"auth.conf` from:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:256
+msgid "auth_mechanisms = plain\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:260
+msgid "to this:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:262
+msgid "auth_mechanisms = plain login\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:266
+msgid "Once you have configured Dovecot, restart it with:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:276
+msgid "Test your setup"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:278
+msgid ""
+"SMTP-AUTH configuration is complete -- now it is time to test the setup. To "
+"see if SMTP-AUTH and TLS work properly, run the following command:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:288
+msgid ""
+"After you have established the connection to the Postfix mail server, type:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:298
+msgid ""
+"If you see the following in the output, then everything is working "
+"perfectly. Type `quit` to exit."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:300
+msgid ""
+"250-STARTTLS\n"
+"250-AUTH LOGIN PLAIN\n"
+"250-AUTH=LOGIN PLAIN\n"
+"250 8BITMIME\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:307
+msgid "Troubleshooting"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:309
+msgid "When problems arise, there are a few common ways to diagnose the cause."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:311
+msgid "Escaping `chroot`"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:313
+msgid ""
+"The Ubuntu Postfix package will, by default, install into a `chroot` "
+"environment for security reasons. This can add greater complexity when "
+"troubleshooting problems."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:315
+msgid ""
+"To turn off the `chroot` usage, locate the following line in the `/etc/"
+"postfix/master.cf` configuration file:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:317
+msgid "smtp      inet  n       -       -       -       -       smtpd\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:321
+msgid "Modify it as follows:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:323
+msgid "smtp      inet  n       -       n       -       -       smtpd\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:327
+msgid ""
+"You will then need to restart Postfix to use the new configuration. From a "
+"terminal prompt enter:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:337
+msgid "SMTPS"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:339
+msgid ""
+"If you need secure SMTP, edit `/etc/postfix/master.cf` and uncomment the "
+"following line:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:341
+msgid ""
+"smtps     inet  n       -       -       -       -       smtpd\n"
+"  -o smtpd_tls_wrappermode=yes\n"
+"  -o smtpd_sasl_auth_enable=yes\n"
+"  -o smtpd_client_restrictions=permit_sasl_authenticated,reject\n"
+"  -o milter_macro_daemon_name=ORIGINATING\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:349
+msgid "Log viewing"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:351
+msgid ""
+"Postfix sends all log messages to `/var/log/mail.log`. However, error and "
+"warning messages can sometimes get lost in the normal log output so they are "
+"also logged to `/var/log/mail.err` and `/var/log/mail.warn` respectively."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:353
+msgid ""
+"To see messages entered into the logs in real time you can use the `tail -f` "
+"command:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:363
+msgid "Increase logging detail"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:365
+msgid ""
+"The amount of detail recorded in the logs can be increased via the "
+"configuration options. For example, to increase TLS activity logging set the "
+"`smtpd_tls_loglevel` option to a value from 1 to 4."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:375
+msgid ""
+"Reload the service after any configuration change, to activate the new "
+"config:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:385
+msgid "Logging mail delivery"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:387
+msgid ""
+"If you are having trouble sending or receiving mail from a specific domain "
+"you can add the domain to the `debug_peer_list` parameter."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:404
+msgid "Increase daemon verbosity"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:406
+msgid ""
+"You can increase the verbosity of any Postfix daemon process by editing the "
+"`/etc/postfix/master.cf` and adding a `-v` after the entry. For example, "
+"edit the `smtp` entry:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:408
+msgid "smtp      unix  -       -       -       -       -       smtp -v\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:412
+msgid "Then, reload the service as usual:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:422
+msgid "Log SASL debug info"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:424
+msgid ""
+"To increase the amount of information logged when troubleshooting SASL "
+"issues you can set the following options in `/etc/dovecot/conf.d/10-"
+"logging.conf`"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:426
+msgid ""
+"auth_debug=yes\n"
+"auth_debug_passwords=yes\n"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:431
+msgid ""
+"As with Postfix, if you change a Dovecot configuration the process will need "
+"to be reloaded:"
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:442
+msgid ""
+"Some of the options above can drastically increase the amount of information "
+"sent to the log files. Remember to return the log level back to normal after "
+"you have corrected the problem -- then reload the appropriate daemon for the "
+"new configuration to take effect."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:445
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:447
+msgid ""
+"Administering a Postfix server can be a very complicated task. At some point "
+"you may need to turn to the Ubuntu community for more experienced help."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:449
+msgid ""
+"The [Postfix website](http://www.postfix.org/documentation.html) documents "
+"all available configuration options."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:450
+msgid ""
+"O'Reilly's [Postfix: The Definitive Guide](https://www.oreilly.com/library/"
+"view/postfix-the-definitive/0596002122/) is rather dated but provides deep "
+"background information about configuration options."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:451
+msgid ""
+"The [Ubuntu Wiki Postfix](https://help.ubuntu.com/community/Postfix) page "
+"has more information from an Ubuntu context."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:452
+msgid ""
+"There is also a [Debian Wiki Postfix](https://wiki.debian.org/Postfix) page "
+"that's a bit more up to date; they also have a set of [Postfix Tutorials]"
+"(https://wiki.debian.org/Postfix/Tutorials) for different Debian versions."
+msgstr ""
+
+#: ../../../how-to/servers/mail-services/install-postfix.md:453
+msgid ""
+"Info on how to [set up mailman3 with postfix](https://docs.mailman3.org/"
+"projects/mailman/en/latest/src/mailman/docs/mta.html)."
+msgstr ""

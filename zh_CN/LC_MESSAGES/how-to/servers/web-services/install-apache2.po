@@ -1,0 +1,199 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/servers/web-services/install-apache2.md:0
+msgid ""
+"Install Apache2 HTTP web server on Ubuntu and learn about its configuration "
+"files and directives."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:7
+msgid "Topics: How-to Server"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:13
+msgid "How to install Apache2"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:15
+msgid ""
+"[The Apache HTTP Server](https://httpd.apache.org/) (\"httpd\") is a widely "
+"used web server on Linux systems, and is often used as part of the LAMP "
+"configuration (Linux + Apache + MySQL + PHP/Perl/Python). In this guide, we "
+"will show you how to install and configure Apache2, which is the current "
+"release of \"httpd\"."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:17
+msgid "Install `apache2`"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:19
+msgid ""
+"To install Apache2, first refresh the package index, then install the "
+"package. Enter the following commands at the terminal prompt:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:36
+msgid "Configure `apache2`"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:38
+msgid ""
+"Apache2 is configured by placing **directives** in plain text configuration "
+"files in `/etc/apache2/`. These *directives* are separated between the "
+"following files and directories:"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:40
+msgid "Files"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:42
+msgid ""
+"`apache2.conf` The main Apache2 configuration file. Contains settings that "
+"are **global** to Apache2."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:46
+msgid ""
+"Historically, the main Apache2 configuration file was `httpd.conf`, named "
+"after the \"httpd\" daemon. In other distributions (or older versions of "
+"Ubuntu), the file might be present. In modern releases of Ubuntu, all "
+"configuration options have been moved to `apache2.conf` and the below "
+"referenced directories and `httpd.conf` no longer exists."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:49
+msgid "`envvars` File where Apache2 **environment** variables are set."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:52
+msgid ""
+"`magic` Instructions for determining MIME type based on the first few bytes "
+"of a file."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:55
+msgid ""
+"`ports.conf` Houses the directives that determine which TCP ports Apache2 is "
+"listening on."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:58
+msgid ""
+"In addition, other configuration files may be added using the **Include** "
+"directive, and wildcards can be used to include many configuration files. "
+"Any directive may be placed in any of these configuration files. Changes to "
+"the main configuration files are only recognized by Apache2 when it is "
+"started or restarted."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:60
+msgid ""
+"The server also reads a file containing MIME document types; the filename is "
+"set by the **`TypesConfig`** directive, typically via `/etc/apache2/mods-"
+"available/mime.conf`, which might also include additions and overrides, and "
+"is `/etc/mime.types` by default."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:62
+msgid "Directories"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:64
+msgid ""
+"`conf-available` This directory contains available configuration files. All "
+"files that were previously in `/etc/apache2/conf.d` should be moved to `/etc/"
+"apache2/conf-available`."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:67
+msgid ""
+"`conf-enabled` Holds **symlinks** to the files in `/etc/apache2/conf-"
+"available`. When a configuration file is symlinked, it will be enabled the "
+"next time Apache2 is restarted."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:70
+msgid ""
+"`mods-available` This directory contains configuration files to both load "
+"**modules** and configure them. Not all modules will have specific "
+"configuration files, however."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:73
+msgid ""
+"`mods-enabled` Holds symlinks to the files in `/etc/apache2/mods-available`. "
+"When a module configuration file is symlinked it will be enabled the next "
+"time Apache2 is restarted."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:76
+msgid ""
+"`sites-available` This directory has configuration files for Apache2 "
+"**Virtual Hosts**. Virtual Hosts allow Apache2 to be configured for multiple "
+"sites that have separate configurations."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:79
+msgid ""
+"`sites-enabled` Like `mods-enabled`, `sites-enabled` contains symlinks to "
+"the `/etc/apache2/sites-available` directory. Similarly, when a "
+"configuration file in `sites-available` is symlinked, the site configured by "
+"it will be active once Apache2 is restarted."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:82
+msgid "Detailed configuration"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:84
+msgid ""
+"For more detailed information on configuring Apache2, check out our follow-"
+"up guides."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:85
+msgid ""
+"Part 2: {ref}`Apache2 configuration settings <configure-apache2-settings>`"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:86
+msgid ""
+"Part 3: {ref}`how to extend Apache2 <use-apache2-modules>` with modules."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:88
+msgid "Further reading"
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:90
+msgid ""
+"[Apache2 Documentation](https://httpd.apache.org/docs/2.4/) contains in "
+"depth information on Apache2 configuration directives. Also, see the "
+"`apache2-doc` package for the official Apache2 docs."
+msgstr ""
+
+#: ../../../how-to/servers/web-services/install-apache2.md:92
+msgid ""
+"O'Reilly's [Apache Cookbook](https://www.oreilly.com/library/view/apache-"
+"cookbook-2nd/9780596529949/) is a good resource for accomplishing specific "
+"Apache2 configurations."
+msgstr ""

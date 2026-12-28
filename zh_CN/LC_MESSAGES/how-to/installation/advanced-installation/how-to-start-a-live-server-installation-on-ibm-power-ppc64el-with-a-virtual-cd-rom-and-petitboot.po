@@ -1,0 +1,486 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:0
+msgid ""
+"Install Ubuntu Server on IBM Power (ppc64el) using a virtual CD-ROM with "
+"Petitboot and ipmitool for remote installation."
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:7
+msgid "Topics: How-to Server ppc64el Installation"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:15
+msgid ""
+"How to start a live server installation on IBM Power (ppc64el) with a "
+"virtual CD-ROM and Petitboot"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:18
+msgid ""
+"Not all IBM Power machines come with the capability of installing via a "
+"virtual CD-ROM! However, it is also possible to {ref}`boot the installer "
+"over the network <netboot-the-live-server-installer-on-ibm-power-ppc64el-"
+"with-petitboot>`."
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:21
+msgid ""
+"A separate system (ideally in the same network, because of `ipmitool`) is "
+"needed to host the ppc64el ISO image file, which is later used as the "
+"virtual CD-ROM."
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:23
+msgid "Install ipmitool and Samba"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:25
+msgid ""
+"Log in to this separate host and make sure that the `ipmitool` package is "
+"installed:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:35
+msgid "as well as Samba:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:45
+msgid "Configure Samba"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:47
+msgid "Next, set up and configure Samba:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:-1
+msgid ""
+"[winshare]\n"
+"  path=/var/winshare\n"
+"  browseable = yes\n"
+"  read only = no\n"
+"  guest ok = yes\n"
+"EOF"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:64
+msgid "And do a quick verification that the required lines are present:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:-1
+msgid ""
+"[winshare]\n"
+"  path=/var/winshare\n"
+"  browseable = yes\n"
+"  read only = no\n"
+"  guest ok = yes"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:80
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:211
+msgid "Optional step"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:81
+msgid "For downloading the image you may have to use a proxy server:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:96
+msgid "Download the ISO image"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:98
+msgid "The ISO image needs to be downloaded now:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:108
+msgid "The proxy can also be passed over as a `wget` argument, like this:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:118
+msgid "Change the file mode of the ISO image file:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:-1
+msgid ""
+"-rwxr-xr-x 1 ubuntu ubuntu  972500992 Mar 23 08:02 focal-live-server-"
+"ppc64el.iso"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:137
+msgid "Restart and check Samba"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:139
+msgid "Next we need to restart and check the Samba service:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:-1
+msgid ""
+"● smbd.service - Samba SMB Daemon\n"
+"   Loaded: loaded (/lib/systemd/system/smbd.service; enabled; vendor \n"
+"preset: ena\n"
+"   Active: active (running) since Tue 2020-02-04 15:17:12 UTC; 4s ago\n"
+"     Docs: man:smbd(8)\n"
+"           man:samba(7)\n"
+"           man:smb.conf(5)\n"
+" Main PID: 6198 (smbd)\n"
+"   Status: \"smbd: ready to serve connections...\"\n"
+"    Tasks: 4 (limit: 19660)\n"
+"   CGroup: /system.slice/smbd.service\n"
+"           ├─6198 /usr/sbin/smbd --foreground --no-process-group\n"
+"           ├─6214 /usr/sbin/smbd --foreground --no-process-group\n"
+"           ├─6215 /usr/sbin/smbd --foreground --no-process-group\n"
+"           └─6220 /usr/sbin/smbd --foreground --no-process-group\n"
+"Feb 04 15:17:12 host systemd[1]: Starting Samba SMB Daemon…\n"
+"Feb 04 15:17:12 host systemd[1]: Started Samba SMB Daemon."
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:174
+msgid "Test Samba share:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:-1
+msgid ""
+"WARNING: The \"syslog\" option is deprecated\n"
+"Enter WORKGROUP\\ubuntu's password: \n"
+"\tSharename       Type      Comment\n"
+"\t---------       ----      -------\n"
+"\tprint$          Disk      Printer Drivers\n"
+"\twinshare        Disk      \n"
+"\tIPC$            IPC       IPC Service (host server (Samba, Ubuntu))\n"
+"\tReconnecting with SMB1 for workgroup listing.\n"
+"\tServer               Comment\n"
+"\t---------            -------\n"
+"\tWorkgroup            Master\n"
+"\t---------            -------\n"
+"\tWORKGROUP            host"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:198
+msgid "Get the IP address of the Samba host:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:-1
+msgid ""
+"lo               UNKNOWN        127.0.0.1/8 \n"
+"ibmveth2         UNKNOWN        10.245.246.42/24 "
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:212
+msgid ""
+"Additional testing to make certain the Samba share is accessible from remote:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:-1
+msgid "username=guest,password=guest //10.245.246.42/winshare /tmp/test/"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:-1
+msgid ""
+"total 1014784\n"
+"drwxr-xr-x  2 root root          0 May  4 15:46 .\n"
+"drwxrwxrwt 18 root root        420 May  4 19:25 ..\n"
+"-rwxr-xr-x  1 root root 1038249984 May  3 19:37 ubuntu-20.04-live-server-"
+"ppc64el.iso"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:243
+msgid ""
+"Now use a browser and navigate to the {term}`BMC` of the Power system, which "
+"should be installed (let's assume the BMC's IP address is `10.245.246.247`):"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:245
+msgid "firefox http://10.245.246.247/ \n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:249
+msgid "Log into the BMC, then find and select:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:251
+msgid "Virtual Media --> CD-ROM"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:253
+msgid "Enter the IP address of the Samba share:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:255
+msgid "10.245.246.42"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:257
+msgid "and the path to the Samba share:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:259
+msgid "\\winshare\\focal-live-server-ppc64el.iso\n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:263
+msgid ""
+"Click \"Save and Mount\". Make sure that the virtual CD-ROM is really "
+"properly mounted!"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:265
+msgid ""
+"CD-ROM Image:\n"
+"  \n"
+"This option allows you to share a CD-ROM image over a Windows Share with a\n"
+"maximum size of 4.7GB. This image will be emulated to the host as USB "
+"device.\n"
+"  \n"
+"Device 1\tThere is an iso file mounted.\n"
+"Device 2\tNo disk emulation set.\n"
+"Device 3\tNo disk emulation set.\n"
+"<Refresh Status>\n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:277
+msgid ""
+"Share host: 10.245.246.42\n"
+"Path to image: \\winshare\\focal-live-server-ppc64el.iso\n"
+"User (optional):\n"
+"Password (optional):\n"
+"<Save> <Mount> <Unmount>\n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:286
+msgid "It’s important that you see a status like this:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:287
+msgid "Device 1 There is an iso file mounted\n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:290
+msgid ""
+"Then the virtual CD-ROM is properly mounted and you will see the boot/"
+"install from CD-ROM entry in Petitboot:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:291
+msgid ""
+"[CD/DVD: sr0 / 2020-03-23-08-02-42-00]\n"
+"  Install Ubuntu Server\n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:297
+msgid "Boot into the Petitboot loader"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:299
+msgid "Now use `ipmitool` to boot the system into the Petitboot loader:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:-1
+msgid "Chassis Power Control: Up/On"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:325
+msgid "And reach the Petitboot screen:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:327
+msgid ""
+"Petitboot (v1.7.5-p8f5fc86)                                   9006-12C "
+"BOS0026\n"
+" ─────────────────────────────────────────────\n"
+"  [Network: enP2p1s0f0 / ac:1f:6b:09:c0:52]\n"
+"    execute\n"
+"    netboot enP2p1s0f0 (pxelinux.0)\n"
+"  \n"
+"  System information\n"
+"  System configuration\n"
+"  System status log\n"
+"  Language\n"
+"  Rescan devices\n"
+"  Retrieve config from URL\n"
+" *Plugins (0)                              \n"
+"  Exit to shell\n"
+"─────────────────────────────────────────────\n"
+" Enter=accept, e=edit, n=new, x=exit, l=language, g=log, h=help\n"
+" Default boot cancelled\n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:347
+msgid "Make sure that booting from CD-ROM is enabled:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:349
+msgid ""
+"Petitboot (v1.7.5-p8f5fc86)                                   9006-12C "
+"BOS0026 \n"
+"─────────────────────────────────────────────\n"
+"  [Network: enP2p1s0f0 / ac:1f:6b:09:c0:52]\n"
+"    Execute\n"
+"    netboot enP2p1s0f0 (pxelinux.0)\n"
+"  [Disk: sda2 / ebdb022b-96b2-4f4f-ae63-69300ded13f4]\n"
+"    Ubuntu, with Linux 5.4.0-12-generic (recovery mode)\n"
+"    Ubuntu, with Linux 5.4.0-12-generic\n"
+"    Ubuntu\n"
+"    \n"
+"  System information\n"
+"  System configuration\n"
+"  System status log\n"
+"  Language\n"
+"  Rescan devices\n"
+"  Retrieve config from URL\n"
+" *Plugins (0)                                          \n"
+"  Exit to shell\n"
+"  \n"
+"─────────────────────────────────────────────\n"
+" Enter=accept, e=edit, n=new, x=exit, l=language, g=log, h=help\n"
+" [sda3] Processing new Disk device\n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:374
+msgid ""
+"Petitboot System Configuration\n"
+"   \n"
+"──────────────────────────────────────────────\n"
+"  \n"
+"  Autoboot:      ( ) Disabled\n"
+"                 (*) Enabled\n"
+"  \n"
+"  Boot Order:    (0) Any CD/DVD device\n"
+"                 (1) disk: sda2 [uuid: ebdb022b-96b2-4f4f-"
+"ae63-69300ded13f4]\n"
+"                 (2) net:  enP2p1s0f0 [mac: ac:1f:6b:09:c0:52]\n"
+"  \n"
+"                 [     Add Device     ]\n"
+"                 [  Clear & Boot Any  ]\n"
+"                 [       Clear        ]\n"
+"    \n"
+"  Timeout:       30    seconds\n"
+"    \n"
+"    \n"
+"  Network:       (*) DHCP on all active interfaces\n"
+"                 ( ) DHCP on a specific interface\n"
+"                 ( ) Static IP configuration\n"
+"    \n"
+"─────────────────────────────────────────────\n"
+" tab=next, shift+tab=previous, x=exit, h=help\n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:401
+msgid ""
+"Petitboot System Configuration\n"
+"─────────────────────────────────────────────\n"
+"  Network:       (*) DHCP on all active interfaces\n"
+"                 ( ) DHCP on a specific interface\n"
+"                 ( ) Static IP configuration\n"
+"  \n"
+"  DNS Server(s):                                   (eg. 192.168.0.2)\n"
+"                 (if not provided by DHCP server)\n"
+"  HTTP Proxy:                                    \n"
+"  HTTPS Proxy:                                   \n"
+"  \n"
+"  Disk R/W:      ( ) Prevent all writes to disk\n"
+"                 (*) Allow bootloader scripts to modify disks\n"
+"  \n"
+"  Boot console:  (*) /dev/hvc0 [IPMI / Serial]\n"
+"                 ( ) /dev/tty1 [VGA]\n"
+"                 Current interface: /dev/hvc0\n"
+"  \n"
+"                 [    OK    ]  [   Help   ]  [  Cancel  ]\n"
+"  \n"
+"───────────────────────────────────────────\n"
+" tab=next, shift+tab=previous, x=exit, h=help\n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:426
+msgid "Now select the 'Install Ubuntu Server' entry below the CD/DVD entry:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:428
+msgid ""
+"  [CD/DVD: sr0 / 2020-03-23-08-02-42-00]\n"
+"  *  Install Ubuntu Server                              \n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:433
+msgid "And let Petitboot boot from the (virtual) CD-ROM image:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:435
+msgid ""
+"Sent SIGKILL to all processes\n"
+"[  119.355371] kexec_core: Starting new kernel\n"
+"[  194.483947394,5] OPAL: Switch to big-endian OS\n"
+"[  197.454615202,5] OPAL: Switch to little-endian OS\n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:442
+msgid "The initial Subiquity installer screen will show up in the console:"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:444
+msgid ""
+"▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄\n"
+"  Willkommen! Bienvenue! Welcome! Добро пожаловать! Welkom\n"
+"▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\n"
+"  Use UP, DOWN and ENTER keys to select your "
+"language.                        \n"
+"  \n"
+"                [ English                                    "
+"▸ ]              \n"
+"                [ Asturianu                                  "
+"▸ ]              \n"
+"                [ Català                                     "
+"▸ ]              \n"
+"                [ Hrvatski                                   "
+"▸ ]              \n"
+"                [ Nederlands                                 "
+"▸ ]              \n"
+"                [ Suomi                                      "
+"▸ ]              \n"
+"                [ Français                                   "
+"▸ ]              \n"
+"                [ Deutsch                                    "
+"▸ ]              \n"
+"                [ Ελληνικά                                   "
+"▸ ]              \n"
+"                [ Magyar                                     "
+"▸ ]              \n"
+"                [ Latviešu                                   "
+"▸ ]              \n"
+"                [ Norsk bokmål                               "
+"▸ ]              \n"
+"                [ Polski                                     "
+"▸ ]              \n"
+"                [ Русский                                    "
+"▸ ]              \n"
+"                [ Español                                    "
+"▸ ]              \n"
+"                [ Українська                                 "
+"▸ ]              \n"
+"\n"
+msgstr ""
+
+#: ../../../how-to/installation/advanced-installation/how-to-start-a-live-server-installation-on-ibm-power-ppc64el-with-a-virtual-cd-rom-and-petitboot.md:469
+msgid ""
+"From this point, you can follow the normal Subiquity installation. For more "
+"details, refer to the [Subiquity installer documentation](https://canonical-"
+"subiquity.readthedocs-hosted.com/en/latest/index.html)."
+msgstr ""

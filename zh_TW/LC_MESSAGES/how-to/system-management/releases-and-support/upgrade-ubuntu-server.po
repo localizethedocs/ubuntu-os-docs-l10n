@@ -1,0 +1,301 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:0
+msgid ""
+"Upgrade Ubuntu Server to the next major LTS release with this comprehensive "
+"guide covering a pre-upgrade checklist and the do-release-upgrade procedure."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:7
+msgid "Topics: How-to Server System management"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:14
+msgid "How to upgrade your Ubuntu Server release"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:16
+msgid ""
+"In this page we show how to upgrade an Ubuntu Server or Ubuntu cloud image "
+"to the next major release. This is different from your regular software "
+"updates."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:18
+msgid ""
+"We recommend running a Long Term Support (LTS) release as it provides 5 "
+"years of standard support and security updates, whereas interim releases are "
+"only supported for nine months."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:20
+msgid ""
+"After the initial standard support period ends for an LTS release, an "
+"extended maintenance period is available via an [Ubuntu Pro subscription]"
+"(https://ubuntu.com/pro), which provides coverage for an additional five "
+"years and is available for free on up to five machines. Find out more about "
+"the [release lifecycle and support period](https://ubuntu.com/about/release-"
+"cycle) for your release."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:22
+msgid "Understanding Upgrade Paths"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:24
+msgid ""
+"You can only upgrade from one LTS release directly to the **next sequential "
+"LTS release**. For example, if you are on Ubuntu 16.04 LTS, you can upgrade "
+"to Ubuntu 18.04 LTS. However, you cannot skip releases (e.g. jump from 16.04 "
+"LTS to 20.04 LTS).If you need to reach a later LTS, you will have to upgrade "
+"in stages: first to Ubuntu 18.04 LTS, then to Ubuntu 20.04 LTS, and so on."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:28
+msgid "Pre-upgrade checklist"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:30
+msgid ""
+"Before starting a major release upgrade, it's important to prepare your "
+"system to ensure a smooth transition. This step is essential, so we need to "
+"review the following items:"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:32
+msgid ""
+"**Review Releases notes:** Always check the **release notes** for the new "
+"Ubuntu version we are moving to. This can be found on the [Ubuntu Wiki "
+"Releases Page](https://wiki.ubuntu.com/Releases)."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:34
+msgid ""
+"**Fully update the current system:** The release upgrade process requires "
+"that the current system has all the latest updates installed. This is a full "
+"**package upgrade** because **apt update** will refresh the package index "
+"database, and **apt dist-upgrade** will download and install the latest "
+"versions of installed packages, pulling in new dependencies, updating "
+"existing ones, and potentially removing packages from the system to make "
+"sure all packages are in their most recent version. Phased packages may also "
+"block the release upgrade, and need to be installed (see the {ref}"
+"`explanation on phased updates <about-apt-upgrade-and-phased-updates>` to "
+"know more)."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:36
+msgid "Run these commands to ensure everything is up to date:"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:52
+msgid ""
+"Confirm both commands complete successfully and no further updates are "
+"available."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:54
+msgid ""
+"After applying all updates, it may be necessary to **reboot your system.** "
+"The release upgrade process will let you know if that's needed, but you can "
+"also check manually before: if the file `/run/reboot-required` exists, then "
+"you will need to reboot."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:56
+msgid ""
+"**Check that there is enough free space:** A release upgrade involves "
+"downloading hundreds of new packages, which can be several gigabytes. Make "
+"sure you have enough free disk space."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:58
+msgid ""
+"**Dedicate time for the upgrade:** This is an interactive process. The "
+"release upgrade will sometimes stop and ask questions, so you should monitor "
+"the upgrade and be available to respond."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:60
+msgid ""
+"**Understand Third-party repositories:**  Third-party software repositories "
+"and Personal Package Archives (PPAs) are disabled during the release "
+"upgrade. While software installed from these sources will not be removed, "
+"it's the most common cause of upgrade issues. Be prepared to re-enable them "
+"or find updated versions after the upgrade."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:62
+msgid ""
+"**Backup all your data:**  Although upgrades are normally safe, there is "
+"always a chance that something could go wrong. It is extremely important "
+"that the data is safely copied to a backup location to allow restoration if "
+"any problems occur."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:64
+msgid "Upgrade the system"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:66
+msgid ""
+"We recommend upgrading the system using the `do-release-upgrade` command on "
+"Server edition and cloud images. This command can handle system "
+"configuration changes that are sometimes needed between releases."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:68
+msgid "To start the process, run this command:"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:79
+msgid ""
+"Upgrading to a development release of Ubuntu is available using the `-d` "
+"flag. However, using the development release (or the `-d` flag) is **not "
+"recommended** for production environments."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:82
+msgid ""
+"Upgrades from one LTS release to the next one are only available after the "
+"first point release. For example, Ubuntu 18.04 LTS will only upgrade to "
+"Ubuntu 20.04 LTS after the 20.04.1 point release. If users wish to update "
+"before the point release (e.g., on a subset of machines to evaluate the LTS "
+"upgrade) users can force the upgrade via the `-d` flag."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:84
+msgid "Pre-upgrade summary"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:86
+msgid ""
+"Before making any changes the command `do-release-upgrade` will first do "
+"some checks to verify the system is ready to upgrade, and provide a summary "
+"of the upgrade before proceeding. If you accept the changes, the process "
+"will begin to update the system’s packages:"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:-1
+msgid ""
+"Do you want to start the upgrade?  \n"
+"\n"
+"\n"
+"5 installed packages are no longer supported by Canonical. You can  \n"
+"still get support from the community.  \n"
+"\n"
+"4 packages are going to be removed. 117 new packages are going to be  \n"
+"installed. 424 packages are going to be upgraded.  \n"
+"\n"
+"You have to download a total of 262 M. This download will take about  \n"
+"33 minutes with a 1Mbit DSL connection and about 10 hours with a 56k  \n"
+"modem.  \n"
+"\n"
+"Fetching and installing the upgrade can take several hours. Once the  \n"
+"download has finished, the process cannot be canceled.  \n"
+"\n"
+"Continue [yN]  Details [d]"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:109
+msgid "Configuration changes"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:111
+msgid ""
+"During the upgrade process you may be presented with a message to make "
+"decisions about package updates. These prompts occur when there are existing "
+"configuration files (e.g. edited by the user) and the new package "
+"configuration file are different. Below is an example prompt:"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:-1
+msgid ""
+"Configuration file '/etc/ssh/ssh_config'\n"
+" ==> Modified (by you or by a script) since installation.\n"
+" ==> Package distributor has shipped an updated version.\n"
+"   What would you like to do about it ?  Your options are:\n"
+"    Y or I  : install the package maintainer's version\n"
+"    N or O  : keep your currently-installed version\n"
+"      D     : show the differences between the versions\n"
+"      Z     : start a shell to examine the situation\n"
+" The default action is to keep your current version.\n"
+"*** ssh_config (Y/I/N/O/D/Z) [default=N] ?"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:127
+msgid ""
+"You should look at the differences between the files and decide what to do. "
+"The default response is to keep the current version of the file. There are "
+"situations where accepting the new version, like with `/boot/grub/menu.lst`, "
+"is required for the system to boot correctly with the new kernel."
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:129
+msgid "Removing Obsolete Packages"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:131
+msgid ""
+"After all packages are updated, you can choose to remove any obsolete "
+"packages that are no longer needed:"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:-1
+msgid ""
+"Remove obsolete packages?  \n"
+"\n"
+"\n"
+"30 packages are going to be removed.  \n"
+"\n"
+"Continue [yN]  Details [d]"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:143
+msgid "Reboot"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:145
+msgid ""
+"Finally, when the upgrade is complete you are prompted to reboot the system. "
+"The system is not considered upgraded until this reboot occurs:"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:-1
+msgid ""
+"System upgrade is complete.\n"
+"\n"
+"Restart required  \n"
+"\n"
+"To finish the upgrade, a restart is required.  \n"
+"If you select 'y' the system will be restarted.  \n"
+"\n"
+"Continue [yN]"
+msgstr ""
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:159
+msgid "Further reading"
+msgstr "延伸閱讀"
+
+#: ../../../how-to/system-management/releases-and-support/upgrade-ubuntu-server.md:161
+msgid ""
+"For a complete list of releases and current support status, see the [List of "
+"releases](https://documentation.ubuntu.com/project/release-team/list-of-"
+"releases/) page."
+msgstr ""

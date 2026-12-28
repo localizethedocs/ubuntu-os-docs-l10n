@@ -1,0 +1,555 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:1
+msgid "Topics: Reference Desktop Accessibility"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:7
+msgid "org.a11y.atspi.Text"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:11
+msgid "Properties"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:13
+msgid ""
+"org.a11y.atspi.Text:CharacterCount {#org.a11y.atspi.Text:CharacterCount}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:15
+msgid "CharacterCount readable i\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:17
+msgid "org.a11y.atspi.Text:CaretOffset {#org.a11y.atspi.Text:CaretOffset}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:19
+msgid "CaretOffset readable i\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:21
+msgid "Methods {#org.a11y.atspi.Text Methods}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:23
+msgid ""
+"org.a11y.atspi.Text.GetStringAtOffset "
+"{#org.a11y.atspi.Text.GetStringAtOffset}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:25
+msgid ""
+"GetStringAtOffset (\n"
+"  IN offset i,\n"
+"  IN granularity u,\n"
+"  OUT unnamed_arg2 s,\n"
+"  OUT startOffset i,\n"
+"  OUT endOffset i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:33
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:64
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:78
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:100
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:120
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:137
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:149
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:164
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:191
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:349
+msgid "offset"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:35
+msgid "granularity"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:37
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:55
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:82
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:104
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:124
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:153
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:254
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:353
+msgid "unnamed_arg2"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:39
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:51
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:84
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:106
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:126
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:168
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:238
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:250
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:278
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:296
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:355
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:376
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:395
+msgid "startOffset"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:41
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:53
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:86
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:108
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:128
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:170
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:240
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:252
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:280
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:298
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:357
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:378
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:397
+msgid "endOffset"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:43
+msgid "org.a11y.atspi.Text.GetText {#org.a11y.atspi.Text.GetText}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:45
+msgid ""
+"GetText (\n"
+"  IN startOffset i,\n"
+"  IN endOffset i,\n"
+"  OUT unnamed_arg2 s\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:57
+msgid ""
+"org.a11y.atspi.Text.SetCaretOffset {#org.a11y.atspi.Text.SetCaretOffset}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:59
+msgid ""
+"SetCaretOffset (\n"
+"  IN offset i,\n"
+"  OUT unnamed_arg1 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:66
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:139
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:166
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:265
+msgid "unnamed_arg1"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:68
+msgid ""
+"org.a11y.atspi.Text.GetTextBeforeOffset "
+"{#org.a11y.atspi.Text.GetTextBeforeOffset}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:70
+msgid ""
+"GetTextBeforeOffset (\n"
+"  IN offset i,\n"
+"  IN type u,\n"
+"  OUT unnamed_arg2 s,\n"
+"  OUT startOffset i,\n"
+"  OUT endOffset i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:80
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:102
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:122
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:380
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:399
+msgid "type"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:88
+msgid ""
+"org.a11y.atspi.Text.GetTextAtOffset {#org.a11y.atspi.Text.GetTextAtOffset}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:90
+msgid ""
+"GetTextAtOffset (\n"
+"  IN offset i,\n"
+"  IN type u,\n"
+"  OUT unnamed_arg2 s,\n"
+"  OUT startOffset i,\n"
+"  OUT endOffset i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:98
+msgid ""
+"Returns the text at the given offset. Deprecated: Use GetStringAtOffset."
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:110
+msgid ""
+"org.a11y.atspi.Text.GetTextAfterOffset "
+"{#org.a11y.atspi.Text.GetTextAfterOffset}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:112
+msgid ""
+"GetTextAfterOffset (\n"
+"  IN offset i,\n"
+"  IN type u,\n"
+"  OUT unnamed_arg2 s,\n"
+"  OUT startOffset i,\n"
+"  OUT endOffset i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:130
+msgid ""
+"org.a11y.atspi.Text.GetCharacterAtOffset "
+"{#org.a11y.atspi.Text.GetCharacterAtOffset}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:132
+msgid ""
+"GetCharacterAtOffset (\n"
+"  IN offset i,\n"
+"  OUT unnamed_arg1 i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:141
+msgid ""
+"org.a11y.atspi.Text.GetAttributeValue "
+"{#org.a11y.atspi.Text.GetAttributeValue}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:143
+msgid ""
+"GetAttributeValue (\n"
+"  IN offset i,\n"
+"  IN attributeName s,\n"
+"  OUT unnamed_arg2 s\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:151
+msgid "attributeName"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:155
+msgid "org.a11y.atspi.Text.GetAttributes {#org.a11y.atspi.Text.GetAttributes}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:157
+msgid ""
+"GetAttributes (\n"
+"  IN offset i,\n"
+"  OUT unnamed_arg1 a{ss},\n"
+"  OUT startOffset i,\n"
+"  OUT endOffset i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:172
+msgid ""
+"org.a11y.atspi.Text.GetDefaultAttributes "
+"{#org.a11y.atspi.Text.GetDefaultAttributes}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:174
+msgid ""
+"GetDefaultAttributes (\n"
+"  OUT unnamed_arg0 a{ss}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:178
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:226
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:365
+msgid "unnamed_arg0"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:180
+msgid ""
+"org.a11y.atspi.Text.GetCharacterExtents "
+"{#org.a11y.atspi.Text.GetCharacterExtents}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:182
+msgid ""
+"GetCharacterExtents (\n"
+"  IN offset i,\n"
+"  IN coordType u,\n"
+"  OUT x i,\n"
+"  OUT y i,\n"
+"  OUT width i,\n"
+"  OUT height i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:193
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:216
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:300
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:331
+msgid "coordType"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:195
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:212
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:302
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:323
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:401
+msgid "x"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:197
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:214
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:304
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:325
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:403
+msgid "y"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:199
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:306
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:327
+msgid "width"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:201
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:308
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:329
+msgid "height"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:203
+msgid ""
+"org.a11y.atspi.Text.GetOffsetAtPoint {#org.a11y.atspi.Text.GetOffsetAtPoint}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:205
+msgid ""
+"GetOffsetAtPoint (\n"
+"  IN x i,\n"
+"  IN y i,\n"
+"  IN coordType u,\n"
+"  OUT unnamed_arg3 i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:218
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:282
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:382
+msgid "unnamed_arg3"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:220
+msgid ""
+"org.a11y.atspi.Text.GetNSelections {#org.a11y.atspi.Text.GetNSelections}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:222
+msgid ""
+"GetNSelections (\n"
+"  OUT unnamed_arg0 i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:228
+msgid "org.a11y.atspi.Text.GetSelection {#org.a11y.atspi.Text.GetSelection}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:230
+msgid ""
+"GetSelection (\n"
+"  IN selectionNum i,\n"
+"  OUT startOffset i,\n"
+"  OUT endOffset i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:236
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:263
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:276
+msgid "selectionNum"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:242
+msgid "org.a11y.atspi.Text.AddSelection {#org.a11y.atspi.Text.AddSelection}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:244
+msgid ""
+"AddSelection (\n"
+"  IN startOffset i,\n"
+"  IN endOffset i,\n"
+"  OUT unnamed_arg2 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:256
+msgid ""
+"org.a11y.atspi.Text.RemoveSelection {#org.a11y.atspi.Text.RemoveSelection}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:258
+msgid ""
+"RemoveSelection (\n"
+"  IN selectionNum i,\n"
+"  OUT unnamed_arg1 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:267
+msgid "org.a11y.atspi.Text.SetSelection {#org.a11y.atspi.Text.SetSelection}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:269
+msgid ""
+"SetSelection (\n"
+"  IN selectionNum i,\n"
+"  IN startOffset i,\n"
+"  IN endOffset i,\n"
+"  OUT unnamed_arg3 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:284
+msgid ""
+"org.a11y.atspi.Text.GetRangeExtents {#org.a11y.atspi.Text.GetRangeExtents}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:286
+msgid ""
+"GetRangeExtents (\n"
+"  IN startOffset i,\n"
+"  IN endOffset i,\n"
+"  IN coordType u,\n"
+"  OUT x i,\n"
+"  OUT y i,\n"
+"  OUT width i,\n"
+"  OUT height i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:310
+msgid ""
+"org.a11y.atspi.Text.GetBoundedRanges {#org.a11y.atspi.Text.GetBoundedRanges}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:312
+msgid ""
+"GetBoundedRanges (\n"
+"  IN x i,\n"
+"  IN y i,\n"
+"  IN width i,\n"
+"  IN height i,\n"
+"  IN coordType u,\n"
+"  IN xClipType u,\n"
+"  IN yClipType u,\n"
+"  OUT unnamed_arg7 a(iisv)\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:333
+msgid "xClipType"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:335
+msgid "yClipType"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:337
+msgid "unnamed_arg7"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:339
+msgid ""
+"org.a11y.atspi.Text.GetAttributeRun {#org.a11y.atspi.Text.GetAttributeRun}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:341
+msgid ""
+"GetAttributeRun (\n"
+"  IN offset i,\n"
+"  IN includeDefaults b,\n"
+"  OUT unnamed_arg2 a{ss},\n"
+"  OUT startOffset i,\n"
+"  OUT endOffset i\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:351
+msgid "includeDefaults"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:359
+msgid ""
+"org.a11y.atspi.Text.GetDefaultAttributeSet "
+"{#org.a11y.atspi.Text.GetDefaultAttributeSet}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:361
+msgid ""
+"GetDefaultAttributeSet (\n"
+"  OUT unnamed_arg0 a{ss}\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:367
+msgid ""
+"org.a11y.atspi.Text.ScrollSubstringTo "
+"{#org.a11y.atspi.Text.ScrollSubstringTo}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:369
+msgid ""
+"ScrollSubstringTo (\n"
+"  IN startOffset i,\n"
+"  IN endOffset i,\n"
+"  IN type u,\n"
+"  OUT unnamed_arg3 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:384
+msgid ""
+"org.a11y.atspi.Text.ScrollSubstringToPoint "
+"{#org.a11y.atspi.Text.ScrollSubstringToPoint}"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:386
+msgid ""
+"ScrollSubstringToPoint (\n"
+"  IN startOffset i,\n"
+"  IN endOffset i,\n"
+"  IN type u,\n"
+"  IN x i,\n"
+"  IN y i,\n"
+"  OUT unnamed_arg5 b\n"
+")\n"
+msgstr ""
+
+#: ../../../reference/graphical-interface/at-spi-dbus-xml-interfaces/org.a11y.atspi.Text.md:405
+msgid "unnamed_arg5"
+msgstr ""

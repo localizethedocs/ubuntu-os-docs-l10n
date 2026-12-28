@@ -1,0 +1,357 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:0
+msgid ""
+"Deploy and run Canonical rocks container images using Docker with practical "
+"examples for OCI-compliant image deployment workflows."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:7
+msgid "Topics: How-to Server Virtualization"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:14
+msgid "How to run rocks on your server"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:17
+msgid "Deploying rocks with Docker"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:19
+msgid ""
+"As with any other OCI-compliant container image, [rocks](https://ubuntu.com/"
+"containers/rockcraft/docs/latest/explanation/rocks/) can be deployed with "
+"your favorite container management tool. This section depicts a typical "
+"deployment workflow for a generic Grafana rock, using {term}`Docker`."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:21
+msgid "First, install Docker if it's not already installed:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:31
+msgid ""
+"We can deploy a container with the `docker run` command. This command has a "
+"number of [possible parameters](https://docs.docker.com/reference/cli/docker/"
+"container/run/). The [“Usage” section](https://hub.docker.com/r/ubuntu/"
+"grafana) of the Grafana rock’s documentation has a table with an overview of "
+"parameters specific to the image."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:-1
+msgid ""
+"Unable to find image 'ubuntu/grafana:10.3.3-22.04_stable' locally\n"
+"10.3.3-22.04_stable: Pulling from ubuntu/grafana\n"
+"bccd10f490ab: Already exists \n"
+"549078d9d057: Pull complete \n"
+"6ef870aa8500: Pull complete \n"
+"2b475da7ccbd: Pull complete \n"
+"Digest: "
+"sha256:df566ef90ecb14267a459081949ee7b6693fa573b97a7134a9a6722207275caa\n"
+"Status: Downloaded newer image for ubuntu/grafana:10.3.3-22.04_stable\n"
+"356e623ef2c16bc7d810bddccad8d7980f9c633aefc3a88bc8761eac4e1b1c50"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:51
+msgid "In this particular case, we’re using:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:53
+msgid "`-d` to run the container in the background."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:54
+msgid ""
+"We are also specifying a well-defined name for the container, with the `--"
+"name` parameter."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:55
+msgid ""
+"With `-e` we are setting the container’s timezone (`TZ`) environment "
+"variable to `UTC`."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:56
+msgid ""
+"We also use `-p` to map port 3000 of the container to 3000 on localhost."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:57
+msgid ""
+"The last parameter indicates the name of the rock, as listed in Docker Hub. "
+"Notice that the image tag we requested has the `_stable` suffix to indicate "
+"the image’s risk. This is called a **Channel Tag** and it follows a similar "
+"convention to [snap \"channels\"](https://snapcraft.io/docs/channels)."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:59
+msgid ""
+"This container, named `grafana-container`, serves Grafana 10.3.3 in an "
+"Ubuntu 22.04 LTS environment and can be accessed via local port 3000. Load "
+"the website up in your local web browser:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:61
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:194
+msgid "![Welcome to Grafana](/images/a6b735b3-welcome-to-grafana.png)"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:61
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:194
+msgid "Welcome to Grafana"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:63
+msgid "If you don’t have Firefox handy, `curl` can be used instead:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:-1
+msgid "    <title>Grafana</title>"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:75
+msgid ""
+"Now that we’ve tested the deployment of the Grafana rock as a single "
+"container, let’s clean it up:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:-1
+msgid ""
+"CONTAINER ID   IMAGE                                COMMAND                  "
+"CREATED          STATUS          PORTS                                       "
+"NAMES\n"
+"356e623ef2c1   ubuntu/grafana:10.3.3-22.04_stable   \"/bin/pebble enter -…"
+"\"   17 minutes ago   Up 17 minutes   0.0.0.0:3000->3000/tcp, :::3000->3000/"
+"tcp   grafana-container"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:88
+msgid "We can stop and remove the container as follows:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:105
+msgid ""
+"The [Grafana rock’s documentation](https://hub.docker.com/r/ubuntu/grafana) "
+"will also show you how to use Docker’s `-v` bind mounts to configure "
+"Grafana’s provisioning directory and data persistence."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:107
+msgid "Multi-container deployment"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:109
+msgid ""
+"The section above explained the use of a single container for running a "
+"single software instance, but one of the benefits of using rocks is the "
+"ability to easily create and architecturally organize (or \"orchestrate\") "
+"them to operate together in a modular fashion."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:111
+msgid ""
+"This section will demonstrate use of `docker-compose` to set up two "
+"container services that inter-operate to implement a trivial observability "
+"stack with the [Prometheus](https://hub.docker.com/r/ubuntu/prometheus) and "
+"[Grafana](https://hub.docker.com/r/ubuntu/grafana) rocks."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:113
+msgid ""
+"Start by creating a Prometheus configuration file called `prometheus.yml` "
+"with the following contents:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:115
+msgid ""
+"global:\n"
+"  scrape_interval: 1m\n"
+"\n"
+"scrape_configs:\n"
+"  - job_name: 'prometheus'\n"
+"    scrape_interval: 1m\n"
+"    static_configs:\n"
+"      - targets: ['localhost:9090']\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:126
+msgid ""
+"Note that this is a very simplistic example, where Prometheus only collects "
+"metrics about itself. You could expand the above configuration to tell "
+"Prometheus to scrape metrics from other sources."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:128
+msgid ""
+"Then, create the Compose file `docker-compose.yml` and define both services:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:130
+msgid ""
+"services:\n"
+"  grafana:\n"
+"    image: ubuntu/grafana:10.3.3-22.04_stable\n"
+"    container_name: grafana-container\n"
+"    environment:\n"
+"      TZ: UTC\n"
+"    ports:\n"
+"      - \"3000:3000\"\n"
+"  prometheus:\n"
+"    image: ubuntu/prometheus:2.49.1-22.04_stable\n"
+"    container_name: prometheus-container\n"
+"    environment:\n"
+"      TZ: UTC\n"
+"    ports:\n"
+"      - \"9090:9090\"\n"
+"    volumes:\n"
+"      - ./prometheus.yml:/etc/prometheus/prometheus.yml\n"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:150
+msgid ""
+"Note that the Prometheus configuration file is being given to the container "
+"via a Docker volume (of type \"bind mount\"). The above sample could also be "
+"improved to also use another volume for persisting data, and even a Grafana "
+"default configuration for the Prometheus datasource."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:152
+msgid ""
+"Since we already installed Docker in the section above, all that is needed "
+"is to create and start the containers defined in this Compose file. This can "
+"be achieved with:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:-1
+msgid ""
+"[+] Running 10/10\n"
+" ✔ grafana "
+"Pulled                                                                                                                                                                                                                                                                   \n"
+"   ✔ bccd10f490ab Already "
+"exists                                                                                                                                                                                                                                                     \n"
+"   ✔ 549078d9d057 Pull "
+"complete                                                                                                                                                                                                                                                     \n"
+"   ✔ 6ef870aa8500 Pull "
+"complete                                                                                                                                                                                                                                                     \n"
+"   ✔ 2b475da7ccbd Pull "
+"complete                                                                                                                                                                                                                                                     \n"
+" ✔ prometheus "
+"Pulled                                                                                                                                                                                                                                                                \n"
+"   ✔ a8b1c5f80c2d Already "
+"exists                                                                                                                                                                                                                                                     \n"
+"   ✔ f021062473aa Pull "
+"complete                                                                                                                                                                                                                                                     \n"
+"   ✔ 9c6122d12d1d Pull "
+"complete                                                                                                                                                                                                                                                     \n"
+"   ✔ 274b56f68abe Pull "
+"complete                                                                                                                                                                                                                                                     \n"
+"[+] Running 3/3\n"
+" ✔ Network compose_default         "
+"Created                                                                                                                                                                                                                                           \n"
+" ✔ Container prometheus-container  "
+"Started                                                                                                                                                                                                                                           \n"
+" ✔ Container grafana-container     Started "
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:178
+msgid ""
+"As before, the `-d` indicates that all containers in this stack should be "
+"started in the background. You can confirm they are live and running with:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:-1
+msgid ""
+"NAME                   IMAGE                                   "
+"COMMAND                  SERVICE      CREATED         STATUS         PORTS\n"
+"grafana-container      ubuntu/grafana:10.3.3-22.04_stable      \"/bin/pebble "
+"enter -…\"   grafana      3 seconds ago   Up 3 seconds   0.0.0.0:3000->3000/"
+"tcp, :::3000->3000/tcp\n"
+"prometheus-container   ubuntu/prometheus:2.49.1-22.04_stable   \"/bin/pebble "
+"enter -…\"   prometheus   3 seconds ago   Up 3 seconds   0.0.0.0:9090->9090/"
+"tcp, :::9090->9090/tcp"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:192
+msgid ""
+"Opening [`http://localhost:3000`](http://localhost:3000) will give you the "
+"same Grafana login page as before:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:196
+msgid "Use the default username `admin` and password `admin` to login:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:198
+msgid "![Grafana login](/images/2e14e3f3-login-to-grafana.png)"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:198
+msgid "Grafana login"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:200
+msgid ""
+"By clicking on \"Data Sources\" you can then add Prometheus and provide the "
+"server URL [`http://prometheus:9090`](http://prometheus:9090):"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:202
+msgid "![Prometheus data source](/images/2a252ada-prometheus-data-source.png)"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:202
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:208
+msgid "Prometheus data source"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:204
+msgid ""
+"This URL works because Docker Compose ensures both containers are on the "
+"same Docker network and that they can be discovered via their service name."
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:206
+msgid ""
+"Finally, click on \"Explore\" from the Grafana menu, and select the "
+"`prometheus` datasource. You can now query and visualize the Prometheus "
+"metrics. For example:"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:208
+msgid "![Prometheus data source](/images/bd93d9c1-prometheus-metrics.png)"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:210
+msgid "Next steps"
+msgstr ""
+
+#: ../../../how-to/virtualization/containers/run-rocks-on-your-server.md:212
+msgid ""
+"As you can see, `docker-compose` makes it convenient to set up multi-"
+"container applications without needing to perform runtime changes to the "
+"containers. As you can imagine, this can permit building a more "
+"sophisticated management system to handle fail-over, load-balancing, "
+"scaling, upgrading old nodes, and monitoring status. But rather than needing "
+"to implement all of this directly on top of `docker-container`, you may want "
+"to investigate Kubernetes-style cluster management software such as "
+"[MicroK8s](https://canonical.com/microk8s/docs)."
+msgstr ""

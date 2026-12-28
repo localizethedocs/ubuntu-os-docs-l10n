@@ -1,0 +1,453 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Ubuntu OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ubuntu OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 09:01+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:0
+msgid ""
+"Learn about modifying package files on Ubuntu, including handling "
+"configuration files and package management best practices."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:7
+msgid "Topics: Explanation Desktop Server Software"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:15
+msgid "Changing package files"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:17
+msgid ""
+"Many packages in Ubuntu will create extra files when installed. These files "
+"can contain metadata, configurations, rules for operating system "
+"interaction, and so on. In many cases, these files will be fully managed by "
+"updates to a package, leading to issues when they are modified manually. "
+"This page goes over some methods for changing the behavior of a package "
+"without causing conflicts in maintained files."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:19
+msgid "Configuration files"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:21
+msgid ""
+"Configuration files are often provided by packages. They come in many forms, "
+"but the majority can be found in the `/etc/` directory with either a `.conf` "
+"or `.cnf` extension. Most of the time, these files are managed by the "
+"package and editing them could lead to a conflict when updating. To get "
+"around this, packages will check in additional `<config>.d/` directories "
+"where you can place personal changes."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:23
+msgid ""
+"For example, if you would like `mysql-server` to run on port 3307 instead of "
+"3306, you can open the file `/etc/mysql/mysql.conf.d/mysqld.cnf`, and edit "
+"the port option."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:25
+msgid ""
+"[mysqld]\n"
+"#\n"
+"# * Basic Settings\n"
+"#\n"
+"user            = mysql\n"
+"# pid-file      = /var/run/mysqld/mysqld.pid\n"
+"# socket        = /var/run/mysqld/mysqld.sock\n"
+"port            = 3307\n"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:37
+msgid ""
+"Some packages do not automatically create files for you to edit in their "
+"`.d` directories. In these cases it is often acceptable to just create an "
+"additional config file by any name there. When in doubt, check the package's "
+"documentation to confirm."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:40
+msgid "After saving the file, restart the service."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:50
+msgid "The `netstat` command shows that this was successful:"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:-1
+msgid ""
+"tcp        0      0 127.0.0.1:3307          0.0.0.0:*               "
+"LISTEN      106        416022     1730/mysqld  "
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:62
+msgid "Systemd files"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:64
+msgid ""
+"Many packages ship service unit files for interacting with [Systemd](https://"
+"systemd.io/). Unit files allow packages to define background tasks, "
+"initialization behavior, and interactions with the operating system. The "
+"files, or symlinks of them, will automatically be placed in the `/lib/"
+"systemd/system/` directory. Likewise, the files can also show up in `/etc/"
+"systemd/system`. If these are edited manually they can cause major issues "
+"when updating or even running in general."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:66
+msgid ""
+"Instead, if you would like to modify a unit file, do so through Systemd. It "
+"provides the command `systemctl edit <service>` which creates an override "
+"file and brings up a text editor for you to edit it."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:68
+msgid ""
+"For example, if you want to edit Apache2 such that it restarts after a "
+"failure instead of just when it aborts, you can run the following:"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:78
+msgid "This will open a text editor containing:"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:80
+msgid ""
+"### Editing /etc/systemd/system/apache2.service.d/override.conf\n"
+"### Anything between here and the comment below will become the new contents "
+"of the file\n"
+"\n"
+"\n"
+"\n"
+"### Lines below this comment will be discarded\n"
+"\n"
+"### /lib/systemd/system/apache2.service\n"
+"# [Unit]\n"
+"# Description=The Apache HTTP Server\n"
+"# After=network.target remote-fs.target nss-lookup.target\n"
+"# Documentation=https://httpd.apache.org/docs/2.4/\n"
+"# \n"
+"# [Service]\n"
+"# Type=forking\n"
+"# Environment=APACHE_STARTED_BY_SYSTEMD=true\n"
+"# ExecStart=/usr/sbin/apachectl start\n"
+"# ExecStop=/usr/sbin/apachectl graceful-stop\n"
+"# ExecReload=/usr/sbin/apachectl graceful\n"
+"# KillMode=mixed\n"
+"# PrivateTmp=true\n"
+"# Restart=on-abort\n"
+"...\n"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:106
+msgid ""
+"Override the on-abort option by adding a new line in the designated edit "
+"location."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:108
+msgid ""
+"### Editing /etc/systemd/system/apache2.service.d/override.conf\n"
+"### Anything between here and the comment below will become the new contents "
+"of the file\n"
+"\n"
+"[Service]\n"
+"Restart=on-failure\n"
+"\n"
+"### Lines below this comment will be discarded\n"
+"...\n"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:120
+msgid ""
+"Some options, such as `ExecStart` are additive. If you would like to fully "
+"override them add an extra line that clears it (e.g. `ExecStart=`) before "
+"providing new options. See [Systemd's man page](https://www.freedesktop.org/"
+"software/systemd/man/latest/systemd.service.html) for more information."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:123
+msgid ""
+"Once the changes are saved, the override file will be created in `/etc/"
+"systemd/system/apache2.service.d/override.conf`. To apply changes, run"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:133
+msgid "To verify the change was successful, you can run the status command."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:-1
+msgid ""
+"● apache2.service - The Apache HTTP Server\n"
+"     Loaded: loaded (/lib/systemd/system/apache2.service; enabled; preset: "
+"enabled)\n"
+"    Drop-In: /etc/systemd/system/apache2.service.d\n"
+"             └─override.conf\n"
+"             /run/systemd/system/service.d\n"
+"             └─zzz-lxc-service.conf\n"
+"     Active: active (running) since Fri 2023-02-17 16:39:22 UTC; 27min ago\n"
+"       Docs: https://httpd.apache.org/docs/2.4/\n"
+"   Main PID: 4735 (apache2)\n"
+"      Tasks: 55 (limit: 76934)\n"
+"     Memory: 6.5M\n"
+"        CPU: 65ms\n"
+"     CGroup: /system.slice/apache2.service\n"
+"             ├─4735 /usr/sbin/apache2 -k start\n"
+"             ├─4736 /usr/sbin/apache2 -k start\n"
+"             └─4737 /usr/sbin/apache2 -k start\n"
+"..."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:161
+msgid "AppArmor"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:163
+msgid ""
+"Packages that use {ref}`AppArmor <apparmor>` will install AppArmor profiles "
+"in the `/etc/apparmor.d/` directory. These files are often named after the "
+"process being protected, such as `usr.bin.firefox` and `usr.sbin.libvirtd`."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:165
+msgid ""
+"When these files are modified manually, it can lead to a conflict during "
+"updates. This will show up in `apt` with something like:"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:-1
+msgid ""
+"Configuration file '/etc/apparmor.d/usr.bin.swtpm'\n"
+" ==> Modified (by you or by a script) since installation.\n"
+" ==> Package distributor has shipped an updated version.\n"
+"   What would you like to do about it ?  Your options are:\n"
+"    Y or I  : install the package maintainer's version\n"
+"    N or O  : keep your currently-installed version\n"
+"      D     : show the differences between the versions\n"
+"      Z     : start a shell to examine the situation\n"
+" The default action is to keep your current version.\n"
+"*** usr.bin.swtpm (Y/I/N/O/D/Z) [default=N] ?"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:181
+msgid ""
+"Updating to the maintainer's version will override your changes, which could "
+"cause problems with your setup. However, using your version could cause "
+"security issues."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:183
+msgid ""
+"If you would like to modify these rules to provide the application with "
+"additional permissions, you can instead update the local profile, most often "
+"found in `/etc/apparmor.d/local/`."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:185
+msgid ""
+"For example, if you would like `swtpm` to access a custom directory called `/"
+"var/customtpm`, you can append the following line to `/etc/apparmor.d/local/"
+"usr.bin.swtpm` :"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:187
+msgid "/var/customtpm/** rwk,\n"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:191
+msgid ""
+"This method will work for all [AppArmor syntax](https://ubuntu.com/tutorials/"
+"beginning-apparmor-profile-development)."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:194
+msgid ""
+"Although most local profiles have the same name as the maintainer's, you can "
+"often check what file is included based on the main profile's contents. In "
+"`swtpm`'s case, `/etc/apparmor.d/usr.bin.swtpm` contains the lines:"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:196
+msgid ""
+"# Site-specific additions and overrides. See local/README for details.\n"
+"#include <local/usr.bin.swtpm>\n"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:201
+msgid ""
+"showing that the local profile is located at `/etc/apparmor.d/local/"
+"usr.bin.swtpm`"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:204
+msgid "Restoring configuration files"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:206
+msgid ""
+"Since config files are meant to be intentional changes by the user/admin, "
+"they are not overwritten by updates or even re-installs of the package. "
+"However, it's possible you might change it by accident or may just want to "
+"go back to step one of a trial-and-error phase that you are in. In those "
+"situations you can use `apt` to restore the original config files. Note that "
+"while we call `apt`, it is {term}`dpkg` that actually handles the "
+"restoration."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:208
+msgid ""
+"If you have a particular config file, like in the example `/etc/"
+"rsyslog.conf`, you first want to find out which package owns that config "
+"file:"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:-1
+msgid "rsyslog: /etc/rsyslog.conf"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:220
+msgid ""
+"So we now know that the package `rsyslog` owns the config file `/etc/"
+"rsyslog.conf`. This command just queries package metadata and works even if "
+"the file has been deleted."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:-1
+msgid "rsyslog: /etc/rsyslog.con"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:240
+msgid ""
+"To restore that file you can re-install the package, telling `dpkg` to bring "
+"any missing files back. To do so you pass `dpkg` options through `apt` using "
+"`-o Dpkg::Options::=\"` and then set `--force-...` depending on what action "
+"you want. For example:"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:-1
+msgid ""
+"...\n"
+"Preparing to unpack .../rsyslog_8.2302.0-1ubuntu3_amd64.deb ...\n"
+"Unpacking rsyslog (8.2302.0-1ubuntu3) over (8.2302.0-1ubuntu3) ...\n"
+"Setting up rsyslog (8.2302.0-1ubuntu3) ...\n"
+"\n"
+"Configuration file '/etc/rsyslog.conf', does not exist on system.\n"
+"Installing new config file as you requested."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:259
+msgid ""
+"More details on these options can be found in the {manpage}`dpkg(1)` manual "
+"page, but the most common and important ones are:"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:261
+msgid "`confmiss`  Always install the missing conffile without prompting."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:264
+msgid ""
+"`confnew`  If a conffile has been modified and the version in the package "
+"changed, always install the new version without prompting."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:267
+msgid ""
+"`confold`   If a conffile has been modified and the version in the package "
+"changed, always keep the old version without prompting."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:270
+msgid ""
+"`confdef`   If a conffile has been modified and the version in the package "
+"changed, always choose the default action without prompting."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:273
+msgid ""
+"`confask`  If a conffile has been modified, always offer to replace it with "
+"the version in the package, even if the version in the package did not "
+"change."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:276
+msgid ""
+"So in the case of an accidental bad config entry, if you want to go back to "
+"the package default you could use `--force-confask` to check the difference "
+"and consider restoring the content."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:-1
+msgid ""
+"...\n"
+"Preparing to unpack .../rsyslog_8.2302.0-1ubuntu3_amd64.deb ...\n"
+"Unpacking rsyslog (8.2302.0-1ubuntu3) over (8.2302.0-1ubuntu3) ...\n"
+"Setting up rsyslog (8.2302.0-1ubuntu3) ...\n"
+"\n"
+"Configuration file '/etc/rsyslog.conf'\n"
+" ==> Modified (by you or by a script) since installation.\n"
+"     Version in package is the same as at last installation.\n"
+"   What would you like to do about it ?  Your options are:\n"
+"    Y or I  : install the package maintainer's version\n"
+"    N or O  : keep your currently-installed version\n"
+"      D     : show the differences between the versions\n"
+"      Z     : start a shell to examine the situation\n"
+" The default action is to keep your current version.\n"
+"*** rsyslog.conf (Y/I/N/O/D/Z) [default=N] ? D\n"
+"--- /etc/rsyslog.conf   2023-04-18 07:11:50.427040350 +0000\n"
+"+++ /etc/rsyslog.conf.dpkg-new  2023-02-23 16:58:03.000000000 +0000\n"
+"@@ -51,4 +51,3 @@\n"
+" # Include all config files in /etc/rsyslog.d/\n"
+" #\n"
+" $IncludeConfig /etc/rsyslog.d/*.conf\n"
+"-badentry\n"
+"\n"
+"Configuration file '/etc/rsyslog.conf'\n"
+" ==> Modified (by you or by a script) since installation.\n"
+"     Version in package is the same as at last installation.\n"
+"   What would you like to do about it ?  Your options are:\n"
+"    Y or I  : install the package maintainer's version\n"
+"    N or O  : keep your currently-installed version\n"
+"      D     : show the differences between the versions\n"
+"      Z     : start a shell to examine the situation\n"
+" The default action is to keep your current version.\n"
+"*** rsyslog.conf (Y/I/N/O/D/Z) [default=N] ? y\n"
+"Installing new version of config file /etc/rsyslog.conf ..."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:328
+msgid ""
+"The same can be used if you removed a whole directory by accident, to detect "
+"and re-install all related packages config files."
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:-1
+msgid "vim-common, vim-tiny: /etc/vim"
+msgstr ""
+
+#: ../../../explanation/software/configuration-and-sources/changing-package-files.md:-1
+msgid ""
+"...\n"
+"Configuration file '/etc/vim/vimrc', does not exist on system.\n"
+"Installing new config file as you requested.\n"
+"...\n"
+"Configuration file '/etc/vim/vimrc.tiny', does not exist on system.\n"
+"Installing new config file as you requested."
+msgstr ""
